@@ -17,7 +17,7 @@ Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
 
 | Set | Lectures | File | Status |
 |---|---|---|---|
-| 1 | L01 What Is a Computer? · L02 Counting Like a Computer | `techplus_01_computers_and_counting.json` | 25 of 50 (L01 done) |
+| 1 | L01 What Is a Computer? · L02 Counting Like a Computer | `techplus_01_computers_and_counting.json` | Done (50) |
 | 2 | L03 Units of Measure · L04 Inside the Box | `techplus_02_measuring_and_inside_the_box.json` | Not started |
 | 3 | L05 Ports and Connectors · L06 Peripherals and Troubleshooting | `techplus_03_ports_peripherals_troubleshooting.json` | Not started |
 | 4 | L07 Operating Systems · L08 Files, Processes, and the Command Line | `techplus_04_operating_systems.json` | Not started |
@@ -76,12 +76,12 @@ table from the outline before writing the next set.
 
 7. **Package and deliver** once a set is complete. LotRD builds D2L packages with
    `python SCORM/build.py SCORM/editions/<edition>.json`, which runs the whole test
-   suite first. This course needs its own edition file (for example,
-   `SCORM/editions/techplus_singles.json`, one package per set, following
-   `computing_singles.json`); create it when the first set is finished.
+   suite first. Add each finished set to this course's edition,
+   `SCORM/editions/techplus_singles.json`, which builds one package per set
+   (`lotrd-tp-01-computers-and-counting-scorm.zip`, ...) into `SCORM/dist/`.
 
-8. **Commit in LotRD on a branch.** The repository's pre-push hook runs the full
-   suite.
+8. **Commit in LotRD and push.** These sets go straight to `main`; the repository's
+   pre-push hook runs the full suite.
 
 ## Standards for every set
 
@@ -140,16 +140,30 @@ choice (some select-all), 2–3 fill-in, 2–3 matching, 2–3 cloze, 2–3 orde
 systems, units, storage math) lean on `dynamic_numeric`; descriptive ones lean on
 cloze and ordering to reach the 30%.
 
-## Set 1, first half: what was built
+## Set 1: what was built
 
-`techplus_01_computers_and_counting.json` holds 25 questions and 2 teaching
-scenes for Lecture 1: 8 single-answer and 3 select-all multiple choice, 3 fill-in,
-3 matching, 3 cloze, 3 ordering, and 2 dynamic numeric (32% repeat-resistant). Ada
-walks through the four jobs of a video doorbell before a question about a robot
-vacuum, and Tariq tests whether a refrigerator is "smart" before a question on which
-devices are IoT. Every Lecture 1 Tech+ item is tagged by at least one question; the
-brain-as-computer and history questions are untagged on purpose.
+`techplus_01_computers_and_counting.json` holds 50 questions and 4 teaching scenes.
 
-Next: the 25 Lecture 2 questions (number systems), which should lean heavily on
-`dynamic_numeric` (binary, hex, and octal conversions), then a `question_count` of 50
-and a fifth objective in the catalog intro.
+**Lecture 1 half** (25 questions, 2 scenes): 8 single-answer and 3 select-all
+multiple choice, 3 fill-in, 3 matching, 3 cloze, 3 ordering, and 2 dynamic numeric
+(32% repeat-resistant). Ada walks through the four jobs of a video doorbell before a
+question about a robot vacuum, and Tariq tests whether a refrigerator is "smart"
+before a question on which devices are IoT. Every Lecture 1 Tech+ item is tagged by
+at least one question; the brain-as-computer and history questions are untagged on
+purpose.
+
+**Lecture 2 half** (25 questions, 2 scenes): 7 dynamic numeric, 4 cloze, 2 ordering,
+7 single-answer and 2 select-all multiple choice, 2 matching, and 1 fill-in (52%
+repeat-resistant). The numeric questions randomize every conversion the lecture
+teaches: binary to decimal (6-bit and full bytes), decimal to binary, hex to decimal,
+hex to binary, binary to octal, and how many patterns n bits make. Ada builds 37 in
+binary with the lecture's table method before a "decimal to binary" question, and
+turns hex 5D into bits before a "hex to binary" question. The Shannon and
+analog-recording questions are untagged.
+
+**Answers in other bases.** A `dynamic_numeric` answer must be a number, so a
+question that wants binary or octal digits reads them as a decimal number
+(`fromBase(bits, 10)`): the student types `100101`, and leading zeros don't matter.
+Those questions set `"allow_expression": false`, since an expression box would accept
+helper calls such as `toBin(37)`. Answers with hex letters can't be randomized this
+way, so binary-to-hex is a fill-in with a fixed byte.
