@@ -1,0 +1,110 @@
+# BLS Occupational Outlook Handbook (OOH): Computer and Information Technology occupations.
+# All figures are copied from the BLS OOH pages as stated; nothing is computed or rounded.
+# pay_year: pay is "2025 Median Pay" (median annual wage, May 2025).
+# projection_period: Job Outlook / projected employment change, 2025 to 2035 (written 2025-35).
+# growth_descriptor is BLS's Quick Facts label for the Job Outlook line, exactly as shown.
+source: https://www.bls.gov/ooh/computer-and-information-technology/home.htm
+accessed: 2026-10-22
+pay_year: 2025
+projection_period: 2025-35
+group:
+  median_pay: 109470            # "The median annual wage for this group was $109,470 in May 2025"
+  all_occupations_median_pay: 50980   # "median annual wage for all occupations of $50,980" (May 2025)
+  growth_statement: "Overall employment in computer and information technology occupations is projected to grow faster than the average for all occupations from 2025 to 2035."
+  annual_openings: 280000       # "About 280,000 openings are projected each year, on average, in these occupations" (2025-35)
+occupations:
+  - title: "Computer and Information Research Scientists"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm
+    in_group: true
+    median_pay: 140300
+    education: "Master's degree"
+    growth_percent: 22
+    growth_descriptor: "Much faster than average"
+  - title: "Computer Network Architects"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/computer-network-architects.htm
+    in_group: true
+    median_pay: 134050
+    education: "Bachelor's degree"
+    growth_percent: 8
+    growth_descriptor: "Much faster than average"
+  - title: "Computer Programmers"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm
+    in_group: true
+    median_pay: 100390
+    education: "Bachelor's degree"
+    growth_percent: -7
+    growth_descriptor: "Decline"
+  - title: "Computer Support Specialists"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm
+    in_group: true
+    median_pay: 62890
+    # BLS gives no single education level: the group table and the occupation's Quick Facts
+    # only link to "See How to Become One" (the page says "Education requirements for
+    # computer support specialists vary."). Left empty on purpose.
+    education:
+    growth_percent: -3
+    growth_descriptor: "Decline"
+  - title: "Computer Systems Analysts"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/computer-systems-analysts.htm
+    in_group: true
+    median_pay: 105850
+    education: "Bachelor's degree"
+    growth_percent: 8
+    growth_descriptor: "Much faster than average"
+  - title: "Database Administrators and Architects"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm
+    in_group: true
+    median_pay: 126760
+    education: "Bachelor's degree"
+    growth_percent: 4
+    growth_descriptor: "As fast as average"
+  - title: "Information Security Analysts"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm
+    in_group: true
+    median_pay: 129180
+    education: "Bachelor's degree"
+    growth_percent: 21
+    growth_descriptor: "Much faster than average"
+  - title: "Network and Computer Systems Administrators"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm
+    in_group: true
+    median_pay: 99130
+    education: "Bachelor's degree"
+    growth_percent: -4
+    growth_descriptor: "Decline"
+  - title: "Software Developers, Quality Assurance Analysts, and Testers"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm
+    in_group: true
+    median_pay: 134040
+    education: "Bachelor's degree"
+    growth_percent: 10
+    growth_descriptor: "Much faster than average"
+  - title: "Web Developers and Digital Designers"
+    url: https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm
+    in_group: true
+    median_pay: 99520
+    education: "Bachelor's degree"
+    growth_percent: 5
+    growth_descriptor: "Faster than average"
+  # Featured in the course but outside the Computer and Information Technology group:
+  - title: "Computer Hardware Engineers"
+    url: https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm
+    in_group: false
+    median_pay: 161740
+    education: "Bachelor's degree"
+    growth_percent: 9
+    growth_descriptor: "Much faster than average"
+  - title: "Data Scientists"
+    url: https://www.bls.gov/ooh/math/data-scientists.htm
+    in_group: false
+    median_pay: 120230
+    education: "Bachelor's degree"
+    growth_percent: 35
+    growth_descriptor: "Much faster than average"
+  - title: "Computer and Information Systems Managers"
+    url: https://www.bls.gov/ooh/management/computer-and-information-systems-managers.htm
+    in_group: false
+    median_pay: 175140
+    education: "Bachelor's degree"
+    growth_percent: 16
+    growth_descriptor: "Much faster than average"

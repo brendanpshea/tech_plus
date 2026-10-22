@@ -1,0 +1,155 @@
+# Problem sets: workflow
+
+The course's practice problems are question sets for
+[Loop of the Recursive Dragon](https://github.com/brendanpshea/LotRD) (LotRD), the
+quiz-RPG, delivered to students through D2L as SCORM packages. Lectures don't link to
+them. This page is the course-side workflow; LotRD's
+[`question_sets/WRITING_GUIDE.md`](https://github.com/brendanpshea/LotRD/blob/main/question_sets/WRITING_GUIDE.md)
+is the authority on question types, schemas, and quality rules. Read it first.
+
+## The plan: 12 sets, two lectures each
+
+Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
+[`curriculum/outline.yml`](../curriculum/outline.yml). Each set has **50 questions,
+25 per lecture**, plus two to four teaching scenes. Set files live in LotRD as
+`question_sets/techplus_NN_<slug>.json`, under the catalog topic
+**"Computing Concepts (Tech+)"**. The slugs below are proposals until each set is written.
+
+| Set | Lectures | File | Status |
+|---|---|---|---|
+| 1 | L01 What Is a Computer? · L02 Counting Like a Computer | `techplus_01_computers_and_counting.json` | 25 of 50 (L01 done) |
+| 2 | L03 Units of Measure · L04 Inside the Box | `techplus_02_measuring_and_inside_the_box.json` | Not started |
+| 3 | L05 Ports and Connectors · L06 Peripherals and Troubleshooting | `techplus_03_ports_peripherals_troubleshooting.json` | Not started |
+| 4 | L07 Operating Systems · L08 Files, Processes, and the Command Line | `techplus_04_operating_systems.json` | Not started |
+| 5 | L09 Software at Work · L10 How Networks Communicate | `techplus_05_software_and_networks.json` | Not started |
+| 6 | L11 Network Hardware and Internet Service · L12 The Web and Your Browser | `techplus_06_network_hardware_and_web.json` | Not started |
+| 7 | L13 Building a Small Wireless Network · L14 Network Storage and the Cloud | `techplus_07_wireless_and_cloud.json` | Not started |
+| 8 | L15 Programming Languages · L16 Variables, Data Types, and Decisions | `techplus_08_languages_and_logic.json` | Not started |
+| 9 | L17 Loops, Arrays, Functions, and Objects · L18 Data as an Asset | `techplus_09_program_structure_and_data.json` | Not started |
+| 10 | L19 Why Databases? · L20 Inside a Database | `techplus_10_databases.json` | Not started |
+| 11 | L21 Artificial Intelligence · L22 Security Foundations | `techplus_11_ai_and_security_foundations.json` | Not started |
+| 12 | L23 Threats and Defenses · L24 Privacy and Encryption | `techplus_12_threats_privacy_encryption.json` | Not started |
+
+If lectures are reordered in the outline, the pairs move with them; regenerate this
+table from the outline before writing the next set.
+
+## Writing a set
+
+1. **Gather the lecture's inputs.** The lecture `.qmd` (its slides, glossary, checks,
+   and `.more` blocks), its plan in `lectures/plans/`, and its outline entry: the Tech+
+   items it teaches (`primary`), its acronyms, and its perspectives. Questions test
+   what the lecture teaches, in the lecture's words.
+
+2. **Draft 25 questions for the lecture,** appended to the set file in LotRD. Write
+   the first lecture's half first; the second half is appended when its lecture
+   exists. Within each half, order questions by concept (the lecture's order) and
+   from easier to harder, never by type.
+
+3. **Register the set** the first time: add the file to `question_sets/index.json`
+   and an entry to `question_sets/catalog.json` under "Computing Concepts (Tech+)",
+   with a `title`, `description`, an `intro` (a story and at least three
+   objectives), and `question_count`. Update `question_count` (and the objectives)
+   whenever questions are added; the tests require the count to match.
+
+4. **Run LotRD's tests** from the LotRD clone:
+
+   ```text
+   node --test tests/data.test.js tests/finishable.test.js
+   ```
+
+   Sets named `techplus_*` are held to LotRD's audit standard (the
+   `MEETS_AUDIT_STANDARD` pattern in `tests/data.test.js`), so the suite enforces the
+   type mix, scene pairing, catalog intro, and distractor rules below.
+
+5. **Check coverage** from this repository:
+
+   ```text
+   python tools/check_problem_sets.py
+   ```
+
+   It lists, for each set, which of its lectures' Tech+ items the questions test and
+   which they don't yet, and flags any tag that names no real item.
+
+6. **Review the set by hand** against the checklist below. The tests catch the
+   mechanical problems; only reading catches a distractor that is wrong about the
+   wrong topic.
+
+7. **Package and deliver** once a set is complete. LotRD builds D2L packages with
+   `python SCORM/build.py SCORM/editions/<edition>.json`, which runs the whole test
+   suite first. This course needs its own edition file (for example,
+   `SCORM/editions/techplus_singles.json`, one package per set, following
+   `computing_singles.json`); create it when the first set is finished.
+
+8. **Commit in LotRD on a branch.** The repository's pre-push hook runs the full
+   suite.
+
+## Standards for every set
+
+**From LotRD's audit standard** (enforced by the tests):
+
+- At least 30% of questions are repeat-resistant: `dynamic_numeric`, `cloze`,
+  `ordering`, `code_trace`, `code_line`. For a 25-question half, that is eight.
+- No six questions of one type in a row.
+- One or two `npc_demo` teaching scenes per lecture, each immediately followed by the
+  question it prepares, which uses the same idea with different surface details.
+- Single-answer multiple choice has exactly three distractors; select-all questions
+  vary their shape (no one `correct/incorrect` count over half of them).
+- No fill-in answer appears in its own stem; typed answers fit in 12 characters.
+- A catalog intro with a story and at least three objectives.
+
+**Course conventions:**
+
+- **Tag every question** with `"tech_plus": [...]`, the outline's item paths (for
+  example `"2.1/iot/vehicles"`). Tag the most specific items the question actually
+  tests; tag a whole objective (`"1.1"`) only when the question covers all of it.
+  Questions on history, philosophy, ethics, or careers carry no tag.
+- **Cover every Tech+ item the lecture teaches**, and its acronyms, somewhere in its
+  25 questions. `tools/check_problem_sets.py` shows the gaps.
+- **Vary surface features from the lecture.** A lecture check about a fitness
+  tracker becomes a set question about a robot vacuum; don't reuse slide examples
+  verbatim.
+- **Use correct terms, not exam typos.** Where CompTIA's materials are wrong (for
+  example "Wireless Protected Access" for Wi-Fi Protected Access, or Tbps as
+  terabytes), the question uses the correct form; see the corrections in
+  [`curriculum/acronyms.yml`](../curriculum/acronyms.yml).
+- **No real people in scenarios.** Historical facts may name people, as the lecture
+  does; invented scenarios use roles or neutral names.
+- **Distractors are wrong about the right topic.** Each one should be a real
+  confusion (input mistaken for processing, memory for storage), never an off-topic
+  filler. Keep the key the longest option only about a quarter of the time, and keep
+  *always, never, forever, entirely, exclusively, every, all, none, only, must,
+  cannot* out of distractors.
+- **Feedback teaches.** Say why the answer is right and what each tempting wrong
+  answer confuses it with.
+- **Pick the mentor by subject** for teaching scenes (ids from LotRD's
+  `assets/npcs.json`):
+
+  | Mentor (`npc`) | Lectures |
+  |---|---|
+  | Ada (`ada`): core computing and architecture | L01–L06, L18 |
+  | Tariq (`tariq`): operating systems, networking, the web | IoT in L01, L07–L14 |
+  | Nia (`nia`): control flow, tracing, algorithms | L15–L17 |
+  | Zoya (`zoya`, they/them): collections and objects | L17 |
+  | Kaelen (`kaelen`): databases | L19–L20 |
+  | Omu (`omu`): AI and ethics | L21 |
+  | Val (`val`): security and cryptography | L22–L24 |
+
+**Target mix for 25 questions** (adjust to the material): about 11–13 multiple
+choice (some select-all), 2–3 fill-in, 2–3 matching, 2–3 cloze, 2–3 ordering, and
+2–3 dynamic numeric, plus one or two teaching scenes. Numeric lectures (number
+systems, units, storage math) lean on `dynamic_numeric`; descriptive ones lean on
+cloze and ordering to reach the 30%.
+
+## Set 1, first half: what was built
+
+`techplus_01_computers_and_counting.json` holds 25 questions and 2 teaching
+scenes for Lecture 1: 8 single-answer and 3 select-all multiple choice, 3 fill-in,
+3 matching, 3 cloze, 3 ordering, and 2 dynamic numeric (32% repeat-resistant). Ada
+walks through the four jobs of a video doorbell before a question about a robot
+vacuum, and Tariq tests whether a refrigerator is "smart" before a question on which
+devices are IoT. Every Lecture 1 Tech+ item is tagged by at least one question; the
+brain-as-computer and history questions are untagged on purpose.
+
+Next: the 25 Lecture 2 questions (number systems), which should lean heavily on
+`dynamic_numeric` (binary, hex, and octal conversions), then a `question_count` of 50
+and a fifth objective in the catalog intro.

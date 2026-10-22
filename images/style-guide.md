@@ -230,6 +230,7 @@ the background, a short mention is enough. File names are `props/<name>.webp`.
 | `laptop` | an open laptop seen at a slight angle, its screen glowing blank pale cyan above a keyboard of plain, unmarked keys |
 | `smartphone` | a smartphone standing upright, its screen glowing blank pale cyan inside a thin bezel |
 | `tablet` | a tablet propped on its long edge, its screen glowing blank pale cyan |
+| `e-reader` | an e-reader with a matte, blank pale-gray screen that does not glow, in a slim charcoal frame |
 | `smartwatch` | a smartwatch with a square face glowing blank pale cyan and a charcoal band |
 | `game-console` | a compact home game console standing on end beside a controller with plain colored buttons |
 | `smart-speaker` | a short cylindrical smart speaker with fabric sides and a thin ring of crystal-cyan light on top |

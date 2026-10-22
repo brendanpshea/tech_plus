@@ -1,0 +1,467 @@
+---
+title: "What Is a Computer?"
+subtitle: "Computing Concepts · Lecture 1"
+date: last-modified
+lecture-id: what-is-a-computer
+tech-plus: ["1.1", "2.1"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s06-tl-city-street.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[How many computers have you used today? Which ones might surprise people?]{.prompt-question}
+
+## This course is aligned to CompTIA Tech+, and goes further
+
+- The course covers all six domains of the CompTIA Tech+ exam objectives [@comptia2024techplus].
+- It also explores the **history**, **philosophy**, and **ethics** of computing, and the **careers** behind it.
+
+![](../images/diagrams/techplus-domains.webp){fig-alt="A bar chart of the six CompTIA Tech+ domains and their share of exam questions: IT concepts and terminology 13%, infrastructure 24%, applications and software 18%, software development concepts 13%, data and database fundamentals 13%, and security 19%." height="330px" fig-align="center"}
+
+## Every lecture follows the same rhythm
+
+- A **bell ringer** to start the conversation
+- **Learning outcomes:** what you'll be able to do by the end
+- **Checks** (exam-style questions) and **discussions** along the way
+- A **glossary** at the end, for review
+- A **reading version** of every lecture, with extra detail
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Define** a computer by the four jobs it does: input, processing, output, and storage. [Tech+ 1.1]{.objective}
+2. **Identify** input, processing, output, and storage in everyday devices. [Tech+ 1.1]{.objective}
+3. **Describe** common computing devices and what each is for, from smartphones to servers. [Tech+ 2.1]{.objective}
+4. **Recognize** Internet of Things devices and explain what makes each one a computer. [Tech+ 2.1]{.objective}
+
+# Part 1: What Makes Something a Computer?
+
+## "Computer" was once a job title {.perspective}
+
+:::: {.columns}
+::: {.column width="45%"}
+![NACA computers calculating wind-tunnel test data, 1943.](../images/photos/P1-human-computers.webp){fig-alt="A black-and-white photograph of four women seated at dark desks in a bright office with window blinds. In the foreground a woman seen from behind presses the keys of a large mechanical calculating machine, while two others hold long slide rules over printed tables of figures and a fourth works at a desk behind them."}
+:::
+
+::: {.column width="55%"}
+- For centuries, a *computer* was a **person** who calculated, by hand or with machines.
+- From the 1880s, women at Harvard Observatory computed and cataloged stars [@sobel2016glass].
+- In the 1940s and 1950s, NACA's West Area Computers, Black women mathematicians, did the math for aircraft research [@shetterly2016hidden].
+- Electronic machines took over the work, and the name.
+:::
+::::
+
+::: {.more}
+One of the West Area Computers, Katherine Johnson, later checked by hand the orbit an electronic computer had calculated for John Glenn's 1962 flight; Glenn asked for her to do it before he would fly [@shetterly2016hidden]. For a while, people and machines did the same job side by side.
+:::
+
+## A computer takes in data, follows instructions, and produces results
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../images/scenes/s01-tl-ipos-engine.webp){fig-alt="A pixel-art machine on a floating stone floor: ore pours into a funnel on the left, glowing gears turn at the center, a round mirror shines on the right, and a wooden chest sits beside it."}
+:::
+
+::: {.column width="55%"}
+- **Data:** facts and signals, such as keystrokes, temperatures, photos, or sound.
+- **Instructions:** a *program*, a list of steps the computer follows exactly.
+- **Programmable:** change the instructions, and the same machine does a new job.
+:::
+::::
+
+::: {.more}
+The picture is this course's image for a computer, and we'll return to it: raw material goes in, a core works on it, results come out, and a chest keeps things for later.
+:::
+
+## Every computer does four jobs
+
+![Input flows to processing, then to output. Processing both saves to storage and loads from it.](../images/diagrams/ipos.webp){fig-alt="A diagram of four panels. Input, with a keyboard, mouse, and webcam, has an arrow to Processing, with a processor chip, which has an arrow to Output, with a monitor, headset, and printer. Below Processing, Storage, with a solid-state drive and a flash drive, connects to it by a two-way arrow."}
+
+## Input brings data in
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/ipos-input.webp){fig-alt="The four-panel diagram with Input outlined in gold and the other panels dimmed."}
+:::
+
+::: {.column width="50%"}
+- **People** provide input with keyboards, mice, touchscreens, microphones, and cameras.
+- **Sensors** provide input on their own: thermometers, motion sensors, location sensors.
+- Input turns something in the world into **data** the computer can work with.
+:::
+::::
+
+## Processing turns data into results
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/ipos-processing.webp){fig-alt="The four-panel diagram with Processing outlined in gold and the other panels dimmed."}
+:::
+
+::: {.column width="50%"}
+- The **processor** follows the program's instructions one small step at a time.
+- Each step is simple: add two numbers, compare two values, move some data.
+- A modern processor takes **billions** of steps per second. Lecture 3 measures that speed.
+:::
+::::
+
+## Output delivers results
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/ipos-output.webp){fig-alt="The four-panel diagram with Output outlined in gold and the other panels dimmed."}
+:::
+
+::: {.column width="50%"}
+- **To people:** screens, speakers, printers, vibration.
+- **To the world:** motors, lights, valves, like a thermostat switching on the heat.
+- **To other computers:** data sent over a network.
+:::
+::::
+
+## Storage keeps data for later
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/ipos-storage.webp){fig-alt="The four-panel diagram with Storage outlined in gold and the other panels dimmed."}
+:::
+
+::: {.column width="50%"}
+- **Memory** holds what the computer is working on right now. Most of it forgets when the power goes off.
+- **Storage** keeps files and programs until you delete them: drives, flash drives, the cloud.
+- Lecture 4 looks at both up close.
+:::
+::::
+
+## Predict: which of these is a computer?
+
+1. A pocket calculator
+2. A light switch
+3. An old thermostat with a dial
+4. A smart thermostat
+
+::: {.answer}
+**Apply the four jobs.** A light switch only connects a circuit: no processing, no storage. An old dial thermostat reacts mechanically and follows no instructions. A calculator takes input, processes it, and shows output, and many can store a number, so it's a simple computer. A smart thermostat does all four jobs and runs a program that can be updated. "Computer" turns out to be a matter of degree.
+:::
+
+## Check your understanding {.check}
+
+A fitness tracker counts your steps with a motion sensor, works out the distance you walked, shows it on its screen, and keeps a week of history. Which part is **output**?
+
+A.  The motion sensor counting steps
+B.  Working out the distance walked
+C.  Showing the distance on its screen
+D.  Keeping a week of history
+
+::: {.answer}
+**C.** Showing the result is output. The sensor is input (A), working out the distance is processing (B), and the saved history is storage (D).
+:::
+
+## Is your brain a computer? {.perspective}
+
+:::: {.columns}
+::: {.column width="38%"}
+![The base of the brain, including the cerebellum, olfactory bulbs and optic nerve, from Andreas Vesalius' Fabrica (1543).](../images/photos/P2-vesalius-brain.webp){fig-alt="A black-and-white woodcut of a human brain seen from underneath, drawn in dense hatching. The two frontal lobes sit at the top, the ridged cerebellum at the bottom, and the optic nerves meet in a Y-shaped crossing near the centre, with other nerves branching outward and small reference letters scattered across the figure." height="440px"}
+:::
+
+::: {.column width="62%"}
+- Your senses take in information, your brain works with it, you act, and you remember: input, processing, output, storage.
+- Some philosophers and scientists think the mind really is a kind of computer. Others think the comparison misleads.
+- **Where does it break down?** Brains learn without being programmed, rewire themselves, and feel.
+:::
+::::
+
+::: {.more}
+The question is older than the computers on your desk. In 1950, the mathematician Alan Turing asked "Can machines think?" and proposed a test: if a machine's answers in a typed conversation couldn't be told apart from a person's, should we say it thinks [@turing1950computing]? We'll return to that question when we reach artificial intelligence.
+:::
+
+## Discuss {.prompt}
+
+[Your phone can do most of what a laptop can. Is there still a reason to own a laptop? What is each one better at?]{.prompt-question}
+
+# Part 2: Computers All Around Us
+
+## Personal computers: laptops for portability, workstations for heavy work
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/personal-computers.webp){fig-alt="Pixel-art icons of a laptop, labeled Laptop, and a monitor beside a desktop tower, labeled Workstation."}
+:::
+
+::: {.column width="50%"}
+- A **personal computer (PC)** is built for one person at a time.
+- **Laptops** put the screen, keyboard, and battery in one portable case.
+- **Workstations** are powerful desktop PCs for demanding work: video, science, and design with **CAD** (computer-aided design) and **CAM** (computer-aided manufacturing).
+:::
+::::
+
+## Mobile devices trade power for portability
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/mobile-devices.webp){fig-alt="Pixel-art icons of a smartphone, a larger tablet on a stand, and an e-reader with a matte gray screen, each labeled."}
+:::
+
+::: {.column width="50%"}
+- **Smartphones:** a computer, camera, and phone in your pocket.
+- **Tablets:** bigger touchscreens for reading, drawing, and video.
+- **E-readers:** e-ink screens that look like paper and run for weeks on a charge.
+- All carry sensors, including a **GPS** (Global Positioning System) receiver that finds your location.
+:::
+::::
+
+## Servers do work for many users at once
+
+:::: {.columns}
+::: {.column width="50%"}
+![An aisle between rows of server racks in the CERN Computer Center, 2019.](../images/photos/P3-data-center.webp){fig-alt="A long, narrow aisle between two rows of tall server racks, receding toward a bright orange cabinet at the far end. The racks are filled with servers showing small green and blue status lights, with bundles of green and white network cables across their tops. A blue barrier ribbon stretches across the aisle in the foreground, and fluorescent lights run along the low ceiling."}
+:::
+
+::: {.column width="50%"}
+- A **server** is a computer that provides a service, such as websites, files, email, or games, to other computers.
+- Servers run day and night in racks inside **data centers**.
+- When you stream a video, a server somewhere is sending it to you.
+:::
+::::
+
+## Game consoles are computers built for one job
+
+:::: {.columns}
+::: {.column width="40%"}
+![](../images/props/game-console.webp){fig-alt="A pixel-art game console standing on end beside a controller with colored buttons." height="380px"}
+:::
+
+::: {.column width="60%"}
+- A console has a processor, memory, storage, and a network connection, like a PC.
+- Its hardware is tuned for one job: fast, detailed graphics.
+- The controller is its input; the TV is its output.
+:::
+::::
+
+## VR replaces what you see; AR adds to it
+
+:::: {.columns}
+::: {.column width="50%"}
+![VR training in a nursing lab at Wake Technical Community College.](../images/photos/P4-virtual-reality.webp){fig-alt="A woman in bright blue scrubs and a white long-sleeved undershirt leans slightly forward in a plain classroom-style room. A white virtual reality headset covers her eyes, and she holds a white hand controller in each hand. Behind her, a wall-mounted screen shows a computer-generated hospital bed with a virtual patient." height="290px"}
+:::
+
+::: {.column width="50%"}
+![A tablet overlays a 3D valve on a printed manual at a U.S. Navy mixed-reality lab.](../images/photos/P5-augmented-reality.webp){fig-alt="Two hands hold a black tablet up to a printed technical diagram posted on a wall. On the tablet's screen, a bright red 3D valve wheel and pipe fitting float on top of the live camera view of the diagram, while the same diagram appears unaltered on the wall beside the tablet." height="290px"}
+:::
+::::
+
+- **Virtual reality (VR)** headsets fill your view with a computer-made world.
+- **Augmented reality (AR)** lays computer-made information over the real world, through glasses or a phone's camera.
+
+## The Internet of Things puts computers inside everyday objects
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../images/scenes/s03-tl-smart-home.webp){fig-alt="A pixel-art house in cutaway: a porch with a video doorbell, keypad, and security camera, and a living room with a thermostat, smart speaker, and a router on a shelf, with cyan signal arcs between them."}
+:::
+
+::: {.column width="55%"}
+- The **Internet of Things (IoT)** is the network of everyday objects with computers and internet connections built in.
+- Each one senses (input), decides (processing), acts (output), and often remembers (storage).
+- Home appliances are joining in: refrigerators, washers, and ovens you can check from your phone.
+:::
+::::
+
+## A smart home is a network of small computers
+
+:::: {.columns}
+::: {.column width="60%"}
+![](../images/diagrams/smart-home-network.webp){fig-alt="A network diagram. A wireless router sits at the center, joined by dashed Wi-Fi lines to a thermostat, a security camera, a smart speaker, a video doorbell, a smart lock, and a smartphone. A smartwatch connects to the smartphone by a dotted Bluetooth line."}
+:::
+
+::: {.column width="40%"}
+- Thermostats, security cameras, door locks, video doorbells, and home assistants (smart speakers) are all computers.
+- Each reaches the internet through the home's router.
+- A smartwatch usually connects through your phone instead (Lecture 13).
+:::
+::::
+
+## Cars are computers on wheels
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/scenes/s06-tr-car-network.webp){fig-alt="A pixel-art car on a stretch of road, with small gray computer modules on its hood, roof, and doors, each with a cyan light and joined by thin cyan lines into one network."}
+:::
+
+::: {.column width="50%"}
+- A modern car contains dozens of small computers that run the engine, brakes, airbags, and windows.
+- They exchange messages over an in-car network called a **controller area network (CAN)**.
+- Navigation (GPS), entertainment, and driver-assistance systems are computers too.
+:::
+::::
+
+## Wearables and medical devices carry computers on, and in, the body
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/scenes/s06-bl-medical-devices.webp){fig-alt="A pixel-art hospital bedside with an empty bed, a patient monitor on a rolling stand, an infusion pump on a pole, and a small round glucose sensor beside a smartphone on the side table."}
+:::
+
+::: {.column width="50%"}
+- **Wearables** such as smartwatches and fitness trackers measure heart rate, steps, and sleep.
+- **Medical devices** such as patient monitors, infusion pumps, glucose sensors, and pacemakers sense, decide, and act.
+- When a computer affects someone's health, reliability and security matter even more.
+:::
+::::
+
+## Cameras, streaming sticks, and treadmills are computers too
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/scenes/s06-br-gym-media.webp){fig-alt="A pixel-art corner of a room with a treadmill whose console has a glowing screen, a wall-mounted TV with a small streaming stick plugged into its side, and a security camera high on the wall."}
+:::
+
+::: {.column width="50%"}
+- **IP cameras** are security cameras that send video over a network. (IP stands for Internet Protocol; more in Lecture 10.)
+- **Streaming media devices** play video from the internet on a TV.
+- **Exercise equipment** tracks workouts and may stream classes or share your data.
+:::
+::::
+
+## Check your understanding {.check}
+
+Which of these is best described as an **Internet of Things (IoT)** device?
+
+A.  A laptop used for homework
+B.  A server that hosts a school's website
+C.  A refrigerator that tracks what's inside and alerts your phone
+D.  A desktop workstation used for video editing
+
+::: {.answer}
+**C.** IoT devices are everyday objects with a computer and a network connection built in. Laptops, servers, and workstations are general-purpose computers.
+:::
+
+## Career spotlight: the map of tech careers {.career}
+
+- Computer and IT jobs paid a median of **$109,470** in May 2025, more than twice the **$50,980** for all U.S. occupations [@bls_ooh].
+- Employment in the field is projected to grow faster than average from 2025 to 2035, with about 280,000 openings a year.
+- Not every job is growing: the Bureau of Labor Statistics projects declines for computer programmers, computer support specialists, and network and computer systems administrators.
+
+::: {.more}
+Every lecture in this course spotlights one career, using the Bureau of Labor Statistics' *Occupational Outlook Handbook*. Pay and projections change every year, so check the Handbook for current figures before making decisions.
+:::
+
+## Pay varies widely across tech jobs {.career}
+
+![Median annual pay, May 2025, for the occupations this course spotlights [@bls_ooh].](../images/diagrams/career-pay.webp){fig-alt="A bar chart of median annual pay in May 2025, from highest to lowest: computer and information systems managers $175,140; computer hardware engineers $161,740; computer and information research scientists $140,300; computer network architects $134,050; software developers, QA analysts, and testers $134,040; information security analysts $129,180; database administrators and architects $126,760; data scientists $120,230; computer systems analysts $105,850; computer programmers $100,390; web developers and digital designers $99,520; network and computer systems administrators $99,130; computer support specialists $62,890. A dashed line marks $50,980, the median for all U.S. occupations."}
+
+## Discuss {.prompt}
+
+[Which device from today will matter most in ten years? Which might disappear?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 2: Counting Like a Computer.** Why do computers count in 0s and 1s, and why do programmers write them in hexadecimal?
+:::
+
+::: {.column width="45%"}
+![](../images/diagrams/byte-01000001.webp){fig-alt="Eight brass lanterns hang from a beam; the second and the eighth glow cyan and the rest are dark."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Computer
+: A machine that takes in data, processes it by following instructions, produces output, and stores data for later.
+
+Input
+: Data a computer receives, from people, sensors, or other computers.
+
+Processing
+: The work a computer does on data by following a program's instructions.
+
+Output
+: The results a computer delivers to people, to the physical world, or to other computers.
+
+Storage
+: The part of a computer that keeps data and programs for later use.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Program
+: A set of instructions that tells a computer what to do.
+
+Personal computer (PC)
+: A computer designed for one person at a time, such as a laptop or desktop.
+
+Workstation
+: A powerful desktop computer built for demanding work such as design, video, or science.
+
+Server
+: A computer that provides services, such as websites, files, or email, to other computers over a network.
+
+E-reader
+: A mobile device with a paper-like e-ink screen, designed for reading.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+GPS (Global Positioning System)
+: A satellite system that lets a receiver work out where it is.
+
+Virtual reality (VR)
+: A technology that replaces what you see with a computer-made world, usually through a headset.
+
+Augmented reality (AR)
+: A technology that overlays computer-made information on your view of the real world.
+
+Wearable
+: A small computer worn on the body, such as a smartwatch or fitness tracker.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Internet of Things (IoT)
+: The network of everyday objects that contain computers and connect to the internet.
+
+Controller area network (CAN)
+: A network that lets the computers inside a vehicle exchange messages.
+
+CAD (computer-aided design)
+: Software for designing objects, buildings, or parts on a computer.
+
+CAM (computer-aided manufacturing)
+: Software that runs the machines that make parts, often from CAD designs.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+<!-- Photo credits: the attribution lines from images/photos/P1-P5 *.yml -->
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- Andreas Vesalius, *De humani corporis fabrica* (1543), base of the brain. Public domain, via Wikimedia Commons.
+- Aisle between server racks in the CERN Computer Center, photographed on a guided tour (15 September 2019), by SimonWaldherr, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons (resized).
+- Person using a VR headset in a nursing lab, Wake Technical Community College, by waketechcc (Wake Technical Community College), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons (resized).
+- Sailor aiming a tablet at a printed manual to see a 3D valve model, Battlespace Exploitation of Mixed Reality lab, Space and Naval Warfare Systems Center Pacific, by John F. Williams (U.S. Navy / Office of Naval Research), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons (resized).
+- Computers calculating data from the Ames 16 Foot Wind Tunnel, NACA Ames, 5 January 1943 (NASA photo ARC-1943-AAL-4960). Public domain, via Wikimedia Commons.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

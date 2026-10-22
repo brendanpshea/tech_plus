@@ -23,7 +23,7 @@ WIFI = [
     ("ip-camera", "Security camera", (800, 175)),
     ("smart-speaker", "Smart speaker", (1270, 210)),
     ("video-doorbell", "Video doorbell", (300, 680)),
-    ("smart-lock", "Smart lock", (720, 820)),
+    ("smart-lock", "Smart lock", (800, 820)),
     ("smartphone", "Smartphone", (1170, 760)),
 ]
 BLUETOOTH = ("smartwatch", "Smartwatch", (1430, 560), "smartphone")
@@ -54,14 +54,14 @@ def draw(labels):
 
     if labels:
         for name, text, (x, y) in WIFI + [BLUETOOTH[:3]]:
-            codex.label(canvas, text, (x, y + SIZE // 2 + 38))
-        codex.label(canvas, ROUTER[1], (ROUTER[2][0], ROUTER[2][1] + 128), size=34, fill=codex.GOLD)
+            codex.label(canvas, text, (x, y + SIZE // 2 + 44), size=42)
+        codex.label(canvas, ROUTER[1], (ROUTER[2][0], ROUTER[2][1] + 135), size=46, fill=codex.GOLD)
 
     legend = ImageDraw.Draw(canvas)
     codex.dashed(legend, (60, 930), (150, 930), codex.CYAN)
-    legend.text((170, 930), "Wi-Fi", font=codex.font(28), fill=codex.PARCHMENT, anchor="lm")
-    codex.dotted(legend, (300, 930), (390, 930), codex.GOLD)
-    legend.text((410, 930), "Bluetooth", font=codex.font(28), fill=codex.PARCHMENT, anchor="lm")
+    legend.text((170, 930), "Wi-Fi", font=codex.font(40), fill=codex.PARCHMENT, anchor="lm")
+    codex.dotted(legend, (330, 930), (420, 930), codex.GOLD)
+    legend.text((440, 930), "Bluetooth", font=codex.font(40), fill=codex.PARCHMENT, anchor="lm")
     return canvas
 
 
