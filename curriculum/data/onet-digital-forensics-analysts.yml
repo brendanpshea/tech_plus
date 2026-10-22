@@ -1,0 +1,31 @@
+# O*NET OnLine summary report for Digital Forensics Analysts (O*NET-SOC 15-1299.06).
+# Wording is copied exactly from the O*NET page (page header shows "Updated 2026"); nothing is computed or estimated.
+# Wages, employment outlook and job openings are NOT specific to this occupation: O*NET shows
+# them for the broader BLS occupation "Computer Occupations, All Other" (see source_occupation below).
+# Curly apostrophes in the O*NET text are written as the escape sequence backslash-u-2019 so the file stays plain ASCII.
+source: https://www.onetonline.org/link/summary/15-1299.06
+accessed: 2026-10-22
+soc_code: 15-1299.06
+title: "Digital Forensics Analysts"
+description: "Conduct investigations on computer-based crimes establishing documentary or physical evidence, such as digital media and logs associated with cyber intrusion incidents. Analyze digital evidence and investigate computer security incidents to derive information in support of system and network vulnerability mitigation. Preserve and present computer-related evidence in support of criminal, fraud, counterintelligence, or law enforcement investigations."
+tasks:
+  - "Duplicate digital evidence to use for data recovery and analysis procedures."
+  - "Create system images or capture network settings from information technology environments to preserve as evidence."
+  - "Preserve and maintain digital forensic evidence for analysis."
+  - "Perform forensic investigations of operating or file systems."
+  - "Recover data or decrypt seized data."
+  - "Write technical summaries to report findings."
+education: "Job Zone Four: Considerable Preparation Needed. Education: \"Most of these occupations require a four-year bachelor's degree, but some do not.\" Education level of a new hire, as reported by respondents: 56% Bachelor\u2019s degree required; 22% Associate\u2019s degree or other 2-year degree required; 15% Some college, no degree required."
+wages:
+  median_annual: 116580
+  median_hourly: 56.05
+  year: 2025
+  scope: "national"
+  source_occupation: "Computer Occupations, All Other"
+outlook:
+  statement: "Faster than average (5% to 6%)"
+  projected_openings: 27000
+  period: "2025-2035"
+  source_occupation: "Computer Occupations, All Other"
+bright_outlook: true
+notes: "All figures come from the single O*NET summary page (no Details or Custom view was needed). (1) Wages, growth and openings describe the broader BLS group 'Computer Occupations, All Other', not digital forensics analysts specifically; O*NET's Wages & Employment section says 'Median wage data for Computer Occupations, All Other' and 'Employment data for Computer Occupations, All Other', and the growth/openings source is given as the Bureau of Labor Statistics 2025-2035 employment projections. Same section shows 'Employment (2025): 471,200 employees' for that group. (2) Wages are labeled 'Median wages (2025)' and shown as '$56.05 hourly, $116,580 annual'. O*NET does not print the word 'national' on that line; the state and local wage lookups are separate controls beneath it, so scope is recorded as national. O*NET does not say which month or survey the 2025 wage is from. (3) Projected job openings (2025-2035) are 27,000; O*NET's Bright Outlook help text says 'Projected job openings represent openings due to growth and replacement.' (4) Bright Outlook: the page shows the Bright Outlook flag; O*NET's explanation reads 'This occupation, Digital Forensics Analysts, is expected to grow rapidly and is a new and emerging occupation.' O*NET's stated Bright Outlook criteria are growth faster than average (5% or more) over 2025-2035, 75,000 or more openings over 2025-2035, or New & Emerging occupation. (5) O*NET lists 20 tasks; six were chosen for beginners. No task mentions raw data, hexadecimal, or bytes. Two tasks mention file-level material: 'Perform forensic investigations of operating or file systems.' (included) and 'Perform file signature analysis to verify files on storage media or discover potential hidden files.' (not included; it mentions file signatures but not hexadecimal). (6) Sample of reported job titles on the page: Computer Forensics Analyst, Digital Forensic Examiner, Digital Forensics Examiner, Digital Forensics Specialist. (7) Job Zone Four's O*NET description also says related experience is 'a considerable amount of work-related skill, knowledge, or experience' and that these jobs 'usually need several years of work-related experience, on-the-job training, and/or vocational training' (SVP range 7.0 to < 8.0). O*NET shows only these three education levels on the page. Nothing requested was missing."

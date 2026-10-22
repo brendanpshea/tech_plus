@@ -22,6 +22,11 @@
 #     warns about any image without fig-alt.
 #   - Reveal by click where the pause does work: answers, steps in a process, a
 #     prediction before the reveal. Not on every list.
+#   - Teach a procedure (a conversion, a calculation) in three slides: "How to ..."
+#     with numbered steps, a worked example, then "Your turn" with the answer on a
+#     click. Lay the worked example out as a table, one row per step, inside
+#     ::: {.steps}; on the slides each row appears on a click. Write steps as a
+#     textbook would, never as run-on bullets.
 #   - Spell out each acronym the first time it appears, and add it to the glossary.
 #   - Cite with [@key] from refs.bib (Chicago author-date).
 title: "Lecture Title: A Question or a Promise"

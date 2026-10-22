@@ -1,0 +1,13 @@
+id: P6
+file: photos/P6-leibniz-binary.webp
+slide: 8
+title: "Leibniz binary system 1703"
+creator: "Gottfried Wilhelm Leibniz (scan of the Académie des sciences volume from BnF Gallica, via Wikimedia Commons)"
+date: "1703"
+source: "https://commons.wikimedia.org/wiki/File:Leibniz_binary_system_1703.png"
+license: "Public domain"
+license_url: ""
+attribution: "Gottfried Wilhelm Leibniz, \"Explication de l'arithmétique binaire,\" Mémoires de l'Académie Royale des Sciences (1703), p. 86. Public domain, via Wikimedia Commons."
+caption: "Leibniz's table of the numbers 0 to 32 in binary, with worked addition, subtraction, multiplication, and division, from his \"Explication de l'arithmétique binaire\" (1703)."
+alt: "A printed page in 18th-century French type, headed Mémoires de l'Académie Royale, page 86. Down the left side runs a tall table titled Table des Nombres: columns of 0s and 1s counting in binary from 0 to 100000, with the decimal numbers 0 to 32 beside them. To the right are paragraphs of French text and worked examples of binary addition, subtraction, multiplication, and division."
+notes: "The authentic 1703 printing, p. 86 of the Mémoires for that year (Commons credits the scan to the Académie des sciences volume on Gallica, ark:/12148/bpt6k3483p). License checked with the Commons API on 2026-10-22: LicenseShortName 'Public domain', Copyrighted False, DateTimeOriginal 1703. The original is 727x979, under the sub-agent brief's 1000 px floor, so the sub-agent first chose a larger page from Gerhardt's 1863 reprint (Leibnizens mathematische Schriften vol. 7, printed p. 224, DjVu page 228 of https://commons.wikimedia.org/wiki/File:Leibniz_-_Mathematische_Schriften,_Gerhardt_vol_7.djvu, public domain, digits about 1.5x taller). The 1703 page was swapped in because the slide is about the 1703 publication and shows the page at about 470 px tall, which 979 px covers; it is converted at its original size to WebP quality 85, no other edits. Fallback if the scan proves too small in a room: the Gerhardt page (in build/downloads/P6/H_gerhardt_vol7_p228.jpg). The I Ching connection is on the next page of the Mémoires (https://commons.wikimedia.org/wiki/File:Leibniz_Fu_Hsi_1703.png, public domain, 743x1184), so the slide states it in text."

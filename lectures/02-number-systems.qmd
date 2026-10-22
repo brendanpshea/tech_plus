@@ -1,0 +1,606 @@
+---
+title: "Counting Like a Computer"
+subtitle: "Computing Concepts · Lecture 2"
+date: last-modified
+lecture-id: number-systems
+tech-plus: ["1.2"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s07-tl-lantern-hall.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[We count in tens, probably because we have ten fingers. If you could invent a new way of counting, what would you base it on, and why?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** every computer takes **input**, **processes** it, produces **output**, and **stores** data, from phones to cars to thermostats.
+:::
+
+[Quick check]{.kicker}
+
+[Name the input, processing, output, and storage in a game console.]{.prompt-question}
+
+::: {.answer .two-col}
+- **Input:** the controller's buttons and sticks
+- **Processing:** the processor running the game
+- **Output:** picture and sound on the TV
+- **Storage:** installed games and saved progress
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** why computers store everything as bits, 0s and 1s. [Tech+ 1.2]{.objective}
+2. **Describe** place value in decimal, binary, octal, and hexadecimal. [Tech+ 1.2]{.objective}
+3. **Convert** whole numbers between binary and decimal. [Tech+ 1.2]{.objective}
+4. **Convert** between binary and hexadecimal or octal. [Tech+ 1.2]{.objective}
+5. **Identify** which number system a value is written in, and where each one shows up. [Tech+ 1.2]{.objective}
+
+# Part 1: Why Binary?
+
+## A computer is built from billions of tiny switches
+
+:::: {.columns}
+::: {.column width="40%"}
+![A switch has two states: off (0) and on (1).](../images/diagrams/byte-01-bits.webp){fig-alt="Two brass lanterns hang from a wooden beam. The left one is dark, labeled 0; the right one glows cyan, labeled 1."}
+:::
+
+::: {.column width="60%"}
+- A **transistor** is a tiny electronic switch, on or off. A modern processor holds billions of them.
+- Two states are easy to tell apart, even when the electricity is a little noisy.
+- Ten voltage levels, one per decimal digit, would be far easier to confuse.
+- So computers use **binary**: two digits, **0** (off) and **1** (on).
+:::
+::::
+
+::: {.more}
+Some storage does squeeze more than two levels into one place. A cell in many flash drives holds one of eight or sixteen charge levels, storing three or four bits at once. The price is more errors, which the drive's controller must detect and correct, and a shorter life. Even there, the levels stand for patterns of bits.
+:::
+
+## A bit is one switch; eight bits make a byte
+
+![One byte: eight bits, each off or on.](../images/diagrams/byte-10110010.webp){fig-alt="Eight brass lanterns hang from a wooden beam. Reading left to right, the first, third, fourth, and seventh glow cyan; the others are dark." height="200px" fig-align="center"}
+
+- A **bit** (*binary digit*) is a single 0 or 1.
+- A **byte** is 8 bits: enough for 256 different patterns, such as one letter or one number from 0 to 255.
+- Everything a computer stores, from text to photos to music, is patterns of bits. Lecture 3 measures them in larger units.
+
+## Binary arithmetic is older than computers {.perspective}
+
+:::: {.columns}
+::: {.column width="36%"}
+![Leibniz's table of 0 to 32 in binary (1703).](../images/photos/P6-leibniz-binary.webp){fig-alt="A printed page in 18th-century French type, headed Mémoires de l'Académie Royale, page 86. Down the left side runs a tall table titled Table des Nombres: columns of 0s and 1s counting in binary from 0 to 100000, with the decimal numbers 0 to 32 beside them. To the right are paragraphs of French text and worked examples of binary addition, subtraction, multiplication, and division." height="470px"}
+:::
+
+::: {.column width="64%"}
+- In 1703, the mathematician and philosopher Gottfried Wilhelm Leibniz published an arithmetic that uses only 0 and 1 [@leibniz1703explication].
+- He worked out how to add, subtract, multiply, and divide in it.
+- He claimed it explained the ancient Chinese figures of the I Ching, built from broken and unbroken lines.
+- No machine used his idea for more than two centuries.
+:::
+::::
+
+::: {.more}
+Look near the bottom of the page. Leibniz points out that binary needs no memorized tables: in ordinary arithmetic you must know by heart that 6 and 7 make 13 and that 5 times 3 makes 15, but in binary, he writes, everything "is found and proved from the source" [@leibniz1703explication]. The cost is length: a binary number takes more than three times as many digits as the same number in decimal.
+:::
+
+## Switches can do logic
+
+:::: {.columns}
+::: {.column width="42%"}
+![A relay with its cover off: current in the copper coil pulls the metal contacts open or closed.](../images/photos/P7-relay.webp){fig-alt="A single electromechanical relay with its cover removed, standing on graph paper against a dark background. On the left is a tall coil of shiny copper wire wound on a spool inside a nickel-colored metal frame; on the right is a stack of thin gold-colored metal contact springs with small round contact points, all mounted on a black plastic base with metal connector pins underneath."}
+:::
+
+::: {.column width="58%"}
+- A **relay** is a switch flipped by electricity: current through its coil makes a magnet that moves the contacts.
+- In 1937, a 21-year-old student, Claude Shannon, showed that circuits of relays can carry out logic, and therefore arithmetic [@shannon1938symbolic].
+- That joined Leibniz's binary math to machines. Today the switches are transistors.
+:::
+::::
+
+::: {.more}
+Shannon's idea fits in two pictures. Wire two switches one after the other, and current flows only if the first **and** the second are on. Wire them side by side, and current flows if the first **or** the second is on. His tool was an algebra of true and false published by George Boole in 1854; Shannon showed that any expression in Boole's algebra can be built as a circuit of switches, and any such circuit can be worked out with the algebra [@shannon1938symbolic]. Programs make the same AND and OR decisions in Lecture 16.
+:::
+
+# Part 2: Place Value
+
+## Decimal places are powers of ten
+
+![3,507 is 3 thousands, 5 hundreds, 0 tens, and 7 ones.](../images/diagrams/place-value-3507-base10.webp){fig-alt="A place-value chart for 3,507. Four columns, headed 10 to the 3rd, 10 squared, 10 to the 1st, and 10 to the 0, have place values 1,000, 100, 10, and 1. The digits 3, 5, 0, and 7 sit beneath them, and the worth of each, 3,000, 500, 0, and 7, adds up to 3,507." width="1000px" fig-align="center"}
+
+- **Decimal** (base 10) uses ten digits, 0 through 9. Each place is worth ten times the place to its right, so the 5 in 3,507 means 500.
+
+## Binary works the same way, with powers of two
+
+![A byte's eight places, from 128 down to 1.](../images/diagrams/byte-11111111-places.webp){fig-alt="Eight lit lanterns on a beam, each labeled 1, with place values beneath them from left to right: 128, 64, 32, 16, 8, 4, 2, 1." height="290px" fig-align="center"}
+
+- **Binary** (base 2) has two digits, 0 and 1. Each place is worth **twice** the place to its right.
+- All eight on: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = **255**, the most one byte can hold.
+
+## Counting in binary is counting with only two digits
+
+Each place rolls over to 0 and carries 1 to the left, like a car's odometer, but after 1 instead of after 9.
+
+:::: {.columns .numbers}
+::: {.column width="50%"}
+| Decimal | Binary |
+|:-------:|:------:|
+| 0 | 0000 |
+| 1 | 0001 |
+| 2 | 0010 |
+| 3 | 0011 |
+| 4 | 0100 |
+| 5 | 0101 |
+| 6 | 0110 |
+| 7 | 0111 |
+:::
+
+::: {.column width="50%"}
+| Decimal | Binary |
+|:-------:|:------:|
+| 8 | 1000 |
+| 9 | 1001 |
+| 10 | 1010 |
+| 11 | 1011 |
+| 12 | 1100 |
+| 13 | 1101 |
+| 14 | 1110 |
+| 15 | 1111 |
+:::
+::::
+
+::: {.more}
+You can count to 1,023 on your fingers this way: each finger is one bit, raised for 1 and lowered for 0. Ten fingers make ten bits, and ten bits have 2^10^ = 1,024 patterns, from 0 to 1,023.
+:::
+
+## How to convert binary to decimal
+
+::::: {.columns}
+:::: {.column width="56%"}
+![01000001 = 64 + 1 = 65.](../images/diagrams/byte-01000001-value.webp){fig-alt="Eight lanterns on a beam; the second and the eighth are lit. Beneath them are the bits 0 1 0 0 0 0 0 1, the place values 128 down to 1, and the sum 64 + 1 = 65."}
+::::
+
+:::: {.column width="44%"}
+::: {.incremental}
+1. Write the place values under the bits: 1 on the right, doubling as you go left.
+2. Keep the place values that have a 1 above them.
+3. Add them up.
+:::
+::::
+:::::
+
+::: {.more}
+Text is numbers too. In the code nearly every computer uses for text (Unicode, which begins with the older ASCII), 65 stands for a capital A, 66 for B, and so on, so the byte above could be the letter A. Whether a byte means 65 or "A" depends on the program reading it.
+:::
+
+## Worked examples: binary to decimal
+
+**Example 1:** binary 10110
+
+::: {.steps .numbers}
+| Bits | 1 | 0 | 1 | 1 | 0 |
+|:-----|:-:|:-:|:-:|:-:|:-:|
+| Place values | 16 | 8 | 4 | 2 | 1 |
+| Keep where the bit is 1 | 16 | | 4 | 2 | |
+:::
+
+. . .
+
+10110 = 16 + 4 + 2 = **22**
+
+. . .
+
+**Example 2:** binary 11001010
+
+::: {.steps .numbers}
+| Bits | 1 | 1 | 0 | 0 | 1 | 0 | 1 | 0 |
+|:-----|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Place values | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+| Keep where the bit is 1 | 128 | 64 | | | 8 | | 2 | |
+:::
+
+. . .
+
+11001010 = 128 + 64 + 8 + 2 = **202**
+
+## Predict: what is binary 1010?
+
+Is it one thousand ten?
+
+. . .
+
+**Ten.** 1010 = 8 + 2 = 10. The same digits mean different numbers in different systems, so when the system isn't clear, label it: 1010~2~ or 0b1010.
+
+## Check your understanding {.check}
+
+Which decimal number does binary **1101** represent?
+
+A.  3
+B.  11
+C.  13
+D.  1,101
+
+::: {.answer}
+**C.** 8 + 4 + 1 = 13. Choice A counts the 1s instead of adding their places, B reads the places in the wrong order (that's 1011), and D reads the digits as decimal.
+:::
+
+## How to convert decimal to binary
+
+1. Write the place values, doubling from 1, and stop before you pass your number. For 45: 32, 16, 8, 4, 2, 1.
+2. Start at the largest place. If it fits in what's left of your number, write **1** and subtract it. If it doesn't fit, write **0**.
+3. Move to the next place and repeat, all the way down to the 1s place.
+4. Read the bits in order. Check your answer by converting it back.
+
+::: {.more}
+A second method works without listing the powers of two. Divide by 2 again and again, writing down each remainder, until you reach 0; then read the remainders from the last one to the first. For 45: 45 ÷ 2 = 22 remainder **1**; 22 ÷ 2 = 11 r **0**; 11 ÷ 2 = 5 r **1**; 5 ÷ 2 = 2 r **1**; 2 ÷ 2 = 1 r **0**; 1 ÷ 2 = 0 r **1**. Read from the bottom up: 101101, the same answer.
+:::
+
+## Worked example: 45 to binary
+
+The largest place value that fits in 45 is 32 (64 is too big), so start there.
+
+::: {.steps}
+| Place value | What's left | Fits? | Bit | Subtract |
+|:-----------:|:-----------:|:-----:|:---:|:---------|
+| 32 | 45 | yes | **1** | 45 − 32 = 13 |
+| 16 | 13 | no | **0** | |
+| 8 | 13 | yes | **1** | 13 − 8 = 5 |
+| 4 | 5 | yes | **1** | 5 − 4 = 1 |
+| 2 | 1 | no | **0** | |
+| 1 | 1 | yes | **1** | 1 − 1 = 0 |
+:::
+
+. . .
+
+Read the Bit column from top to bottom: 45 = **101101**, or **00101101** as a full byte. Check: 32 + 8 + 4 + 1 = 45.
+
+## Your turn {.check}
+
+Convert **100** to binary. Start with the largest place value that fits.
+
+::: {.answer}
+:::: {.columns}
+::: {.column width="52%"}
+| Place value | What's left | Fits? | Bit | Subtract |
+|:-----------:|:-----------:|:-----:|:---:|:---------|
+| 64 | 100 | yes | **1** | 100 − 64 = 36 |
+| 32 | 36 | yes | **1** | 36 − 32 = 4 |
+| 16 | 4 | no | **0** | |
+| 8 | 4 | no | **0** | |
+| 4 | 4 | yes | **1** | 4 − 4 = 0 |
+| 2 | 0 | no | **0** | |
+| 1 | 0 | no | **0** | |
+:::
+
+::: {.column width="48%"}
+100 = **1100100**, or **01100100** as a byte.
+
+![](../images/diagrams/byte-01100100-value.webp){fig-alt="Eight lanterns on a beam; the second, third, and sixth are lit. Beneath them are the bits 0 1 1 0 0 1 0 0, the place values 128 down to 1, and the sum 64 + 32 + 4 = 100."}
+:::
+::::
+:::
+
+## Can everything be captured in 0s and 1s? {.perspective}
+
+![A wave, and the same wave stored as 16 samples, each rounded to one of 8 levels.](../images/diagrams/analog-digital-16x3.webp){fig-alt="Two graphs side by side. On the left, labeled Analog, a smooth cyan wave rises and falls. On the right, labeled Digital, the same wave appears faintly behind a gold staircase of 16 flat steps; each step sits on one of eight levels labeled 000 to 111, so the steps follow the wave only roughly." width="900px" fig-align="center"}
+
+- The world is mostly **analog**, smooth. A computer is **digital**: it measures at moments (**samples**) and rounds each measurement to bits. More samples and bits shrink the gap, but never close it.
+
+::: {.more}
+How fine is fine enough? A music CD stores 44,100 samples per second, each rounded to one of 65,536 levels (16 bits). The sample rate is a little more than twice the highest pitch most people can hear, about 20,000 vibrations per second, and a result called the sampling theorem says that rate is enough to capture every pitch below that limit. What remains is the rounding, at a level few listeners can hear.
+:::
+
+## Discuss {.prompt}
+
+[What is lost when something smooth, like a voice or a painting, becomes digital? Does it matter if no one can notice the difference?]{.prompt-question}
+
+# Part 3: Hexadecimal and Octal
+
+## Hexadecimal is base 16, written with 0–9 and A–F
+
+:::: {.columns}
+::: {.column width="38%" .numbers}
+| Hex | Decimal | Binary |
+|:---:|:-------:|:------:|
+| 9 | 9 | 1001 |
+| A | 10 | 1010 |
+| B | 11 | 1011 |
+| C | 12 | 1100 |
+| D | 13 | 1101 |
+| E | 14 | 1110 |
+| F | 15 | 1111 |
+| 10 | 16 | 10000 |
+:::
+
+::: {.column width="62%"}
+- **Hexadecimal** (hex) needs sixteen digits, so it borrows six letters: A = 10 through F = 15.
+- Each place is worth 16 times the place to its right.
+
+![Hex 2F is 2 sixteens and 15 ones: 47.](../images/diagrams/place-value-2F-base16.webp){fig-alt="A place-value chart for hex 2F. Two columns, headed 16 to the 1st and 16 to the 0, have place values 16 and 1. The digits 2 and F, with F marked as 15, are worth 32 and 15, which add up to 47." width="620px"}
+:::
+::::
+
+## Worked examples: hex to decimal
+
+Turn each digit into its value (A = 10 … F = 15), multiply by its place value (… 256, 16, 1), and add.
+
+:::: {.columns}
+::: {.column width="44%"}
+**Example 1:** hex 7C
+
+::: {.steps .numbers}
+| Hex digit | 7 | C |
+|:----------|:-:|:-:|
+| Value | 7 | 12 |
+| × place value | × 16 | × 1 |
+| = worth | 112 | 12 |
+:::
+
+7C = 112 + 12 = **124**
+:::
+
+::: {.column width="56%"}
+**Example 2:** hex 1F4
+
+::: {.steps .numbers}
+| Hex digit | 1 | F | 4 |
+|:----------|:-:|:-:|:-:|
+| Value | 1 | 15 | 4 |
+| × place value | × 256 | × 16 | × 1 |
+| = worth | 256 | 240 | 4 |
+:::
+
+1F4 = 256 + 240 + 4 = **500**
+:::
+::::
+
+## One hex digit is exactly four bits
+
+::::: {.columns}
+:::: {.column width="56%"}
+![10101111 in nibbles: 1010 is A and 1111 is F.](../images/diagrams/byte-10101111-places-group4.webp){fig-alt="Eight lanterns on a beam in two groups of four. The first group, lit, dark, lit, dark, has the bits 1 0 1 0 over place values 8 4 2 1 and is bracketed as A. The second group, all lit, has the bits 1 1 1 1 over 8 4 2 1 and is bracketed as F."}
+::::
+
+:::: {.column width="44%"}
+- Four bits have 16 patterns, 0000 to 1111, just as one hex digit runs from 0 to F.
+- So each group of four bits, a **nibble**, is one hex digit, read with the place values 8 4 2 1.
+- A byte is always two hex digits: 10101111 = **AF**.
+::::
+:::::
+
+## Worked examples: binary to hex, and back
+
+**Example 1:** binary 1011011 to hex
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| 1. Split the bits into fours, starting from the right | 101 1011 |
+| 2. Pad the leftmost group with 0s to make four | 0101 1011 |
+| 3. Convert each group with 8 4 2 1 | 0101 = 4 + 1 = 5;  1011 = 8 + 2 + 1 = 11 = B |
+| 4. Write the digits in order | **5B** |
+:::
+
+. . .
+
+**Example 2:** hex 3E to binary
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| 1. Write each hex digit as four bits | 3 = 0011;  E = 14 = 1110 |
+| 2. Join the groups in order | **00111110** |
+:::
+
+## Hex is how people read raw data
+
+![This course's cyan is #4CD3E6: three bytes of red, green, and blue light.](../images/diagrams/hex-color-4CD3E6.webp){fig-alt="The web color code #4CD3E6 split into three bytes: 4C red, D3 green, and E6 blue, equal to 76, 211, and 230 out of 255, each with a meter showing how full it is. An arrow points to a cyan swatch." width="1100px" fig-align="center"}
+
+- **Web colors:** #FF0000 is full red, no green, no blue.
+- **Network adapter addresses:** 02:1A:2B:3C:4D:5E (Lecture 10).
+- **Error codes and memory addresses:** 0x80070005, 0x7FFE0000.
+
+::: {.more}
+Why do people prefer hex to binary? It's short and it lines up with bytes: a byte is exactly two hex digits, so a programmer can read each byte at a glance. The same byte in binary takes eight digits, and in decimal its digits don't line up with the bits at all. The error code above, 0x80070005, is one Windows reports when access is denied; searching for a code like that is often the fastest way to learn what went wrong.
+
+To turn a decimal number into hex, go through binary: 200 = 11001000 = 1100 1000 = **C8**.
+:::
+
+## Octal is base 8: three bits per digit
+
+![Octal 755 is 111 101 101 in binary.](../images/diagrams/byte-111101101-bits-group3.webp){fig-alt="Nine lanterns on a beam in three groups of three. The first group, all lit, has the bits 1 1 1 and is bracketed as 7. The second and third groups, lit, dark, lit, have the bits 1 0 1 and are each bracketed as 5." height="270px" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="48%"}
+- Digits 0 through 7, three bits each. Convert just like hex, but in groups of three.
+- Rare today, except in Linux file permissions (Lecture 8).
+:::
+
+::: {.column width="52%" .numbers}
+| Octal | Bits | Allows |
+|:-----:|:----:|:-------|
+| 7 | 111 | read, write, execute |
+| 5 | 101 | read, execute |
+| 4 | 100 | read |
+| 0 | 000 | nothing |
+:::
+::::
+
+## Your turn {.check}
+
+Convert each number.
+
+1. Binary 11010110 to hex
+2. Hex A7 to binary
+3. Octal 644 to binary
+
+::: {.answer}
+1. **D6:** 1101 = 8 + 4 + 1 = 13 = D, and 0110 = 4 + 2 = 6.
+2. **10100111:** A = 10 = 1010, and 7 = 0111.
+3. **110100100:** 6 = 110, 4 = 100, and 4 = 100.
+:::
+
+## The same number, four ways
+
+::: {.numbers}
+| System | Base | Digits | 45 is written | Labeled |
+|:-------|:----:|:-------|:-------------:|:--------|
+| Decimal | 10 | 0–9 | 45 | 45 |
+| Binary | 2 | 0, 1 | 101101 | 0b101101 or 101101~2~ |
+| Octal | 8 | 0–7 | 55 | 0o55 or 55~8~ |
+| Hexadecimal | 16 | 0–9, A–F | 2D | 0x2D or 2D~16~ |
+:::
+
+- Programming languages mark the base with a prefix: **0b** binary, **0o** octal, **0x** hex. Math books use a small subscript.
+
+::: {.more}
+Why does octal exist at all? Many early computers handled data in chunks of 12, 24, or 36 bits, which split evenly into groups of three, so octal fit them perfectly. Once the 8-bit byte became standard, hex fit better: a byte is exactly two hex digits but two and two-thirds octal digits.
+:::
+
+## Check your understanding {.check}
+
+What decimal value is hex **1A**?
+
+A.  11
+B.  16
+C.  26
+D.  110
+
+::: {.answer}
+**C.** 1 × 16 + 10 × 1 = 26. Choice A adds the digits (1 + 10), B counts only the sixteens place, and D writes the two digits' values side by side.
+:::
+
+## How to tell which number system you're looking at
+
+- Only 0s and 1s, often in groups of four or eight: probably **binary**.
+- Letters A–F, or 0x or # in front: **hexadecimal**.
+- Digits only up to 7, as in Linux permissions: possibly **octal**. An 8 or 9 rules out octal and binary.
+- Plain digits with no label: usually **decimal**. But a bare "10" could be any base.
+
+::: {.exam-tip}
+**Exam tip:** Tech+ asks you to *identify* notational systems. Look for the clues above, and when a value could fit more than one system, let the context decide.
+:::
+
+## Career spotlight: digital forensics analyst {.career}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s07-tr-forensics-analyst.webp){fig-alt="A pixel-art digital forensics analyst in a gray cardigan and blue gloves holds up a small hard drive to examine it. Beside the analyst's feet, an open laptop on a case is cabled to a small gray box with a green light."}
+:::
+
+::: {.column width="66%"}
+- **What they do:** copy and preserve digital evidence, investigate file systems, recover or decrypt seized data, and write up findings [@onet_forensics].
+- **How people start:** most hold a bachelor's degree.
+- **Outlook:** O\*NET flags it as new and emerging. Its pay figure covers a broader group, "computer occupations, all other": $116,580 median in 2025.
+- **Why here:** forensic tools show a drive's raw bytes in hex.
+:::
+::::
+
+::: {.more}
+O\*NET's task list doesn't mention hex; the connection is ours. One of its tasks is file signature analysis: checking the first bytes of a file to learn what kind of file it really is. A JPEG photo begins with the bytes FF D8 FF whatever its name says, so a photo renamed "notes.txt" still gives itself away. O\*NET places the job in Job Zone Four, where most jobs require a four-year degree, and its broader group is projected to grow faster than average from 2025 to 2035 [@onet_forensics].
+:::
+
+## Discuss {.prompt}
+
+[Computers use base 2 because switches have two states. If we built computers from parts with three stable states, should they count in base 3? What would change?]{.prompt-question}
+
+::: {.more}
+This has been tried. In 1958, a team at Moscow State University built Setun, a computer that counted in base 3, and about fifty were made [@brusentsov2011ternary]. Its designers argued that base 3 was the better choice, but production soon stopped, and the world's computers stayed binary.
+:::
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 3: How Big? How Fast?** Your internet plan says 500 Mbps. Why does a 5 GB game take more than a minute to download?
+:::
+
+::: {.column width="45%"}
+![](../images/scenes/s03-tr-throughput-aqueducts.webp){fig-alt="Three stone aqueduct channels run from a mountain spring. The narrow one carries boats in single file; the widest carries many boats side by side."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Bit
+: A binary digit: a single 0 or 1, the smallest unit of data.
+
+Byte
+: A group of 8 bits, with 256 possible patterns.
+
+Transistor
+: A tiny electronic switch; processors and memory are built from billions of them.
+
+Relay
+: A switch opened or closed by an electromagnet, used in early computers.
+
+Number system (base)
+: A way of writing numbers with a fixed set of digits; the base is how many digits it has.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Place value
+: The worth of a digit's position, a power of the base, such as 1, 10, 100 in decimal.
+
+Decimal
+: Base 10, written with the digits 0 through 9.
+
+Binary
+: Base 2, written with the digits 0 and 1.
+
+Hexadecimal (hex)
+: Base 16, written with 0 through 9 and A through F; each digit stands for four bits.
+
+Octal
+: Base 8, written with 0 through 7; each digit stands for three bits.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Nibble
+: Four bits, half a byte; one hex digit.
+
+Prefix (0b, 0o, 0x)
+: A label in front of a number that names its base: binary, octal, or hexadecimal.
+
+Analog
+: Smooth and continuous, with a value between any two values, like a sound wave.
+
+Digital
+: Stored as separate steps, ultimately as patterns of bits.
+
+Sample
+: A measurement of a signal at one moment, the step that turns analog into digital.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+<!-- Photo credits: the attribution lines from images/photos/P6-P7 *.yml -->
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- Gottfried Wilhelm Leibniz, "Explication de l'arithmétique binaire," *Mémoires de l'Académie Royale des Sciences* (1703), p. 86. Public domain, via Wikimedia Commons.
+- Open relay ("Offenes Relais"), photographed 4 June 2008 by redhat (Red hat at de.wikipedia). Public domain, via Wikimedia Commons (resized).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

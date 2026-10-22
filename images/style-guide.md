@@ -28,7 +28,10 @@ Use something else when precision matters:
   diagrams, schemas, scale comparisons): matplotlib, graphviz, or SVG, in the same
   palette. Diagrams can use stock sprites as their icons; `diagrams/codex.py` has
   the palette, sprite loading, labels, and link styles, and each diagram is a short
-  script beside it that writes to `images/diagrams/`.
+  script beside it that writes to `images/diagrams/`. Size diagram text for the
+  slide, not the canvas: a wide strip is often shown at half its width or less
+  (Quarto shrinks a lone image to the space the bullets leave), so labels need to be
+  about 40–70 px on a 1,200–1,600 px canvas, with little empty margin.
 - **Real people, historical or living: never generated.** History images show the
   machines, objects, and places. For the people themselves, use archival photos
   (e.g. public-domain images on Wikimedia Commons) and record the source and license.

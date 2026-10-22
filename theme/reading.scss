@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
 
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap");
 
 // Pixel Codex palette, darkened where needed so text clears WCAG AA (4.5:1) on white.
 $codex-indigo: #1C1838;
@@ -12,6 +13,7 @@ $codex-red: #B33A28;
 $codex-paper: #F7F3E8;
 
 $font-family-sans-serif: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+$font-family-monospace: "Atkinson Hyperlegible Mono", Consolas, monospace;
 $body-color: #22202E;
 $headings-color: $codex-indigo;
 $link-color: $codex-teal;
@@ -79,6 +81,16 @@ details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green;
   grid-template-columns: 1fr 1fr;
   gap: 0.2rem 2rem;
 }
+
+// A height set for the slides (height="440px") would push a tall image out of its
+// column here, over the text beside it; in the reading version, fit the column.
+.column img {
+  max-width: 100%;
+  height: auto !important;
+}
+
+// Tables of binary and hex digits line up in the monospaced face (see slides.scss).
+.numbers td:not(:first-child) { font-family: $font-family-monospace; }
 
 .glossary dt { font-weight: 700; margin-top: 0.6rem; }
 

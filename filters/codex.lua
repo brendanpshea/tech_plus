@@ -3,6 +3,8 @@
 --   ::: {.answer}    slides: revealed on click.   reading: a "Show answer" toggle.
 --   ::: {.glossary}  slides: each definition revealed on click, for self-testing.
 --   ::: {.more}      slides: left out.            reading: shown, for depth and detail.
+--   ::: {.steps}     a worked example as a table, one row per step.
+--                    slides: the header shows, then each row on click.  reading: all shown.
 --   ::: {.notes}     not used: slides carry themselves. Warns, so the text isn't lost.
 --   . . .            slides: a pause.             reading: removed (it would print as dots).
 --   A. B. C. lists   wrapped in .upper-alpha so the letters stay capitals (browsers
@@ -41,6 +43,19 @@ function Div(div)
           end
         end
         return list
+      end,
+    }
+  end
+
+  if div.classes:includes("steps") and is_slides() then
+    return div:walk {
+      Table = function(tbl)
+        for _, body in ipairs(tbl.bodies) do
+          for _, row in ipairs(body.body) do
+            row.attr.classes:insert("fragment")
+          end
+        end
+        return tbl
       end,
     }
   end
