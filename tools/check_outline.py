@@ -13,7 +13,7 @@ It checks that:
   - items in a `same_concept` group taught in different lectures are cross-referenced
   - every exam acronym is defined in exactly one lecture
 It also reports lecture count, unit grouping, per-lecture load, domain balance,
-and career spotlights.
+career spotlights, and the history/philosophy/ethics thread.
 
 Exits with status 1 if there are errors.
 """
@@ -91,6 +91,7 @@ class Lecture:
     notes: str
     refs: dict[str, list[str]]          # field -> references as written in outline.yml
     acronyms: list[str]
+    perspectives: dict[str, str]        # kind (history, ethics, ...) -> topic
     career: dict | None
     leaves: dict[str, set[str]] = field(default_factory=dict)   # field -> leaf ids
 
@@ -125,6 +126,7 @@ class Course:
         checks = outline.get("checks", {})
         self.max_items = int(checks.get("max_primary_items", 30))
         self.tolerance = float(checks.get("balance_tolerance", 3))
+        self.perspective_kinds = checks.get("perspective_kinds", ["history", "philosophy", "ethics"])
         self.units = {u["id"]: u["title"] for u in outline["units"]}
         self.lectures = [self._load_lecture(n, data)
                          for n, data in enumerate(outline["lectures"], 1)]
@@ -165,6 +167,7 @@ class Course:
             notes=" ".join(data.get("notes", "").split()),
             refs={f: data.get(f, []) for f in REF_FIELDS},
             acronyms=data.get("acronyms", []),
+            perspectives=data.get("perspectives", {}),
             career=data.get("career"),
         )
 
@@ -222,6 +225,7 @@ def check(c):
     check_load(c, r)
     check_balance(c, r)
     check_careers(c, r)
+    check_perspectives(c, r)
     return r
 
 
@@ -430,6 +434,20 @@ def check_careers(c, r):
         r.note(f"{len(unverified)} career spotlights are not yet verified against their source.")
 
 
+def check_perspectives(c, r):
+    counts = defaultdict(int)
+    for lec in c.lectures:
+        if not lec.perspectives and not lec.is_review:
+            r.warn(f"{lec.code} has no history, philosophy, or ethics segment.")
+        for kind in lec.perspectives:
+            if kind not in c.perspective_kinds:
+                r.error(f"{lec.code} perspectives: unknown kind '{kind}' "
+                        f"(expected one of {', '.join(c.perspective_kinds)}).")
+            counts[kind] += 1
+    r.note("Perspective segments: " +
+           ", ".join(f"{counts[kind]} {kind}" for kind in c.perspective_kinds) + ".")
+
+
 # --- Report ------------------------------------------------------------------
 
 def objective_summary(c, leaf_ids):
@@ -539,6 +557,8 @@ def write_report(c, r, path):
                 w(f"- **{label}:** " + "; ".join(ref_line(c, ref) for ref in lec.refs[fld]))
         if lec.acronyms:
             w(f"- **Acronyms:** {', '.join(lec.acronyms)}")
+        for kind, topic in lec.perspectives.items():
+            w(f"- **{kind.capitalize()}:** {topic}")
         if lec.career:
             verified = "verified" if lec.career.get("verified", "").lower() == "true" \
                 else "not yet verified"
@@ -547,6 +567,14 @@ def write_report(c, r, path):
         if lec.notes:
             w(f"- **Notes:** {lec.notes}")
         w("")
+
+    w("## History, philosophy, and ethics\n")
+    w("| Lecture | " + " | ".join(kind.capitalize() for kind in c.perspective_kinds) + " |")
+    w("|---|" + "---|" * len(c.perspective_kinds))
+    for lec in c.lectures:
+        cells = [lec.perspectives.get(kind, "") for kind in c.perspective_kinds]
+        w(f"| {lec.code} {lec.title} | " + " | ".join(cells) + " |")
+    w("")
 
     w("## Coverage by objective item\n")
     for d in c.domains:

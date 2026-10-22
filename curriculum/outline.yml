@@ -4,13 +4,16 @@
 # does not change when lectures are reordered. References are paths into
 # objectives.yml, and a reference covers everything beneath it.
 #
-#   primary     Taught here. Every objective item needs exactly one primary lecture.
-#   reinforces  Revisited or applied here. Must already be taught in an earlier lecture.
-#   previews    Mentioned deliberately before the lecture that teaches it.
-#   acronyms    Acronyms from acronyms.yml that this lecture defines (each exactly once).
-#   career      Career spotlight. Set verified: true once the description has been
-#               checked against the current source, and record the URL and date.
-#   kind        "review" for lectures that teach nothing new.
+#   primary       Taught here. Every objective item needs exactly one primary lecture.
+#   reinforces    Revisited or applied here. Must already be taught in an earlier lecture.
+#   previews      Mentioned deliberately before the lecture that teaches it.
+#   acronyms      Acronyms from acronyms.yml that this lecture defines (each exactly once).
+#   perspectives  History, philosophy, and ethics segments, keyed by kind. Each is a
+#                 hook for a story or discussion; check names, dates, and figures
+#                 against sources when the lecture is written.
+#   career        Career spotlight. Set verified: true once the description has been
+#                 checked against the current source, and record the URL and date.
+#   kind          "review" for lectures that teach nothing new.
 #
 # Check it with:  python tools/check_outline.py
 
@@ -21,6 +24,7 @@ target_lectures: 24
 checks:
   max_primary_items: 30       # warn when a lecture owns more objective items than this
   balance_tolerance: 3        # percentage points; see the balance table in the report
+  perspective_kinds: [history, philosophy, ethics]
 
 units:
   - id: foundations
@@ -34,11 +38,9 @@ units:
   - id: development
     title: Software Development
   - id: data
-    title: Data and AI
+    title: Data, Databases, and AI
   - id: security
     title: Security
-  - id: wrap-up
-    title: Wrap-up
 
 lectures:
   # --- Foundations -------------------------------------------------------------
@@ -48,6 +50,9 @@ lectures:
     question: "What do a smartwatch, a game console, and a smart doorbell have in common?"
     primary: [1.1, 2.1]
     acronyms: [PC, IoT, VR, GPS, CAN, CAD, CAM]
+    perspectives:
+      history: "Before machines, 'computers' were people: the Harvard Computers and NASA's West Area Computers (Hidden Figures)."
+      philosophy: "Is your brain a computer? Input, processing, output, and storage as a model of the mind."
     career:
       title: "Computer and Information Technology Occupations (overview)"
       source: BLS Occupational Outlook Handbook
@@ -62,6 +67,9 @@ lectures:
     question: "Why do computers count in 0s and 1s, and why do programmers write them in hex?"
     primary: [1.2]
     reinforces: [1.1/processing, 1.1/storage]
+    perspectives:
+      history: "Leibniz's binary arithmetic (1703) and Claude Shannon's 1937 insight that electrical switches can do logic."
+      philosophy: "Can everything be captured in 0s and 1s? What is lost between analog and digital?"
     career:
       title: Digital Forensics Analysts
       source: O*NET OnLine
@@ -74,35 +82,31 @@ lectures:
     primary: [1.3]
     reinforces: [1.2/binary]
     acronyms: [Kb, KB, Mb, MB, Gb, GB, TB, PB, BPS, Kbps, Mbps, Gbps, Tbps, MHz, GHz]
+    perspectives:
+      history: "Moore's law: why the phone in your pocket outperforms a 1990s supercomputer."
+      ethics: "Was your hard drive lying? Decimal vs. binary gigabytes and the drive-capacity lawsuits."
     career:
       title: Broadcast, Sound, and Video Technicians
       source: BLS Occupational Outlook Handbook
       verified: false
 
   # --- Hardware ----------------------------------------------------------------
-  - id: internal-components
+  - id: components-and-storage
     unit: hardware
-    title: "Inside the Box: Motherboard, CPU, Memory, and More"
-    question: "What actually happens inside a computer when you press the power button?"
-    primary: [2.2]
-    reinforces: [1.1, 1.3/speed]
-    acronyms: [CPU, GPU, RAM, BIOS, DDR, DIMM, PSU, PCI, PCIe, NIC, SATA, ARM, RISC, ESD]
+    title: "Inside the Box: Processors, Memory, and Storage"
+    question: "Why does a computer forget what's in RAM at shutdown but keep your photos?"
+    primary: [2.2, 2.3/volatility, 2.3/local]
+    reinforces: [1.1, 1.3/speed, 1.3/storage]
+    acronyms: [CPU, GPU, RAM, BIOS, DDR, DIMM, PSU, PCI, PCIe, NIC, SATA, ARM, RISC, ESD,
+               ROM, HDD, SSD, NvME, CD, CD-ROM, CD-RW, DVD, DVD-R, DVD-RW, BD-ROM]
+    perspectives:
+      history: "From vacuum tubes to transistors to chips: ENIAC and the six women who programmed it."
+      ethics: "Right to repair: who should be allowed to fix your device?"
     career:
       title: Computer Hardware Engineers
       source: BLS Occupational Outlook Handbook
       verified: false
-
-  - id: storage
-    unit: hardware
-    title: "Where Data Lives: Memory, Drives, and Network Storage"
-    question: "Why does a computer forget what's in RAM at shutdown but keep your photos?"
-    primary: [2.3]
-    reinforces: [2.2/ram, 2.2/storage, 1.3/storage]
-    acronyms: [ROM, HDD, SSD, NvME, CD, CD-ROM, CD-RW, DVD, DVD-R, DVD-RW, BD-ROM, SD card, NAS]
-    career:
-      title: Computer, Automated Teller, and Office Machine Repairers
-      source: BLS Occupational Outlook Handbook
-      verified: false
+    notes: Network storage (NAS, file servers, cloud storage) waits for the cloud lecture.
 
   - id: ports-and-connectors
     unit: hardware
@@ -111,6 +115,8 @@ lectures:
     primary: [2.5/peripheral, 2.5/display-ports, 2.5/display-tech]
     reinforces: [2.2/gpu]
     acronyms: [USB, USB-A, USB-C, VGA, DVI, HDMI, eSATA, RF, IR]
+    perspectives:
+      ethics: "One charger for everything? The EU's common-charger law and who should set technical standards."
     career:
       title: Audiovisual Equipment Installers and Repairers
       source: O*NET OnLine
@@ -124,6 +130,9 @@ lectures:
     primary: [2.4/devices, 2.4/installation/pnp-vs-driver, 2.4/installation/other-steps, 1.4]
     reinforces: [2.5/peripheral, 2.5/display-ports, 2.5/display-tech]
     acronyms: [UPS]
+    perspectives:
+      history: "The first computer 'bug': a moth in the Harvard Mark II logbook (1947), Grace Hopper, and the myth around it."
+      philosophy: "Troubleshooting as the scientific method: hypotheses, tests, and questioning the obvious."
     career:
       title: Computer Support Specialists
       source: BLS Occupational Outlook Handbook
@@ -142,6 +151,9 @@ lectures:
     primary: [3.2]
     reinforces: [2.2, 2.1/servers, 2.1/iot, 2.4/installation/pnp-vs-driver, 1.4]
     acronyms: [OS]
+    perspectives:
+      history: "Unix, Windows, Mac, and a student's 1991 hobby project, Linux, which now runs Android and much of the internet."
+      ethics: "Walled gardens: should Apple and Google decide which apps you can install?"
     career:
       title: Software Developers
       source: BLS Occupational Outlook Handbook
@@ -155,6 +167,8 @@ lectures:
     reinforces: [3.2/access-control, 3.2/task-process, 3.2/disk, 3.2/device, 1.4]
     previews: [6.4/plain-vs-cipher]
     acronyms: [CLI, GUI, SID, MP3, MP4]
+    perspectives:
+      history: "Engelbart's 1968 'Mother of All Demos' and Xerox PARC: where the mouse and the GUI came from, and who borrowed from whom."
     career:
       title: Network and Computer Systems Administrators
       source: BLS Occupational Outlook Handbook
@@ -167,6 +181,9 @@ lectures:
     primary: [3.3, 6.2/device-use/licensing, 6.2/device-use/piracy]
     reinforces: [3.2/application]
     acronyms: [EULA, VoIP]
+    perspectives:
+      history: "Bill Gates's 1976 'Open Letter to Hobbyists' vs. Richard Stallman's free software movement."
+      ethics: "Is copying software stealing? Piracy, licensing, and open source."
     career:
       title: Computer Systems Analysts
       source: BLS Occupational Outlook Handbook
@@ -181,6 +198,8 @@ lectures:
     reinforces: [1.2, 2.2/nic, 3.3/collaboration/email-client]
     acronyms: [IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN, DHCP, DNS, HTTP, HTTPS, FTP, FTPS,
                SFTP, SSH, SMTP, SMTPS, POP, POP3, POP3S, IMAP, IMAPS]
+    perspectives:
+      history: "ARPANET's first message (1969) was 'LO': the system crashed before 'LOGIN' got through."
     career:
       title: Computer Network Architects
       source: BLS Occupational Outlook Handbook
@@ -193,6 +212,9 @@ lectures:
     primary: [2.8/devices, 2.5/networking/wired, 2.5/networking/tools, 2.7]
     reinforces: [2.8/identifiers, 1.3/throughput, 2.2/nic, 2.5/peripheral/rf, 1.4]
     acronyms: [ISP, DSL, LTE, RJ, RJ11, RJ45, SFP, NAT, EMI, SNMP]
+    perspectives:
+      history: "Undersea cables: from the 1858 transatlantic telegraph to the cables that carry today's internet."
+      ethics: "The digital divide and net neutrality: is internet access a right?"
     career:
       title: Telecommunications Equipment Installers and Repairers
       source: BLS Occupational Outlook Handbook
@@ -205,6 +227,9 @@ lectures:
     primary: [3.4, 6.2/safe-browsing]
     reinforces: [2.8/services/web, 3.3/web-browsing, 1.4]
     acronyms: [URL]
+    perspectives:
+      history: "Tim Berners-Lee invents the Web at CERN (1989), CERN gives it away, and the browser wars begin."
+      ethics: "If it's free, are you the product? Ads, tracking, and extensions that watch you."
     career:
       title: Web Developers and Digital Designers
       source: BLS Occupational Outlook Handbook
@@ -218,6 +243,9 @@ lectures:
     reinforces: [2.8/devices, 2.8/identifiers/ip, 2.5/peripheral/bluetooth, 1.3/throughput, 1.4]
     previews: [6.4/plain-vs-cipher]
     acronyms: [WLAN, WPAN, NFC, SSID, WEP, WPA, WPA2, WPA3]
+    perspectives:
+      history: "Hedy Lamarr: film star, co-inventor of frequency hopping (1942), and how much credit she deserves for Wi-Fi."
+      ethics: "Is it OK to use a neighbor's open Wi-Fi?"
     career:
       title: Computer Network Support Specialists
       source: O*NET OnLine
@@ -226,64 +254,117 @@ lectures:
       Scenario lecture: configure a router through its web interface, secure it,
       then add a network printer.
 
-  - id: virtualization-and-cloud
+  - id: network-storage-and-cloud
     unit: networks
-    title: "Virtualization and the Cloud"
+    title: "Network Storage, Virtualization, and the Cloud"
     question: "When you save to the cloud, whose computer is your file actually on?"
-    primary: [2.6]
-    reinforces: [2.3/network/cloud, 2.8/models/client-server, 3.2/types/server, 2.1/servers]
-    acronyms: [IaaS, PaaS, SaaS, DaaS, vCPU, vRAM, vHDD, vNIC]
+    primary: [2.3/network, 2.6]
+    reinforces: [2.3/local, 2.8/models/client-server, 3.2/types/server, 2.1/servers]
+    acronyms: [NAS, IaaS, PaaS, SaaS, DaaS, vCPU, vRAM, vHDD, vNIC]
+    perspectives:
+      history: "From time-shared mainframes to PCs and back again: John McCarthy's 1961 idea of computing as a utility."
+      ethics: "The cloud is a building: data center energy and water use, and whose laws apply to your data."
     career:
       title: "Cloud roles (no dedicated BLS occupation; see Computer Systems Engineers/Architects)"
       source: O*NET OnLine
       verified: false
 
   # --- Software Development ----------------------------------------------------
-  - id: languages-and-data-types
+  - id: programming-languages
     unit: development
-    title: "Talking to Computers: Languages, Data Types, and Variables"
+    title: "Talking to Computers: Programming Languages"
     question: "Why are there hundreds of programming languages instead of one?"
-    primary: [4.1, 4.2, 4.3/identifiers]
+    primary: [4.1, 4.4/organization/pseudocode, 4.4/organization/comments]
     reinforces: [1.2/binary, 3.1/filesystem/types-extensions]
     acronyms: [IDE, HTML]
+    perspectives:
+      history: "Ada Lovelace's 1843 program and Grace Hopper's first compiler: teaching machines to read something closer to English."
+      philosophy: "Is code a language? Is it speech? The 1990s court cases over publishing encryption code."
     career:
       title: Computer Programmers
       source: BLS Occupational Outlook Handbook
       verified: false
+    notes: >
+      Compiled vs. interpreted, scripting, markup, query, and assembly, each shown
+      with the same small task. Pseudocode and comments as the habits of planning
+      and explaining code.
 
-  - id: program-logic
+  - id: variables-and-decisions
     unit: development
-    title: "Thinking in Code: Logic, Flowcharts, and Program Structure"
+    title: "Variables, Data Types, and Decisions"
+    question: "Why does a computer say 0.1 + 0.2 isn't exactly 0.3?"
+    primary: [4.2, 4.3/identifiers, 4.4/organization/flowcharts, 4.4/logic/branching]
+    reinforces: [4.4/organization/pseudocode, 1.2/binary]
+    perspectives:
+      history: "Ariane 5 (1996): a number too big for its data type destroyed a rocket seconds after launch."
+      ethics: "Who writes the 'if'? Algorithms that decide loans, parole, and admissions."
+    career:
+      title: Video Game Designers
+      source: O*NET OnLine
+      verified: false
+
+  - id: loops-and-structure
+    unit: development
+    title: "Loops, Arrays, Functions, and Objects"
     question: "How would you explain making a sandwich to a computer that takes everything literally?"
-    primary: [4.4, 4.3/arrays, 4.3/functions, 4.3/objects]
-    reinforces: [4.3/identifiers, 4.2]
+    primary: [4.4/logic/looping, 4.3/arrays, 4.3/functions, 4.3/objects, 4.4/organization/oop]
+    reinforces: [4.2, 4.3/identifiers, 4.4/logic/branching, 4.4/organization/flowcharts]
+    perspectives:
+      philosophy: "Are there problems no program can ever solve? Turing's halting problem."
+      ethics: "Therac-25: when software bugs hurt people, who is responsible?"
     career:
       title: Software Quality Assurance Analysts and Testers
       source: O*NET OnLine
       verified: false
 
-  # --- Data and AI -------------------------------------------------------------
+  # --- Data, Databases, and AI -------------------------------------------------
   - id: value-of-data-and-backups
     unit: data
     title: "Data as an Asset, and Keeping It Safe"
     question: "If your school lost every file tonight, what would hurt most, and how do you prevent it?"
     primary: [5.1, 5.4]
     reinforces: [2.3/local/drive, 2.3/local/flash, 2.3/network/cloud, 2.4/devices/external-drive, 1.3/storage]
+    acronyms: [SD card]
+    perspectives:
+      history: "Toy Story 2 was almost deleted (1998) and saved by a copy on an employee's home computer."
+      ethics: "Is data the new oil? Data monetization and the Cambridge Analytica scandal."
     career:
       title: Data Scientists
       source: BLS Occupational Outlook Handbook
       verified: false
 
-  - id: databases
+  - id: database-concepts
     unit: data
-    title: "Databases: Organizing Data So It Can Be Found"
+    title: "Why Databases? From Spreadsheets to Shared Data"
     question: "How does a store know instantly whether an item is in stock at 2,000 locations?"
-    primary: [5.2, 5.3]
-    reinforces: [4.1/query, 4.2, 2.6/deployment, 5.1]
+    primary: [5.2]
+    reinforces: [4.1/query, 5.1, 2.6/deployment, 3.3/productivity/spreadsheet]
+    perspectives:
+      history: "Edgar Codd's relational model (1970), and how a small startup, Oracle, beat IBM to market with it."
+      ethics: "Data breaches: Equifax (2017), and who is accountable when your records leak."
     career:
-      title: Database Administrators and Architects
-      source: BLS Occupational Outlook Handbook
+      title: Database Administrators
+      source: O*NET OnLine
       verified: false
+    notes: >
+      Starts from a shared spreadsheet that breaks under concurrent users, then shows
+      what a database adds. First hands-on queries.
+
+  - id: database-structures
+    unit: data
+    title: "Inside a Database: Tables, Keys, and Beyond"
+    question: "Why does your school store your name in one table and your grades in another?"
+    primary: [5.3]
+    reinforces: [5.2, 4.2, 4.1/query]
+    perspectives:
+      ethics: "Fitting people into fields: names, genders, and lives that don't fit the schema."
+    career:
+      title: Database Architects
+      source: O*NET OnLine
+      verified: false
+    notes: >
+      Design a small relational schema with primary and foreign keys, query across
+      tables, then compare the same data as key/value pairs and as documents.
 
   - id: artificial-intelligence
     unit: data
@@ -292,6 +373,10 @@ lectures:
     primary: [3.5, 6.2/privacy/ai]
     reinforces: [5.1/analytics, 5.1/big-data, 4.1]
     acronyms: [AI]
+    perspectives:
+      history: "From Turing's 1950 question to ELIZA (1966) to today's chatbots."
+      philosophy: "Can machines think? The Turing test and Searle's Chinese Room."
+      ethics: "Bias, deepfakes, copyright, and using AI honestly in school."
     career:
       title: Computer and Information Research Scientists
       source: BLS Occupational Outlook Handbook
@@ -306,6 +391,9 @@ lectures:
     reinforces: [3.1/file-management/permissions, 3.2/access-control, 3.4/passwords, 3.4/private,
                  6.5/default-password]
     acronyms: [PIN]
+    perspectives:
+      history: "The first password theft: MIT's time-sharing system, 1962."
+      philosophy: "What makes you 'you' to a computer? Something you know, have, and are."
     career:
       title: Information Security Analysts
       source: BLS Occupational Outlook Handbook
@@ -317,8 +405,11 @@ lectures:
     question: "Why do attackers target people instead of computers?"
     primary: [6.2/awareness, 6.2/securing, 6.2/device-use/sources, 6.2/device-use/removal]
     reinforces: [6.1/aaa/authentication, 2.8/devices/firewall, 6.2/device-use/licensing,
-                 6.2/safe-browsing, 1.4]
+                 6.2/safe-browsing, 5.4, 1.4]
     acronyms: [OEM]
+    perspectives:
+      history: "The Morris worm (1988) and ILOVEYOU (2000): when malware went global."
+      ethics: "White hat, gray hat, black hat: when is hacking ethical?"
     career:
       title: Penetration Testers
       source: O*NET OnLine
@@ -333,27 +424,15 @@ lectures:
     reinforces: [6.1/cia, 3.1/filesystem/encryption, 6.5/encryption, 2.8/services/web,
                  2.8/services/email, 3.3/instant-messaging, 6.2/privacy/ai, 6.2/safe-browsing]
     acronyms: [GDPR, PII, PHI, VPN, SSL]
+    perspectives:
+      history: "Enigma, Bletchley Park, and Alan Turing."
+      philosophy: "'I have nothing to hide': is privacy only for people doing something wrong?"
+      ethics: "Should governments hold a key? Apple vs. the FBI (2016)."
     career:
       title: Information Security Engineers
       source: O*NET OnLine
       verified: false
     notes: >
-      CompTIA lists privacy twice (6.1 and 6.2) with nearly the same items;
-      both are taught here once.
-
-  # --- Wrap-up -----------------------------------------------------------------
-  - id: capstone
-    unit: wrap-up
-    kind: review
-    title: "Capstone: Troubleshooting Across the Stack, and Exam Readiness"
-    question: "Given a messy real-world problem, can you work it from symptom to fix?"
-    reinforces: [1.4, 1.2, 1.3, 2.4, 3.4, 6.5, 4.4/logic, 5.3]
-    career:
-      title: Computer and Information Systems Managers
-      source: BLS Occupational Outlook Handbook
-      verified: false
-    notes: >
-      Mixed scenarios across all domains, weighted toward the "Given a scenario"
-      objectives (2.4, 3.4, 6.5) and the domains with the most exam weight per
-      item (1.0, 4.0). Close with certification pathways (Tech+, then A+,
-      Network+, Security+).
+      CompTIA lists privacy twice (6.1 and 6.2) with nearly the same items; both are
+      taught here once. Ends with a course wrap-up: certification pathways (Tech+,
+      then A+, Network+, Security+) and a look back at the careers featured.
