@@ -33,13 +33,6 @@ def power(draw, center, base, exponent, size):
               anchor="lm", fill=codex.SLATE)
 
 
-def times(draw, center, half):
-    """A multiplication sign, drawn because the built-in font has no glyph for it."""
-    x, y = center
-    draw.line([x - half, y - half, x + half, y + half], fill=codex.SLATE, width=4)
-    draw.line([x - half, y + half, x + half, y - half], fill=codex.SLATE, width=4)
-
-
 def draw(number, base):
     n = len(number)
     label_w, col_w, margin = 330, max(170, min(300, 1200 // n)), 60
@@ -53,7 +46,7 @@ def draw(number, base):
                               ("worth", "= worth", 0)):
         d.text((margin + indent, rows[key]), text, font=codex.font(40), anchor="lm",
                fill=codex.SLATE)
-    times(d, (margin + 12, rows["digit"] + 2), 10)
+    codex.times(d, (margin + 12, rows["digit"] + 2), 10)
 
     worths = []
     for i, ch in enumerate(number):

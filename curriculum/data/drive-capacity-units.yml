@@ -1,0 +1,1077 @@
+# Research notes for the lecture ethics segment:
+#   "Was your hard drive lying? Decimal vs. binary gigabytes and the drive-capacity lawsuits"
+# Prepared 2026-10-22. Audience: late high school / early college.
+#
+# How to read this file
+#   - Every factual item carries source_urls (full records are in the `sources` section).
+#   - status: confirmed   = read directly in the cited source text
+#   - status: computed    = arithmetic done by the researcher (Claude); formulas shown
+#   - status: secondary   = reported by reputable news/aggregator but not checked against a court record
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is copied from the source page. Normalizations only:
+#     curly quotes and dashes converted to ASCII, extra whitespace collapsed, trademark
+#     symbols dropped, and superscript exponents written as 2^10 (noted where they apply).
+
+meta:
+  topic: Decimal vs. binary gigabytes, what operating systems display, and the U.S. drive-capacity lawsuits
+  prepared_on: "2026-10-22"
+  accessed_default: "2026-10-22"
+  audience: late high school / early college
+  headline_findings:
+    - "IEC approved the binary prefixes (kibi, mebi, gibi, tebi ...) in December 1998; Amendment 2 to IEC 60027-2 has a publication date of 1999-01 (NIST)."
+    - "Apple changed Mac OS X to decimal units in Mac OS X v10.6 Snow Leopard (on sale 2009-08-28), per Apple's own TS2419 article; iOS followed after iOS 10 (exact version not stated by Apple)."
+    - "Safier v. Western Digital (filed 2005, settled 2006): free backup software valued at $30, about $500,000 for plaintiffs' lawyers, a packaging disclaimer; WD denied all wrongdoing."
+    - "Cho v. Seagate (filed Aug 2005; settlement preliminarily approved Sept 2007; trial-court approval after a Feb 2008 hearing, order date not retrieved; Court of Appeal vacated and remanded for re-notice 2009-09-15): 5% cash or Seagate Software Suite, packaging disclosure; Seagate denied the allegations."
+    - "No court in the sources found ruled that a decimal gigabyte is false advertising. The only merits-type rulings were for the defendants: Lazar v. Seagate (summary judgment, Oct 2006) and Dinan v. SanDisk (dismissed 2020, affirmed by the Ninth Circuit 2021)."
+
+# ---------------------------------------------------------------------------
+# 1. UNITS
+# ---------------------------------------------------------------------------
+units:
+  decimal_definitions:
+    - claim: "SI prefix giga (G) = 10^9 (billion) and tera (T) = 10^12 (trillion)."
+      status: confirmed
+      source_urls:
+        - https://www.nist.gov/pml/owm/metric-si-prefixes
+    - claim: "Storage makers define 1 GB = 1,000,000,000 bytes and 1 TB = 1,000,000,000,000 bytes (decimal, base 10)."
+      status: confirmed
+      source_urls:
+        - https://support.apple.com/en-us/102119
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+      quotes:
+        - speaker: Apple (packaging statement quoted on its support page)
+          text: "1GB = 1 billion bytes, and 1TB = 1 trillion bytes; actual formatted capacity less."
+        - speaker: Seagate support article
+          text: |-
+            Hard drive manufacturers market drives in terms of decimal (base 10) capacity. In decimal notation, one megabyte (MB) is equal to 1,000,000 bytes, one gigabyte (GB) is equal to 1,000,000,000 bytes, and one terabyte (TB) is equal to 1,000,000,000,000 bytes.
+        - speaker: Western Digital class notice (2006), describing the "Decimal Definition"
+          text: |-
+            Plaintiff alleges that computer operating systems compute 1 GB as 1,073,741,824 bytes (the "Binary Definition"), but Defendant and other hard disk drive manufacturers compute 1 GB as 1,000,000,000 bytes (the "Decimal Definition").
+    - claim: "NIST's table gives 1 GB = 10^9 B = 1 000 000 000 B and 1 MB = 10^6 B."
+      status: confirmed
+      source_urls:
+        - https://physics.nist.gov/cuu/Units/binary.html
+
+  binary_definitions:
+    - claim: "In the binary system, 1 GB = 2^30 = 1,073,741,824 bytes and 1 TB = 2^40 = 1,099,511,627,776 bytes. Many operating systems (notably Windows) use these values but print the labels 'GB' and 'TB'."
+      status: confirmed
+      source_urls:
+        - https://support.apple.com/en-us/102119
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+      quotes:
+        - speaker: Apple support page (published 2025-02-26)
+          text: |-
+            When storage capacity is measured using the binary system, 1GB = 1,073,741,824 bytes, and 1TB = 1,099,511,627,776 bytes.
+        - speaker: Seagate support article
+          text: |-
+            In the binary numbering system, one megabyte is equal to 1,048,576 bytes, one gigabyte is equal to 1,073,741,824 bytes, and one terabyte is equal to 1,099,511,627,776 bytes.
+    - claim: "NIST's table gives 1 MiB = 2^20 B = 1 048 576 B and 1 GiB = 2^30 B = 1 073 741 824 B."
+      status: confirmed
+      source_urls:
+        - https://physics.nist.gov/cuu/Units/binary.html
+    - claim: "Size of the gap: a binary gigabyte is 1.073741824 times a decimal gigabyte (7.37% larger); a binary terabyte is 1.099511627776 times a decimal terabyte (9.95% larger). Equivalently, a decimal-labeled drive looks 6.87% smaller at the GB level and 9.05% smaller at the TB level when shown in binary units."
+      status: computed
+      computed_by: Claude (arithmetic; see operating_systems.worked_examples for formulas)
+      source_urls:
+        - https://support.apple.com/en-us/102119
+
+  iec_binary_prefixes:
+    table:
+      - {prefix: kibi, symbol: Ki, value: "2^10 = 1,024", status: "computed from NIST's 2^10 definition; the NIST table lists the factor as 2^10"}
+      - {prefix: mebi, symbol: Mi, value: "2^20 = 1,048,576", status: "confirmed (NIST gives 1 MiB = 1 048 576 B)"}
+      - {prefix: gibi, symbol: Gi, value: "2^30 = 1,073,741,824", status: "confirmed (NIST gives 1 GiB = 1 073 741 824 B)"}
+      - {prefix: tebi, symbol: Ti, value: "2^40 = 1,099,511,627,776", status: "value computed (2^40); NIST lists tebi = 2^40, origin 'terabinary'"}
+      - {prefix: pebi, symbol: Pi, value: "2^50", status: "confirmed (listed on NIST page)"}
+      - {prefix: exbi, symbol: Ei, value: "2^60", status: "confirmed (listed on NIST page)"}
+    table_source_urls:
+      - https://physics.nist.gov/cuu/Units/binary.html
+    introduction:
+      - claim: "The International Electrotechnical Commission (IEC) approved names and symbols for binary-multiple prefixes in December 1998."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+        quote: |-
+          In December 1998 the International Electrotechnical Commission (IEC), the leading international organization for worldwide standardization in electrotechnology, approved as an IEC International Standard names and symbols for prefixes for binary multiples for use in the fields of data processing and data transmission.
+      - claim: "Developed by IEC Technical Committee 25 (Quantities and units, and their letter symbols), with strong support from the CIPM and the IEEE; first published as Amendment 2 to IEC 60027-2 (publication date 1999-01); folded into the 2nd edition of IEC 60027-2 (2000-11; 1st edition 1972)."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+        quote: |-
+          These prefixes for binary multiples, which were developed by IEC Technical Committee (TC) 25, Quantities and units, and their letter symbols, with the strong support of the International Committee for Weights and Measures (CIPM) and the Institute of Electrical and Electronics Engineers (IEEE), were first adopted by the IEC as Amendment 2 to IEC International Standard IEC 60027-2: Letter symbols to be used in electrical technology - Part 2: Telecommunications and electronics. The full content of Amendment 2, which has a publication date of 1999-01, is reflected in the tables above and the suggestion regarding pronunciation. Subsequently the contents of this Amendment were incorportated in the second edition of IEC 60027-2, which has a publication date of 2000-11 (the first edition was published in 1972).
+        quote_note: "'incorportated' is the typo as printed on the NIST page."
+      - claim: "Naming rule: keep the first two letters of the SI prefix and add 'bi' (for 'binary'); the symbol adds 'i'. The binary prefixes are not part of the SI."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+        quote: |-
+          It is important to recognize that the new prefixes for binary multiples are not part of the International System of Units (SI), the modern metric system. However, for ease of understanding and recall, they were derived from the SI prefixes for positive powers of ten.
+      - claim: "Why they were needed (NIST's historical-context text, adapted from Bruce Barrow, 'A Lesson in Megabytes', IEEE Standards Bearer, January 1997)."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+        quote: |-
+          Then data storage for gigabytes, and even terabytes, became practical, and the storage devices were not constructed on binary trees, which meant that, for many practical purposes, binary arithmetic was less convenient than decimal arithmetic. The result is that today "everybody" does not "know" what a megabyte is. When discussing computer memory, most manufacturers use megabyte to mean 2^20 = 1 048 576 bytes, but the manufacturers of computer storage devices usually use the term to mean 1 000 000 bytes.
+        quote_note: "Exponent restored from the page's superscript (2 to the 20th)."
+      - claim: "A third 'megabyte' existed: 1,024,000 bytes, used to format the 3.5-inch '1.44 MB' diskette (NIST)."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+        quote: |-
+          And if two definitions of the megabyte are not enough, a third megabyte of 1 024 000 bytes is the megabyte used to format the familiar 90 mm (3 1/2 inch), "1.44 MB" diskette.
+      - claim: "The page itself carries no date. The standards events it describes are Dec 1998 (IEC approval), 1999-01 (Amendment 2), 2000-11 (2nd edition)."
+        status: confirmed
+        source_urls:
+          - https://physics.nist.gov/cuu/Units/binary.html
+
+  later_standards:
+    - name: "IEEE 1541-2002, Standard for Prefixes for Binary Multiples"
+      claim: "Board approval 2002-12-11; published 2003-02-12; began as a Trial-Use standard; a 19 March 2005 IEEE-SA RevCom agenda recommended elevating it from trial-use to full-use; ANSI approval 2005-06-30; reaffirmed 2008-03-27; inactivated 2021-03-25; superseded by IEEE 1541-2021."
+      status: confirmed
+      source_urls:
+        - https://standards.ieee.org/ieee/1541/3295
+        - https://web.archive.org/web/20070922215418/http://standards.ieee.org/board/rev/305agenda.html
+      quote: |-
+        1541-2002 (SCC14) IEEE Trial-Use Standard for Prefixes for Binary Multiples [No negative comments received during trial-use period, which is now complete; Sponsor requests elevation of status to full-use.] Recommendation: Elevate status of standard from trial-use to full-use.
+      quote_note: "Source is the agenda for the 19 March 2005 RevCom meeting (Atlanta). The agenda shows the recommendation; the page does not itself record the vote. Wikipedia says the elevation took place on that date (not used as a source here)."
+    - name: "IEEE 1541-2021 (revision)"
+      claim: "Board approval 2021-12-08; published 2022-02-18; extends the prefixes to n = 1 through 8 (2^(10n)); supersedes IEEE 1541-2002."
+      status: confirmed
+      source_urls:
+        - https://standards.ieee.org/ieee/1541/6867
+    - name: "IEC 80000-13:2008, Quantities and units - Part 13: Information science and technology"
+      claim: "Edition 1.0 published 2008-03-26. It 'cancels and replaces subclauses 3.8 and 3.9 of IEC 60027-2:2005' (so a 2005 edition of IEC 60027-2 existed). Withdrawn 2025-02-11."
+      status: confirmed
+      source_urls:
+        - https://webstore.iec.ch/publication/7479
+      quote: |-
+        This standard cancels and replaces subclauses 3.8 and 3.9 of IEC 60027-2:2005. The only significant change is the addition of explicit definitions for some quantities.
+    - name: "IEC 80000-13:2025 (Edition 2)"
+      claim: "Published 2025-02-11 (IEC) / '2025-02' (ISO listing); 'Prefixes for binary multiples are also given'; the significant technical change is 'addition of new prefixes for binary multiples' (names of the new prefixes were not retrieved)."
+      status: confirmed
+      source_urls:
+        - https://webstore.iec.ch/en/publication/87379
+        - https://www.iso.org/standard/87648.html
+    - name: "NIST Special Publication 811 (2008), Guide for the Use of the International System of Units"
+      claim: "Quoted by the Ninth Circuit: SP 811 states that alternative definitions of SI prefixes are not permitted (giving the example of using 'giga' for a binary value) and that 'gibi'/'Gi' and 'kibi' are the binary names (e.g., 1 KiB = 2^10 B = 1024 B)."
+      status: secondary
+      note: "Taken from the Ninth Circuit memorandum describing SP 811, not from SP 811 itself."
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+
+# ---------------------------------------------------------------------------
+# 2. WHAT OPERATING SYSTEMS SHOW
+# ---------------------------------------------------------------------------
+operating_systems:
+  windows:
+    - claim: "Windows computes capacity in binary (divides bytes by 1,073,741,824 per 'GB' and 1,099,511,627,776 per 'TB') but labels the result 'GB' / 'TB' (not GiB / TiB). Windows is named as a binary-reporting system by Seagate and, in 2018, by Apple; AP described it in 2006."
+      status: confirmed
+      confirmation_note: "No official Microsoft document stating this was found (see notes). Confirmed by three non-Microsoft sources; Seagate is an interested party (a defendant in the lawsuits)."
+      source_urls:
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+        - https://web.archive.org/web/20200409170256/https://support.apple.com/en-us/HT201402
+        - https://www.nbcnews.com/id/wbna13589972
+      quotes:
+        - speaker: Seagate support article (undated page; footer copyright 2026)
+          text: |-
+            Programs such as FDISK, system BIOS, Windows, and older versions of macOS use the binary (base 2) numbering system.
+        - speaker: Seagate support article
+          text: "A 500 GB hard drive is approximately 500,000,000,000 bytes (500 x 1,000,000,000). When using the GB binary calculation, (500,000,000,000 / 1,073,741,824) that same 500 GB will show as 465 gigabytes. This is why Windows will show a 500 GB drive as 465 GB."
+        - speaker: Apple support page, published 2018-02-27 (Wayback copy)
+          text: |-
+            iOS 10 and earlier, Mac OS X Leopard and earlier, Microsoft Windows, and watchOS use the binary system (base 2), which calculates 1GB as 1,073,741,824 bytes.
+        - speaker: Associated Press, 2006-06-28
+          text: |-
+            That means Microsoft's Windows systems interprets a gigabyte as 1.07 billion bytes - more than the 1 billion bytes adopted by Western Digital and many other hard drive makers.
+        - speaker: "Associated Press, 2006-06-28 (in 2006 Apple's OS was also binary)"
+          text: |-
+            Microsoft Corp. and Apple Computer Inc., which make the operating systems for most personal computers, use a binary system to measure kilobytes, megabytes and gigabytes while most disk drive manufacturers like Western Digital derive their calculations from the more-familiar decimal system.
+    - claim: "Seagate's table of what Windows shows (the 'Windows Output (Binary)' column): 500 GB -> 465 GB; 1 TB (1,000 GB) -> 931 GB; 2 TB (2,000 GB) -> 1.81 TB; 3 TB -> 2.72 TB; 4 TB -> 3.63 TB; 5 TB -> 4.54 TB. The Mac OS X column shows the label value unchanged (500 GB, 1 TB, 2 TB)."
+      status: confirmed
+      source_urls:
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+    - claim: "Where File Explorer's Properties dialog shows both the exact byte count and the rounded binary figure for a drive."
+      status: secondary
+      note: "Seagate's second article says Properties 'shows capacities in bytes and either MB or GB'; useful for a live classroom demo (check byte count vs. displayed GB)."
+      source_urls:
+        - https://www.seagate.com/support/kb/storage-capacity-measurement-standards-194563en/
+      quote: |-
+        From Windows Explorer, right-click on a drive letter, then click on Properties. This shows capacities in bytes and either MB or GB.
+    - claim: "Microsoft's own product-specification pages use the decimal definition for advertised storage (Surface storage page: 'Note 1 GB = 1 billion bytes')."
+      status: confirmed
+      source_urls:
+        - https://support.microsoft.com/en-us/surface/surface-storage-options-and-hard-drive-sizes-9915981d-3e38-f06c-4706-82b5dedf33bc
+      quote: |-
+        1 GB = 1 billion bytes
+    - claim: "Community answers on Microsoft Q&A (not Microsoft staff documentation) explain the 500 GB -> 465 GB gap the same way."
+      status: secondary
+      source_urls:
+        - https://learn.microsoft.com/en-us/answers/questions/6262be6d-69dc-4bd3-9538-ad0035e57475/500gb-hard-drive-showing-465gb?forum=windows-all
+      quote: |-
+        The word 'gigabyte' effectively has two values. When referring to RAM sizes and file sizes it has a binary definition of 1024 to the power of 3 (1,073,741,824 bytes). For every other use it means 1000 to the power of 3 (1,000,000,000). Your 500GB hard disk contains about 500 billion characters but only 465GB in 'computer-speak'.
+      quote_note: "Community-volunteer answer on a thread migrated from the Microsoft Support Community; not official documentation."
+    - claim: "Windows 11 change to check before lecturing: a German tech blog reports optional update KB5101684 (released about 2026-07-28 for Windows 11 24H2/25H2) makes File Explorer's Details-view Size column show B/KB/MB/GB instead of always KB. This concerns file sizes, not drive capacity, and the sources do not say whether the base is 1000 or 1024."
+      status: unconfirmed
+      source_urls:
+        - https://www.deskmodder.de/blog/2026/07/29/windows-11-anzeige-der-dateigroesse-in-gb-mb-kb-b/
+      note: "Verify on a current Windows 11 machine (drive Properties dialog) before saying 'Windows still does this today'."
+
+  macos:
+    - claim: "Mac OS X v10.5 Leopard and earlier reported capacity in binary units (GB = 1,073,741,824 bytes). Apple's article TS2419, 'How Mac OS X and iOS report storage capacity' (Wayback copy, Last Modified July 14, 2010)."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100823115034/http://support.apple.com/kb/TS2419
+      quote: |-
+        When you view the storage capacity of your Mac (Mac OS X v10.5 or earlier), iPod, iPhone, iPad, or other electronic devices within its operating system, the capacity is reported using the the binary system (base 2) of measurement. In binary, 1 GB is calculated as 1,073,741,824 bytes.
+      quote_note: "'the the' is the typo as printed by Apple."
+    - claim: "Mac OS X v10.6 Snow Leopard switched to decimal: capacity shown 'as per product specifications' (base 10), so a 200 GB drive shows 200 GB. Confirmed in Apple's own words (TS2419)."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100823115034/http://support.apple.com/kb/TS2419
+        - https://macdailynews.com/2009/08/28/apple_changes_how_mac_os_x_reports_drive_capacity_in_mac_os_x_106_snow_leop/
+      quote: |-
+        In Mac OS X v10.6 Snow Leopard, storage capacity is displayed as per product specifications using the decimal system (base 10). A 200 GB drive shows 200 GB capacity (for example, if you select the hard drive's icon and choose Get Info from the Finder's File menu, then look at the Capacity line). This means that, for example, if you upgrade from an earlier version of Mac OS X, your drive may show more capacity than it did in the earlier Mac OS X version.
+      quote_note: "MacDailyNews (2009-08-28) reproduces the same Apple KnowledgeBase text on the day Snow Leopard shipped, showing the change dates to the 10.6 release, not only the 2010 revision."
+    - claim: "Mac OS X v10.6 Snow Leopard went on sale Friday, August 28, 2009 (Apple press release dated August 24, 2009)."
+      status: confirmed
+      source_urls:
+        - https://www.apple.com/newsroom/2009/08/24Apple-to-Ship-Mac-OS-X-Snow-Leopard-on-August-28/
+      quote: |-
+        Apple today announced that Mac OS X v10.6 Snow Leopard will go on sale Friday, August 28 at Apple's retail stores and Apple Authorized Resellers
+    - claim: "Third-party description of the user-visible effect on release day: a 500 GB drive shows as 500 GB in the Finder instead of 463.13 GB (as reported by MacSales)."
+      status: secondary
+      source_urls:
+        - https://eshop.macsales.com/blog/1852-snow-leopard-changes-they-way-we-look-at-gigabytes-and-megabytes-and-kilobytes-as-well/
+      quote: |-
+        In easier terms: a 500GB drive shows up as 500GB in the Finder, rather than 463.13GB.
+      quote_note: "MacSales' 463.13 figure is not what 500,000,000,000 / 1,073,741,824 gives (465.66); see notes."
+    - claim: "Apple's current page (published 2025-02-26) says only that 'some apps and operating systems, such as iOS 10 and earlier and OS X Leopard and earlier' report in binary; it does not mention Snow Leopard or Windows."
+      status: confirmed
+      source_urls:
+        - https://support.apple.com/en-us/102119
+      quote: |-
+        Some apps and operating systems, such as iOS 10 and earlier and OS X Leopard and earlier, report storage capacity using the binary system.
+    - claim: "Apple's 2018 version of the document (then titled 'How iOS and macOS report storage capacity', published 2018-02-27) states plainly that macOS and iOS use decimal."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20200409170256/https://support.apple.com/en-us/HT201402
+      quote: |-
+        The operating system of your iPhone, iPad, iPod touch, and Mac reports storage capacity using the decimal system (base 10), which calculates 1GB as 1 billion bytes. This is the same measurement system used on the product packaging and specifications.
+
+  ios:
+    - claim: "iOS switched from binary to decimal reporting after iOS 10 (Apple lists 'iOS 10 and earlier' as binary and says the iPhone/iPad/iPod touch OS now reports decimal)."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20200409170256/https://support.apple.com/en-us/HT201402
+        - https://support.apple.com/en-us/102119
+    - claim: "The specific version (iOS 11) and date (September 2017) of the iOS change."
+      status: unconfirmed
+      note: "Apple's text implies iOS 11 or later but never names the version or date; no Apple release note or reliable article was found that states it."
+      source_urls:
+        - https://support.apple.com/en-us/102119
+    - claim: "Pre-change Apple example: a 32 GB device 'appear[s] as about 28 GB' in an OS using binary units (Apple TS2419, 2010)."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100823115034/http://support.apple.com/kb/TS2419
+      quote: |-
+        This difference in how the decimal and binary numeral systems measure a GB is what causes a 32 GB storage device to appear as about 28 GB when detailed by its operating system, even though the storage device still has 32 billion bytes, as reported.
+
+  worked_examples:
+    computed_by: Claude (arithmetic done 2026-10-22 in Python; exact integers shown). These are NOT quoted from any source; only the 'Windows displays' column is taken from Seagate's table.
+    definitions_used:
+      decimal_GB: "1,000,000,000 bytes (10^9)"
+      decimal_TB: "1,000,000,000,000 bytes (10^12)"
+      binary_GB_label_GiB: "1,073,741,824 bytes (2^30)"
+      binary_TB_label_TiB: "1,099,511,627,776 bytes (2^40)"
+    definitions_source_urls:
+      - https://physics.nist.gov/cuu/Units/binary.html
+      - https://support.apple.com/en-us/102119
+    formulas:
+      to_GiB: "bytes / 1,073,741,824"
+      to_TiB: "bytes / 1,099,511,627,776"
+      TiB_to_GiB: "multiply by 1,024"
+    examples:
+      - drive_label: "500 GB"
+        status: computed
+        bytes: 500,000,000,000
+        arithmetic: "500,000,000,000 / 1,073,741,824 = 465.661287... GiB"
+        windows_shows: "465 GB"
+        windows_shows_source: https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+        shortfall_vs_label: "34.34 binary 'GB' (6.87%)"
+        shortfall_arithmetic: "500 - 465.661287 = 34.338713"
+      - drive_label: "1 TB"
+        status: computed
+        bytes: 1,000,000,000,000
+        arithmetic:
+          - "1,000,000,000,000 / 1,099,511,627,776 = 0.909494701... TiB"
+          - "0.909494701... TiB x 1,024 = 931.322574... GiB"
+          - "or directly: 1,000,000,000,000 / 1,073,741,824 = 931.322574615... GiB"
+        windows_shows: "931 GB"
+        windows_shows_source: https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+        shortfall_vs_label: "68.68 binary 'GB' (6.87%); at the TB level 9.05% (1 - 0.909494701)"
+        shortfall_arithmetic: "1,000 - 931.322575 = 68.677425"
+      - drive_label: "2 TB"
+        status: computed
+        bytes: 2,000,000,000,000
+        arithmetic:
+          - "2,000,000,000,000 / 1,099,511,627,776 = 1.818989403... TiB"
+          - "or in GiB: 2,000,000,000,000 / 1,073,741,824 = 1,862.645149... GiB"
+        windows_shows: "1.81 TB"
+        windows_shows_source: https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+        shortfall_vs_label: "0.18 binary 'TB' (9.05%)"
+        shortfall_arithmetic: "2 - 1.818989 = 0.181011"
+      - drive_label: "80 GB (the Safier v. Western Digital example)"
+        status: computed
+        bytes: 80,000,000,000
+        arithmetic: "80,000,000,000 / 1,073,741,824 = 74.505806... GiB"
+        lawsuit_figure: "The complaint says the actual WD800VE drive had 79,971,254,272 bytes 'or approximately 74.4GB'; 79,971,254,272 / 1,073,741,824 = 74.4790... GiB, which truncates to 74.4."
+        lawsuit_figure_source_urls:
+          - https://web.archive.org/web/20071016171124/http://wdc.com/settlement/docs/complaint.htm
+          - https://arstechnica.com/uncategorized/2006/06/7174-2/
+      - drive_label: "32 GB (Apple's 2010 example)"
+        status: computed
+        bytes: 32,000,000,000
+        arithmetic: "32,000,000,000 / 1,073,741,824 = 29.802322... GiB"
+        comparison: "Apple's TS2419 says 'about 28 GB'; the 1.8 GB difference is formatting and system overhead on top of the units effect (an inference; Apple does not break it down)."
+    windows_rounding_observation:
+      status: "computed/inference"
+      source_urls:
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+      claim: "Seagate's Windows column appears to TRUNCATE rather than round: 500 GB -> 465.66 shown as 465; 1 TB -> 931.32 shown as 931; 2 TB -> 1.8190 TiB shown as 1.81; 3 TB -> 2.7285 shown as 2.72 (rounding would give 2.73); 4 TB -> 3.638 shown as 3.63 (rounding 3.64); 5 TB -> 4.5475 shown as 4.54 (rounding 4.55)."
+      note: "Inference from comparing the computed values with Seagate's published table; no source states Windows' rounding rule."
+    key_teaching_point:
+      status: computed
+      claim: "Same bytes either way; nothing is missing. 1,000,000,000,000 bytes is 1 TB decimal and 0.9095 TiB binary (shown by Windows as '931 GB')."
+      source_urls:
+        - https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+
+# ---------------------------------------------------------------------------
+# 3. LAWSUITS
+# ---------------------------------------------------------------------------
+lawsuits:
+  # ---- 3.1 Safier v. Western Digital ------------------------------------
+  - id: safier_v_western_digital
+    name: "Orin Safier v. Western Digital Corporation"
+    category: hard drive (decimal vs binary GB)
+    court:
+      value: "U.S. District Court, Northern District of California, Case No. 05-03353 BZ (Magistrate Judge Bernard Zimmerman) at the time of settlement"
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+        - https://www.nbcnews.com/id/wbna13589972
+      note: "The class notice calls it 'a class action lawsuit entitled Orin Safier v. Western Digital Corporation, Case No. 05-03353 BZ' pending in the N.D. Cal. A copy of the complaint on WD's settlement site is captioned 'Superior Court of the State of California, County of San Francisco' (caption only; case number blank), so the case began in or was captioned for state court; Wikipedia says it was filed 7 July 2005 as CGC-05-442812 and moved to federal court (unconfirmed, see notes)."
+    year_filed:
+      value: 2005
+      status: confirmed
+      source_urls:
+        - https://www.nbcnews.com/id/wbna13589972
+      quote: "Besides buying the software for consumers, Western Digital has agreed to pay $500,000 in fees and expenses to San Francisco lawyers Adam Gutride and Seth Safier, who filed the suit last year."
+      quote_note: "AP story dated 2006-06-28, so 'last year' = 2005. Exact filing date unconfirmed."
+    year_settled:
+      value: 2006
+      detail: "The class notice (undated; file metadata March 2006) reports that Judge Zimmerman had already granted preliminary approval and set the final-approval hearing for June 14, 2006; AP (June 28, 2006) says the settlement was 'approved earlier this month' by Magistrate Judge Bernard Zimmerman."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+        - https://www.nbcnews.com/id/wbna13589972
+      note: "The final-approval order itself was not retrieved; approval is reported by AP."
+    plaintiffs_claim:
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+        - https://www.nbcnews.com/id/wbna13589972
+      summary: "WD's hard drives advertised as '80GB' showed only '74.4GB' in most PCs because WD used 1 GB = 1,000,000,000 bytes while operating systems use 1,073,741,824; plaintiff said this overstated usable capacity by about 7%. Claims: false advertising, unfair business practices, breach of contract, fraud, violation of the California Consumers Legal Remedies Act."
+      quotes:
+        - speaker: Class notice
+          text: |-
+            Plaintiff alleges that in the sale and marketing of its hard disk drives, Defendant overstates the useable storage capacity by approximately 7%. According to Plaintiff, when attached to most personal computers, a hard disk drive advertised by Defendant as having "80GB" will only show an available capacity of "74.4GB."
+        - speaker: AP
+          text: |-
+            If not for that 7 percent shortfall, the buyer could have stored an additional 80 hours of digital music or 5,600 digital pictures, the suit claimed.
+        - speaker: Class notice (what plaintiff sought if the case continued)
+          text: |-
+            (a) the right to return their hard disk drives for a full refund; (b) the right to keep their hard disk drives and receive a partial refund of the amount they paid proportional to the amount of capacity that was not provided; (c) statutory damages for each act of false advertising knowingly directed at a senior citizen; and (d) punitive damages.
+    settlement:
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+        - https://www.nbcnews.com/id/wbna13589972
+        - https://arstechnica.com/uncategorized/2006/06/7174-2/
+      class: "Everyone who bought an 'Aftermarket' (not OEM-preinstalled) WD hard disk drive in the U.S. from March 22, 2001 to February 15, 2006; AP: about 1 million eligible consumers; average drive price $150."
+      benefit: "No cash and no extra capacity ('Because it is not technologically possible, the proposed Settlement does not call for capacity to be added'); instead free downloadable backup and recovery software, valued by class counsel at $30 or more per copy."
+      packaging_change: "WD to add: '1 gigabyte (GB) = 1 billion bytes.' Total accessible capacity varies depending on operating environment.' on its website and, within six months of the effective date, on packaging."
+      fees: "Up to $485,000 attorneys' fees plus up to $15,000 expenses (the AP's '$500,000 in fees and expenses'), paid separately from the class benefit; $1,000 incentive award for plaintiff Safier."
+      refund_comparison: "Class counsel reasoned that a 5% refund on a $150 drive would be about $7.50 per drive."
+      quotes:
+        - speaker: Class notice
+          text: |-
+            Class Counsel believes that this software is comparable to products that retail for $30 or more, and that in light of the risks of litigation, providing this software adequately compensates class members for the loss that Class Counsel believe they suffered in allegedly not getting the capacity promised in Defendant's advertisements.
+        - speaker: AP, 2006-06-28
+          text: |-
+            Western Digital Corp. is offering free software to about 1 million consumers to resolve a class-action lawsuit alleging that its computer hard drives stored less material than promised - a discrepancy stemming from high-tech's different standards for sizing up digital data.
+    admitted_wrongdoing:
+      value: false
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+        - https://www.nbcnews.com/id/wbna13589972
+      quotes:
+        - speaker: Class notice
+          text: |-
+            Defendant denies Plaintiff's allegations, any wrongdoing, and any liability whatsoever and believes it has many legal defenses to all of the claims asserted by Plaintiff.
+        - speaker: AP (WD spokesman Steve Shattuck)
+          text: |-
+            Lake Forest, Calif.-based Western Digital believes the suit's allegations are unfounded, but decided to settle to avoid a potentially expensive legal battle
+    plaintiffs_counsel: "Adam Gutride and Seth Safier (San Francisco)"
+    claim_deadline_conflict: "AP: register claims 'before July 16'; Ars Technica: 'must be completed by July 17'; the notice itself ties the deadline to 30 days after Final Approval. See notes."
+    later_outcome: "Settled; no later litigation found in the sources."
+
+  # ---- 3.2 Cho v. Seagate -----------------------------------------------
+  - id: cho_v_seagate
+    name: "Cho v. Seagate Technology (US) Holdings, Inc. (Cho v. Seagate Tech. Holdings, Inc.)"
+    category: hard drive (decimal vs binary GB)
+    court:
+      value: "Trial court: San Francisco Superior Court (filed in Los Angeles County Superior Court, then transferred to San Francisco Superior Court). Appeal: California Court of Appeal, No. A121623, reported at 177 Cal.App.4th 734 (2009)."
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      case_number_trial_court: "CGC-06-453195 (San Francisco Superior Court), per a settlement-notice aggregator"
+      case_number_status: secondary
+      case_number_source_urls:
+        - https://topclassactions.com/lawsuit-settlements/closed-settlements/575-seagate-hard-disk-drive-class-action-lawsuit-settlement/
+      note: "The Court of Appeal's district/division was not stated in the retrieved opinion text (panel: Siggins, J., with Poliak, Acting P.J., and Jenkins, J., concurring). Do not state the district without checking."
+    year_filed:
+      value: 2005
+      detail: "August 2005, Los Angeles County Superior Court (plaintiff Sara Cho)."
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      quote: |-
+        Cho filed her complaint in Los Angeles County Superior Court in August 2005 alleging that defendant Seagate overstated the storage capacity of its computer hard drives in advertising and product labeling by approximately 7 percent.
+    year_settled:
+      value: 2007
+      detail: "Settlement reached after two and a half days of mediation (retired Judge Edward Infante); preliminarily approved September 2007; class certified for settlement; final-approval hearing scheduled for February 7, 2008 (Computerworld, Nov 1, 2007); trial court approved the settlement over objector David Klausner's objections (order date not retrieved, so 2008 is inferred from the hearing date). Court of Appeal opinion filed September 15, 2009 vacated and remanded for a corrected class definition and re-notice. The re-noticed claims window closed July 9, 2010 (Top Class Actions page dated April 1, 2010)."
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+        - https://www.computerworld.com/article/2539907/seagate-to-repay-customers-over-inaccurate-gigabyte-definition.html
+        - https://topclassactions.com/lawsuit-settlements/closed-settlements/575-seagate-hard-disk-drive-class-action-lawsuit-settlement/
+      exact_final_approval_date: unconfirmed
+    plaintiffs_claim:
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+        - https://www.theregister.com/2007/11/02/seagate_offers_refund/
+      summary: "Seagate overstated drive capacity by about 7% in advertising and labeling because it used a decimal gigabyte (1 billion bytes) while computer operating systems use a binary one (about 1.073 billion bytes). Claims: unfair business practices, false advertising, violation of the Consumers Legal Remedies Act."
+      quotes:
+        - speaker: Court of Appeal opinion (Siggins, J.)
+          text: |-
+            Cho's amended complaint alleged that the principal reason for the overstatement was that Seagate used a decimal definition of "gigabyte" (equal to one billion bytes) which differed from the binary definition (equal to approximately 1.073 billion bytes) that was used by computer operating systems. Cho asserted claims for unfair business practices, false advertising, and violation of the Consumers Legal Remedies Act (Civ. Code, § 1750 et seq.).
+    settlement:
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+        - https://www.computerworld.com/article/2539907/seagate-to-repay-customers-over-inaccurate-gigabyte-definition.html
+        - https://www.bit-tech.net/news/seagate_lawsuit_concludes_settlement_announced/1
+      class: "Everyone who bought a new Seagate-brand retail hard drive in the U.S. from an authorized retailer or distributor (not bundled in a PC) between March 22, 2001 and September 26, 2007; Seagate estimated more than six million qualifying purchases (6.2 million drives sold per the trial court)."
+      benefit_pre_2006_drives: "Choose a cash payment equal to 5% of the net purchase price (estimated average about $7 per drive) OR the Seagate Software Suite (estimated retail value about $40)."
+      benefit_post_2006_drives: "Seagate Software Suite only."
+      packaging_change: "Seagate agreed to disclose capacity more precisely on packaging and its website."
+      fees: "Seagate agreed not to challenge up to $1.75 million attorney fees, up to $35,500 costs, and a $5,000 incentive fee for Cho; the trial court awarded $1.75 million in fees and $35,500 in costs."
+      participation: "About 650,000 e-mail notices; 5 objectors (only Klausner formally); 35 opt-outs."
+      quotes:
+        - speaker: Court of Appeal opinion
+          text: |-
+            As consideration for the settlement, Seagate agreed to more precisely disclose the capacity of its hard drives on its packaging and Web site. Seagate also agreed to certain individual benefits for settlement class members. For disc drives purchased before January 1, 2006, class members could choose either a cash payment equal to 5 percent of the net purchase price, or the Seagate Software Suite (the Software) that would allow users to perform enhanced computer and disc management functions. The estimated average cash benefit payable per hard drive was $7, and the Software had an estimated retail value of approximately $40. For disc drives purchased after January 1, 2006, when the packaging included more precise disclosures added by Seagate, class members were entitled to receive the Software.
+        - speaker: Court of Appeal opinion, footnote 3 (Seagate's July 2005 packaging change, made during the litigation)
+          text: |-
+            In July 2005, Seagate changed the statements on its packaging, marketing materials, and Web site to include the following language: "One gigabyte, or GB, equals one billion bytes when referring to hard drive capacity. Accessible capacity may vary depending on operating environment and formatting."
+    admitted_wrongdoing:
+      value: false
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+        - https://www.computerworld.com/article/2539907/seagate-to-repay-customers-over-inaccurate-gigabyte-definition.html
+        - https://www.theregister.com/2007/11/02/seagate_offers_refund/
+      quotes:
+        - speaker: Court of Appeal opinion
+          text: |-
+            After this case was transferred to the San Francisco Superior Court, Seagate denied Cho's allegations and asserted a number of affirmative defenses.
+        - speaker: Computerworld (2007-11-01)
+          text: |-
+            Although Seagate denies each of the plaintiff's claims and feels that no one deserves compensation for its actions, the Scotts Valley, Calif.-based company ultimately decided to settle the class-action lawsuit in its "best interest," according to court documents.
+        - speaker: The Register (2007-11-02)
+          text: |-
+            Although Seagate continues to deny all charges, it has agreed to settle the case.
+    appeal_outcome:
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+        - https://archive.findlaw.com/?p=2259
+      summary: "Opinion filed September 15, 2009. The Court of Appeal found no abuse of discretion and no evidence of collusion, but vacated the approval and remanded to fix the class definition (to say plainly that indirect purchasers of new Seagate drives are class members) and to re-notice the settlement."
+      quote: |-
+        We vacate the orders of the trial court and remand for further proceedings to correct the class definition to unambiguously state that indirect purchasers of new Seagate disc drives are members of the plaintiff class and to renotice the settlement in order to give adequate notice to all class members, and allow for additional claims, objections or opt-outs. Costs are awarded to appellant.
+    plaintiffs_counsel: "Brian R. Strange, Gretchen Carpenter, Adam J. Gutride, Seth A. Safier (listed for plaintiff on the FindLaw summary)"
+    related_case: lazar_v_seagate
+
+  # ---- 3.3 Lazar v. Seagate ---------------------------------------------
+  - id: lazar_v_seagate
+    name: "Michael Lazar et al. v. Seagate Technology LLC"
+    category: hard drive (decimal vs binary GB) - an earlier, separate Seagate case
+    court:
+      value: "San Francisco Superior Court, Case No. CGC 05-439700; appeal pending in the California Court of Appeal"
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20071016171124/http://wdc.com/settlement/docs/complaint.htm
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+    year_filed:
+      value: 2005
+      detail: "March 22, 2005 (per the Safier complaint); 'a March 2005 complaint' (per the Court of Appeal)."
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20071016171124/http://wdc.com/settlement/docs/complaint.htm
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+    outcome:
+      status: confirmed
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      summary: "The trial court GRANTED SUMMARY JUDGMENT AGAINST Lazar in October 2006; his appeal was stayed in the Court of Appeal pending the Cho appeal (as of September 2009). The reason for the summary judgment and the appeal's final result were not found."
+      quote: |-
+        Similar allegations were made in a March 2005 complaint filed in the San Francisco Superior Court by Michael Lazar against Seagate. The trial court granted summary judgment against Lazar in October 2006, and his appeal from the ensuing judgment is stayed in this court pending the disposition of this appeal.
+      appeal_final_result: unconfirmed
+    admitted_wrongdoing:
+      value: false
+      status: confirmed
+      note: "Judgment went to Seagate at summary judgment; no settlement or admission."
+      source_urls:
+        - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+    why_it_matters: "A good ethics-discussion point: the first Seagate case lost on the merits; the second (Cho) settled. Reasons for the summary-judgment ruling are not in the retrieved sources, so do not characterize them."
+
+  # ---- 3.4 Vroegh v. Eastman Kodak (flash memory) -----------------------
+  - id: vroegh_v_eastman_kodak
+    name: "Willem Vroegh et al. v. Eastman Kodak Company et al. (flash memory cards and drives)"
+    category: flash memory (decimal vs binary MB/GB)
+    court:
+      value: "Superior Court of California, County of San Francisco, Case No. CGC-04-428953"
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+        - https://web.archive.org/web/20080309143513/https://www.pddocs.com/FlashMemory/Documents/Vroegh%20Third%20Amended%20Complaint.pdf
+    year_filed:
+      value: 2004
+      detail: "February 20, 2004 (Wikipedia only)."
+      status: "year: secondary (case number 'CGC-04-' fits 2004); exact date unconfirmed"
+      source_urls:
+        - https://en.wikipedia.org/wiki/Vroegh_v._Eastman_Kodak_Co.
+    year_settled:
+      value: 2006
+      detail: "Settlement notice period: opt-out deadline July 26, 2006; claim deadline 'December 20, 2006 or thirty (30) days after Final Approval, whichever is later'. Wikipedia says final approval was 'on or about November 21, 2006' (unconfirmed)."
+      status: "2006: secondary (notice dates are from the administrator's FAQ; final approval date unconfirmed)"
+      source_urls:
+        - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+    plaintiffs_claim:
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+      quote: |-
+        Plaintiffs allege that in the sale and marketing of the Flash Memory Devices, Defendants overstate the useable storage capacity by approximately 4%. For example, Plaintiffs allege that a 256MB Flash Memory Device had only 244MB of accessible memory. Plaintiffs allege that Defendants marketed the memory capacity of their products by assuming that one megabyte equals one million bytes and one gigabyte equals one billion bytes.
+    settlement:
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+      class: "U.S. purchasers of flash memory devices of the defendants between February 1, 2000 and February 7, 2006."
+      benefit: "One of: a cash refund of 5% of the purchase price (devices bought February 1, 2000 to January 1, 2005), or a 10% discount on a future online purchase from a defendant's online store (limited to one discount per brand)."
+      packaging_change: "Defendants to add language that useable capacity may be less than the stated amount, on packaging and websites."
+      fees: "Up to $2,400,000 in fees and costs (not contested by defendants)."
+      defendants_who_settled_on_class_basis: "Per Wikipedia (unconfirmed): Eastman Kodak, Fuji Photo Film U.S.A., Lexar Media, PNY Technologies, SanDisk; five others, including Dane-Elec, settled individually."
+    admitted_wrongdoing:
+      value: false
+      status: confirmed
+      source_urls:
+        - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+      quote: |-
+        Defendants deny all of Plaintiffs' allegations; that they engaged in any wrongful, deceptive, or misleading practice; or that they are liable in any manner for the claims alleged in the Litigation.
+    plaintiffs_counsel: "Adam Gutride and Seth A. Safier (attorneys on the Third Amended Complaint)"
+
+  # ---- 3.5 Creative MP3 players -----------------------------------------
+  - id: talwar_finkelstein_v_creative
+    name: "Talwar and Finkelstein v. Creative (hard-drive MP3 players)"
+    category: hard-drive MP3 players (decimal vs binary GB)
+    court:
+      value: "unconfirmed"
+      status: unconfirmed
+      note: "The Register says the plaintiffs filed 'at the US District Court of Western California'; no such court exists, and other secondary results disagree. Docket/court not verified."
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+    year_filed:
+      value: 2005
+      status: secondary
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+      quote: |-
+        who fomalised their complaint at the US District Court of Western California way back in May 2005. Two years later, the case was granted Class Action status.
+      quote_note: "'fomalised' is the typo as printed; court name is as printed by The Register and is not reliable."
+    year_settled:
+      value: 2008
+      status: secondary
+      detail: "Settlement filed and made public late April 2008 (The Register, 2008-05-02); claim deadline 7 August 2008; formal court approval expected about a month later. Final approval not confirmed."
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+    plaintiffs_claim:
+      status: secondary
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+      summary: "Creative defined 1 GB as 1,000,000,000 bytes, making its hard-drive MP3 players' stated capacity about 7% higher than 'real' (binary) gigabytes."
+    settlement:
+      status: secondary
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+      summary: "U.S. buyers of a Creative MP3 player before 1 January 2004 could choose a 1GB Zen Stone player at half price (usually $35) or a 20% discount on a single item from Creative's online store."
+    admitted_wrongdoing:
+      value: false
+      status: secondary
+      source_urls:
+        - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+      quote: |-
+        For its part, Creative has always claimed it was not attempting to mislead consumers, and denied that anyone has ever suffered as a result of the way it states drive capacities.
+
+  # ---- 3.6 Dinan v. SanDisk ---------------------------------------------
+  - id: dinan_v_sandisk
+    name: "John Dinan et al. v. SanDisk LLC (USB flash drives and memory)"
+    category: flash drives (decimal GB vs binary expectation)
+    court:
+      value: "U.S. District Court, Northern District of California, No. 5:18-cv-05420-BLF (Judge Beth Labson Freeman); appeal: Ninth Circuit No. 20-15287"
+      status: confirmed
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+    year_filed:
+      value: 2018
+      status: "secondary (case number; Truth in Advertising says 2018; exact date unconfirmed)"
+      source_urls:
+        - https://truthinadvertising.org/class-action/sandisk-usb-flash-drives/
+    year_resolved:
+      value: "dismissed 2020 (order Jan 22, 2020); affirmed by the Ninth Circuit Feb 10, 2021"
+      status: confirmed
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+    plaintiffs_claim:
+      status: confirmed
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+        - https://truthinadvertising.org/class-action/sandisk-usb-flash-drives/
+      summary: "Plaintiffs alleged SanDisk violated three California consumer-protection statutes (CLRA, UCL, FAL) and breached contract by using 'GB' to mean 1,000,000,000 bytes when they assumed 1,073,741,824. Examples cited by TINA: drives advertised at 4 GB with 3.73 GB, and 256 GB with 238.42 GB."
+      quote: |-
+        Plaintiffs allege that SanDisk violated three California consumer protection statutes by using gigabyte ("GB") to mean 1,000,000,000 bytes ("the decimal definition"), when Plaintiffs assumed gigabyte as used by SanDisk meant 1,073,741,824 bytes ("the binary definition").
+    outcome:
+      status: confirmed
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+      summary: "Dismissal under Rule 12(b)(6) affirmed. Not a settlement: the courts ruled for SanDisk. The Ninth Circuit held California's safe-harbor doctrine protects labeling that follows NIST's metric definitions (giga = 1,000,000,000), and that the contract claim failed because the complaint acknowledged SanDisk's packaging defined GB 'as one billion bytes'. The memorandum is unpublished (NOT FOR PUBLICATION; not precedent except under Ninth Circuit Rule 36-3)."
+      quotes:
+        - speaker: Ninth Circuit memorandum (Thomas, C.J., Ikuta and Nguyen, JJ.)
+          text: |-
+            Statutes clearly permit the use of the metric system as published by the National Institute of Standards and Technology ("NIST"), and NIST publications instruct that the metric prefix "giga" and the symbol "G" mean 1,000,000,000, which corresponds to the decimal definition of gigabyte.
+        - speaker: Ninth Circuit memorandum
+          text: |-
+            Moreover, because the complaint acknowledges that SanDisk's packaging defined GB "as one billion bytes," the complaint fails to allege an agreement to provide additional storage.
+    admitted_wrongdoing:
+      value: false
+      status: confirmed
+      note: "No settlement; the complaint was dismissed and the dismissal affirmed."
+      source_urls:
+        - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+    with_or_without_prejudice: "unconfirmed (Truth in Advertising says the amended complaint was dismissed 'with prejudice' in January 2020; the court order was not read)"
+
+  # ---- 3.7 Orshan v. Apple (related, not a units case) ------------------
+  - id: orshan_v_apple
+    name: "Orshan et al. v. Apple Inc. (iOS 8 and storage on 16 GB iPhones/iPads)"
+    category: "RELATED, NOT A DECIMAL-vs-BINARY CASE - about how much advertised storage iOS 8 itself consumes"
+    relevance_warning: "Do not present this as a units lawsuit. The sources say the complaint is about iOS 8 occupying 3 to 3.5 GB of advertised 16 GB; no source retrieved says it turns on decimal vs. binary gigabytes. No Apple lawsuit about the decimal/binary definition itself was found."
+    court:
+      value: "U.S. District Court, Northern District of California, Case No. 5:14-cv-05659-EJD (Judge Edward Davila)"
+      status: secondary
+      source_urls:
+        - https://www.cuneolaw.com/news/2025/december/court-certifies-consumer-class-action-against-ap/
+        - https://www.mediapost.com/publications/article/351078/court-revives-lawsuit-accusing-apple-of-duping-iph.html
+    year_filed:
+      value: 2014
+      status: secondary
+      source_urls:
+        - https://www.mediapost.com/publications/article/351078/court-revives-lawsuit-accusing-apple-of-duping-iph.html
+    outcome_as_reported:
+      status: secondary
+      source_urls:
+        - https://www.mediapost.com/publications/article/351078/court-revives-lawsuit-accusing-apple-of-duping-iph.html
+        - https://www.cuneolaw.com/news/2025/december/court-certifies-consumer-class-action-against-ap/
+      summary: "District court dismissed the claims; the Ninth Circuit revived them (MediaPost, May 6, 2020); plaintiffs' firm Cuneo Gilbert & LaDuca says class certification was granted September 30, 2024 for California purchasers of new 16 GB devices between September 17, 2014 and September 30, 2016, and the case is pending (page dated December 18, 2025). Status after that is unconfirmed as of 2026-10-22."
+      quote: |-
+        He alleged that Apple violated consumer protection laws by representing that iPhones and iPads came with 16 GB of storage, when the iOS 8 operating system took up between 3 and 3.5 GB of that space.
+      quote_note: "From MediaPost's report of the Ninth Circuit ruling; the Cuneo notice is a plaintiffs' law-firm news item, not a court order."
+    admitted_wrongdoing:
+      value: "not applicable / no resolution reported"
+      status: secondary
+
+# ---------------------------------------------------------------------------
+# 3b. WHAT THE CASES SHOW (synthesis; each point is drawn from the entries above)
+# ---------------------------------------------------------------------------
+lawsuit_patterns:
+  - point: "Every hard-drive and flash-card class action that settled (WD, Seagate/Cho, Vroegh, Creative) ended with the defendants denying wrongdoing."
+    status: confirmed
+    source_urls:
+      - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+      - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      - https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+      - https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+  - point: "Typical relief was small per customer (software worth about $30 to $40, or about 5% of the price, roughly $7 on a $150 drive) plus a packaging disclosure that 1 GB = 1 billion bytes."
+    status: confirmed
+    source_urls:
+      - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+      - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+  - point: "The same San Francisco plaintiffs' firm (Gutride and Safier) appears in the WD, Seagate/Cho and Vroegh cases."
+    status: confirmed
+    source_urls:
+      - https://www.nbcnews.com/id/wbna13589972
+      - https://archive.findlaw.com/?p=2259
+      - https://web.archive.org/web/20080309143513/https://www.pddocs.com/FlashMemory/Documents/Vroegh%20Third%20Amended%20Complaint.pdf
+  - point: "The only rulings on the merits in the sources favored the manufacturers: summary judgment against Lazar (Oct 2006) and the SanDisk dismissal (2020) affirmed (2021) on NIST/safe-harbor grounds."
+    status: confirmed
+    source_urls:
+      - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      - https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+  - point: "The industry fix was disclosure, not new units: a 'GB = 1 billion bytes' footnote (Seagate began in July 2005; WD agreed in 2006)."
+    status: confirmed
+    source_urls:
+      - https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+      - https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+
+# ---------------------------------------------------------------------------
+# 4. SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  # Standards bodies and government
+  - id: nist_binary
+    url: https://physics.nist.gov/cuu/Units/binary.html
+    publisher: NIST (U.S. National Institute of Standards and Technology), Physical Measurement Laboratory
+    title: Prefixes for binary multiples
+    date: "not shown on page (page text cites Dec 1998, 1999-01, 2000-11)"
+    accessed: "2026-10-22"
+    reliability: primary (standards body)
+  - id: nist_si_prefixes
+    url: https://www.nist.gov/pml/owm/metric-si-prefixes
+    publisher: NIST Office of Weights and Measures
+    title: Metric (SI) Prefixes
+    date: "Created January 13, 2010; Updated August 13, 2025"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: iec_80000_13_2008
+    url: https://webstore.iec.ch/publication/7479
+    publisher: IEC Webstore
+    title: IEC 80000-13:2008
+    date: "Publication date 2008-03-26; withdrawal date 2025-02-11"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: iec_80000_13_2025
+    url: https://webstore.iec.ch/en/publication/87379
+    publisher: IEC Webstore
+    title: IEC 80000-13:2025
+    date: "Publication date 2025-02-11"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: iso_80000_13_2025
+    url: https://www.iso.org/standard/87648.html
+    publisher: ISO
+    title: "IEC 80000-13:2025 - Quantities and units - Part 13: Information science and technology"
+    date: "Edition 2, 2025-02"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: ieee_1541_2002
+    url: https://standards.ieee.org/ieee/1541/3295
+    publisher: IEEE Standards Association
+    title: IEEE 1541-2002, IEEE Standard for Prefixes for Binary Multiples
+    date: "Board approval 2002-12-11; published 2003-02-12; reaffirmed 2008-03-27; inactivated 2021-03-25"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: ieee_1541_2021
+    url: https://standards.ieee.org/ieee/1541/6867
+    publisher: IEEE Standards Association
+    title: IEEE 1541-2021
+    date: "Board approval 2021-12-08; published 2022-02-18"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: ieee_revcom_2005
+    url: https://web.archive.org/web/20070922215418/http://standards.ieee.org/board/rev/305agenda.html
+    publisher: IEEE-SA Standards Board RevCom (Internet Archive copy, captured 2007-09-22)
+    title: 19 March 2005 RevCom Meeting Agenda
+    date: "Meeting date 19 March 2005"
+    accessed: "2026-10-22"
+    reliability: primary (agenda; shows recommendation, not the vote)
+  # Apple
+  - id: apple_current
+    url: https://support.apple.com/en-us/102119
+    publisher: Apple Support
+    title: How storage capacity is measured on Apple devices
+    date: "Published Date: February 26, 2025"
+    accessed: "2026-10-22"
+    reliability: primary (manufacturer documentation)
+  - id: apple_2018
+    url: https://web.archive.org/web/20200409170256/https://support.apple.com/en-us/HT201402
+    publisher: Apple Support (Internet Archive copy, captured 2020-04-09)
+    title: How iOS and macOS report storage capacity
+    date: "Published Date: February 27, 2018"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: apple_ts2419
+    url: https://web.archive.org/web/20100823115034/http://support.apple.com/kb/TS2419
+    publisher: Apple Support KnowledgeBase (Internet Archive copy, captured 2010-08-23)
+    title: How Mac OS X and iOS report storage capacity (Article TS2419; old article 30065)
+    date: "Last Modified: July 14, 2010"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: apple_snow_leopard_pr
+    url: https://www.apple.com/newsroom/2009/08/24Apple-to-Ship-Mac-OS-X-Snow-Leopard-on-August-28/
+    publisher: Apple Newsroom
+    title: Apple to Ship Mac OS X Snow Leopard on August 28
+    date: "August 24, 2009"
+    accessed: "2026-10-22"
+    reliability: primary
+  - id: macdailynews_2009
+    url: https://macdailynews.com/2009/08/28/apple_changes_how_mac_os_x_reports_drive_capacity_in_mac_os_x_106_snow_leop/
+    publisher: MacDailyNews
+    title: Apple changes how Mac OS X reports drive capacity in Mac OS X 10.6 Snow Leopard
+    date: "2009-08-28 (from URL; reproduces Apple KB TS2419 text)"
+    accessed: "2026-10-22"
+    reliability: secondary news (quotes Apple's article)
+  - id: macsales_2009
+    url: https://eshop.macsales.com/blog/1852-snow-leopard-changes-they-way-we-look-at-gigabytes-and-megabytes-and-kilobytes-as-well/
+    publisher: Other World Computing (MacSales) Rocket Yard blog
+    title: Snow Leopard changes the way we look at gigabytes (and megabytes, and kilobytes, as well)
+    date: "Aug. 28, 2009 (page also shows a 2016 republish date)"
+    accessed: "2026-10-22"
+    reliability: secondary
+  # Windows / manufacturers
+  - id: seagate_kb_172191
+    url: https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+    publisher: Seagate Technology (support knowledge base)
+    title: Why does my hard drive report less capacity than indicated on the drive's label?
+    date: "not shown (footer copyright 2026)"
+    accessed: "2026-10-22"
+    reliability: primary for what Seagate documents; interested party (defendant in Cho and Lazar)
+  - id: seagate_kb_194563
+    url: https://www.seagate.com/support/kb/storage-capacity-measurement-standards-194563en/
+    publisher: Seagate Technology (support knowledge base)
+    title: Storage capacity measurement standards (Document ID 194563)
+    date: "not shown (footer copyright 2026)"
+    accessed: "2026-10-22"
+    reliability: primary for what Seagate documents; interested party
+    retrieval_note: "Page text read through the WebFetch summarizer plus the raw HTML; the quoted Properties sentence matched the raw text."
+  - id: microsoft_surface_storage
+    url: https://support.microsoft.com/en-us/surface/surface-storage-options-and-hard-drive-sizes-9915981d-3e38-f06c-4706-82b5dedf33bc
+    publisher: Microsoft Support
+    title: Surface storage options and hard drive sizes
+    date: "not shown"
+    accessed: "2026-10-22"
+    reliability: primary (manufacturer documentation; redirects to .../surface/setup/surface-storage-options-and-hard-drive-sizes)
+  - id: microsoft_qa_465
+    url: https://learn.microsoft.com/en-us/answers/questions/6262be6d-69dc-4bd3-9538-ad0035e57475/500gb-hard-drive-showing-465gb?forum=windows-all
+    publisher: Microsoft Q&A (community answers; question migrated from the Microsoft Support Community)
+    title: 500gb hard drive showing 465gb
+    date: "not shown"
+    accessed: "2026-10-22"
+    reliability: community, not official documentation
+  - id: deskmodder_2026
+    url: https://www.deskmodder.de/blog/2026/07/29/windows-11-anzeige-der-dateigroesse-in-gb-mb-kb-b/
+    publisher: Deskmodder.de (German Windows blog)
+    title: Windows 11 - Anzeige der Dateigroesse in GB, MB, KB, B
+    date: "Original article 2026-05-10; update note 2026-07-29"
+    accessed: "2026-10-22"
+    reliability: secondary blog; unconfirmed beyond what it states
+  # News and court records
+  - id: ap_nbc_2006
+    url: https://www.nbcnews.com/id/wbna13589972
+    publisher: NBC News (Associated Press story)
+    title: Western Digital settles capacity dispute
+    date: "June 28, 2006, 9:05 AM EDT"
+    accessed: "2026-10-22"
+    reliability: reputable wire service
+  - id: ap_fox_2006
+    url: https://www.foxnews.com/story/western-digital-settles-hard-drive-capacity-lawsuit.amp
+    publisher: Fox News (Associated Press story)
+    title: Western Digital Settles Hard-Drive Capacity Lawsuit
+    date: "June 28, 2006, 8:47am EDT"
+    accessed: "2026-10-22"
+    reliability: reputable wire service (same AP text as NBC copy)
+  - id: wd_notice
+    url: https://web.archive.org/web/20100507132711/http://www.wdc.com/settlement/docs/longform.htm
+    publisher: Western Digital settlement website (Internet Archive copy, captured 2010-05-07)
+    title: Notice of Class Action and Proposed Settlement, Orin Safier v. Western Digital Corporation, Case No. 05-03353 BZ
+    date: "Undated notice; document metadata shows March 2006; final hearing set for June 14, 2006"
+    accessed: "2026-10-22"
+    reliability: primary (court-approved class notice)
+  - id: wd_complaint
+    url: https://web.archive.org/web/20071016171124/http://wdc.com/settlement/docs/complaint.htm
+    publisher: Western Digital settlement website (Internet Archive copy, captured 2007-10-16)
+    title: Class Action Complaint, Safier v. Western Digital Corporation
+    date: "Dated March 29, 2006 (signature block)"
+    accessed: "2026-10-22"
+    reliability: primary (pleading)
+  - id: ars_wd_2006
+    url: https://arstechnica.com/uncategorized/2006/06/7174-2/
+    publisher: Ars Technica (Jeremy Reimer)
+    title: Western Digital settles drive size lawsuit
+    date: "Jun 30, 2006"
+    accessed: "2026-10-22"
+    reliability: reputable tech news (page redirected from arstechnica.com/old/content/2006/06/7174.ars)
+  - id: cho_opinion
+    url: https://openjurist.org/177/calapp4th/734/cho-v-seagate-technology-holdings-inc-2275727
+    publisher: OpenJurist (text of California Court of Appeal opinion)
+    title: Cho v. Seagate Technology Holdings, Inc., 177 Cal.App.4th 734 (2009)
+    date: "Decided September 15, 2009"
+    accessed: "2026-10-22"
+    reliability: primary (court opinion text via a public-domain legal aggregator)
+  - id: findlaw_cho
+    url: https://archive.findlaw.com/?p=2259
+    publisher: FindLaw (Cal. Court of Appeal summary)
+    title: Cho v. Seagate Tech. Holdings, Inc., No. A121623
+    date: "Filed September 15, 2009; FindLaw post September 16, 2009; last updated March 21, 2019"
+    accessed: "2026-10-22"
+    reliability: reputable legal publisher (summary)
+  - id: computerworld_2007
+    url: https://www.computerworld.com/article/2539907/seagate-to-repay-customers-over-inaccurate-gigabyte-definition.html
+    publisher: Computerworld
+    title: Seagate to repay customers over inaccurate gigabyte definition
+    date: "Nov 1, 2007"
+    accessed: "2026-10-22"
+    reliability: reputable trade press
+  - id: register_seagate_2007
+    url: https://www.theregister.com/2007/11/02/seagate_offers_refund/
+    publisher: The Register (John Oates)
+    title: Seagate's US customers get refund
+    date: "Published Fri 2 Nov 2007 10:11 UTC"
+    accessed: "2026-10-22"
+    reliability: reputable tech news
+  - id: bittech_seagate_2007
+    url: https://www.bit-tech.net/news/seagate_lawsuit_concludes_settlement_announced/1
+    publisher: bit-tech.net
+    title: Seagate lawsuit concludes, settlement announced
+    date: "October 26, 2007"
+    accessed: "2026-10-22"
+    reliability: tech news
+  - id: topclassactions_seagate
+    url: https://topclassactions.com/lawsuit-settlements/closed-settlements/575-seagate-hard-disk-drive-class-action-lawsuit-settlement/
+    publisher: Top Class Actions
+    title: Seagate hard disk drive class action lawsuit settlement
+    date: "April 1, 2010"
+    accessed: "2026-10-22"
+    reliability: settlement-notice aggregator
+    retrieval_note: "Direct download returned HTTP 403; text read through the WebFetch tool."
+  - id: vroegh_faq
+    url: https://web.archive.org/web/20070928013731/https://www.pddocs.com/FlashMemory/faq.aspx
+    publisher: Poorman-Douglas settlement administrator, Flash Memory Settlement (Internet Archive copy, captured 2007-09-28)
+    title: Flash Memory Settlement - Frequently Asked Questions (Vroegh v. Eastman Kodak, CGC-04-428953)
+    date: "Notice period 2006 (opt-out deadline July 26, 2006)"
+    accessed: "2026-10-22"
+    reliability: primary (court-approved notice FAQ)
+  - id: vroegh_complaint
+    url: https://web.archive.org/web/20080309143513/https://www.pddocs.com/FlashMemory/Documents/Vroegh%20Third%20Amended%20Complaint.pdf
+    publisher: Poorman-Douglas settlement administrator (Internet Archive copy, captured 2008-03-09)
+    title: Third Amended Class Action Complaint and Complaint in Intervention, CGC-04-428953
+    date: "not read for date (caption and counsel only); Wikipedia dates it 2005-03-10"
+    accessed: "2026-10-22"
+    reliability: primary (pleading)
+  - id: register_creative_2008
+    url: https://www.theregister.co.uk/2008/05/02/creative_settles_gigabyte_case/
+    publisher: The Register
+    title: Creative settles MP3 player capacity clash
+    date: "Published Fri 2 May 2008 10:41 UTC"
+    accessed: "2026-10-22"
+    reliability: reputable tech news; court name in the article is unreliable
+  - id: ninth_circuit_dinan
+    url: https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/02/10/20-15287.pdf
+    publisher: U.S. Court of Appeals for the Ninth Circuit
+    title: Dinan v. SanDisk LLC, No. 20-15287 (memorandum, not for publication)
+    date: "Filed Feb 10, 2021 (argued Feb 4, 2021)"
+    accessed: "2026-10-22"
+    reliability: primary (court record)
+  - id: tina_sandisk
+    url: https://truthinadvertising.org/class-action/sandisk-usb-flash-drives/
+    publisher: Truth in Advertising (TINA.org)
+    title: SanDisk USB Flash Drives (class-action tracker)
+    date: "not shown"
+    accessed: "2026-10-22"
+    reliability: advocacy-organization tracker; secondary
+  - id: mediapost_apple
+    url: https://www.mediapost.com/publications/article/351078/court-revives-lawsuit-accusing-apple-of-duping-iph.html
+    publisher: MediaPost
+    title: Court Revives Lawsuit Accusing Apple Of Duping iPhone Purchasers
+    date: "May 6, 2020"
+    accessed: "2026-10-22"
+    reliability: trade news
+  - id: cuneo_apple
+    url: https://www.cuneolaw.com/news/2025/december/court-certifies-consumer-class-action-against-ap/
+    publisher: Cuneo Gilbert & LaDuca, LLP (plaintiffs' counsel)
+    title: Court certifies consumer class action against Apple (Orshan et al. v. Apple Inc.)
+    date: "December 18, 2025"
+    accessed: "2026-10-22"
+    reliability: party announcement; secondary
+    retrieval_note: "Direct download returned HTTP 403; text read through the WebFetch tool."
+  - id: wikipedia_binary_prefix
+    url: https://en.wikipedia.org/wiki/Binary_prefix
+    publisher: Wikipedia
+    title: Binary prefix
+    date: "accessed 2026-10-22 (live page)"
+    accessed: "2026-10-22"
+    reliability: tertiary; used ONLY to find leads (case numbers, dates). Nothing is marked confirmed from it alone.
+  - id: wikipedia_vroegh
+    url: https://en.wikipedia.org/wiki/Vroegh_v._Eastman_Kodak_Co.
+    publisher: Wikipedia
+    title: Vroegh v. Eastman Kodak Co.
+    date: "accessed 2026-10-22 (live page)"
+    accessed: "2026-10-22"
+    reliability: tertiary; used only for the filing date (Feb 20, 2004) and approval date (about Nov 21, 2006), both flagged unconfirmed.
+
+# ---------------------------------------------------------------------------
+# 5. NOTES: UNCERTAIN, CONFLICTING, OR NOT FOUND
+# ---------------------------------------------------------------------------
+notes:
+  not_found_or_unconfirmed:
+    - "No official Microsoft document stating that Windows uses 1,073,741,824 bytes per 'GB' was found. Windows' behavior is documented by Seagate, Apple (2018 page) and AP (2006), and community answers on Microsoft Q&A. Tell students to check the drive Properties dialog on a Windows PC themselves."
+    - "Windows 11 may be changing how file sizes are presented (optional update KB5101684, reported by a German blog, about 2026-07-28). Whether this affects drive-capacity units is unknown. Verify on a current machine before saying Windows 'still' shows 931 GB for 1 TB."
+    - "The iOS version/date of Apple's switch to decimal (assumed iOS 11, September 2017) is NOT stated by Apple; only 'iOS 10 and earlier' is named as binary."
+    - "The original filing date and court of Safier v. Western Digital. Wikipedia says 7 July 2005, San Francisco Superior Court, CGC-05-442812, then moved to N.D. Cal. as 05-03353 BZ. The federal number and the 2005 year are confirmed by primary/news sources; the July 7 date, the state case number and the removal are NOT. WD's complaint copy dated March 29, 2006 is not the original filing."
+    - "The final-approval order (not just AP's report) for Safier v. Western Digital, and the exact date, were not retrieved."
+    - "Exact date of the trial court's final approval of the Cho settlement (2008) and the date and terms of the post-remand final approval (2010) were not found. The 2010 claim deadline of 7/09/10 and the 5% / purchase window come from a Top Class Actions page (read through the WebFetch tool, since direct download returned HTTP 403)."
+    - "Outcome of Lazar's appeal (Cal. Ct. App. No. A116350) and the reasons the trial court granted summary judgment against Lazar in October 2006."
+    - "Whether the Dinan v. SanDisk dismissal was with prejudice (TINA says yes; the order was not read). Exact filing date of Dinan (2018 only)."
+    - "Court, case number and final approval of the Creative MP3-player settlement (The Register's 'US District Court of Western California' is not a real court)."
+    - "Vroegh v. Eastman Kodak: filing date (Feb 20, 2004) and final approval date (about Nov 21, 2006) come only from Wikipedia. The settlement terms, case number, court and denial of liability come from the administrator's FAQ."
+    - "Orshan v. Apple is about iOS 8's storage footprint, not units, and its current status after December 2025 is unknown. No Apple lawsuit over the decimal/binary definition itself, and no Samsung/Microsoft/Dell units suit, was found."
+    - "The IUPAC 1995 proposal and the 1996 IEEE/ISO/IEC work that preceded the IEC standard (mentioned on Wikipedia) were not checked against primary sources and are not used."
+    - "A joke-worthy line attributed by Wikipedia to a WD brief (comparing the suit to suing an egg company over the word 'dozen') was not verified in a primary source. Do not quote it."
+    - "Mac Terminal / UNIX command-line tools reportedly still show binary units after Snow Leopard (forum posts seen only in search summaries). Unconfirmed; do not state."
+    - "Names of the new binary prefixes added by IEC 80000-13:2025 were not retrieved."
+  conflicts_between_sources:
+    - topic: "Claim deadline in Safier v. Western Digital"
+      detail: "AP: claims must be registered 'before July 16'; Ars Technica: 'must be completed by July 17'; the court notice sets the deadline at thirty days after Final Approval. Do not give a single deadline in the lecture."
+    - topic: "Who filed Cho and when"
+      detail: "Computerworld says 'Michael Lazar and Sarah Cho ... had filed an initial lawsuit in March 2005'. The Court of Appeal opinion separates them: Lazar sued in San Francisco in March 2005 (lost at summary judgment in Oct 2006), while Cho filed in Los Angeles County in August 2005 (later transferred). The court opinion is the better source."
+    - topic: "Nature of Seagate's 5% benefit"
+      detail: "The Register's first sentence calls it 'a five per cent discount on future Seagate products or free backup software'; its later sentence and the Court of Appeal say a cash payment of 5% of the net purchase price (drives bought before 2006) or the software. The opinion is followed here."
+    - topic: "Seagate attorney-fee figure"
+      detail: "The court opinion gives $1.75 million fees + $35,500 costs (+ $5,000 incentive); bit-tech says about $1.8 million; a search-engine summary of the notice gave $1,792,000 (not verified). Minor; use the opinion."
+    - topic: "Seagate purchase windows"
+      detail: "March 22, 2001 to September 26, 2007 (court order); Computerworld also mentions December 31, 2005 / 2006 cut-offs (cash eligibility before Jan 1, 2006; sales volume figure through Dec 31, 2006). These are different cut-offs, not necessarily errors; the court's class definition is the one to cite."
+    - topic: "MacSales' 463.13 GB figure for a 500 GB drive under Leopard"
+      detail: "500,000,000,000 / 1,073,741,824 = 465.66; Seagate's table says Windows shows 465 GB. 463.13 appears in MacSales' blog and may reflect an actual drive's formatted/usable size. Use the computed 465.66 and cite MacSales only for the qualitative claim."
+    - topic: "Apple's '32 GB appears as about 28 GB' (TS2419, 2010)"
+      detail: "Pure unit conversion gives 29.80 GiB; the rest is formatting/system overhead (inference). Do not present 28 GB as a units-only figure."
+    - topic: "Apple's documentation across years"
+      detail: "TS2419 (2010) names Mac OS X v10.5 or earlier as binary and Snow Leopard as decimal; the 2018 page adds Microsoft Windows and watchOS to the binary list and iOS 10 and earlier; the 2025 page drops Windows/watchOS and Snow Leopard and mentions only 'iOS 10 and earlier and OS X Leopard and earlier'. Cite the TS2419 archive for Snow Leopard specifically."
+    - topic: "Dates for Dinan v. SanDisk dismissals"
+      detail: "TINA describes a May 2019 dismissal (first complaint) and a January 2020 dismissal (amended complaint). The Ninth Circuit memorandum cites the January 22, 2020 order, which is the one appealed."
+  retrieval_method:
+    - "Pages were downloaded and read as raw text where possible (curl with a generic browser User-Agent containing no email or personal data). Pages that returned HTTP 403/202 (Top Class Actions, Cuneo, CourtListener, Gutride Safier) were read through the WebFetch tool or not used; CourtListener and the Gutride Safier press page returned nothing usable and are not cited."
+    - "Internet Archive (web.archive.org) copies are cited where the original Apple/WD pages no longer exist at the original URL."
+    - "Search-engine summaries were used only to find leads; every fact marked confirmed was checked in the cited page text."
+  teaching_caveats:
+    - "Do not say the courts found drive makers 'lied'. In the cases that settled, no finding was made and the companies denied wrongdoing; the two merits-type rulings found in the sources went to the defendants."
+    - "The units dispute is also a naming problem: SI/NIST say giga = 10^9, the IEC created gibi = 2^30 in 1998-1999, but Windows kept printing 'GB' for 2^30. The Ninth Circuit (2021) treated the NIST definition as controlling for labeling in California."

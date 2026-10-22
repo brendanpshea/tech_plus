@@ -1,0 +1,476 @@
+# Research facts for the lecture history segment:
+#   "Moore's law: why the phone in your pocket outperforms a 1990s supercomputer"
+# Audience: late high school / early college.
+# Prepared and sources accessed: 2026-10-22.
+#
+# Conventions
+#   - status: confirmed   = the figure was read on the cited page (or in the cited file) during this research.
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT put it on a slide as fact.
+#   - Numbers are copied as the source states them. Anything I computed myself is labelled "derived".
+#   - Every figure carries a source URL; the sources section lists publisher, access date and license.
+
+topic: "Moore's law and the growth of computing power"
+accessed: 2026-10-22
+
+# ---------------------------------------------------------------------------
+# 1. MOORE'S PAPERS
+# ---------------------------------------------------------------------------
+papers:
+  moore_1965:
+    status: confirmed
+    author: "Gordon E. Moore (then Director, Research and Development Laboratories, Fairchild Semiconductor)"
+    title: "Cramming more components onto integrated circuits"
+    publication: "Electronics (magazine)"
+    volume: 38
+    issue: 8
+    date: 1965-04-19
+    pages: "114-117"          # page numbers 114, 115, 116, 117 printed on the scanned issue
+    doi: null                 # no DOI found for the 1965 original (Crossref has none); see reprint DOIs below
+    original_scan_url: "https://www.worldradiohistory.com/Archive-Electronics/60s/65/Electronics-1965-04-19-Moore's-Law.pdf"
+    reprints_with_doi:
+      - citation: "Proceedings of the IEEE, vol. 86, no. 1, pp. 82-85, January 1998"
+        doi: "10.1109/JPROC.1998.658762"
+        doi_url: "https://doi.org/10.1109/JPROC.1998.658762"
+        note: "Reprint of the Electronics article (the reprint's own footer: 'Electronics, pp. 114-117, April 19, 1965')."
+      - citation: "IEEE Solid-State Circuits Society Newsletter, vol. 11, no. 3, pp. 33-35, September 2006"
+        doi: "10.1109/N-SSC.2006.4785860"
+        doi_url: "https://doi.org/10.1109/N-SSC.2006.4785860"
+        note: "Reprint; Crossref title says 'Reprinted from Electronics, volume 38, number 8, April 19, 1965, pp.114 ff.'"
+    what_it_predicted:
+      claim: "The number of components per integrated circuit at minimum cost per component had been doubling about every year (a factor of two per year) and would likely continue for at least ten years, reaching about 65,000 components per chip by 1975."
+      quote_from_article: "The complexity for minimum component costs has increased at a rate of roughly a factor of two per year (see graph on p. 116). Certainly over the short term this rate can be expected to continue, if not to increase. Over the longer term, the rate of increase is a bit more uncertain, although there is no reason to believe it will not remain nearly constant for at least 10 years. That means by 1975, the number of components per integrated circuit for minimum cost will be 65,000."
+      quote_source_url: "https://www.worldradiohistory.com/Archive-Electronics/60s/65/Electronics-1965-04-19-Moore's-Law.pdf"
+      second_reading_of_same_text: "https://www.cs.utexas.edu/~fussell/courses/cs352h/papers/moore.pdf"   # Proc. IEEE 1998 reprint, same wording
+      caveats:
+        - "The quantity is 'components per integrated circuit at minimum cost per component' (transistors, resistors, etc.), not the transistor count of the largest chip or of microprocessors (microprocessors did not exist yet)."
+        - "Moore extrapolated from only a handful of data points (the Computer History Museum says five points, 1959-1964), so it was a forecast, not a law of physics."
+  moore_1975:
+    status: confirmed (citation and the two-year revision); unconfirmed (DOI; full text not read)
+    author: "Gordon E. Moore (then at Intel)"
+    title: "Progress in digital integrated electronics"
+    publication: "Technical Digest, 1975 International Electron Devices Meeting (IEDM), IEEE"
+    year: 1975
+    pages: "11-13"
+    doi: null                 # no DOI found for the 1975 original (searched Crossref 2026-10-22); not claimed to be impossible on IEEE Xplore
+    reprint_with_doi:
+      citation: "IEEE Solid-State Circuits Society Newsletter, vol. 11, no. 3, pp. 36-37, September 2006 (reprint; Crossref title says it reprints 'Technical Digest. International Electron Devices Meeting, IEEE, 1975, pp. 11-13')"
+      doi: "10.1109/N-SSC.2006.4804410"
+      doi_url: "https://doi.org/10.1109/N-SSC.2006.4804410"
+    what_it_revised:
+      claim: "Moore looked at how the doubling had been achieved (smaller devices, larger chips, and 'circuit and device cleverness'), concluded the last of those would run out, and forecast that complexity would grow more slowly: doubling about every two years instead of every year."
+      quote_via_chm: "a doubling every two years, rather than every year"    # quoted by the Computer History Museum
+      sources:
+        - "https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/"
+        - "https://spectrum.ieee.org/the-multiple-lives-of-moores-law"
+      caveats:
+        - "I confirmed the two-year revision from two secondary sources (Computer History Museum; IEEE Spectrum, Chris Mack, 2015). I did not obtain the full text of the 1975 paper itself, so I do not quote it directly."
+        - "IEEE Spectrum adds that microprocessor logic has grown at about a two-year doubling rate since the early 1970s, while memory chips doubled roughly every 18 months."
+  summaries:
+    - publisher: "Computer History Museum (The Silicon Engine timeline)"
+      url: "https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/"
+      covers: "1964 internal paper, 1965 Electronics article, 1975 IEDM revision to a two-year doubling; cites both papers."
+    - publisher: "IEEE Spectrum (Chris Mack, 'The Multiple Lives of Moore's Law', 30 March 2015)"
+      url: "https://spectrum.ieee.org/the-multiple-lives-of-moores-law"
+      covers: "Annual doubling and the 65,000-component extrapolation (1965); the 1975 IEDM analysis and the slowdown to a two-year doubling."
+
+# ---------------------------------------------------------------------------
+# 2. TRANSISTOR COUNTS (log-scale chart)
+#    14 chips, 1971-2024, manufacturer sources only (Intel, Apple, NVIDIA).
+#    "year" = year of introduction/announcement as given by the maker.
+# ---------------------------------------------------------------------------
+transistor_counts:
+  - chip: "Intel 4004"
+    maker: "Intel"
+    year: 1971
+    transistors: 2300
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "4004 ... Nov-71 ... 10-micron ... 2,300"
+    status: confirmed
+  - chip: "Intel 8086"
+    maker: "Intel"
+    year: 1978
+    transistors: 29000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "8086 ... Jun-78 ... 3-micron ... 29,000"
+    status: confirmed
+    caveat: "Intel's 29,000 counts possible transistor sites in the ROM and PLA. Ken Shirriff traced the die photos and counted 19,618 actual transistors (https://www.righto.com/2023/01/counting-transistors-in-8086-processor.html). Manufacturer figures are the convention for the chart; mention the distinction if you discuss the 8086."
+  - chip: "Intel 80286"
+    maker: "Intel"
+    year: 1982
+    transistors: 134000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "80286 ... Feb-82 ... 1.5-micron ... 134,000"
+    status: confirmed
+  - chip: "Intel386 DX"
+    maker: "Intel"
+    year: 1985
+    transistors: 275000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel386 DX ... Oct-85 ... 275,000"
+    status: confirmed
+  - chip: "Intel486 DX"
+    maker: "Intel"
+    year: 1989
+    transistors: 1200000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel486 DX Processor ... Apr-89 ... 1.2 million"
+    status: confirmed
+  - chip: "Intel Pentium (P5, 60/66 MHz)"
+    maker: "Intel"
+    year: 1993
+    transistors: 3100000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel Pentium Processor 66 MHz 60 MHz ... Mar-93 ... 0.8 micron ... 3.1 million"
+    status: confirmed
+  - chip: "Intel Pentium 4 (Nov 2000 original)"
+    maker: "Intel"
+    year: 2000
+    transistors: 42000000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel Pentium 4 Processor 2-1.30 GHz ... Nov-00 ... 0.18 micron ... 42 million"
+    status: confirmed
+  - chip: "Intel Core 2 Extreme X6800"
+    maker: "Intel"
+    year: 2006
+    transistors: 291000000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel Core 2 Extreme Processor X6800 2.93 GHz ... Jul-06 ... 65nm ... 291 million"
+    status: confirmed
+  - chip: "Intel Core i7-965 Extreme Edition (Nehalem)"
+    maker: "Intel"
+    year: 2008
+    transistors: 731000000
+    source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm"
+    source_wording: "Intel Core i7-965 Extreme Edition 3.20 GHz ... Nov-08 ... 45nm ... 731 million"
+    status: confirmed
+    caveat: "Last Intel row used. I did not find Intel-published counts for 2009 onward; the 2010s are filled with NVIDIA, and the 2020s with Apple and NVIDIA."
+  - chip: "NVIDIA Tesla V100 (Volta GPU)"
+    maker: "NVIDIA"
+    year: 2017
+    transistors: 21000000000
+    source_url: "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing"
+    source_wording: "Volta ... is built with 21 billion transistors ... New GPU architecture with over 21 billion transistors (press release dated May 10, 2017)"
+    status: confirmed
+    caveat: "A data-center GPU, not a CPU. NVIDIA's own engineering material gives 21.1 billion, but only the 21 billion press-release figure was read directly."
+  - chip: "Apple M1"
+    maker: "Apple"
+    year: 2020
+    transistors: 16000000000
+    source_url: "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/"
+    source_wording: "packed with an astounding 16 billion transistors (press release dated November 10, 2020)"
+    status: confirmed
+  - chip: "Apple A15 Bionic (iPhone 13)"
+    maker: "Apple"
+    year: 2021
+    transistors: 15000000000
+    transistors_is_approximate: true
+    source_url: "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/"
+    source_wording: "A15 Bionic: The Engine of iPhone 13 ... It uses 5-nanometer technology and has nearly 15 billion transistors (press release dated September 14, 2021)"
+    status: confirmed
+    caveat: "Apple says 'nearly 15 billion', so 15,000,000,000 is an upper-rounded value. This is the one phone chip in the list with a count on an Apple newsroom page."
+  - chip: "Apple M4"
+    maker: "Apple"
+    year: 2024
+    transistors: 28000000000
+    source_url: "https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/"
+    source_wording: "M4 consists of 28 billion transistors built using a second-generation 3-nanometer technology (press release dated May 7, 2024)"
+    status: confirmed
+  - chip: "NVIDIA Blackwell B200 GPU"
+    maker: "NVIDIA"
+    year: 2024
+    transistors: 208000000000
+    source_url: "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+    source_wording: "Packed with 208 billion transistors, Blackwell-architecture GPUs ... two-reticle limit GPU dies connected by 10 TB/second chip-to-chip link (press release dated March 18, 2024)"
+    status: confirmed
+    caveat: "One package containing two dies; a data-center GPU. Announcement year; not a consumer chip."
+
+# Other manufacturer figures that were read on the cited page and could be added to the chart if wanted.
+transistor_counts_extra_verified:
+  - {chip: "Apple M2", maker: "Apple", year: 2022, transistors: 20000000000, source_url: "https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/", source_wording: "consists of 20 billion transistors", status: confirmed}
+  - {chip: "NVIDIA H100 (Hopper GPU)", maker: "NVIDIA", year: 2022, transistors: 80000000000, source_url: "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing", source_wording: "packed with 80 billion transistors", status: confirmed}
+  - {chip: "Apple M3 Ultra", maker: "Apple", year: 2025, transistors: 184000000000, source_url: "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/", source_wording: "UltraFusion brings together a total of 184 billion transistors", status: confirmed, caveat: "Two M3 Max dies joined in one package."}
+  - {chip: "Intel Pentium III (Feb 1999)", maker: "Intel", year: 1999, transistors: 9500000, source_url: "https://www.intel.com/pressroom/kits/quickreffam.htm", source_wording: "Intel Pentium III Processor 600-450 MHz ... Feb-99 ... 0.25 micron ... 9.5 million", status: confirmed}
+
+# Our World in Data backbone (cross-check / optional trend line). NOT a per-chip list; see caveats.
+owid_backbone:
+  chart_url: "https://ourworldindata.org/grapher/transistors-per-microprocessor"
+  csv_url: "https://ourworldindata.org/grapher/transistors-per-microprocessor.csv?v=1&csvType=full&useColumnShortNames=false"
+  title: "Moore's law: The number of transistors per microprocessor"
+  license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the underlying Rupp repository is also CC BY 4.0"
+  citation_short: "Rupp (2022) - processed by Our World in Data"
+  citation_long: "Rupp (2022) - processed by Our World in Data. 'Transistors per microprocessor' [dataset]. Rupp, 'Microprocessor Trend Data' [original data]."
+  original_data_citation: "Rupp, K. (2022). Microprocessor Trend Data. https://github.com/karlrupp/microprocessor-trend-data"
+  original_data_download: "https://raw.githubusercontent.com/karlrupp/microprocessor-trend-data/master/50yrs/transistors.dat"
+  timespan: "1971-2021"
+  entity: "World (a single series)"
+  method_per_owid: "Where data for several microprocessors is given for a single year, OWID shows the highest transistor count per chip of that year."
+  caveats:
+    - "It is one anonymous 'World' series (maximum per year). It does not name the chips, so it cannot supply the per-chip labels or source URLs the chart needs; the manufacturer rows above do that."
+    - "Values come from Rupp's digitized/derived data and are not exact: e.g. 2,308 for 1971 (the 4004 is 2,300 per Intel), 273,842 for 1985 (Intel386 is 275,000), 1,207,901 for 1989 (Intel486 is 1.2 million). Treat as approximate; do not quote them as chip specs."
+    - "Several consecutive years repeat the same value, so some years appear carried forward rather than newly measured."
+    - "The series ends in 2021 (58.2 billion), so it does not show current chips."
+  series_world_max_per_year:     # copied from the CSV, rounded to the nearest whole transistor
+    - {year: 1971, transistors: 2308}
+    - {year: 1972, transistors: 3555}
+    - {year: 1974, transistors: 6098}
+    - {year: 1979, transistors: 29164}
+    - {year: 1982, transistors: 135773}
+    - {year: 1985, transistors: 273842}
+    - {year: 1986, transistors: 273842}
+    - {year: 1988, transistors: 273842}
+    - {year: 1989, transistors: 1207901}
+    - {year: 1990, transistors: 1207901}
+    - {year: 1992, transistors: 3105900}
+    - {year: 1993, transistors: 3105900}
+    - {year: 1994, transistors: 3105900}
+    - {year: 1995, transistors: 9646616}
+    - {year: 1996, transistors: 9646616}
+    - {year: 1997, transistors: 9646616}
+    - {year: 1998, transistors: 15261378}
+    - {year: 1999, transistors: 21673922}
+    - {year: 2000, transistors: 37180264}
+    - {year: 2001, transistors: 42550656}
+    - {year: 2002, transistors: 220673400}
+    - {year: 2003, transistors: 220673400}
+    - {year: 2004, transistors: 273842000}
+    - {year: 2005, transistors: 305052770}
+    - {year: 2006, transistors: 582941600}
+    - {year: 2007, transistors: 805842200}
+    - {year: 2008, transistors: 805842200}
+    - {year: 2009, transistors: 2308241400}
+    - {year: 2010, transistors: 2308241400}
+    - {year: 2011, transistors: 2600000000}
+    - {year: 2012, transistors: 2600000000}
+    - {year: 2013, transistors: 5000000000}
+    - {year: 2014, transistors: 5700000000}
+    - {year: 2016, transistors: 8000000000}
+    - {year: 2017, transistors: 19200000000}
+    - {year: 2018, transistors: 21100000000}
+    - {year: 2019, transistors: 39500000000}
+    - {year: 2020, transistors: 39500000000}
+    - {year: 2021, transistors: 58200000000}
+
+# Derived by me (not published anywhere): trend across the 14 chips above.
+derived_trend:
+  method: "Least-squares line through log2(transistors) vs. approximate introduction date for the 14 chips in transistor_counts."
+  result: "About one doubling every 2.15 years."
+  caveat: "Mixes CPUs, phone/laptop SoCs and data-center GPUs, uses announcement dates rounded to the month, and is a rough illustration only. Do not present it as a measured industry figure."
+  end_point_check: "2,300 (Intel 4004, Nov 1971) to nearly 15 billion (Apple A15 Bionic, Sep 2021) is a factor of about 6.5 million, i.e. about 22.6 doublings in about 49.8 years, or one doubling roughly every 2.2 years."
+
+# ---------------------------------------------------------------------------
+# 3a. 1990s SUPERCOMPUTERS (TOP500; Rmax exactly as TOP500 prints it)
+# ---------------------------------------------------------------------------
+supercomputers:
+  measure:
+    name: "Rmax = maximal LINPACK performance achieved; Rpeak = theoretical peak performance (TOP500 definitions)"
+    precision: "The Linpack benchmark TOP500 uses requires 64-bit (double-precision) floating-point arithmetic."
+    definitions_url: "https://top500.org/project/top500_description/"
+    precision_url: "https://top500.org/resources/frequently-asked-questions/"
+    linpack_url: "https://top500.org/project/linpack/"
+    unit_note: "TOP500 prints GFlop/s; 1,000 GFlop/s = 1 TFlop/s. Values below are the numbers printed on the TOP500 list pages."
+  entries:
+    - list: "June 1993 (first TOP500 list)"
+      rank: 1
+      system: "CM-5/1024"
+      vendor: "Thinking Machines Corporation"
+      site: "Los Alamos National Laboratory, United States"
+      cores: 1024
+      rmax_as_printed: "59.70 GFlop/s"
+      rmax_gflops: 59.70
+      rpeak_as_printed: "131.00 GFlop/s"
+      rpeak_gflops: 131.00
+      status: confirmed
+      source_url: "https://top500.org/lists/top500/1993/06/"
+      supporting_url: "https://top500.org/resources/top-systems/cm-5-los-alamos-national-lab"
+      supporting_wording: "When the forerunner of today's TOP500 List was published for the first time in June 1993, the No. 1 position was occupied by a CM-5 supercomputer made by Thinking Machines Corporation and installed at Los Alamos National Laboratory. With 1,024 processors, the CM-5 posted a 59.7 gigaflop/s performance running the Linpack benchmark."
+    - list: "June 1997"
+      rank: 1
+      system: "ASCI Red"
+      vendor: "Intel"
+      site: "Sandia National Laboratories, United States"
+      cores: 7264
+      rmax_as_printed: "1,068.00 GFlop/s"
+      rmax_gflops: 1068.00
+      rpeak_as_printed: "1,453.00 GFlop/s"
+      rpeak_gflops: 1453.00
+      status: confirmed
+      source_url: "https://top500.org/lists/top500/1997/06/"
+      supporting_url: "https://top500.org/resources/top-systems/asci-red-sandia-national-laboratory"
+      supporting_wording: "Intel's ASCI Red supercomputer was the first teraflop/s computer, taking the No.1 spot on the 9th TOP500 list in June 1997 with a Linpack performance of 1.068 teraflop/s. (Page header: 'No. 1 system from June 1997 to June 2000')"
+    - list: "November 1997"
+      rank: 1
+      system: "ASCI Red"
+      vendor: "Intel"
+      site: "Sandia National Laboratories, United States"
+      cores: 9152
+      rmax_as_printed: "1,338.00 GFlop/s"
+      rmax_gflops: 1338.00
+      rpeak_as_printed: "1,830.40 GFlop/s"
+      rpeak_gflops: 1830.40
+      status: confirmed
+      source_url: "https://top500.org/lists/top500/1997/11/"
+    - list: "November 1999 (last 1990s list; ASCI Red after its processor upgrade)"
+      rank: 1
+      system: "ASCI Red"
+      vendor: "Intel"
+      site: "Sandia National Laboratories, United States"
+      cores: 9632
+      rmax_as_printed: "2,379.00 GFlop/s"
+      rmax_gflops: 2379.00
+      rpeak_as_printed: "3,207.00 GFlop/s"
+      rpeak_gflops: 3207.00
+      status: confirmed
+      source_url: "https://top500.org/lists/top500/1999/11/"
+  context:
+    - "The June 1993 No. 1 (CM-5/1024) was displaced in November 1993 by Fujitsu's Numerical Wind Tunnel (124.00 GFlop/s Rmax; CM-5/1024 moved to No. 2) - source https://top500.org/lists/top500/1993/11/. Some web pages say the CM-5 stayed No. 1; the TOP500 list page says otherwise."
+    - "TOP500 notes ASCI Red was the fastest computer on the list from June 1997 to June 2000: initially 7,264 compute nodes with Pentium Pro processors (200 MHz), later upgraded to a total of 9,632 Pentium II OverDrive processors (333 MHz) (https://top500.org/resources/top-systems/asci-red-sandia-national-laboratory)."
+
+# ---------------------------------------------------------------------------
+# 3b. PHONE (or the most defensible alternative)
+# ---------------------------------------------------------------------------
+phones:
+  status: unconfirmed
+  finding: "I could not find a smartphone-chip speed in FLOPS from a manufacturer or from a reputable technical publication that states which measure it is. The Apple newsroom pages I read for the iPhone 13 (A15 Bionic) and iPhone 15 Pro (A17 Pro) contain no teraflops figure (the iPhone 15 Pro release gives only a relative claim, 'The pro-class GPU is up to 20 percent faster'), and the Qualcomm coverage I found for recent Snapdragon chips quotes percentage gains, not TFLOPS. Do not put a specific phone FLOPS number on a slide."
+  pages_checked_for_a_phone_flops_figure:
+    - "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/"
+    - "https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/"
+  measure_to_use_if_one_is_found: "Peak GPU FP32 (single-precision) throughput, labelled as theoretical peak. This is NOT the same measure as TOP500 Rmax, which is measured 64-bit Linpack; compare with ASCI Red's Rpeak (1,453 GFlop/s, 64-bit theoretical peak) or label the comparison 'different measures'."
+  unconfirmed_third_party_figures:     # seen on an aggregator database; method undisclosed; deliberately NOT used
+    - chip: "Apple A17 Pro (6-core GPU)"
+      figure: "about 2.1 TFLOPS FP32"
+      source_url: "https://www.cpu-monkey.com/en/cpu-apple_a17_pro"
+      status: unconfirmed
+    - chip: "Apple A19 Pro (6-core GPU)"
+      figure: "around 8.2 TFLOPS FP32"
+      source_url: "https://www.cpu-monkey.com/en/benchmark-apple_a19_pro-bench_11"
+      status: unconfirmed
+    - chip: "Qualcomm Snapdragon 8 Elite Gen 5 (Adreno 840)"
+      figure: "3,680 GFLOPS FP32"
+      source_url: "https://www.cpu-monkey.com/en/benchmark-qualcomm_snapdragon_8_elite_gen_5-bench_11"
+      status: unconfirmed
+    - chip: "Qualcomm Snapdragon 8 Gen 3 (Adreno 750) and Apple A18 Pro"
+      figure: "2,287 and 2,258 GFLOPS FP32 respectively (same database, table on the A17 Pro page)"
+      source_url: "https://www.cpu-monkey.com/en/cpu-apple_a17_pro"
+      status: unconfirmed
+  unconfirmed_figures_why_not_used: "CPU-Monkey is a spec database, not a manufacturer or a publication that explains its method, and its own numbers look inconsistent (it lists the A19 Pro at about 8.2 TFLOPS but the one-generation-older A18 Pro at about 2.3 TFLOPS, an implied 3.6x jump in one generation that I could not corroborate). Other searches turned up still-different figures for the same GPUs (forum posts and benchmark pages, not read directly), which is why no phone figure is stated."
+  alternatives:
+    - name: "Apple M1 GPU"
+      figure: "2.6 teraflops"
+      what_it_is: "Apple's own statement of the M1 GPU's throughput. Apple's wording does not say 'FP32' or 'peak'; it is a vendor-stated graphics throughput figure."
+      source_url: "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/"
+      source_wording: "With 2.6 teraflops of throughput, M1 has the world's fastest integrated graphics in a personal computer. (Apple press release, November 10, 2020)"
+      caveat: "M1 launched in Macs; it is not a phone chip and must not be called one. Apple does not state the precision or say 'peak' in this sentence."
+      status: confirmed
+    - name: "Sony PlayStation 5 GPU"
+      figure: "up to 10.3 teraflops (Sony); 10.28 teraflops is the more precise figure quoted in press coverage of Sony's March 2020 technical presentation"
+      what_it_is: "Peak GPU throughput at the maximum GPU clock of 2.23 GHz (the clock is variable, so 'up to')."
+      source_url: "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/"
+      source_wording: "GPU ... Variable frequency, up to 2.23 GHz (10.3 TFLOPS). (PlayStation.Blog, March 18, 2020, updated March 20, 2020)"
+      derived_check: "36 compute units x 64 lanes x 2 operations x 2.23 GHz = 10.276 TFLOPS, which matches 10.28; the 36-compute-unit figure comes from press coverage of the presentation, not from the Sony page I read. The arithmetic corresponds to 32-bit (FP32) theoretical peak."
+      caveat: "A mains-powered console, not a phone. The Sony page prints 10.3; the 10.28 figure is secondary (e.g. https://www.iphoneincanada.ca/news/ps5-specs)."
+      status: confirmed (10.3 on Sony's page); 10.28 and 36 CUs unconfirmed on a Sony page
+    - name: "Apple Neural Engine (do not use)"
+      figure: "M4 Neural Engine 'up to 38 trillion operations per second'"
+      source_url: "https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/"
+      caveat: "That is low-precision AI operations per second, not FLOPS. It must not be compared to Linpack Rmax."
+
+# ---------------------------------------------------------------------------
+# 4. CLAIMS A SLIDE CAN SAFELY MAKE
+# ---------------------------------------------------------------------------
+safe_claims:
+  moores_papers:
+    - claim: "In a 1965 magazine article, Gordon Moore noted that the number of components on the cheapest-per-component integrated circuits had been doubling about every year, and predicted that would continue for at least ten years, to about 65,000 components per chip by 1975."
+      support: ["https://www.worldradiohistory.com/Archive-Electronics/60s/65/Electronics-1965-04-19-Moore's-Law.pdf", "https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/"]
+      caveats: "Components per chip at minimum cost, not CPU transistor counts. A forecast from a few data points."
+    - claim: "In 1975 Moore revised that forecast to a doubling about every two years."
+      support: ["https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/", "https://spectrum.ieee.org/the-multiple-lives-of-moores-law"]
+      caveats: "Confirmed from two secondary sources; the 1975 paper itself was not read. Do not attribute the '18 months' figure to Moore (I did not verify where that figure comes from)."
+  transistors:
+    - claim: "Intel's first microprocessor, the 4004 (1971), had 2,300 transistors; Apple says the A15 Bionic chip in the 2021 iPhone 13 has nearly 15 billion - roughly 6.5 million times as many."
+      support: ["https://www.intel.com/pressroom/kits/quickreffam.htm", "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/"]
+      caveats: "'Nearly 15 billion' is Apple's wording, so '6.5 million times' is an upper-rounded ratio (derived: 15,000,000,000 / 2,300 = about 6.52 million). 4004 dates from Nov 1971, the A15 from Sep 2021, about 50 years."
+    - claim: "Over those 50 years the count doubled roughly every two years, which is what Moore's 1975 revision predicted."
+      support: ["derived_trend section above", "https://spectrum.ieee.org/the-multiple-lives-of-moores-law"]
+      caveats: "Derived from two end points (about 2.2 years per doubling) and a 14-chip fit (about 2.15 years); a rough illustration, not an official statistic."
+    - claim: "Chips announced in 2024 had tens to hundreds of billions of transistors: Apple's M4 has 28 billion, and NVIDIA's Blackwell GPU, built from two dies in one package, has 208 billion."
+      support: ["https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/", "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"]
+      caveats: "Manufacturer-stated counts; the Blackwell figure is for two dies in one package."
+  supercomputers_vs_modern_chips:
+    - claim: "The first TOP500 list (June 1993) was topped by a Thinking Machines CM-5 at Los Alamos National Laboratory, which ran the Linpack benchmark at 59.7 gigaflops."
+      support: ["https://top500.org/lists/top500/1993/06/", "https://top500.org/resources/top-systems/cm-5-los-alamos-national-lab"]
+      caveats: "Linpack Rmax (measured, 64-bit)."
+    - claim: "In June 1997 Intel's ASCI Red at Sandia National Laboratories became the first computer to pass one trillion floating-point operations per second on the Linpack benchmark (1.068 teraflops)."
+      support: ["https://top500.org/lists/top500/1997/06/", "https://top500.org/resources/top-systems/asci-red-sandia-national-laboratory"]
+      caveats: "Linpack Rmax (measured, 64-bit). Its theoretical peak (Rpeak) was 1.453 teraflops."
+    - claim: "Chips inside today's consumer devices are rated in the same trillions-of-operations-per-second range for graphics: Apple says the GPU in its 2020 M1 chip (launched in Macs) delivers 2.6 teraflops, and Sony lists the PlayStation 5's GPU at up to 10.3 teraflops."
+      support: ["https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/", "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/"]
+      caveats: "These are manufacturer-stated graphics-throughput/peak figures, not Linpack results, and are probably 32-bit versus Linpack's 64-bit. Neither is a phone. The comparison shows the scale of change, not a head-to-head race."
+  slide_text_suggestion:
+    - "In 1997, Intel's ASCI Red became the first supercomputer to pass one trillion floating-point operations per second (1.068 teraflops on the TOP500 Linpack benchmark). Today, the graphics processor in Apple's M1 laptop chip is rated at 2.6 teraflops by Apple, and the PlayStation 5's at up to 10.3 by Sony."
+    - "Those ratings are theoretical peak figures for graphics math, not the same test as the supercomputer's measured score, so read them as 'same scale of speed', not as a race; I could not confirm an official FLOPS number for a phone chip."
+  do_not_say:
+    - "Do not say 'your phone is N times faster than ASCI Red' with a specific N: no confirmed phone FLOPS figure exists in this research, and peak FP32 and measured 64-bit Linpack are different measures."
+    - "Do not say a phone 'has' the speed of any TOP500 system on the basis of Neural Engine TOPS, which are low-precision AI operations."
+    - "Do not present the OWID series as individual chips or exact specs; it is an approximate yearly maximum ending in 2021."
+    - "Do not call Moore's 1965 doubling 'transistors in CPUs': in 1965 he counted components per integrated circuit at minimum cost."
+
+# ---------------------------------------------------------------------------
+# 5. SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  - {url: "https://www.worldradiohistory.com/Archive-Electronics/60s/65/Electronics-1965-04-19-Moore's-Law.pdf", publisher: "World Radio History (scan of Electronics, April 19, 1965, McGraw-Hill)", accessed: 2026-10-22, license: "Archive scan of a copyrighted magazine; link, do not reproduce beyond short quotation", used_for: "Moore 1965 pages 114-117 and exact wording"}
+  - {url: "https://www.cs.utexas.edu/~fussell/courses/cs352h/papers/moore.pdf", publisher: "University of Texas at Austin course page hosting the Proc. IEEE 1998 reprint", accessed: 2026-10-22, license: "IEEE copyright; link only", used_for: "Second reading of the 1965 text and its reprint footer"}
+  - {url: "https://doi.org/10.1109/JPROC.1998.658762", publisher: "IEEE (Proceedings of the IEEE 86(1), 1998), metadata via Crossref", accessed: 2026-10-22, license: "metadata only", used_for: "Reprint DOI"}
+  - {url: "https://doi.org/10.1109/N-SSC.2006.4785860", publisher: "IEEE Solid-State Circuits Society Newsletter 11(3), 2006, metadata via Crossref", accessed: 2026-10-22, license: "metadata only", used_for: "1965 reprint DOI"}
+  - {url: "https://doi.org/10.1109/N-SSC.2006.4804410", publisher: "IEEE Solid-State Circuits Society Newsletter 11(3), 2006, metadata via Crossref", accessed: 2026-10-22, license: "metadata only", used_for: "1975 reprint DOI"}
+  - {url: "https://api.crossref.org/works/10.1109/JPROC.1998.658762", publisher: "Crossref REST API", accessed: 2026-10-22, license: "open bibliographic metadata", used_for: "Verifying DOI records; also searched for DOIs of the 1965 and 1975 originals and found none"}
+  - {url: "https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/", publisher: "Computer History Museum (The Silicon Engine)", accessed: 2026-10-22, license: "not stated on page; facts cited with attribution", used_for: "Summary of 1964/1965/1975 papers and the two-year revision; cites both papers"}
+  - {url: "https://spectrum.ieee.org/the-multiple-lives-of-moores-law", publisher: "IEEE Spectrum (Chris Mack, 2015-03-30)", accessed: 2026-10-22, license: "not stated; facts cited with attribution", used_for: "Reliable summary of the 1965 and 1975 papers"}
+  - {url: "https://www.intel.com/pressroom/kits/quickreffam.htm", publisher: "Intel Corporation (legacy press-room 'quick reference' processor tables)", accessed: 2026-10-22, license: "Intel copyright; facts cited with attribution", used_for: "Transistor counts and introduction dates for the nine Intel chips"}
+  - {url: "https://www.righto.com/2023/01/counting-transistors-in-8086-processor.html", publisher: "Ken Shirriff blog (righto.com)", accessed: 2026-10-22, license: "not stated; cited for the 8086 caveat", used_for: "8086: 19,618 traced transistors vs 29,000 counted sites"}
+  - {url: "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/", publisher: "Apple Newsroom", accessed: 2026-10-22, license: "Apple copyright; facts cited with attribution", used_for: "M1: 16 billion transistors; 2.6 teraflops GPU"}
+  - {url: "https://www.apple.com/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/", publisher: "Apple Newsroom", accessed: 2026-10-22, license: "Apple copyright; facts cited with attribution", used_for: "A15 Bionic: nearly 15 billion transistors"}
+  - {url: "https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/", publisher: "Apple Newsroom", accessed: 2026-10-22, license: "Apple copyright; facts cited with attribution", used_for: "M2: 20 billion transistors"}
+  - {url: "https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/", publisher: "Apple Newsroom", accessed: 2026-10-22, license: "Apple copyright; facts cited with attribution", used_for: "M4: 28 billion transistors; Neural Engine 38 trillion operations per second"}
+  - {url: "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/", publisher: "Apple Newsroom", accessed: 2026-10-22, license: "Apple copyright; facts cited with attribution", used_for: "M3 Ultra: 184 billion transistors"}
+  - {url: "https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing", publisher: "NVIDIA Newsroom (press release May 10, 2017)", accessed: 2026-10-22, license: "NVIDIA copyright; facts cited with attribution", used_for: "Volta/V100: 21 billion transistors"}
+  - {url: "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing", publisher: "NVIDIA Newsroom", accessed: 2026-10-22, license: "NVIDIA copyright; facts cited with attribution", used_for: "H100: 80 billion transistors"}
+  - {url: "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing", publisher: "NVIDIA Newsroom (press release March 18, 2024)", accessed: 2026-10-22, license: "NVIDIA copyright; facts cited with attribution", used_for: "Blackwell: 208 billion transistors on two dies"}
+  - {url: "https://ourworldindata.org/grapher/transistors-per-microprocessor", publisher: "Our World in Data", accessed: 2026-10-22, license: "CC BY 4.0", used_for: "Backbone trend series; citation 'Rupp (2022) - processed by Our World in Data'"}
+  - {url: "https://ourworldindata.org/grapher/transistors-per-microprocessor.csv?v=1&csvType=full&useColumnShortNames=false", publisher: "Our World in Data (CSV download)", accessed: 2026-10-22, license: "CC BY 4.0", used_for: "World series values copied into owid_backbone"}
+  - {url: "https://api.ourworldindata.org/v1/indicators/576780.metadata.json", publisher: "Our World in Data (indicator metadata)", accessed: 2026-10-22, license: "CC BY 4.0", used_for: "Origin, method statement and citation of the series"}
+  - {url: "https://github.com/karlrupp/microprocessor-trend-data", publisher: "Karl Rupp (GitHub)", accessed: 2026-10-22, license: "CC BY 4.0", used_for: "Original data behind the OWID series (digitized values)"}
+  - {url: "https://raw.githubusercontent.com/karlrupp/microprocessor-trend-data/master/50yrs/transistors.dat", publisher: "Karl Rupp (GitHub raw data file)", accessed: 2026-10-22, license: "CC BY 4.0", used_for: "Showed values are non-integer, i.e. digitized, in thousands of transistors"}
+  - {url: "https://top500.org/lists/top500/1993/06/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; list figures cited with attribution", used_for: "June 1993 No. 1 CM-5/1024: Rmax 59.70, Rpeak 131.00 GFlop/s"}
+  - {url: "https://top500.org/lists/top500/1993/11/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; list figures cited with attribution", used_for: "November 1993 No. 1 Numerical Wind Tunnel 124.00 GFlop/s"}
+  - {url: "https://top500.org/lists/top500/1997/06/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; list figures cited with attribution", used_for: "June 1997 No. 1 ASCI Red: Rmax 1,068.00, Rpeak 1,453.00 GFlop/s"}
+  - {url: "https://top500.org/lists/top500/1997/11/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; list figures cited with attribution", used_for: "November 1997 ASCI Red: 1,338.00 GFlop/s"}
+  - {url: "https://top500.org/lists/top500/1999/11/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; list figures cited with attribution", used_for: "November 1999 ASCI Red: 2,379.00 GFlop/s"}
+  - {url: "https://top500.org/resources/top-systems/cm-5-los-alamos-national-lab", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; text cited with attribution", used_for: "No. 1 system in June 1993"}
+  - {url: "https://top500.org/resources/top-systems/asci-red-sandia-national-laboratory", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; text cited with attribution", used_for: "ASCI Red history; first teraflop/s computer; No. 1 June 1997 to June 2000"}
+  - {url: "https://top500.org/project/top500_description/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; text cited with attribution", used_for: "Rmax and Rpeak definitions"}
+  - {url: "https://top500.org/project/linpack/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; text cited with attribution", used_for: "Linpack operation count uses double-precision floating-point operations"}
+  - {url: "https://top500.org/resources/frequently-asked-questions/", publisher: "TOP500.org", accessed: 2026-10-22, license: "not stated on page; text cited with attribution", used_for: "Flop/s refers to 64-bit floating-point operations; theoretical peak vs Linpack"}
+  - {url: "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/", publisher: "Sony Interactive Entertainment (PlayStation.Blog)", accessed: 2026-10-22, license: "Sony copyright; facts cited with attribution", used_for: "PS5 GPU: up to 2.23 GHz (10.3 TFLOPS)"}
+  - {url: "https://www.iphoneincanada.ca/news/ps5-specs", publisher: "iPhone in Canada (secondary press coverage)", accessed: 2026-10-22, license: "not stated", used_for: "10.28 TFLOPS / 36 CU figures attributed to Sony's presentation (secondary; seen in search results only)"}
+  - {url: "https://www.cpu-monkey.com/en/cpu-apple_a17_pro", publisher: "CPU-Monkey (spec database; not a reliable source)", accessed: 2026-10-22, license: "not stated", used_for: "Documenting unconfirmed phone GPU figures only"}
+  - {url: "https://www.cpu-monkey.com/en/benchmark-apple_a19_pro-bench_11", publisher: "CPU-Monkey (spec database; not a reliable source)", accessed: 2026-10-22, license: "not stated", used_for: "Documenting unconfirmed phone GPU figures only"}
+  - {url: "https://www.cpu-monkey.com/en/benchmark-qualcomm_snapdragon_8_elite_gen_5-bench_11", publisher: "CPU-Monkey (spec database; not a reliable source)", accessed: 2026-10-22, license: "not stated", used_for: "Documenting unconfirmed phone GPU figures only"}
+
+# ---------------------------------------------------------------------------
+# 6. NOTES: uncertainty, conflicts, things not done
+# ---------------------------------------------------------------------------
+notes:
+  - "OWID 'transistors per microprocessor' is a single 'World' series of yearly maxima ending in 2021, built from Karl Rupp's digitized data. It has no chip names and non-exact values (2,308 for 1971 vs Intel's 2,300). I used it only as a cross-check; the chart's labelled points come from manufacturer pages."
+  - "Intel's 8086 count (29,000) counts possible transistor sites; a die-photo count gives 19,618 (Shirriff). Both are real, they measure different things. The chart uses the manufacturer figure."
+  - "Transistor counts are not like-for-like across the chart: CPUs (Intel), phone/laptop systems-on-a-chip (Apple, which include GPU, memory controllers and AI engines), and data-center GPUs (NVIDIA; Blackwell is two dies). Label the categories if the chart colors them."
+  - "Apple prints 'nearly 15 billion' for the A15 Bionic, so 15 billion is approximate. The Apple newsroom pages I read for the iPhone 5s (A7), iPhone 8 (A11), iPhone X, iPhone 15 Pro (A17 Pro) and the M5 release contain no transistor count; counts for the A12 (6.9 billion) and A14 (11.8 billion) appear in press coverage of Apple events but I did not find them on an Apple page, so they are not in the list."
+  - "Intel's 'quick reference' page is a legacy press-room kit (its last-update date is not shown). Some Intel URLs (including its Moore's Law pages) returned HTTP 403 to a plain request, so the Intel Moore's Law page was not used."
+  - "No DOI exists (that I could find) for either original paper. The 1965 Electronics article and the 1975 IEDM digest are not in Crossref; reprints do have DOIs (listed in papers). The 1975 IEDM paper may have a record on IEEE Xplore with an identifier I could not retrieve; I did not guess one."
+  - "Moore's 1965 'law' is stated for components per integrated circuit at minimum cost per component. Microprocessor transistor counts (what the chart shows) are a different, later series that happens to follow a similar two-year doubling."
+  - "Phone FLOPS: no reliable figure found (see phones). Reported values for recent flagship phone GPUs range from about 2 to about 8 TFLOPS depending on the database and method, so the spread itself is the reason for not stating one. If a figure is wanted for the slide, it would need a manufacturer spec sheet or a publication that says exactly how it was measured (peak FP32 versus measured)."
+  - "Comparisons of 'peak FP32 GPU' to 'measured FP64 Linpack' overstate a phone's usefulness for the kind of science problems supercomputers run. A fair like-for-like would be peak vs peak (phone/GPU FP32 peak vs ASCI Red Rpeak 1.453 TFLOPS, 64-bit), and even then the precision differs. Phone GPUs are not normally rated for 64-bit math, but I did not verify that, so it is not stated as a claim."
+  - "PS5: Sony's page prints 10.3 TFLOPS. The widely quoted 10.28 TFLOPS comes from press coverage of Mark Cerny's presentation and matches 36 CUs x 64 x 2 x 2.23 GHz; the CU count is not on the Sony page I read."
+  - "Dates: Intel gives month-year introduction dates; Apple and NVIDIA dates are press-release dates. For a log chart these are fine as year values."
+  - "Derived numbers (6.5 million times, about 2.2 years per doubling, 2.15-year fit, 10.28 check) are my own arithmetic from the cited inputs and are labelled as such."
+  - "The user-agent for all requests was a generic browser string with no email address or personal identifier."

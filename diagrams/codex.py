@@ -93,6 +93,22 @@ def dotted(draw, start, end, fill, radius=4, gap=16):
         draw.ellipse([x - radius, y - radius, x + radius, y + radius], fill=fill)
 
 
+def times(draw, center, half, fill=SLATE, width=4):
+    """A multiplication sign, drawn because the built-in font has no glyph for it."""
+    x, y = center
+    draw.line([x - half, y - half, x + half, y + half], fill=fill, width=width)
+    draw.line([x - half, y + half, x + half, y - half], fill=fill, width=width)
+
+
+def times_text(draw, center, text, size, fill=SLATE):
+    """A multiplication sign followed by text, such as "x1,000", centered on `center`."""
+    face = font(size)
+    half, gap = size * 0.2, size * 0.15
+    left = center[0] - (2 * half + gap + draw.textlength(text, font=face)) / 2
+    times(draw, (left + half, center[1] + size * 0.04), half, fill, max(2, size // 12))
+    draw.text((left + 2 * half + gap, center[1]), text, font=face, anchor="lm", fill=fill)
+
+
 def save(image, name):
     """Write images/diagrams/<name>.webp. Quality 85 keeps label edges clean."""
     OUT.mkdir(parents=True, exist_ok=True)

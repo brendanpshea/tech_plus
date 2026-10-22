@@ -1,0 +1,167 @@
+# BLS Occupational Outlook Handbook (OOH): Broadcast, Sound, and Video Technicians.
+# All BLS figures are copied from the OOH page as stated; nothing is computed or rounded.
+# The O*NET block (tasks, codes) is copied from O*NET OnLine and is labeled as O*NET; it is not BLS data.
+# pay_year: pay is "2025 Median Pay" (median annual wage, May 2025).
+# projection_period: Job Outlook / Employment Change, 2025 to 2035 (written 2025-35).
+# growth_descriptor is BLS's Quick Facts label for the Job Outlook line, exactly as shown.
+# Page's "Last modified date": August 27, 2026.
+# URL note: the page title is "Broadcast, Sound, and Video Technicians" but the OOH file name is
+# still the older "broadcast-and-sound-engineering-technicians.htm" (see notes).
+source: https://www.bls.gov/ooh/media-and-communication/broadcast-and-sound-engineering-technicians.htm
+accessed: 2026-10-22
+pay_year: 2025
+projection_period: 2025-35
+occupation:
+  title: "Broadcast, Sound, and Video Technicians"
+  url: https://www.bls.gov/ooh/media-and-communication/broadcast-and-sound-engineering-technicians.htm
+  page_last_modified: "August 27, 2026"
+  median_pay_annual: "$60,150 per year"       # Quick Facts "2025 Median Pay"
+  median_pay_hourly: "$28.92 per hour"        # Quick Facts "2025 Median Pay"
+  median_pay_statement: "The median annual wage for broadcast, sound, and video technicians was $60,150 in May 2025."
+  wage_percentiles_statement: "The lowest 10 percent earned less than $37,130, and the highest 10 percent earned more than $108,440."
+  # Quick Facts "Typical Entry-Level Education" shows only a link, not a level. See How to Become One.
+  education_quick_facts: "See How to Become One"
+  # The How to Become section gives a level only for one specialty:
+  education_how_to_become: "Broadcast technicians typically need an associate's degree."
+  work_experience: "None"                     # Quick Facts "Work Experience in a Related Occupation"
+  on_the_job_training: "Short-term on-the-job training"   # Quick Facts "On-the-job Training"
+  number_of_jobs: 136600                      # Quick Facts "Number of Jobs, 2025"
+  number_of_jobs_year: 2025
+  growth_percent: 1                           # Quick Facts "Job Outlook, 2025-35": "1% (Slower than average)"
+  growth_descriptor: "Slower than average"
+  growth_statement: "Overall employment of broadcast, sound, and video technicians is projected to grow 1 percent from 2025 to 2035, slower than the average for all occupations."
+  all_occupations_growth_percent: 3           # printed as 3% in the page's Job Outlook chart
+  employment_change: 1700                     # Quick Facts "Employment Change, 2025-35"
+  annual_openings: 9800                       # "about 9,800 openings for broadcast, sound, and video technicians are projected each year" (2025-35)
+  annual_openings_statement: "about 9,800 openings for broadcast, sound, and video technicians are projected each year"
+  # Employment projections table title: "Employment projections data for broadcast, sound, and video technicians, 2025-35".
+  # Its first row is titled "Broadcast, sound, and lighting technicians" (SOC 27-4010) with the same figures as above.
+  projections_table_group_row:
+    title: "Broadcast, sound, and lighting technicians"
+    soc_code: "27-4010"
+    employment_2025: 136600
+    projected_employment_2035: 138400
+    change_percent: 1
+    change_numeric: 1700
+  # Short verbatim fragments from the "How to Become" and "Job Outlook" text, for context.
+  training_statement: "technicians often enroll in continuing education courses and receive on-the-job training"
+  certification_statement: "Although it is not required by most employers, voluntary certification may offer advantages"
+  outlook_drivers:
+    - "Companies are continuing to increase their audio and video budgets so they can use video conferencing"
+    - "an increase in the use of digital signs should lead to higher demand for audio and video technicians."
+  outlook_constraint: "advances in technology, including artificial intelligence (AI), will allow fewer technicians"
+  pay_geography_statement: "Technicians working in major cities typically earn more than those working in smaller markets."
+
+what_they_do:
+  # Summary tab (under the page heading):
+  summary: "Broadcast, sound, and video technicians set up, operate, and maintain the electrical equipment for media programs."
+  # Opening sentence of the "What Broadcast, Sound, and Video Technicians Do" section:
+  section_opening: "Broadcast, sound, and video technicians set up, operate, and maintain the electrical equipment for radio programs, television broadcasts, concerts, sound recordings, and movies."
+
+# The page lists four specialties (the request named three; "Lighting technicians" is a fourth on this page).
+# pay_2025 = "Median annual wages for broadcast, sound, and video technicians in May 2025 were as follows."
+# Employment figures come from the "Employment projections data ... 2025-35" table (rounded by BLS to the nearest 100 or percent).
+specialties:
+  - title: "Audio and video technicians"
+    soc_code: "27-4011"
+    description: "Audio and video technicians, also known as audio-visual technicians, set up, maintain, and dismantle audio and video equipment."
+    median_pay_may_2025: 58100
+    employment_2025: 87600
+    projected_employment_2035: 91100
+    change_percent: 4
+    change_numeric: 3400
+  - title: "Broadcast technicians"
+    soc_code: "27-4012"
+    description: "Broadcast technicians, also known as broadcast engineers, set up, operate, and maintain equipment that regulates the signal strength, clarity, and ranges of sounds and colors for radio or television broadcasts."
+    median_pay_may_2025: 59570
+    employment_2025: 24100
+    projected_employment_2035: 23300
+    change_percent: -3
+    change_numeric: -800
+  - title: "Sound engineering technicians"
+    soc_code: "27-4014"
+    description: "Sound engineering technicians, also known as audio engineers or sound mixers, assemble and operate sound equipment."
+    median_pay_may_2025: 73130
+    employment_2025: 15000
+    projected_employment_2035: 14600
+    change_percent: -3
+    change_numeric: -500
+  - title: "Lighting technicians"
+    soc_code: "27-4015"
+    description: "Lighting technicians set up, maintain, and dismantle light fixtures, lighting controls, and associated electrical and rigging equipment used for photography, television, film, video, and live productions."
+    median_pay_may_2025: 68060      # printed on the page as "68,060" (no dollar sign)
+    employment_2025: 9900
+    projected_employment_2035: 9400
+    change_percent: -5
+    change_numeric: -500
+
+# Differences between specialties, as the page gives them (no separate prose comparison was found;
+# the differences are in the by-occupation wage list and the projections table above).
+specialty_differences:
+  pay_order_as_listed_by_bls:
+    - "Sound engineering technicians: $73,130"
+    - "Lighting technicians: 68,060"
+    - "Broadcast technicians: $59,570"
+    - "Audio and video technicians: $58,100"
+  outlook_as_listed_in_table:
+    - "Audio and video technicians: 4 percent (3,400)"
+    - "Broadcast technicians: -3 percent (-800)"
+    - "Sound engineering technicians: -3 percent (-500)"
+    - "Lighting technicians: -5 percent (-500)"
+
+# O*NET OnLine (onetonline.org), used only for O*NET-SOC codes and plain-language tasks.
+# These are O*NET task statements, not BLS text. Pages show "Updated 2026" and "Site updated October 6, 2026".
+# Tasks below are the ones O*NET prints in full on its Summary Report page (4-5 chosen per occupation); each O*NET
+# occupation lists many more (31 for 27-4011.00, 28 for 27-4012.00, 14 for 27-4014.00, 16 for 27-4015.00).
+onet:
+  source_label: "O*NET OnLine"
+  occupations:
+    - onet_soc_code: "27-4011.00"
+      title: "Audio and Video Technicians"
+      url: https://www.onetonline.org/link/summary/27-4011.00
+      tasks:
+        - "Diagnose and resolve media system problems."
+        - "Control the lights and sound of events, such as live concerts, before and after performances, and during intermissions."
+        - "Record and edit audio material, such as movie soundtracks, using audio recording and editing equipment."
+        - "Monitor incoming and outgoing pictures and sound feeds to ensure quality and notify directors of any possible problems."
+        - "Perform minor repairs and routine cleaning of audio and video equipment."
+    - onet_soc_code: "27-4012.00"
+      title: "Broadcast Technicians"
+      url: https://www.onetonline.org/link/summary/27-4012.00
+      tasks:
+        - "Play and record broadcast programs, using automation systems."
+        - "Set up, operate, and maintain broadcast station computers and networks."
+        - "Control audio equipment to regulate volume and sound quality during radio and television broadcasts."
+        - "Monitor and log transmitter readings."
+        - "Preview scheduled programs to ensure that signals are functioning and programs are ready for transmission."
+    - onet_soc_code: "27-4014.00"
+      title: "Sound Engineering Technicians"
+      url: https://www.onetonline.org/link/summary/27-4014.00
+      tasks:
+        - "Set up, test, and adjust recording equipment for recording sessions and live performances."
+        - "Regulate volume level and sound quality during recording sessions, using control consoles."
+        - "Record speech, music, and other sounds on recording media, using recording equipment."
+        - "Separate instruments, vocals, and other sounds, and combine sounds during the mixing or postproduction stage."
+        - "Convert video and audio recordings into digital formats for editing or archiving."
+    - onet_soc_code: "27-4015.00"
+      title: "Lighting Technicians"
+      url: https://www.onetonline.org/link/summary/27-4015.00
+      tasks:
+        - "Consult with lighting director or production staff to determine lighting requirements."
+        - "Set up and focus light fixtures to meet requirements of television, theater, concerts, or other productions."
+        - "Program lighting consoles or load automated lighting control systems onto consoles."
+        - "Operate manual or automated systems to control lighting throughout productions."
+
+notes:
+  - "Every BLS figure above (median pay, Quick Facts rows, per-specialty wages, projections table, openings, percentiles) comes from the single OOH page https://www.bls.gov/ooh/media-and-communication/broadcast-and-sound-engineering-technicians.htm, in these parts: Summary tab Quick Facts (median pay, education link, work experience, training, number of jobs, job outlook, employment change); What They Do tab (summary and specialty definitions); How to Become One tab (education, training, certification); Pay tab (median, percentiles, by-occupation wages, major-cities statement); Job Outlook tab (growth statement, 9,800 openings, AI and videoconferencing/digital-signs text, 2025-35 projections table). The O*NET codes and tasks come from the four onetonline.org Summary Report pages listed under onet."
+  - "How the page was read: bls.gov refused a plain command-line request (HTTP 403, Access Denied), and I did not try to disguise the request. The page was read through the WebFetch tool, which returned the live bls.gov page (Last modified August 27, 2026), summarized by a small model that limits quotations to about 125 characters. Figures were repeated across several separate fetches and agreed each time. Sentences quoted in this file are short verbatim quotations; multi-sentence passages were reassembled from consecutive quoted pieces, so spacing or punctuation could differ slightly from the page. A BLS search result summary agreed on pay, jobs, outlook, and openings."
+  - "The guessed file name broadcast-sound-and-video-technicians.htm returned HTTP 403 and was not used. The title 'Broadcast, Sound, and Video Technicians' belongs to the page at broadcast-and-sound-engineering-technicians.htm (the file name was apparently not changed when BLS retitled the page)."
+  - "A cached copy at blsmon1.bls.gov (print/broadcast-and-sound-engineering-technicians.htm) was stale: titled 'Broadcast and Sound Engineering Technicians', 2020-30 labels, unrendered template placeholders, last modified 2019. It was not used for any figure."
+  - "Typical entry-level education: Quick Facts gives no level, only the link text 'See How to Become One' (same pattern as Computer Support Specialists in bls-computer-it-occupations.yml). The only level stated is 'Broadcast technicians typically need an associate's degree.' A fetch summary also said requirements range from a high school diploma to a college degree depending on the position, but I could not obtain that sentence as an exact quotation, so it is not recorded as BLS wording."
+  - "Specialties: the request named three (audio and video, broadcast, sound engineering). The page lists a fourth, Lighting technicians (SOC 27-4015)."
+  - "Title inconsistency: the page and Quick Facts use 'Broadcast, Sound, and Video Technicians', but the projections table's first row is titled 'Broadcast, sound, and lighting technicians' (SOC 27-4010) with the same totals (136,600; 138,400; 1; 1,700). The O*NET occupations are not grouped under 27-4010 in this file."
+  - "Rounding observation (not a figure from BLS): the page's projections table shows 136,600 (2025) and 138,400 (2035) with an employment change of 1,700, and the four specialty changes (3,400; -800; -500; -500) do not obviously sum to 1,700. The table note on the page says: 'Employment subcategories do not necessarily add to higher categories due to rounding. Employment and projected employment change values are rounded to the nearest 100 or percent.' Figures are copied as printed."
+  - "Formatting quirk: the Lighting technicians wage is printed on the page as 68,060 without a dollar sign; the other three by-occupation wages carry a dollar sign. Treated as May 2025 median annual wages like the others, but this was not independently confirmed."
+  - "Not confirmed: the exact heading text of the Pay tab chart for each specialty, and whether BLS publishes hourly medians per specialty on this page (none were found). The page does not give a prose comparison of pay or outlook between specialties; the differences recorded come from the by-occupation wage list and the projections table. The all-occupations growth average (3 percent) is read from the Job Outlook chart text as returned by the fetch tool, in two of the fetches."
+  - "The page also lists median wages by industry and employment shares by industry; those were not recorded here."
+  - "O*NET: tasks are O*NET Summary Report 'Tasks' entries copied as printed (only tasks printed in full were chosen). O*NET descriptions were truncated by the fetch tool and are not reproduced. O*NET pages show 'Updated 2026'; no O*NET database version number was shown. O*NET 27-4013.00 (Radio Operators) was not checked because the BLS page does not list it as a specialty. O*NET and BLS use the same SOC codes for the four specialties (27-4011, 27-4012, 27-4014, 27-4015) with the .00 O*NET-SOC suffix."

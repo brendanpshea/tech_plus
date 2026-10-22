@@ -150,6 +150,12 @@ $selection-bg: $codex-cyan;
   font-size: 0.85em;
 }
 
+// A table inside a revealed answer: the answer box already shrinks its text.
+.reveal .answer table {
+  margin-left: 0;
+  font-size: 1em;
+}
+
 .reveal figcaption,
 .reveal .figure-caption {
   color: $codex-slate-text;

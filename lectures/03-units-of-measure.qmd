@@ -1,0 +1,487 @@
+---
+title: "How Big? How Fast?"
+subtitle: "Computing Concepts · Lecture 3"
+date: last-modified
+lecture-id: units-of-measure
+tech-plus: ["1.3"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s08-tl-aqueduct-vault.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[Your phone says its storage is almost full. What's taking up the space, and what would you delete first?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** computers store everything as **bits**, eight bits make a **byte**, and **hexadecimal** is a short way to write them.
+:::
+
+[Quick check]{.kicker}
+
+[What is binary 1100 in decimal? And how many bits are in a byte?]{.prompt-question}
+
+::: {.answer .two-col}
+- **1100 = 8 + 4 = 12**
+- **A byte is 8 bits**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Compare** storage units from the bit to the petabyte. [Tech+ 1.3]{.objective}
+2. **Convert** between storage units, such as gigabytes to megabytes. [Tech+ 1.3]{.objective}
+3. **Distinguish** bits from bytes, and compare throughput units from Kbps to Tbps. [Tech+ 1.3]{.objective}
+4. **Calculate** how long a download will take. [Tech+ 1.3]{.objective}
+5. **Explain** what MHz and GHz measure, and what they leave out. [Tech+ 1.3]{.objective}
+
+## Predict: how long will this download take?
+
+Your internet plan says **500 Mbps**. A new game is **5 GB**. About how long until you can play?
+
+A.  About 1 second
+B.  About 10 seconds
+C.  About 80 seconds
+D.  About 10 minutes
+
+Write down your guess. We'll work it out in Part 2.
+
+# Part 1: How Big? Storage
+
+## Storage is counted in bytes, and each unit is 1,000 times the last
+
+::: {.numbers}
+| Unit | Symbol | Bytes | Power of ten |
+|:-----|:------:|------:|:------------:|
+| Bit | b | ⅛ | |
+| Byte | B | 1 | 10^0^ |
+| Kilobyte | KB | 1,000 | 10^3^ |
+| Megabyte | MB | 1,000,000 | 10^6^ |
+| Gigabyte | GB | 1,000,000,000 | 10^9^ |
+| Terabyte | TB | 1,000,000,000,000 | 10^12^ |
+| Petabyte | PB | 1,000,000,000,000,000 | 10^15^ |
+:::
+
+- Kilo means thousand, mega million, giga billion, tera trillion, and peta quadrillion.
+
+::: {.more}
+You will also see 1 KB = 1,024 bytes. That's the binary way of counting, which this lecture returns to when a "1 TB" drive shows up as 931 GB. The two readings differ by 2.4% for kilobytes, and the gap grows with each step: about 10% for terabytes.
+:::
+
+## How big is that?
+
+![Each step is 1,000 times the last. Sizes are typical; real files vary with quality and length.](../images/diagrams/storage-ladder.webp){fig-alt="A scale from bytes to petabytes, with the units B, KB, MB, GB, TB, and PB evenly spaced and each step marked times 1,000. Above and below it, everyday things sit at their typical sizes: a page of text, about 3 KB; a phone photo, about 3 MB; a song, about 4 MB; an HD movie, about 4 GB; a big video game, about 100 GB; a laptop drive, about 1 TB; and a data center, petabytes." width="1100px" fig-align="center"}
+
+::: {.more}
+Because each step is 1,000 times the last, one phone photo holds about as much data as a thousand pages of text, and one HD movie about as much as a thousand photos.
+
+![The disk stack of an IBM 350, IBM's first hard disk drive (1956), at the Computer History Museum.](../images/photos/P9-ibm-350.webp){fig-alt="A tall, round metal drum, the stack of large disks from a 1950s hard drive, stands on a stone-colored base inside a glass museum case. Thin horizontal lines across its curved side are the closely spaced disks. On the left, an open frame of wires, small parts and a black motor holds the mechanism that moved the read-write head." width="320px"}
+
+The first hard drive, IBM's 350 of 1956, held about 5 million characters, 3.75 MB, on fifty disks two feet across. Its cabinet stood about 5 feet tall and 6 feet wide, weighed over a ton, and leased for about $750 a month [@chm_ramac]. A 128 GB phone holds about 34,000 times as much.
+:::
+
+## How to convert storage units
+
+1. **Count the steps** between the two units: B → KB → MB → GB → TB → PB.
+2. **Going to a bigger unit,** divide by 1,000 for each step. **Going to a smaller unit,** multiply by 1,000 for each step.
+3. **Check the answer:** a bigger unit needs a smaller number, and a smaller unit a bigger one.
+
+::: {.more}
+Multiplying or dividing by 1,000 just moves the decimal point three places: 2.5 GB is 2,500 MB, and 750 MB is 0.750 GB.
+:::
+
+## Worked examples: storage units
+
+:::: {.columns}
+::: {.column width="50%"}
+**Example 1:** 2.5 GB in MB
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| GB to MB: one step down | multiply by 1,000 |
+| Multiply | 2.5 × 1,000 = 2,500 |
+| Answer | **2,500 MB** |
+:::
+:::
+
+::: {.column width="50%"}
+**Example 2:** 750,000 KB in GB
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| KB to GB: two steps up | divide by 1,000 twice |
+| Divide | 750,000 ÷ 1,000 = 750; 750 ÷ 1,000 = 0.75 |
+| Answer | **0.75 GB** |
+:::
+:::
+::::
+
+**Example 3:** how many 4 MB songs fit in 32 GB?
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Put both in the same unit | 32 GB = 32,000 MB |
+| Divide the space by one song's size | 32,000 ÷ 4 = 8,000 |
+| Answer | about **8,000 songs** |
+:::
+
+## Your turn {.check}
+
+A 256 GB phone has **30 GB** free. About how many **6 MB** photos will fit?
+
+::: {.answer}
+| Step | Work |
+|:-----|:-----|
+| Put both in the same unit | 30 GB = 30,000 MB |
+| Divide the space by one photo's size | 30,000 ÷ 6 = 5,000 |
+| Answer | about **5,000 photos** |
+
+The phone's 256 GB total doesn't matter: only the free space counts.
+:::
+
+## Check your understanding {.check}
+
+Which of these is the **largest** amount of storage?
+
+A.  2,000 MB
+B.  0.5 TB
+C.  3 GB
+D.  900,000 KB
+
+::: {.answer}
+**B.** In gigabytes, they are 2 GB, 500 GB, 3 GB, and 0.9 GB. The biggest number, 900,000, is the smallest amount, because KB is the smallest unit.
+:::
+
+## Why does a "1 TB" drive show 931 GB? {.perspective}
+
+![The same bytes measured with two sizes of gigabyte.](../images/diagrams/drive-capacity-1000gb.webp){fig-alt="Two bars of equal length stand for the same 1,000,000,000,000 bytes. The top bar, labeled On the box, 1 GB = 1,000,000,000 bytes, is cut into ten equal blocks and totals 1,000 GB. The bottom bar, labeled In Windows, 1 GB = 1,073,741,824 bytes, is cut into slightly bigger blocks, nine and a fraction, and totals 931 GB. A note says each block is 100 GB, and Windows's gigabyte is about 7% bigger, so fewer fit." width="1000px" fig-align="center"}
+
+- Drive makers count in **decimal**; Windows counts by 1,024s (2^10^, from Lecture 2) but still writes "GB." No bytes are missing: two units share one name.
+
+## The lawsuits, and the fix {.perspective}
+
+- **2006:** Western Digital settled a class action claiming its "80 GB" drives showed only 74.4 GB. Buyers got free backup software; the company denied wrongdoing [@ap2006wd].
+- **2007:** Seagate settled a similar suit with a 5% refund or software, and clearer labels. It too denied wrongdoing [@cho2009seagate].
+- **2021:** a federal appeals court upheld the dismissal of a suit against SanDisk, accepting the standard meaning: giga means a billion [@dinan2021sandisk].
+- **The fix:** since 1998, the binary units have their own names: **KiB** (kibibyte, 1,024 bytes), **MiB**, and **GiB** [@nist_binary].
+
+::: {.more}
+The international standards body IEC approved the binary prefixes in December 1998 and published them in January 1999 [@nist_binary]. Apple's Mac OS X switched to decimal units in 2009, so a 1 TB drive shows as 1 TB on a Mac [@apple_ts2419]. Few people use them in everyday speech, and Windows still labels its binary figures "GB," which is why a 500 GB drive shows up as about 465 GB there, and a 2 TB drive as about 1.81 TB. None of these cases ended with a court ruling that a decimal gigabyte is false advertising: the settlements came with the companies denying wrongdoing, and the rulings that did reach a decision went to the drive makers.
+:::
+
+## Discuss {.prompt}
+
+[Was the drive lying? Who should decide what a gigabyte means: the drive makers, the software makers, or the law?]{.prompt-question}
+
+# Part 2: How Fast? Throughput
+
+## Throughput is how much data moves each second
+
+:::: {.columns}
+::: {.column width="45%"}
+![Bandwidth is the width of the channel; throughput is the cargo that actually gets through.](../images/scenes/s03-tr-throughput-aqueducts.webp){fig-alt="Three stone aqueduct channels run from a mountain spring. The narrow one carries boats in single file; the widest carries many boats side by side."}
+:::
+
+::: {.column width="55%"}
+- **Throughput** is the amount of data that moves per second. **Bandwidth** is the most a connection can carry.
+- Both are measured in **bits per second (bps)**: Kbps, Mbps, Gbps, Tbps.
+- Each unit is 1,000 times the last, just as with storage.
+:::
+::::
+
+::: {.more}
+Why bits and not bytes? A network sends data one bit at a time down a wire or through the air, so engineers count what the wire actually carries: bits.
+:::
+
+## Small b is bits; big B is bytes
+
+| Written | Means | Used for |
+|:--------|:------|:---------|
+| Mb, Mbps | megabits, megabits per second | network speeds |
+| MB, MB/s | megabytes, megabytes per second | file sizes, copy speeds |
+
+- There are 8 bits in a byte, so divide a speed in bits by 8 to get bytes: 500 Mbps ÷ 8 = **62.5 MB per second**.
+
+::: {.exam-tip}
+**Exam tip:** CompTIA's objectives list "Terabytes per second (Tbps)." Tbps means terabits per second: a lowercase b means bits.
+:::
+
+## From Kbps to Tbps
+
+| Unit | Bits per second | Where you'll see it |
+|:-----|:----------------|:--------------------|
+| bps | ones | the basic unit |
+| Kbps | thousands | old dial-up modems (56 Kbps) |
+| Mbps | millions | home internet plans, streaming video |
+| Gbps | billions | wired network ports, fiber internet plans |
+| Tbps | trillions | internet backbones and undersea cables |
+
+## How to work out a download time
+
+1. **Put the size in bits:** multiply bytes by 8, and use the same prefix as the speed (Mb for Mbps).
+2. **Divide** the size in bits by the speed in bits per second. The answer is in seconds.
+3. **Expect it to take longer:** other devices share the connection, servers have limits, and every packet of data carries extra addressing information.
+
+## Worked examples: download time
+
+**Example 1:** the 5 GB game on a 500 Mbps plan
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Put the size in bits | 5 GB × 8 = 40 Gb |
+| Match the prefix to Mbps | 40 Gb = 40,000 Mb |
+| Divide by the speed | 40,000 Mb ÷ 500 Mbps = 80 seconds |
+:::
+
+. . .
+
+About **80 seconds** (choice C), and longer in practice. Choice B, 10 seconds, is what you get if you forget the × 8.
+
+. . .
+
+**Example 2:** uploading a 300 MB video at 20 Mbps
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Put the size in bits | 300 MB × 8 = 2,400 Mb |
+| Divide by the speed | 2,400 Mb ÷ 20 Mbps = 120 seconds |
+:::
+
+## Your turn {.check}
+
+How long does a **1.2 GB** movie take to download on a **100 Mbps** connection?
+
+::: {.answer}
+| Step | Work |
+|:-----|:-----|
+| Put the size in bits | 1.2 GB × 8 = 9.6 Gb |
+| Match the prefix to Mbps | 9.6 Gb = 9,600 Mb |
+| Divide by the speed | 9,600 Mb ÷ 100 Mbps = 96 seconds |
+
+About **96 seconds**, a little over a minute and a half.
+:::
+
+## Check your understanding {.check}
+
+Which moves data faster: a **1 Gbps** network connection, or a drive that copies at **100 MB/s**?
+
+A.  The 1 Gbps connection
+B.  The 100 MB/s drive
+C.  They're the same speed
+D.  There's no way to tell from these units
+
+::: {.answer}
+**A.** 1 Gbps = 1,000 Mbps, and 1,000 ÷ 8 = 125 MB/s, which beats 100 MB/s. The drive only looks faster if you forget that Gbps counts bits.
+:::
+
+## Career spotlight: broadcast, sound, and video technicians {.career}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s07-bl-broadcast-technician.webp){fig-alt="A pixel-art broadcast technician in a charcoal work shirt, with headphones around the neck, adjusts a video camera on a tripod; a small audio mixing board sits on the floor beside the tripod."}
+:::
+
+::: {.column width="66%"}
+- **What they do:** "set up, operate, and maintain the electrical equipment for media programs" [@bls_broadcast].
+- **How people start:** broadcast technicians typically need an associate's degree.
+- **Pay and outlook:** median pay of $60,150 (May 2025); growth of 1% for 2025–35, slower than average.
+- **Why here:** video files are huge and streams are fast, so this work runs on GB and Mbps.
+:::
+::::
+
+::: {.more}
+The Bureau of Labor Statistics groups four specialties here: audio and video technicians, broadcast technicians, sound engineering technicians, and lighting technicians. Only audio and video technicians are projected to grow from 2025 to 2035 (by 4%); the others are projected to shrink slightly [@bls_broadcast].
+:::
+
+# Part 3: How Fast? Processing
+
+## A processor keeps time with a clock
+
+![Each rise of the clock signal is one tick, or cycle.](../images/diagrams/clock-wave.webp){fig-alt="A square wave runs across the diagram, rising and falling seven times; each rise is numbered 1 to 7, and the span from one rise to the next is bracketed as one cycle. A note beneath reads: 1 Hz = 1 cycle per second, 1 MHz = 1 million, 1 GHz = 1 billion." width="1000px" fig-align="center"}
+
+- **Hertz (Hz)** means cycles per second, so a 3.2 GHz processor ticks 3.2 billion times a second. Older processors were measured in **MHz** (millions).
+
+::: {.more}
+How short is a tick? At 3 GHz, one cycle lasts a third of a nanosecond (a billionth of a second). In that time, light travels only about 10 centimeters, roughly the width of your hand.
+:::
+
+## GHz isn't the whole story
+
+:::: {.columns}
+::: {.column width="30%"}
+![](../images/props/cpu.webp){fig-alt="A pixel-art processor chip with gold contacts." height="260px"}
+:::
+
+::: {.column width="70%"}
+- A modern processor has several **cores**, each a processor of its own, working at the same time.
+- Chips differ in how much work they finish in each tick.
+- Memory and storage matter too: a fast processor waits on slow storage.
+- So compare processors by how they handle real tasks, not by GHz alone. Lecture 4 opens one up.
+:::
+::::
+
+::: {.more}
+Since the mid-2000s, everyday processors have stayed at roughly 3 to 5 GHz, because pushing the clock faster makes a chip too hot to cool. Chip makers have added cores instead.
+:::
+
+## Moore's law: double every two years {.perspective}
+
+![Transistors per chip, 1971 to 2024; each line up is ten times more. Moore made the prediction in 1965 and revised it in 1975, and it still nearly fits [@moore1965cramming; @moore1975progress].](../images/diagrams/moores-law.webp){fig-alt="A chart of transistors per chip from 1971 to 2024 on a scale where each gridline is ten times the one below. Fourteen dots rise in a nearly straight line from the Intel 4004 in 1971, with about 2,300 transistors, through the Intel Pentium in 1993 and the Intel Core 2 in 2006, to the iPhone 13's chip in 2021, with about 15 billion, and NVIDIA Blackwell in 2024, with about 208 billion. A dashed line, Moore's prediction of doubling every two years, runs almost exactly through the dots." width="950px" fig-align="center"}
+
+
+::: {.more}
+Moore's 1965 article was about cost: the number of components on the chip that was cheapest per component had doubled each year, and he expected about 65,000 per chip by 1975 [@moore1965cramming]. The dots on the chart are different kinds of chips: desktop processors from Intel, phone and laptop chips from Apple, and data-center graphics chips from NVIDIA, with transistor counts from the makers [@intel_quickref; @apple2020m1; @apple2021iphone13; @nvidia2024blackwell]. The 2024 NVIDIA chip is two pieces of silicon in one package, so read the trend, not the race. From the Intel 4004's 2,300 transistors to the iPhone 13 chip's nearly 15 billion is about 6.5 million times as many: roughly one doubling every 2.2 years.
+:::
+
+## In 1997, a teraflop filled a room {.perspective}
+
+:::: {.columns}
+::: {.column width="46%"}
+![ASCI Red at Sandia National Laboratories in 1997, the first supercomputer to pass a teraflop.](../images/photos/P8-asci-red.webp){fig-alt="A large, brightly lit computer room with a white tiled floor. Rows of tall white and gray cabinets, the supercomputer, stretch back toward the far wall, with a desk, a monitor, and an office chair beside them."}
+:::
+
+::: {.column width="54%"}
+- **ASCI Red** was the first supercomputer to pass a **teraflop**: a trillion calculations per second on the standard test [@top500_ascired].
+- Today, single chips are rated in that range: Apple's 2020 M1 laptop chip at 2.6 teraflops for graphics [@apple2020m1], and the PlayStation 5 at up to 10.3 [@sony2020ps5].
+- Those are peak ratings, not the same test, so they show the scale, not a race.
+:::
+::::
+
+::: {.more}
+A flop is one floating-point operation: arithmetic on numbers with fractions, such as 3.14 × 2.5. The first TOP500 list of the world's fastest computers, in June 1993, was led by a Thinking Machines CM-5 at Los Alamos National Laboratory at 59.7 gigaflops [@top500_1993]; ASCI Red reached 1.068 teraflops in 1997 using 7,264 processor cores [@top500_ascired]. Phone makers don't publish comparable figures, so this lecture doesn't put a number on your phone; but a phone chip has billions of transistors, about as many as Apple's M1.
+:::
+
+## Check your understanding {.check}
+
+Which unit measures how fast a processor's clock ticks?
+
+A.  GB
+B.  Gbps
+C.  GHz
+D.  MB
+
+::: {.answer}
+**C.** Hertz counts cycles per second, and a gigahertz is a billion of them. GB and MB measure storage (bytes), and Gbps measures throughput (bits per second).
+:::
+
+## Three kinds of "how big" and "how fast"
+
+| Measures | Counted in | Ends in | Example |
+|:---------|:-----------|:-------:|:--------|
+| How much data is stored | bytes | B | a 512 GB phone |
+| How fast data moves | bits per second | bps | a 500 Mbps plan |
+| How fast the processor's clock ticks | cycles per second | Hz | a 3.2 GHz processor |
+
+- Read the ending first: B, bps, or Hz tells you which question the number answers.
+
+## Discuss {.prompt}
+
+[Many engineers say Moore's law is slowing down. If computers stopped getting faster, what would change, and what wouldn't?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 4: Inside the Box.** Why does a computer forget what's in its memory when it shuts down, but keep your photos?
+:::
+
+::: {.column width="45%"}
+![](../images/scenes/s07-br-pc-cutaway.webp){fig-alt="A pixel-art desktop computer tower on a wooden desk with its side panel removed, showing the motherboard, the processor under its cooling fan, memory sticks, a graphics card, a power supply, and a storage drive."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Bit (b) and byte (B)
+: A bit is one binary digit, a 0 or a 1; a byte is 8 bits.
+
+Kilobit (Kb) and kilobyte (KB)
+: 1,000 bits, and 1,000 bytes.
+
+Megabit (Mb) and megabyte (MB)
+: 1,000,000 bits, and 1,000,000 bytes.
+
+Gigabit (Gb) and gigabyte (GB)
+: 1,000,000,000 bits, and 1,000,000,000 bytes.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Terabyte (TB)
+: 1,000,000,000,000 bytes, or 1,000 GB.
+
+Petabyte (PB)
+: 1,000 TB, a quadrillion bytes; data centers count their storage in these.
+
+Kibibyte (KiB), mebibyte (MiB), gibibyte (GiB)
+: The binary units: 1,024 bytes, 1,024 KiB, and 1,024 MiB.
+
+Throughput and bandwidth
+: How much data actually moves per second, and the most a connection can carry.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Bits per second (bps)
+: The unit of throughput.
+
+Kbps, Mbps, Gbps
+: Kilobits, megabits, and gigabits per second: thousands, millions, and billions of bits each second.
+
+Terabits per second (Tbps)
+: Trillions of bits each second, the speed of internet backbones. CompTIA's list calls it "terabytes," but the lowercase b means bits.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Hertz (Hz), megahertz (MHz), gigahertz (GHz)
+: Cycles per second, millions of cycles per second, and billions of cycles per second.
+
+Clock speed
+: How many cycles a processor's clock completes each second, measured in hertz.
+
+Core
+: One processor of several on a single chip, each able to work at the same time as the others.
+
+Moore's law
+: Gordon Moore's prediction that the number of transistors on a chip would double about every two years.
+
+Teraflop
+: A trillion floating-point operations (calculations with fractions) per second.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+<!-- Photo credits: the attribution lines from images/photos/P8-P9 *.yml -->
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- ASCI Red at Sandia National Laboratories, June 1997, Sandia National Laboratories (U.S. Department of Energy). Public domain, via Wikimedia Commons.
+- IBM 350 RAMAC disk mechanism at the Computer History Museum, photographed 28 January 2012 by ArnoldReinhold, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons (resized). Reading version only.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
