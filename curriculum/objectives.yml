@@ -1,0 +1,657 @@
+# CompTIA Tech+ (FC0-U71) exam objectives, v1.2, transcribed from
+# CompTIA-Tech-FC0-U71-Exam-Objectives.pdf.
+#
+# Each item has a stable slug. A value is either the item's label (a leaf) or a
+# mapping whose "_" key is the label and whose other keys are its children.
+# Refer to any item by path: "2.5/networking/wired/rj45". Referring to an item
+# covers everything beneath it, so "2.5/networking" means all networking interfaces.
+#
+# outline.yml refers to these paths, so do not rename a slug without updating it.
+# `quirks` records places where the PDF's layout or wording was interpreted.
+
+exam: FC0-U71
+version: "1.2"
+
+domains:
+  - id: "1.0"
+    title: IT Concepts and Terminology
+    weight: 13
+    objectives:
+      - id: "1.1"
+        title: Explain the basics of computing.
+        items:
+          input: Input
+          processing: Processing
+          output: Output
+          storage: Storage
+
+      - id: "1.2"
+        title: Identify notational systems.
+        items:
+          binary: Binary
+          hexadecimal: Hexadecimal
+          decimal: Decimal
+          octal: Octal
+
+      - id: "1.3"
+        title: Compare and contrast common units of measure.
+        quirks:
+          - "PDF lists 'Terabytes per second (Tbps)'; Tbps is terabits per second."
+        items:
+          storage:
+            _: Storage unit
+            bit: Bit
+            byte: Byte
+            kb: Kilobyte (KB)
+            mb: Megabyte (MB)
+            gb: Gigabyte (GB)
+            tb: Terabyte (TB)
+            pb: Petabyte (PB)
+          throughput:
+            _: Throughput unit
+            bps: Bits per second (bps)
+            kbps: Kilobits per second (Kbps)
+            mbps: Megabits per second (Mbps)
+            gbps: Gigabits per second (Gbps)
+            tbps: Terabytes per second (Tbps)
+          speed:
+            _: Processing speed
+            mhz: Megahertz (MHz)
+            ghz: Gigahertz (GHz)
+
+      - id: "1.4"
+        title: Explain the troubleshooting methodology.
+        items:
+          identify: Identify the problem.
+          theory:
+            _: Establish a theory of probable cause (question the obvious).
+            research: Research knowledge base/internet, if applicable.
+          test: Test the theory to determine the cause.
+          plan: Establish a plan of action to resolve the problem and implement the solution.
+          verify: Verify full system functionality and, if applicable, implement preventive measures.
+          document: Document findings/lessons learned, actions, and outcomes.
+
+  - id: "2.0"
+    title: Infrastructure
+    weight: 24
+    objectives:
+      - id: "2.1"
+        title: Explain common computing devices and their purposes.
+        items:
+          smartphones: Smartphones
+          tablets: Tablets
+          e-readers: E-readers
+          laptops: Laptops
+          workstations: Workstations
+          servers: Servers
+          gaming-consoles: Gaming consoles
+          vr: Virtual reality systems
+          ar: Augmented reality systems
+          iot:
+            _: Internet of Things (IoT)
+            home-appliances: Home appliances
+            home-automation:
+              _: Home automation devices
+              thermostats: Thermostats
+              security-systems: Security systems
+              home-assistants: Home assistants
+              door-locks: Deadbolts/door locks
+              video-doorbells: Video doorbells
+            vehicles: Vehicles
+            ip-cameras: Internet Protocol (IP)/security cameras
+            streaming: Streaming media devices
+            medical: Medical devices
+            exercise: Exercise equipment
+            wearables: Wearable devices
+
+      - id: "2.2"
+        title: Explain the purpose of common internal computing components.
+        items:
+          motherboard: Motherboard/system board
+          firmware: Firmware/basic input/output system (BIOS)
+          ram: Random-access memory (RAM)
+          cpu: Central processing unit (CPU)
+          gpu: Graphics processing unit (GPU)
+          storage: Storage
+          nic:
+            _: Network interface card (NIC)
+            wired-vs-wireless: Wired vs. wireless
+            onboard-vs-expansion: Onboard vs. expansion card
+
+      - id: "2.3"
+        title: Compare and contrast storage types.
+        quirks:
+          - "PDF nests 'Cloud storage service' under 'Local network storage'; kept as printed."
+        items:
+          volatility: Volatile vs. non-volatile
+          local:
+            _: Local storage
+            ram: RAM
+            rom: Read-only memory (ROM)
+            drive:
+              _: Storage drive
+              hdd: Magnetic disks/hard disk drive (HDD)
+              ssd: Solid-state drive (SSD)
+              nvme: Non-volatile memory express (NVMe)
+            optical: Optical
+            flash: External flash drives
+          network:
+            _: Local network storage
+            nas: Network-attached storage (NAS)
+            file-server: File server
+            cloud: Cloud storage service
+
+      - id: "2.4"
+        title: Given a scenario, install and configure common peripheral devices.
+        items:
+          devices:
+            _: Devices
+            printer: Printer
+            scanner: Scanner
+            keyboard: Keyboard
+            mouse: Mouse
+            webcam: Web camera
+            external-drive: External drive
+            audio: Speakers/headset
+            display:
+              _: Display
+              smart-tv: Smart TV
+              projector: Projector
+              monitor: Monitor
+            ups: Uninterruptible power supply (UPS)
+          installation:
+            _: Installation types
+            pnp-vs-driver: Plug-n-play vs. driver installation
+            other-steps: Other required steps
+            ip-based: IP-based peripherals
+            web-config: Web-based configuration steps
+
+      - id: "2.5"
+        title: Compare and contrast common types of input/output device interfaces.
+        items:
+          networking:
+            _: Networking
+            wired:
+              _: Wired
+              rj45: Ethernet connector (RJ45)
+              sfp: Fiber connector small form-factor pluggable (SFP)
+            wireless:
+              _: Wireless
+              bluetooth: Bluetooth
+              nfc: Near-field communication (NFC)
+              wifi: 802.11X
+            tools:
+              _: Networking devices and tools
+              crimpers: Crimpers
+              cable-testers: Cable testers
+          peripheral:
+            _: Peripheral devices
+            usb: USB (A/B/C)
+            thunderbolt: Thunderbolt
+            bluetooth: Bluetooth
+            rf: Radio frequency (RF)
+            lightning: Lightning
+          display-ports:
+            _: Display ports
+            vga: Video Graphics Array (VGA)
+            dvi: Digital Visual Interface (DVI)
+            hdmi: High Definition Multimedia Interface (HDMI)
+            displayport: DisplayPort
+            usb-c: USB-C
+          display-tech:
+            _: Display technology
+            mirroring: Mirroring
+            casting: Casting
+
+      - id: "2.6"
+        title: Compare and contrast virtualization and cloud technologies.
+        items:
+          virtualization:
+            _: Virtualization
+            hypervisor: Hypervisor
+            guest-os: Guest operating system (OS)
+          cloud:
+            _: Cloud concepts
+            paas: Platform as a Service (PaaS)
+            iaas: Infrastructure as a Service (IaaS)
+            saas: Software as a Service (SaaS)
+          deployment:
+            _: Deployment models
+            on-premises: On premises
+            cloud: Cloud
+            hybrid: Hybrid
+
+      - id: "2.7"
+        title: Compare and contrast common internet service types.
+        items:
+          fiber: Fiber optic
+          cable: Cable
+          dsl: Digital subscriber line (DSL)
+          wireless:
+            _: Wireless
+            rf: RF
+            satellite: Satellite
+            cellular: Cellular
+
+      - id: "2.8"
+        title: Identify basic networking concepts.
+        items:
+          communication: Basics of network communication
+          identifiers:
+            _: Network identifiers
+            ip: IP address
+            mac: Media access control (MAC) address
+            ports: Ports
+          services:
+            _: Basic network services
+            web: Secure web browsing
+            file-transfer: File transfer
+            email: Email
+          devices:
+            _: Networking devices
+            modem: Modem
+            router: Router
+            switch: Switch
+            access-point: Access point
+            firewall: Firewall
+          models:
+            _: Networking models
+            client-server: Client/server
+            p2p: Peer-to-peer
+          lan: Local area network (LAN)
+          wan: Wide area network (WAN)
+
+      - id: "2.9"
+        title: Explain the basic capabilities of a small wireless network.
+        quirks:
+          - "The standards themselves (802.11n/ac/ax) are the parent label; its children are considerations."
+        items:
+          standards:
+            _: 802.11n/ac/ax
+            speed: Speed considerations
+            interference: Interference and attenuation factors
+          older-vs-newer: Older vs. newer standards
+          bands:
+            _: Band options
+            2-4ghz: 2.4GHz
+            5ghz: 5GHz
+            6ghz: 6GHz
+
+  - id: "3.0"
+    title: Applications and Software
+    weight: 18
+    objectives:
+      - id: "3.1"
+        title: Identify components of an OS.
+        quirks:
+          - "'Permissions' and 'Naming restrictions' continue 'File management' across a PDF column break."
+        items:
+          filesystem:
+            _: Filesystem characteristics
+            compression: Compression
+            encryption: Encryption
+            types-extensions: Types and extensions
+          file-management:
+            _: File management
+            folders: Folders/directories
+            permissions: Permissions
+            naming: Naming restrictions
+          utilities: System applications and utilities
+          services: Services
+          processes: Processes
+          drivers: Drivers
+          interfaces:
+            _: Interfaces
+            cli: Console/command line
+            gui: Graphical user interface (GUI)
+            file-attributes: File attributes and properties
+
+      - id: "3.2"
+        title: Explain the purpose of operating systems.
+        items:
+          interface: Interface between applications and hardware
+          disk: Disk management
+          task-process: Task and process management
+          application: Application management
+          device: Device management
+          access-control: Access control
+          types:
+            _: OS types
+            mobile: Mobile device
+            desktop: Desktop/workstation
+            server: Server
+            embedded: Embedded
+
+      - id: "3.3"
+        title: Explain the purpose and proper use of software.
+        items:
+          productivity:
+            _: Productivity software
+            word-processing: Word processing
+            spreadsheet: Spreadsheet
+            presentation: Presentation
+            diagramming: Visual diagramming
+          collaboration:
+            _: Collaboration software
+            email-client: Email client
+            conferencing: Conferencing
+            online-workspace: Online workspace
+            document-sharing: Document sharing
+          instant-messaging: Instant messaging software
+          web-browsing: Web-browsing software
+          remote-support: Remote support software
+
+      - id: "3.4"
+        title: Given a scenario, configure and use web browser features.
+        items:
+          private: Private browsing
+          extensions:
+            _: Browser add-ons/extensions
+            add: Add
+            remove: Remove
+            enable-disable: Enable/disable
+          cache: Caching/clearing cache
+          pop-ups: Pop-up blockers
+          compatibility: Compatible browser for application(s)
+          sync: Profile synchronization
+          organizing:
+            _: Organizing features
+            bookmarks: Bookmarks
+          search-engine: Default search engine
+          passwords: Password management
+          accessibility: Accessibility
+          appearance: Appearance
+
+      - id: "3.5"
+        title: Identify common uses of artificial intelligence (AI).
+        items:
+          chatbots: AI chatbots
+          assistants: AI assistants
+          generative:
+            _: Generative AI
+            code: AI-generated code
+            content: AI-generated content
+          predictions: AI predictions and suggestions
+
+  - id: "4.0"
+    title: Software Development Concepts
+    weight: 13
+    objectives:
+      - id: "4.1"
+        title: Compare and contrast programming language categories.
+        quirks:
+          - "PDF indents 'Assembly languages' under 'Query languages'; treated here as its own category."
+        items:
+          interpreted:
+            _: Interpreted
+            scripting: Scripting languages
+            markup: Markup languages
+          compiled: Compiled programming languages
+          query: Query languages
+          assembly: Assembly languages
+
+      - id: "4.2"
+        title: Identify fundamental data types and their characteristics.
+        items:
+          char: Char
+          strings: Strings
+          numbers:
+            _: Numbers
+            integers: Integers
+            floats: Floats
+          boolean: Boolean
+
+      - id: "4.3"
+        title: Explain the purpose and use of programming concepts.
+        items:
+          identifiers:
+            _: Identifiers
+            variables: Variables
+            constants: Constants
+          arrays: Arrays
+          functions: Functions
+          objects:
+            _: Objects
+            properties: Properties
+            attributes: Attributes
+            methods: Methods
+
+      - id: "4.4"
+        title: Identify programming organizational techniques and logic concepts.
+        items:
+          organization:
+            _: Organizational techniques
+            pseudocode: Pseudo code concepts
+            oop: Object-oriented methods
+            comments: Comments and documentation
+            flowcharts:
+              _: Flow chart concepts
+              sequence: Sequence
+          logic:
+            _: Logic concepts
+            branching: Branching
+            looping: Looping
+
+  - id: "5.0"
+    title: Data and Database Fundamentals
+    weight: 13
+    objectives:
+      - id: "5.1"
+        title: Explain the value of data and information.
+        quirks:
+          - "'Meaningful reporting' continues 'Data-driven business decisions' across a PDF column break."
+        items:
+          asset:
+            _: Data and information as an asset
+            critical: Critical vs. non-critical data
+          decisions:
+            _: Data-driven business decisions
+            capture: Data capture and collection
+            correlation: Data correlation
+            reporting: Meaningful reporting
+          monetization: Data monetization
+          analytics: Data analytics
+          big-data: Big Data
+
+      - id: "5.2"
+        title: Explain database concepts and the purpose of a database.
+        quirks:
+          - "'Speed' and 'Variety of data' continue 'Flat file vs. database' across a PDF column break."
+        items:
+          uses:
+            _: Database uses
+            create: Create
+            import: Import/input
+            query: Query
+            reports: Reports
+          flat-file:
+            _: Flat file vs. database
+            concurrency: Multiple concurrent users
+            scalability: Scalability
+            speed: Speed
+            variety: Variety of data
+          records: Database records
+          storage:
+            _: Storage
+            persistence: Data persistence
+          availability:
+            _: Data availability
+            cloud-vs-local: Cloud vs. local
+            online-vs-offline: Online vs. offline
+
+      - id: "5.3"
+        title: Compare and contrast various database structures.
+        items:
+          structure: Structured vs. semistructured vs. non-structured
+          relational:
+            _: Relational databases
+            schema: Schema
+            tables:
+              _: Tables
+              rows: Rows/records
+              fields:
+                _: Fields/columns
+                primary-key: Primary key
+                foreign-key: Foreign key
+              constraints: Constraints
+          non-relational:
+            _: Non-relational databases
+            key-value: Key/value databases
+            document: Document databases
+
+      - id: "5.4"
+        title: Explain basic data backup concepts.
+        quirks:
+          - "PDF prints 'System backups Restoring data' on one line; split into two items."
+        items:
+          data:
+            _: Data
+            file: File backups
+            system: System backups
+            restore: Restoring data
+          location:
+            _: Location
+            local:
+              _: Stored locally
+              flash: Flash drive
+              external-hdd: External hard drive
+              sd: Secure digital (SD) card
+            cloud: Cloud storage
+
+  - id: "6.0"
+    title: Security
+    weight: 19
+    objectives:
+      - id: "6.1"
+        title: Explain fundamental security concepts and frameworks.
+        quirks:
+          - "Non-repudiation appears only in a parent label; added as its own item so it is tracked."
+        items:
+          cia: Confidentiality, integrity, and availability
+          privacy:
+            _: Privacy
+            social-networking: Social networking sites
+            email: Email
+            file-sharing: File sharing
+            instant-messaging: Instant messaging
+            pii: Personally identifiable information (PII)
+            regulations: "Government regulations (e.g., General Data Protection Regulations [GDPR])"
+            cookie-consent: Cookie consent
+          aaa:
+            _: Authentication, authorization, accounting, and non-repudiation concepts
+            authentication:
+              _: Authentication
+              single-factor: Single factor
+              multifactor: Multifactor
+              sso: Single sign-on
+            authorization:
+              _: Authorization
+              permissions:
+                _: Permissions
+                admin-vs-user: Administrator vs. user accounts
+              least-privilege: Least privilege model
+            accounting:
+              _: Accounting
+              logs: Logs
+              location-tracking: Location tracking
+              browser-history: Web browser history
+            non-repudiation: Non-repudiation
+
+      - id: "6.2"
+        title: Explain methods to secure devices and security best practices.
+        quirks:
+          - "'Malicious' continues 'Removal of software' and 'Software piracy' continues 'Device use best practices' across a PDF column break."
+          - "PDF prints 'Invalid' as a top-level bullet; nested here under Certificates beside 'Valid'."
+        items:
+          awareness:
+            _: Security awareness
+            social-engineering:
+              _: Social engineering
+              phishing: Phishing
+            malicious-content: Malicious or compromised content
+          securing:
+            _: Securing devices (mobile/workstation)
+            authentication: Authentication
+            anti-malware: Anti-malware
+            firewall: Firewall
+            patching: Patching/updating
+            physical:
+              _: Physical device security
+              cable-locks: Cable locks
+              usb-locks: USB locks
+          device-use:
+            _: Device use best practices
+            licensing:
+              _: Licensing
+              open-vs-proprietary: Open source vs. proprietary
+              purchase-models: Subscription vs. one-time purchase vs. perpetual
+              keys: Product keys and serial numbers
+            sources:
+              _: Software sources
+              validating: Researching and validating legitimate sources
+              oem-vs-third-party: Original equipment manufacturer (OEM) websites vs. third-party websites
+              app-stores: Application stores
+            removal:
+              _: Removal of software
+              unwanted: Unwanted
+              unnecessary: Unnecessary
+              malicious: Malicious
+            piracy: Software piracy
+          safe-browsing:
+            _: Safe browsing practices
+            certificates:
+              _: Certificates
+              valid: Valid
+              invalid: Invalid
+          privacy:
+            _: Privacy considerations
+            social-networking: Social networking sites
+            email: Email
+            file-sharing: File sharing
+            instant-messaging: Instant messaging
+            ai: AI
+
+      - id: "6.3"
+        title: Explain password best practices.
+        items:
+          length: Password length
+          complexity: Password complexity
+          history: Password history
+          expiration: Password expiration
+          reuse: Password reuse across sites
+          managers: Password managers
+          privacy: Password privacy
+          reset: Password reset process
+          defaults: Changing default usernames and passwords
+          enabling: Enabling passwords
+
+      - id: "6.4"
+        title: Identify common use cases for encryption.
+        items:
+          plain-vs-cipher: Plain text vs. cipher text
+          at-rest:
+            _: Data at rest
+            file: File level
+            disk: Disk level
+            mobile: Mobile device
+          in-transit:
+            _: Data in transit
+            email: Email
+            https: HTTPS
+            vpn: VPN
+            mobile-app: Mobile application
+
+      - id: "6.5"
+        title: Given a scenario, configure security settings for a small wireless network.
+        quirks:
+          - "PDF expands WPA as 'Wireless Protected Access'; the correct name is Wi-Fi Protected Access."
+        items:
+          ssid: Changing the service set identifier (SSID)
+          default-password: Changing the default password
+          encryption:
+            _: Encrypted vs. unencrypted
+            open: Open
+            psk: Pre-shared key
+            wpa: Wireless Protected Access (WPA)
+            wpa2: Wireless Protected Access 2 (WPA2)
+            wpa3: Wireless Protected Access 3 (WPA3)

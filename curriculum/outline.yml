@@ -1,0 +1,359 @@
+# Computing Concepts: lecture outline mapped to CompTIA Tech+ (FC0-U71).
+#
+# Lectures are numbered by their position in this list; `id` is a stable slug that
+# does not change when lectures are reordered. References are paths into
+# objectives.yml, and a reference covers everything beneath it.
+#
+#   primary     Taught here. Every objective item needs exactly one primary lecture.
+#   reinforces  Revisited or applied here. Must already be taught in an earlier lecture.
+#   previews    Mentioned deliberately before the lecture that teaches it.
+#   acronyms    Acronyms from acronyms.yml that this lecture defines (each exactly once).
+#   career      Career spotlight. Set verified: true once the description has been
+#               checked against the current source, and record the URL and date.
+#   kind        "review" for lectures that teach nothing new.
+#
+# Check it with:  python tools/check_outline.py
+
+course: Computing Concepts
+exam: FC0-U71
+target_lectures: 24
+
+checks:
+  max_primary_items: 30       # warn when a lecture owns more objective items than this
+  balance_tolerance: 3        # percentage points; see the balance table in the report
+
+units:
+  - id: foundations
+    title: "Foundations: How Computers Think"
+  - id: hardware
+    title: "Hardware: The Physical Machine"
+  - id: software
+    title: "Software: Operating Systems and Applications"
+  - id: networks
+    title: "Networks, the Web, and the Cloud"
+  - id: development
+    title: Software Development
+  - id: data
+    title: Data and AI
+  - id: security
+    title: Security
+  - id: wrap-up
+    title: Wrap-up
+
+lectures:
+  # --- Foundations -------------------------------------------------------------
+  - id: what-is-a-computer
+    unit: foundations
+    title: "What Is a Computer? Computing All Around Us"
+    question: "What do a smartwatch, a game console, and a smart doorbell have in common?"
+    primary: [1.1, 2.1]
+    acronyms: [PC, IoT, VR, GPS, CAN, CAD, CAM]
+    career:
+      title: "Computer and Information Technology Occupations (overview)"
+      source: BLS Occupational Outlook Handbook
+      verified: false
+    notes: >
+      Course orientation. Introduces input-processing-output-storage as the lens
+      for the whole term, then tours device types through that lens.
+
+  - id: number-systems
+    unit: foundations
+    title: "Counting Like a Computer: Binary, Decimal, Hex, and Octal"
+    question: "Why do computers count in 0s and 1s, and why do programmers write them in hex?"
+    primary: [1.2]
+    reinforces: [1.1/processing, 1.1/storage]
+    career:
+      title: Digital Forensics Analysts
+      source: O*NET OnLine
+      verified: false
+
+  - id: units-of-measure
+    unit: foundations
+    title: "How Big? How Fast? Units of Storage, Throughput, and Speed"
+    question: "Your plan says 500 Mbps. Why does a 5 GB game take more than a minute?"
+    primary: [1.3]
+    reinforces: [1.2/binary]
+    acronyms: [Kb, KB, Mb, MB, Gb, GB, TB, PB, BPS, Kbps, Mbps, Gbps, Tbps, MHz, GHz]
+    career:
+      title: Broadcast, Sound, and Video Technicians
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  # --- Hardware ----------------------------------------------------------------
+  - id: internal-components
+    unit: hardware
+    title: "Inside the Box: Motherboard, CPU, Memory, and More"
+    question: "What actually happens inside a computer when you press the power button?"
+    primary: [2.2]
+    reinforces: [1.1, 1.3/speed]
+    acronyms: [CPU, GPU, RAM, BIOS, DDR, DIMM, PSU, PCI, PCIe, NIC, SATA, ARM, RISC, ESD]
+    career:
+      title: Computer Hardware Engineers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: storage
+    unit: hardware
+    title: "Where Data Lives: Memory, Drives, and Network Storage"
+    question: "Why does a computer forget what's in RAM at shutdown but keep your photos?"
+    primary: [2.3]
+    reinforces: [2.2/ram, 2.2/storage, 1.3/storage]
+    acronyms: [ROM, HDD, SSD, NvME, CD, CD-ROM, CD-RW, DVD, DVD-R, DVD-RW, BD-ROM, SD card, NAS]
+    career:
+      title: Computer, Automated Teller, and Office Machine Repairers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: ports-and-connectors
+    unit: hardware
+    title: "Making Connections: Ports, Cables, and Displays"
+    question: "How can one USB-C port charge a laptop, drive a monitor, and connect a drive?"
+    primary: [2.5/peripheral, 2.5/display-ports, 2.5/display-tech]
+    reinforces: [2.2/gpu]
+    acronyms: [USB, USB-A, USB-C, VGA, DVI, HDMI, eSATA, RF, IR]
+    career:
+      title: Audiovisual Equipment Installers and Repairers
+      source: O*NET OnLine
+      verified: false
+    notes: Networking connectors (RJ45, SFP) wait for the network hardware lecture.
+
+  - id: peripherals-and-troubleshooting
+    unit: hardware
+    title: "Setting Up Peripherals, and Fixing Them When They Break"
+    question: "The printer worked yesterday. Where do you start?"
+    primary: [2.4/devices, 2.4/installation/pnp-vs-driver, 2.4/installation/other-steps, 1.4]
+    reinforces: [2.5/peripheral, 2.5/display-ports, 2.5/display-tech]
+    acronyms: [UPS]
+    career:
+      title: Computer Support Specialists
+      source: BLS Occupational Outlook Handbook
+      verified: false
+    notes: >
+      Introduces the troubleshooting method. Later lectures that list 1.4 under
+      `reinforces` include a short troubleshooting ticket that applies it.
+      IP-based peripherals and web-based configuration move to the wireless lecture,
+      after IP addresses have been taught.
+
+  # --- Software ----------------------------------------------------------------
+  - id: operating-systems
+    unit: software
+    title: "What an Operating System Does"
+    question: "Your phone, your laptop, and your car all run an OS. What is it doing for you?"
+    primary: [3.2]
+    reinforces: [2.2, 2.1/servers, 2.1/iot, 2.4/installation/pnp-vs-driver, 1.4]
+    acronyms: [OS]
+    career:
+      title: Software Developers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: files-and-processes
+    unit: software
+    title: "Files, Processes, and the Command Line"
+    question: "What really happens when you double-click a file?"
+    primary: [3.1]
+    reinforces: [3.2/access-control, 3.2/task-process, 3.2/disk, 3.2/device, 1.4]
+    previews: [6.4/plain-vs-cipher]
+    acronyms: [CLI, GUI, SID, MP3, MP4]
+    career:
+      title: Network and Computer Systems Administrators
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: applications-and-licensing
+    unit: software
+    title: "Software at Work: Productivity, Collaboration, and Licensing"
+    question: "Is it legal to install the software a friend sent you? How would you know?"
+    primary: [3.3, 6.2/device-use/licensing, 6.2/device-use/piracy]
+    reinforces: [3.2/application]
+    acronyms: [EULA, VoIP]
+    career:
+      title: Computer Systems Analysts
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  # --- Networks, the Web, and the Cloud ----------------------------------------
+  - id: network-fundamentals
+    unit: networks
+    title: "How Networks Communicate: Addresses, Ports, and Protocols"
+    question: "How does a message find exactly one phone among billions?"
+    primary: [2.8/communication, 2.8/identifiers, 2.8/services, 2.8/models, 2.8/lan, 2.8/wan]
+    reinforces: [1.2, 2.2/nic, 3.3/collaboration/email-client]
+    acronyms: [IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN, DHCP, DNS, HTTP, HTTPS, FTP, FTPS,
+               SFTP, SSH, SMTP, SMTPS, POP, POP3, POP3S, IMAP, IMAPS]
+    career:
+      title: Computer Network Architects
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: network-hardware-and-isps
+    unit: networks
+    title: "Network Hardware and Internet Service"
+    question: "What's in the box your internet provider installed, and what do the blinking lights mean?"
+    primary: [2.8/devices, 2.5/networking/wired, 2.5/networking/tools, 2.7]
+    reinforces: [2.8/identifiers, 1.3/throughput, 2.2/nic, 2.5/peripheral/rf, 1.4]
+    acronyms: [ISP, DSL, LTE, RJ, RJ11, RJ45, SFP, NAT, EMI, SNMP]
+    career:
+      title: Telecommunications Equipment Installers and Repairers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: web-and-browser
+    unit: networks
+    title: "The Web and Your Browser"
+    question: "What does the padlock in the address bar promise, and what doesn't it?"
+    primary: [3.4, 6.2/safe-browsing]
+    reinforces: [2.8/services/web, 3.3/web-browsing, 1.4]
+    acronyms: [URL]
+    career:
+      title: Web Developers and Digital Designers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: wireless-networks
+    unit: networks
+    title: "Building a Small Wireless Network"
+    question: "You're setting up Wi-Fi for a small office. Which settings matter, and why?"
+    primary: [2.9, 2.5/networking/wireless, 6.5, 2.4/installation/ip-based, 2.4/installation/web-config]
+    reinforces: [2.8/devices, 2.8/identifiers/ip, 2.5/peripheral/bluetooth, 1.3/throughput, 1.4]
+    previews: [6.4/plain-vs-cipher]
+    acronyms: [WLAN, WPAN, NFC, SSID, WEP, WPA, WPA2, WPA3]
+    career:
+      title: Computer Network Support Specialists
+      source: O*NET OnLine
+      verified: false
+    notes: >
+      Scenario lecture: configure a router through its web interface, secure it,
+      then add a network printer.
+
+  - id: virtualization-and-cloud
+    unit: networks
+    title: "Virtualization and the Cloud"
+    question: "When you save to the cloud, whose computer is your file actually on?"
+    primary: [2.6]
+    reinforces: [2.3/network/cloud, 2.8/models/client-server, 3.2/types/server, 2.1/servers]
+    acronyms: [IaaS, PaaS, SaaS, DaaS, vCPU, vRAM, vHDD, vNIC]
+    career:
+      title: "Cloud roles (no dedicated BLS occupation; see Computer Systems Engineers/Architects)"
+      source: O*NET OnLine
+      verified: false
+
+  # --- Software Development ----------------------------------------------------
+  - id: languages-and-data-types
+    unit: development
+    title: "Talking to Computers: Languages, Data Types, and Variables"
+    question: "Why are there hundreds of programming languages instead of one?"
+    primary: [4.1, 4.2, 4.3/identifiers]
+    reinforces: [1.2/binary, 3.1/filesystem/types-extensions]
+    acronyms: [IDE, HTML]
+    career:
+      title: Computer Programmers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: program-logic
+    unit: development
+    title: "Thinking in Code: Logic, Flowcharts, and Program Structure"
+    question: "How would you explain making a sandwich to a computer that takes everything literally?"
+    primary: [4.4, 4.3/arrays, 4.3/functions, 4.3/objects]
+    reinforces: [4.3/identifiers, 4.2]
+    career:
+      title: Software Quality Assurance Analysts and Testers
+      source: O*NET OnLine
+      verified: false
+
+  # --- Data and AI -------------------------------------------------------------
+  - id: value-of-data-and-backups
+    unit: data
+    title: "Data as an Asset, and Keeping It Safe"
+    question: "If your school lost every file tonight, what would hurt most, and how do you prevent it?"
+    primary: [5.1, 5.4]
+    reinforces: [2.3/local/drive, 2.3/local/flash, 2.3/network/cloud, 2.4/devices/external-drive, 1.3/storage]
+    career:
+      title: Data Scientists
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: databases
+    unit: data
+    title: "Databases: Organizing Data So It Can Be Found"
+    question: "How does a store know instantly whether an item is in stock at 2,000 locations?"
+    primary: [5.2, 5.3]
+    reinforces: [4.1/query, 4.2, 2.6/deployment, 5.1]
+    career:
+      title: Database Administrators and Architects
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: artificial-intelligence
+    unit: data
+    title: "Artificial Intelligence in Everyday Computing"
+    question: "When is it smart to use an AI tool, and when shouldn't you?"
+    primary: [3.5, 6.2/privacy/ai]
+    reinforces: [5.1/analytics, 5.1/big-data, 4.1]
+    acronyms: [AI]
+    career:
+      title: Computer and Information Research Scientists
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  # --- Security ----------------------------------------------------------------
+  - id: security-foundations
+    unit: security
+    title: "Security Foundations: CIA, AAA, and Passwords"
+    question: "How does a system know it's really you, and what you're allowed to do?"
+    primary: [6.1/cia, 6.1/aaa, 6.3]
+    reinforces: [3.1/file-management/permissions, 3.2/access-control, 3.4/passwords, 3.4/private,
+                 6.5/default-password]
+    acronyms: [PIN]
+    career:
+      title: Information Security Analysts
+      source: BLS Occupational Outlook Handbook
+      verified: false
+
+  - id: threats-and-defenses
+    unit: security
+    title: "Threats and Defenses: Social Engineering, Malware, and Safe Software"
+    question: "Why do attackers target people instead of computers?"
+    primary: [6.2/awareness, 6.2/securing, 6.2/device-use/sources, 6.2/device-use/removal]
+    reinforces: [6.1/aaa/authentication, 2.8/devices/firewall, 6.2/device-use/licensing,
+                 6.2/safe-browsing, 1.4]
+    acronyms: [OEM]
+    career:
+      title: Penetration Testers
+      source: O*NET OnLine
+      verified: false
+
+  - id: privacy-and-encryption
+    unit: security
+    title: "Privacy and Encryption"
+    question: "Who can see your data, on your phone and on its way across the internet?"
+    primary: [6.1/privacy, 6.2/privacy/social-networking, 6.2/privacy/email,
+              6.2/privacy/file-sharing, 6.2/privacy/instant-messaging, 6.4]
+    reinforces: [6.1/cia, 3.1/filesystem/encryption, 6.5/encryption, 2.8/services/web,
+                 2.8/services/email, 3.3/instant-messaging, 6.2/privacy/ai, 6.2/safe-browsing]
+    acronyms: [GDPR, PII, PHI, VPN, SSL]
+    career:
+      title: Information Security Engineers
+      source: O*NET OnLine
+      verified: false
+    notes: >
+      CompTIA lists privacy twice (6.1 and 6.2) with nearly the same items;
+      both are taught here once.
+
+  # --- Wrap-up -----------------------------------------------------------------
+  - id: capstone
+    unit: wrap-up
+    kind: review
+    title: "Capstone: Troubleshooting Across the Stack, and Exam Readiness"
+    question: "Given a messy real-world problem, can you work it from symptom to fix?"
+    reinforces: [1.4, 1.2, 1.3, 2.4, 3.4, 6.5, 4.4/logic, 5.3]
+    career:
+      title: Computer and Information Systems Managers
+      source: BLS Occupational Outlook Handbook
+      verified: false
+    notes: >
+      Mixed scenarios across all domains, weighted toward the "Given a scenario"
+      objectives (2.4, 3.4, 6.5) and the domains with the most exam weight per
+      item (1.0, 4.0). Close with certification pathways (Tech+, then A+,
+      Network+, Security+).

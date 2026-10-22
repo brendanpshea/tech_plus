@@ -1,0 +1,9 @@
+# CompTIA's objectives PDF prohibits redistribution; curriculum/objectives.yml is our working copy.
+CompTIA-*.pdf
+
+# Python
+__pycache__/
+
+# Quarto
+.quarto/
+_site/

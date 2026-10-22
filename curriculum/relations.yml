@@ -1,0 +1,92 @@
+# Relationships between objective items that hold however the lectures are ordered.
+#
+# before: [A, B]
+#   A must be taught no later than B (the same lecture is fine). A lecture that
+#   deliberately breaks a rule lists A under `previews`, which marks it as a
+#   conscious forward reference.
+#
+# same_concept
+#   CompTIA lists some ideas under more than one objective. Teach each one once.
+#   If the members belong to different lectures, every later lecture must list an
+#   earlier member under `reinforces`, so it builds on the first treatment instead
+#   of repeating it.
+
+before:
+  - [1.2, 1.3/storage]                                 # bits and bytes rest on binary
+  - [1.2, 2.8/identifiers]                             # IPv4 octets, hex MAC addresses
+  - [1.1, 2.2]                                         # components map onto IPOS
+  - [1.3/speed, 2.2/cpu]                               # clock speed in GHz
+  - [1.3/storage, 2.3]                                 # drive capacities
+  - [1.3/throughput, 2.7]                              # internet plan speeds
+  - [2.2/ram, 2.3/volatility]
+  - [2.2, 3.2/interface]                               # OS sits between apps and hardware
+  - [2.2, 3.1/drivers]
+  - [2.5/peripheral, 2.4/devices]                      # connectors before installing devices
+  - [2.8/identifiers/ip, 2.4/installation/ip-based]
+  - [2.8/identifiers/ip, 2.4/installation/web-config]
+  - [2.8/devices, 2.9]
+  - [2.9, 6.5]
+  - [2.8/services/web, 6.2/safe-browsing]              # HTTPS before certificate warnings
+  - [2.8/models/client-server, 2.6]
+  - [3.2, 2.6/virtualization/guest-os]
+  - [4.3/identifiers, 4.4/logic]                       # variables before branching and loops
+  - [4.2, 5.3/relational/tables/fields]                # fields have data types
+  - [5.1/analytics, 3.5/predictions]                   # predictions come from data
+  - [2.3, 5.4/location]                                # backup media are storage types
+  - [3.1/file-management/permissions, 6.1/aaa/authorization]
+  - [6.1/aaa/authentication, 6.2/securing/authentication]
+  - [6.1/cia, 6.4]
+  - [6.4/plain-vs-cipher, 3.1/filesystem/encryption]
+  - [6.4/plain-vs-cipher, 6.5/encryption]
+
+same_concept:
+  - name: RAM
+    nodes: [2.2/ram, 2.3/local/ram]
+  - name: Bluetooth
+    nodes: [2.5/peripheral/bluetooth, 2.5/networking/wireless/bluetooth]
+  - name: USB-C
+    nodes: [2.5/peripheral/usb, 2.5/display-ports/usb-c]
+  - name: Radio frequency
+    nodes: [2.5/peripheral/rf, 2.7/wireless/rf]
+  - name: Servers
+    nodes: [2.1/servers, 3.2/types/server]
+  - name: Drivers
+    nodes: [2.4/installation/pnp-vs-driver, 3.2/device, 3.1/drivers]
+  - name: Processes
+    nodes: [3.2/task-process, 3.1/processes]
+  - name: Permissions
+    nodes: [3.2/access-control, 3.1/file-management/permissions, 6.1/aaa/authorization/permissions]
+  - name: File encryption
+    nodes: [3.1/filesystem/encryption, 6.4/at-rest/file]
+  - name: Flash drives
+    nodes: [2.3/local/flash, 5.4/location/local/flash]
+  - name: External drives
+    nodes: [2.4/devices/external-drive, 5.4/location/local/external-hdd]
+  - name: Cloud storage
+    nodes: [2.3/network/cloud, 5.4/location/cloud]
+  - name: Cloud vs. local
+    nodes: [2.6/deployment, 5.2/availability/cloud-vs-local]
+  - name: Web browsers
+    nodes: [3.3/web-browsing, 3.4]
+  - name: Secure web browsing
+    nodes: [2.8/services/web, 6.4/in-transit/https]
+  - name: Email
+    nodes: [3.3/collaboration/email-client, 2.8/services/email, 6.4/in-transit/email]
+  - name: Instant messaging
+    nodes: [3.3/instant-messaging, 6.1/privacy/instant-messaging, 6.2/privacy/instant-messaging]
+  - name: Privacy on social networks
+    nodes: [6.1/privacy/social-networking, 6.2/privacy/social-networking]
+  - name: Privacy in email
+    nodes: [6.1/privacy/email, 6.2/privacy/email]
+  - name: Privacy in file sharing
+    nodes: [6.1/privacy/file-sharing, 6.2/privacy/file-sharing]
+  - name: Firewalls
+    nodes: [2.8/devices/firewall, 6.2/securing/firewall]
+  - name: Authentication
+    nodes: [6.1/aaa/authentication, 6.2/securing/authentication]
+  - name: Password managers
+    nodes: [3.4/passwords, 6.3/managers]
+  - name: Default credentials
+    nodes: [6.5/default-password, 6.3/defaults]
+  - name: Query
+    nodes: [4.1/query, 5.2/uses/query]
