@@ -26,7 +26,9 @@ Use something else when precision matters:
   photos (e.g. Wikimedia Commons) or code-drawn SVG. Generators garble the details.
 - **Anything with numbers, labels, or structure** (binary tables, flowcharts, network
   diagrams, schemas, scale comparisons): matplotlib, graphviz, or SVG, in the same
-  palette. Diagrams can use stock sprites as their icons.
+  palette. Diagrams can use stock sprites as their icons; `diagrams/codex.py` has
+  the palette, sprite loading, labels, and link styles, and each diagram is a short
+  script beside it that writes to `images/diagrams/`.
 - **Real people, historical or living: never generated.** History images show the
   machines, objects, and places. For the people themselves, use archival photos
   (e.g. public-domain images on Wikimedia Commons) and record the source and license.
