@@ -96,3 +96,10 @@ details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green;
 
 // Answer choices (see slides.scss).
 .upper-alpha > ol { list-style-type: upper-alpha; }
+
+// A table's source line (see slides.scss).
+.source-line {
+  display: block;
+  color: #5A5670;
+  font-size: 0.85rem;
+}

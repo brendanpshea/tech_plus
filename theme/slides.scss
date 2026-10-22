@@ -161,3 +161,11 @@ $selection-bg: $codex-cyan;
   color: $codex-slate-text;
   font-size: 0.6em;
 }
+
+// A table's source line: [Rated speeds from ... [@key]]{.source-line}
+.reveal .source-line {
+  display: block;
+  margin-top: 0.2em;
+  color: $codex-slate-text;
+  font-size: 0.55em;
+}

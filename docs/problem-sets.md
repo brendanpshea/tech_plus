@@ -18,7 +18,7 @@ Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
 | Set | Lectures | File | Status |
 |---|---|---|---|
 | 1 | L01 What Is a Computer? · L02 Counting Like a Computer | `techplus_01_computers_and_counting.json` | Done (50) |
-| 2 | L03 Units of Measure · L04 Inside the Box | `techplus_02_measuring_and_inside_the_box.json` | Not started |
+| 2 | L03 Units of Measure · L04 Inside the Box | `techplus_02_measuring_and_inside_the_box.json` | Done (50) |
 | 3 | L05 Ports and Connectors · L06 Peripherals and Troubleshooting | `techplus_03_ports_peripherals_troubleshooting.json` | Not started |
 | 4 | L07 Operating Systems · L08 Files, Processes, and the Command Line | `techplus_04_operating_systems.json` | Not started |
 | 5 | L09 Software at Work · L10 How Networks Communicate | `techplus_05_software_and_networks.json` | Not started |
@@ -167,3 +167,26 @@ question that wants binary or octal digits reads them as a decimal number
 Those questions set `"allow_expression": false`, since an expression box would accept
 helper calls such as `toBin(37)`. Answers with hex letters can't be randomized this
 way, so binary-to-hex is a fill-in with a fixed byte.
+
+## Set 2: what was built
+
+`techplus_02_measuring_and_inside_the_box.json` holds 50 questions and 4 teaching
+scenes, all with Ada, built in one pass after both lectures were drafted.
+
+**Lecture 3 half** (units of measure): 8 dynamic numeric, 8 single-answer and 1
+select-all multiple choice, 2 each of ordering, matching, cloze, and fill-in (48%
+repeat-resistant). The numeric questions cover every conversion the lecture teaches:
+bytes to bits, GB and MB both ways, how many photos fit on a card, a drive's size in
+GiB, Mbps to MB/s, download times, and MHz to GHz. Scenes: how many songs fit on a
+card (before the photos question) and a download time (before the randomized one).
+Throughput units are case-sensitive in the cloze, since Mbps and MBps differ.
+
+**Lecture 4 half** (inside the box): 10 single-answer and 2 select-all multiple
+choice, 3 matching, 3 cloze, 2 ordering, 2 fill-in, and 3 dynamic numeric (32%
+repeat-resistant). Scenes: choosing a drive for a job (before the photographer's
+archive question) and how many discs a backup needs (before the randomized backup
+question). ESD, ENIAC, and the FTC's right-to-repair report are untagged on purpose.
+
+Lesson from this set: the length check (key longest no more than about a quarter of
+the time) failed at first, 10 of 18. Write the right answer first, then make at least
+one distractor as long as it, rather than trimming afterward.

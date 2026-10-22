@@ -1,0 +1,761 @@
+# Research facts for the lecture ethics segment:
+#   "Right to repair: who should be allowed to fix your device?"
+# Audience: late high school / early college students in the U.S.
+# Prepared and sources accessed: 2026-10-22 ("today" for this file).
+#
+# Conventions
+#   - status: confirmed   = the fact was read on the cited page or document during this research.
+#   - status: unconfirmed = could not be verified from a reliable source I could open; do NOT put it on a slide as fact.
+#   - status: partly confirmed = some parts read directly, other parts only seen in a search-result snippet or secondary source (said which).
+#   - Every claim carries source URL(s); the sources section lists publisher, type, date (if shown) and access date.
+#   - Source types: primary_government (statute, bill page, agency document), company (manufacturer announcement or testimony),
+#     industry_group, advocacy_group, journalism, law_firm_or_reference (secondary summary).
+#   - Advocacy groups (iFixit, U.S. PIRG, Repair Association, Right to Repair Europe) and industry groups (CTA, TechNet, CompTIA, NAM, AHAM)
+#     are used ONLY to state each side's position, and are labelled where they appear.
+#   - Text is plain ASCII on purpose; quotation marks inside quotes are single quotes.
+#   - No email addresses are recorded (some source documents contain them; they were left out).
+
+topic: "Right to repair: who should be allowed to fix your device?"
+accessed: 2026-10-22
+
+# ---------------------------------------------------------------------------
+# 1. WHAT RIGHT TO REPAIR MEANS
+# ---------------------------------------------------------------------------
+definition:
+  status: confirmed
+  plain_language: "Right to repair is the idea that the people who own a product, and the independent repair shops they hire, should be able to get what is needed to fix it - replacement parts, repair tools, manuals and diagnostic software - from the manufacturer on fair terms, instead of only the manufacturer's authorized repair network being able to do repairs."
+  what_is_at_issue:
+    - "Parts (replacement components)"
+    - "Tools (physical tools and software used to diagnose, calibrate or 'pair' a part)"
+    - "Documentation (manuals, diagrams, schematics, service codes)"
+    - "Diagnostic software and firmware/software updates needed to finish a repair"
+  how_laws_phrase_it:
+    - "State laws require manufacturers to make documentation, parts and tools available to owners and independent repair providers 'on fair and reasonable terms'. Each law defines that phrase differently. New York: documentation and tools at no charge, parts at 'reasonable costs and terms'. California: parts, tools and documentation on costs and terms 'equivalent to the most favorable' ones offered to authorized repair providers."
+    - "Many laws contain extra rules: bans on 'parts pairing' (Oregon, Colorado, Washington), notices that a shop is not an authorized provider (California, Connecticut, Oregon, New York), and carve-outs for trade secrets, owner-set anti-theft locks and video game consoles."
+  neutral_framing_used_by_regulators: "The FTC's 2021 policy statement lists the practices at issue: physical restrictions (e.g., adhesives); limiting parts, manuals, diagnostic software and tools to authorized networks; designs that make independent repair less safe; unjustified software locks; overbroad patent/trademark claims; disparaging non-OEM parts; restrictive license agreements."
+  related_federal_rule: "Magnuson-Moss Warranty Act, 15 U.S.C. 2302(c): a warrantor generally may not condition warranty coverage on the consumer using a brand-name service or part unless it provides it free or gets an FTC waiver (as described in footnote 6 of the FTC policy statement)."
+  caveats:
+    - "'Right to repair' has no single legal definition; it is a policy movement. The scope of each law (which products, which years) differs, see us_states."
+    - "The advocacy and industry framings differ: advocates stress ownership and choice; manufacturers stress safety, security and quality (see arguments_for / arguments_against)."
+  sources:
+    - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+    - "https://newyork.public.law/laws/n.y._general_business_law_section_399-nn"
+    - "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42488-2/"
+
+# ---------------------------------------------------------------------------
+# 2. U.S. STATE LAWS ON CONSUMER ELECTRONICS (one entry per law)
+#    Order = order enacted. As of 2026-10-22 all eight are in effect (Texas since 2026-09-01).
+#    Not counted: wheelchair-only, farm-equipment-only and other narrow laws (see notes).
+# ---------------------------------------------------------------------------
+us_states:
+  - state: "New York"
+    law_name: "Digital Fair Repair Act"
+    bill: "S4104-A / A7006-B (2021-22 session); enacted as Chapter 810 of the Laws of 2022; codified at N.Y. General Business Law sec. 399-nn"
+    status: confirmed
+    passed_legislature: 2022-06-03   # Assembly passed S4104-A; Senate had passed it 2022-06-01
+    delivered_to_governor: 2022-12-16
+    signed: 2022-12-28               # legislature's action log: 'SIGNED CHAP.810' and 'APPROVAL MEMO.93' on 12/28/2022
+    signed_note: "The Governor's press release announcing the signing is dated 2022-12-29. Signed with an approval memo calling for changes agreed with the Legislature (a 'chapter amendment')."
+    chapter_amendment: "Chapter 48 of the Laws of 2023 (S1320 / A1285), signed 2023-03-03. Sponsor memo: 'This is a chapter amendment that makes changes to a chapter of the laws of 2022'; justification says the Executive believed the changes would improve security and safety for consumers and simplify compliance."
+    effective_date: 2023-12-28
+    effective_date_note: "Chapter 810 section 3: 'This act shall take effect one year after it shall have become a law' (law since 2022-12-28). The compiled statute page shows 'updated Dec. 29, 2023'; one tracker (Digital Policy Alert) lists 'in force' as 2023-12-29. The statute itself only covers products first made and first sold or used in New York on or after 2023-07-01 (not the same thing as the effective date)."
+    requires: "Original equipment manufacturers must make documentation, parts and tools needed for diagnosis, maintenance or repair available to independent repair providers and owners 'on fair and reasonable terms' (documentation and tools at no charge, apart from physical-shipping costs; parts at reasonable costs and terms), directly or through authorized repair providers."
+    covers: "Digital electronic equipment: hardware that depends at least partly on embedded or attached digital electronics, 'manufactured for the first time, and first sold or used in New York on or after July first, two thousand twenty-three'. Smartphones, laptops, tablets etc. are not excluded."
+    excludes_or_limits:
+      - "Products sold under a specific business-to-government or business-to-business contract that are not otherwise sold at retail"
+      - "Motor vehicles; medical devices and digital products in medical settings; off-road/farm/industrial/outdoor power equipment; commercial and industrial electrical equipment; electronic bicycles"
+      - "Home appliances with embedded electronics (refrigerators, ovens, etc.) and security devices or alarm systems; public safety communications equipment; anything where compliance would conflict with federal law 'such as gaming and entertainment consoles'"
+      - "No duty to disclose trade secrets or license intellectual property; no duty to provide materials that would disable or override owner-set anti-theft security measures without the owner's authorization"
+      - "Manufacturers may sell parts pre-assembled (the statute's example is integrated batteries) where individual components pose a heightened safety risk; 'part' excludes printed circuit board assemblies that could allow device cloning"
+    other_features:
+      - "Manufacturers may run training/certification programs for independent shops, but shops cannot be required to complete them to be covered"
+      - "Independent shops must give customers a written notice that they are not authorized providers and a plain-language summary of Magnuson-Moss warranty rights"
+      - "Enforcement by the New York Attorney General only; civil penalty up to $500 per violation"
+    changes_made_between_bill_as_passed_and_final_law:
+      how_verified: "Compared the text of S4104-A as passed (legislation.nysenate.gov PDF) with the compiled statute (newyork.public.law, which cites nysenate.gov, updated Dec. 29, 2023). Chapter 48's sponsor memo describes the same direction of change. The Governor's approval memo itself was NOT read."
+      status: confirmed
+      changes:
+        - "Added the 2023-07-01 product cut-off: the passed bill applied to equipment 'sold or used in this state' with no date; the final law only covers products first made and first sold/used in New York on or after 2023-07-01."
+        - "Added the business-to-government / business-to-business contract exclusion; added exclusions for commercial/industrial electrical equipment and e-bikes; widened the home-appliance carve-out to include security devices and alarm systems."
+        - "Removed the requirement to give owners and shops the special tools/documentation/parts needed to reset electronic security locks, and removed 'security codes, passwords' from the definition of documentation; added the anti-theft/override carve-out instead."
+        - "Parts may be supplied as assemblies (e.g., batteries), and printed circuit board assemblies are excluded from 'part'."
+        - "Parts pricing standard changed from 'equivalent to the most favorable costs and terms' offered to authorized repair providers to 'reasonable costs and terms'; the passed bill required tools to be free 'without requiring authorization or internet access'; the final law keeps 'without requiring authorization' but drops internet access; the $10 minimum product value in the passed bill's definition was also dropped."
+        - "Trade-secret clause widened to also say no duty to 'license any intellectual property'; training/certification programs allowed; warranty-notice duty for independent shops added; liability shield widened to cover injury to a 'person, or property'."
+    sources:
+      - "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A07006&term=2021&Summary=Y&Actions=Y&Memo=Y&Text=Y"
+      - "https://www.nysenate.gov/legislation/bills/2021/S4104"
+      - "https://legislation.nysenate.gov/pdf/bills/2021/S4104A"
+      - "https://www.nysenate.gov/legislation/bills/2023/S1320"
+      - "https://legislation.nysenate.gov/pdf/bills/2023/S1320"
+      - "https://newyork.public.law/laws/n.y._general_business_law_section_399-nn"
+      - "https://www.governor.ny.gov/news/governor-hochul-signs-digital-fair-repair-act-law"
+      - "https://www.clm.com/latent-ambiguities-in-new-yorks-digital-fair-repair-act-as-finally-enacted/"
+
+  - state: "Minnesota"
+    law_name: "Digital Fair Repair Act"
+    bill: "Section of S.F. No. 2744 (a commerce omnibus bill), Chapter 57 of the 2023 Session Laws, article 4 section 11; codified at Minn. Stat. 325E.72"
+    status: confirmed
+    signed: 2023-05-24               # 'Signed by the governor May 24, 2023, 9:02 a.m.'
+    effective_date: 2024-07-01       # 'This section is effective July 1, 2024.'
+    applies_to_products: "Equipment sold on or after 2021-07-01 (subd. 8)."
+    requires: "Manufacturers must make documentation, parts and tools (including updates and embedded software) available to independent repair providers and owners on 'fair and reasonable terms', within 60 days after the first sale of the equipment in Minnesota. Tools/software/documentation costs must match the lowest cost offered to authorized repair providers; documentation is free apart from printing/sending."
+    covers: "Any hardware product that depends at least partly on digital electronics and for which the manufacturer makes tools, parts or documentation available to authorized repair providers. The statute's own definition of 'video game console' says a general-purpose computer includes 'a desktop computer, laptop, tablet, or cell phone', so phones, laptops and tablets are inside the law (this is my reading of that definition)."
+    excludes_or_limits:
+      - "Video game consoles; motor vehicles; medical devices; off-road/farm/industrial equipment; energy storage systems; IT equipment for critical infrastructure"
+      - "No duty to provide parts, documentation or tools related to cybersecurity beyond what repair or maintenance requires, or that could expose trade secrets or personal information"
+      - "No duty to divulge trade secrets or license intellectual property except as needed to provide parts/tools/documentation; no duty to provide materials that would override owner-set anti-theft security measures; law does not apply if the manufacturer gives an equivalent or better replacement at no charge"
+    other_features:
+      - "'Fair and reasonable terms' says parts and tools may not require being registered, paired with, or approved by the manufacturer before the part or tool is operational (statute wording is awkward; this is not a stand-alone 'parts pairing ban' like Oregon's)"
+      - "Enforced by the Attorney General as an unlawful practice (Minn. Stat. 325D.44, 8.31)"
+    sources:
+      - "https://www.revisor.mn.gov/statutes/cite/325E.72"
+      - "https://www.revisor.mn.gov/laws/2023/0/Session+Law/Chapter/57/"
+
+  - state: "California"
+    law_name: "Right to Repair Act (SB 244, Eggman)"
+    bill: "SB 244 (2023-24 session), Chapter 704, Statutes of 2023; codified at Public Resources Code sec. 42488 et seq. (secs. 42488-42488.3)"
+    status: confirmed (statute text read on a FindLaw mirror 'current as of Jan 1, 2026'; the official leginfo site returned HTTP 403)
+    signed: 2023-10-10               # CalMatters/Digital Democracy: chaptered 10/10/2023; PIRG, law firm summary: signed Oct 10, 2023
+    effective_date: 2024-07-01       # statute: 'This section shall become operative on July 1, 2024.'
+    applies_to_products: "Products first manufactured and first sold or used in California on or after 2021-07-01, with a wholesale price of at least $50."
+    requires: "Manufacturers of covered products must make sufficient documentation and functional parts and tools (with updates) available to owners, service and repair facilities and service dealers on fair and reasonable terms for: at least THREE years after the last date the product model was manufactured if the wholesale price is $50-$99.99; at least SEVEN years if the wholesale price is $100 or more. This applies even if it exceeds the warranty period."
+    covers: "Electronics and appliances as defined in Business and Professions Code sec. 9801 (state consumer guide: 'This includes cell phones, laptops, and various home appliances'); also covers such products sold to schools, businesses and local governments."
+    excludes_or_limits:
+      - "Video game consoles; alarm systems (including fire protection systems); farm, construction, industrial, utility, lawn-and-garden and similar equipment and their repair parts"
+      - "No duty to disclose trade secrets, license intellectual property, or distribute source code; no duty to provide materials that would override owner-set anti-theft measures; no duty to sell parts the manufacturer no longer provides"
+      - "Does not apply if the manufacturer provides an equivalent or better replacement product at no charge"
+    other_features:
+      - "Independent shops must tell customers they are not an authorized provider and whether they use used or non-manufacturer parts"
+      - "No 'parts pairing' ban (unlike Oregon, Colorado, Washington)"
+      - "Enforced only by a city, county or the state: civil penalties of $1,000/day (first violation), $2,000/day (second), $5,000/day (third and later)"
+    sources:
+      - "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42488-2/"
+      - "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42488-3/"
+      - "https://bhgs.dca.ca.gov/forms_pubs/right_to_repair_act_guide.pdf"
+      - "https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf"
+      - "https://calmatters.digitaldemocracy.org/bills/ca_202320240sb244"
+      - "https://www.dwt.com/insights/2023/10/california-right-to-repair-electronics-equipment"
+      - "https://pirg.org/california/media-center/statement-governor-newsom-signs-right-to-repair-act/"
+
+  - state: "Oregon"
+    law_name: "Right to repair consumer electronic equipment (SB 1596)"
+    bill: "SB 1596 (2024 regular session), Chapter 69, Oregon Laws 2024; codified at ORS 646A.850 et seq. (amended in 2025 by c.139 and c.290)"
+    status: confirmed
+    passed_legislature: 2024-03-04   # Senate 2024-02-20, House 2024-03-04 per the enrolled bill
+    signed: 2024-03-27               # Oregon Legislature OLIS history: 'Governor signed' 2024-03-27; 'Chapter 69, 2024 Laws' 2024-03-28
+    effective_date: 2025-01-01       # OLIS history entry 'Effective date, January 1, 2025'; ORS 646A.856(2) says the duties apply to equipment sold or in use in Oregon on or after Jan 1, 2025
+    applies_to_products: "Duties apply to covered equipment sold or in use in Oregon on or after 2025-01-01, EXCEPT cell phones first made and sold/used in Oregon before 2021-07-01 and other equipment first made and sold/used before 2015-07-01 are not covered. The parts pairing ban applies only to equipment first manufactured and first sold/used in Oregon after 2025-01-01."
+    requires: "Manufacturers must give owners and independent repair providers, on fair and reasonable terms, any documentation, tool or part they make available to authorized service providers (documentation and tools free; parts at costs and terms equivalent to the most favorable offered to authorized providers)."
+    parts_pairing: "First U.S. state law to ban 'parts pairing' abuses. For covered new equipment a manufacturer may not use parts pairing to (A) prevent or inhibit installing or enabling an otherwise functional replacement part, including one the manufacturer has not approved; (B) reduce functionality or performance; or (C) show misleading alerts the owner cannot immediately dismiss. Exception: pairing may still be used to reduce battery functionality 'if a thermal event occurs'."
+    covers: "'Consumer electronic equipment': tangible personal property that works at least partly on embedded digital electronics and is generally used for personal, family or household purposes (sold at least one year after first manufacture). The 2025 amendments extended the law to electric wheelchairs and complex rehabilitation technology (renamed 'consumer equipment')."
+    excludes_or_limits:
+      - "Motor vehicles; medical devices and equipment used in health-care settings; heating/ventilation/air conditioning; solar and stationary energy-storage systems; video game consoles; off-road and engine-powered equipment; electric toothbrushes; (since 2025) alarm systems"
+      - "No duty to disclose trade secrets or license intellectual property (except as needed to provide parts/tools/documentation); no duty to provide materials that would override owner-set anti-theft or privacy security measures"
+    other_features:
+      - "'Independent repair provider' is defined to include holding a valid certification of technical competence (e.g., CompTIA A+); repair shops must post privacy/security notices and disclose they are not authorized providers and whether they use non-manufacturer or used parts"
+      - "Enforced by the Attorney General (civil penalty up to $1,000 per day); the penalty section applies only to violations on or after 2027-07-01"
+    conflict_note: "The enrolled bill says duties start on 'the effective date of this 2024 Act', and the OLIS digest earlier said 'takes effect on the 91st day following adjournment sine die' (shown in brackets, i.e., removed). The official OLIS action log and the current ORS both say January 1, 2025, which I used. Aggregator websites that say 'January 1, 2026' disagree with the legislature and were ignored."
+    sources:
+      - "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1596/Enrolled"
+      - "https://olis.oregonlegislature.gov/liz/2024R1/Measures/Overview/SB1596"
+      - "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?$filter=SessionKey%20eq%20%272024R1%27%20and%20MeasureNumber%20eq%201596%20and%20MeasurePrefix%20eq%20%27SB%27&$format=json"
+      - "https://www.oregonlegislature.gov/bills_laws/ors/ors646A.html"
+      - "https://www.engadget.com/oregons-right-to-repair-bill-is-now-a-law-064955635.html"
+
+  - state: "Colorado"
+    law_name: "Consumer Right to Repair Digital Electronic Equipment (HB24-1121)"
+    bill: "HB24-1121 (2024 session); expands Colorado's earlier right-to-repair statutes, which (per the bill summary) already covered agricultural equipment and powered wheelchairs"
+    status: confirmed
+    signed: 2024-05-28               # 'APPROVED by Governor May 28, 2024'
+    effective_date: 2026-01-01       # 'EFFECTIVE January 1, 2026'
+    applies_to_products: "Digital electronic equipment manufactured and sold or used for the first time in Colorado on or after 2021-07-01. The parts pairing ban applies to equipment first made and sold/used in Colorado after 2026-01-01."
+    requires: "Manufacturers must provide parts, tools and documentation to independent repair providers and owners (the legislature's own summary is the only text I read; detailed 'fair and reasonable' terms were not read)."
+    parts_pairing: "Prohibits using parts pairing to prevent installing or enabling replacement parts, to reduce functionality or performance, or to show misleading alerts about unidentified parts. Pairing may still be used to record/catalog/display repair information and for standalone biometric components used for authentication."
+    excludes_or_limits:
+      - "Per the legislature's summary: marine vessels, aviation and motor vehicles; medical devices other than powered wheelchairs; certain safety and security equipment; certain construction- and energy-related equipment; video game consoles"
+      - "No duty to distribute source code, or to provide anything that would disable or override privacy or anti-theft measures, or tools used only for free virtual diagnostics"
+      - "Independent shops must tell owners they are not an authorized provider and whether they use new or used parts from a non-manufacturer supplier"
+    other_features:
+      - "The FTC testified in support of HB24-1121 on 2024-02-29 (Commission vote 3-0), saying the bill addresses parts pairing and that manufacturers' cybersecurity/safety justifications are poorly supported."
+    sources:
+      - "https://leg.colorado.gov/bills/hb24-1121"
+      - "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-testifies-support-colorados-right-repair-law"
+
+  - state: "Washington"
+    law_name: "Digital electronics - servicing and right to repair (ESHB 1483)"
+    bill: "Engrossed Substitute House Bill 1483, Chapter 353, Laws of 2025 (69th Legislature, 2025 regular session)"
+    status: confirmed
+    passed_legislature: 2025-04-17   # House; Senate 2025-04-10
+    signed: 2025-05-19               # 'Approved May 19, 2025'
+    effective_date: 2026-01-01       # the repair duties start 'Effective January 1, 2026' (the act's general effective date was 2025-07-27)
+    applies_to_products: "Digital electronic products first manufactured, and first sold or used in Washington, on or after 2021-07-01. The parts pairing ban applies to products first made and first sold/used in Washington after 2026-01-01."
+    requires: "Manufacturers must make parts, tools and documentation for diagnosis, maintenance or repair available to independent repair providers and owners on fair and reasonable terms, directly or via authorized or third-party providers."
+    parts_pairing: "Same three-part ban as Oregon/Colorado (no blocking or inhibiting replacement parts, no reduced functionality, no undismissable misleading alerts). Parts pairing is still allowed for standalone biometric components used for authentication."
+    excludes_or_limits:
+      - "Video game consoles; motor vehicles; medical devices and products made for medical settings; power generation/storage and EV charging equipment; solar; life-safety, fire-alarm, intrusion-detection and building access-control systems; utility, farm, construction, mining and other off-road equipment; set-top boxes/modems/routers where the provider supplies a free equivalent replacement"
+      - "No duty to provide materials that would override owner-set anti-theft or privacy measures, or parts/tools the manufacturer no longer has"
+    other_features:
+      - "Repair providers must give customers a privacy/security notice before accepting products for repair"
+      - "Enforced solely by the Attorney General under the Consumer Protection Act"
+      - "Washington passed a separate wheelchair right-to-repair law the same year (not counted here)"
+    sources:
+      - "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1483-S.SL.pdf"
+      - "https://pirg.org/articles/more-than-one-quarter-of-americans-covered-by-right-to-repair-come-jan-1/"
+
+  - state: "Connecticut"
+    law_name: "Right-to-repair section of the consumer protection omnibus (Public Act 25-44, Substitute SB 3)"
+    bill: "Substitute Senate Bill No. 3, 'An Act Concerning Consumer Protection and Safety', Public Act No. 25-44, section 3"
+    status: confirmed (read the Public Act PDF; the cga.ct.gov certificate failed verification in my environment, so I downloaded it with certificate checking off for this one public document and cross-checked the dates against a PIRG article)
+    signed: 2025-06-10               # 'Governor's Action: Approved June 10, 2025'
+    effective_date: 2026-07-01       # 'Sec. 3. (NEW) (Effective July 1, 2026)'
+    applies_to_products: "'Electronic or appliance products' manufactured for the first time, and first sold or used in Connecticut, on or after 2026-07-01 (so not retroactive); wholesale price of at least $50."
+    requires: "Manufacturers must make documentation, functional parts and tools (with updates) available to owners, service and repair facilities and service dealers on fair and reasonable terms (costs and terms equivalent to the most favorable offered to authorized repair providers; documentation and tools free apart from shipping). Duration: at least THREE years after the last date the model was manufactured if the wholesale price is $50-$99.99, and at least FIVE years if $100 or more."
+    covers: "Antennas, 'electronic sets' (e.g., computer systems, TVs, audio/video equipment, cameras) and major home appliances normally used for personal, family, household or home-office use; the statute's definition of 'video game console' says desktops, laptops, tablets and hand-held mobile phones are not consoles."
+    excludes_or_limits:
+      - "Alarm systems; motor vehicles and their components; video game consoles; off-road/farm/industrial/outdoor-power equipment and their parts"
+      - "No duty to disclose trade secrets or license intellectual property (unless needed to comply), distribute source code, or provide materials that would override owner-set anti-theft measures; not required if the manufacturer gives a free equivalent or better replacement"
+    other_features:
+      - "Non-authorized repair shops must give a written notice that they are not authorized and whether they use used or non-manufacturer parts"
+      - "Enforced solely by the Attorney General (as an unfair trade practice); no private lawsuits"
+    sources:
+      - "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00044-R00SB-00003-PA.PDF"
+      - "https://pirg.org/articles/connecticut-right-to-repair-law-comes-into-force/"
+
+  - state: "Texas"
+    law_name: "Diagnosis, maintenance and repair of certain digital electronic equipment (HB 2963)"
+    bill: "H.B. No. 2963, 89th Legislature (2025); adds Chapter 121 to the Texas Business & Commerce Code"
+    status: confirmed
+    signed: 2025-06-20               # Texas Legislature Online history: 'Signed by the Governor' 06/20/2025
+    effective_date: 2026-09-01       # 'This Act takes effect September 1, 2026.'
+    applies_to_products: "Only digital electronic equipment 'originally made available for sale in this state by an original equipment manufacturer on or after the effective date of this Act' (2026-09-01); sold to a consumer in Texas with a wholesale price of at least $50."
+    requires: "Manufacturers must make documentation, replacement parts and tools (or equivalents) available on fair and reasonable terms to independent repair providers and owners not later than one year after the first sale of the equipment in Texas."
+    covers: "Any product that depends wholly or partly on embedded digital electronics (the statute treats 'a desktop computer, laptop, tablet, or mobile phone' as general-purpose computers, not video game consoles)."
+    excludes_or_limits:
+      - "Video game consoles; home appliances with embedded electronics (refrigerators, ovens, microwaves, air conditioners, heaters; stand-alone small appliances are not excluded); motor vehicles (for manufacturers that follow an industry agreement), powersports vehicles and outboard motors; medical devices; heavy equipment; farm equipment where the maker follows an industry agreement; aerospace/train equipment; commercial and industrial electrical equipment; emergency-services equipment; fire alarm, intrusion detection and access-control systems; critical-infrastructure IT"
+      - "A manufacturer may require remote authorization or an internet connection to use a part or tool, may supply parts pre-assembled (e.g., integrated batteries), may skip repairs it says are critical to life/health safety if it provides physical evidence of the threat, and may instead refund the original purchase price or give an equivalent replacement"
+      - "No duty to give materials that disable or override anti-theft or security measures, disclose trade secrets, or provide source code"
+    other_features:
+      - "Attorney General has exclusive enforcement authority; must give 30 days' written notice and the violator can cure; no private right of action"
+      - "No 'parts pairing' ban found in the enrolled text"
+    sources:
+      - "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm"
+      - "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2963"
+
+# ---------------------------------------------------------------------------
+# 3. FEDERAL
+# ---------------------------------------------------------------------------
+federal:
+  nixing_the_fix_report:
+    status: confirmed
+    title: "Nixing the Fix: An FTC Report to Congress on Repair Restrictions"
+    date: 2021-05-06                 # FTC press release date; the report itself says 'May 2021'
+    vote: "The Commission voted 4-0 to authorize staff to send the report to Congress (FTC press release)."
+    why: "Congress (House Report 116-456, Dec. 2020) directed the FTC to report on how manufacturers, 'in particular mobile phone and car manufacturers', may limit repairs. The report draws on the FTC's July 16, 2019 workshop, public comments and an empirical-research request."
+    main_finding_on_manufacturers_arguments: "'Based on a review of comments submitted and materials presented during the Workshop, there is scant evidence to support manufacturers' justifications for repair restrictions.' (Executive Summary and the concluding section; repeated in the FTC press release.) Section V evaluates each justification: intellectual property, safety, cybersecurity, liability/reputation, design choices, quality of service."
+    other_findings:
+      - "Safety: 'manufacturers provided no data to support their argument that injuries are tied to repairs performed by consumers or independent repair shops' (apart from one 2011 phone battery fire on an airplane investigated in Australia); but the FTC also said 'Safety considerations are a critical part of any discussion about repairs.'"
+      - "Cybersecurity: 'The record contains no empirical evidence to suggest that independent repair shops are more or less likely than authorized repair shops to compromise or misuse customer data.'"
+      - "Intellectual property: 'in many instances intellectual property rights do not appear to present an insurmountable obstacle to repair' (the report says a full IP analysis was outside its scope)."
+      - "Price: 'none of the comments or empirical research submitted ... rebuts the right to repair advocates' argument that repair restrictions increase the price consumers pay for repairs.'"
+      - "Design: it called open whether consumers would trade repairability for other features such as thinness or water resistance ('Further research is required')."
+      - "Equity: the burden of repair restrictions 'may fall more heavily on communities of color and lower-income communities'."
+    dissent_or_caveat: "Commissioners Phillips and Wilson added footnotes: the equity claim 'is not supported by the evidence cited', and the report 'excludes from the scope of its coverage an analysis of manufacturers' intellectual property rights, which may provide legitimate justification for some repair restrictions'."
+    sources:
+      - "https://www.ftc.gov/reports/nixing-fix-ftc-report-congress-repair-restrictions"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://www.ftc.gov/news-events/news/press-releases/2021/05/ftc-report-congress-examines-anti-competitive-repair-restrictions-recommends-ways-expand-consumers"
+  policy_statement_july_2021:
+    status: confirmed
+    title: "Policy Statement of the Federal Trade Commission on Repair Restrictions Imposed by Manufacturers and Sellers"
+    date: 2021-07-21
+    vote: "5-0 at an open Commission meeting (Chair Lina Khan; Commissioner Chopra issued a separate statement)."
+    what_it_says:
+      - "The FTC will 'devote more enforcement resources' and 'prioritize investigations into unlawful repair restrictions' under the Magnuson-Moss Warranty Act and Section 5 of the FTC Act."
+      - "It will scrutinize repair restrictions for antitrust violations (e.g., tying, refusals to deal, exclusionary design) and for unfair or deceptive practices, and will coordinate with state law enforcement and policymakers."
+      - "It urges the public to submit complaints about Magnuson-Moss violations. The statement notes current law does not provide civil penalties or redress for Magnuson-Moss violations, though the FTC may seek injunctive relief."
+    note: "A policy statement states how the agency intends to enforce existing law; it does not create a right to repair or require manufacturers to sell parts."
+    sources:
+      - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+      - "https://www.ftc.gov/news-events/news/press-releases/2021/07/ftc-ramp-law-enforcement-against-illegal-repair-restrictions"
+  other_federal_items:
+    - item: "FTC staff letter to New York Assemblymember Fahy supporting the Digital Fair Repair Act, dated 2022-08-19"
+      status: confirmed
+      sources: ["https://www.ftc.gov/system/files/ftc_gov/pdf/letter-assemblymember-fahy.pdf"]
+    - item: "FTC testimony supporting Colorado HB24-1121 on 2024-02-29 (Commission vote 3-0), which says the Nixing the Fix report 'debunked' manufacturers' safety and cybersecurity defenses of repair restrictions and supports addressing parts pairing"
+      status: confirmed
+      sources: ["https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-testifies-support-colorados-right-repair-law"]
+    - item: "President Biden's July 9, 2021 executive order on competition told the FTC to address 'unfair anticompetitive restrictions on third-party repair or self-repair of items' (quoted in the California Assembly committee analysis)"
+      status: partly confirmed (read the quote in the analysis, not the White House page; current status of that order in 2026 not checked)
+      sources: ["https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf"]
+    - item: "No enacted federal statute that gives consumers a general right to repair consumer electronics was found in this research"
+      status: unconfirmed (I could not search congress.gov; absence is based on search results and the state-law coverage, so do not state it as fact on a slide)
+      sources: []
+
+# ---------------------------------------------------------------------------
+# 4. EUROPEAN UNION
+# ---------------------------------------------------------------------------
+eu:
+  right_to_repair_directive:
+    status: confirmed (dates and content from EU Parliament press release, Parliament's Legislative Train page, and a copy of the directive text on a Slovenian chamber-of-commerce site; EUR-Lex itself could not be retrieved)
+    official_title: "Directive (EU) 2024/1799 of the European Parliament and of the Council of 13 June 2024 on common rules promoting the repair of goods and amending Regulation (EU) 2017/2394 and Directives (EU) 2019/771 and (EU) 2020/1828"
+    timeline:
+      parliament_vote: "2024-04-23, 584 in favour, 3 against, 14 abstentions"
+      council_adoption: 2024-05-30
+      signed: 2024-06-13
+      published_official_journal: 2024-07-10
+      entered_into_force: 2024-07-30    # twentieth day after publication
+      transposition_deadline_and_application: 2026-07-31   # 'Member States shall bring into force the laws ... by 31 July 2026 at the latest ... shall apply those measures from 31 July 2026'
+    what_it_does:
+      - "For product categories that already have EU repairability rules (e.g., washing machines, dishwashers, refrigerators, smartphones and tablets; Parliament names washing machines, vacuum cleaners and smartphones as examples), the manufacturer must repair them after the legal guarantee ends, at a reasonable price and within a reasonable time, if the product is technically repairable. The list of categories can grow over time."
+      - "Repair carried out under the guarantee extends the legal guarantee by 12 months."
+      - "Manufacturers must provide spare parts and tools at a reasonable price and may not use contractual clauses or hardware/software techniques that obstruct repair; they cannot impede the use of second-hand or 3D-printed spare parts by independent repairers, or refuse to repair a product only for economic reasons or because someone else repaired it earlier."
+      - "Consumers can borrow a device during repair or get a refurbished unit if repair fails; a standard 'European Repair Information Form' lets shoppers compare repair offers; a European online platform will list repairers (the Commission must build the common interface by 31 July 2027); each Member State must adopt at least one measure promoting repair (e.g., vouchers, funds, repair courses)."
+    scope_limit: "Articles 5 and 6 (the manufacturer repair duty and related rules) apply only to goods covered by the EU repairability rules listed in Annex II. Right to Repair Europe (advocacy) lists the Annex II products as washing machines/washer-dryers, dishwashers, refrigerators, electronic displays, welding equipment, servers/data storage, mobile and cordless phones and tablets, tumble dryers, local space heaters and (from 18 Feb 2027) e-bike/e-scooter batteries; vacuum cleaners are named in Annex II but, per that group, have no repairability rules yet. I did not read Annex II on EUR-Lex."
+    expected_effects_stated_by_parliament: "Parliament's press release quotes the European Commission: premature disposal of consumer goods causes 261 million tonnes of CO2-equivalent, uses 30 million tonnes of resources and creates 35 million tonnes of waste in the EU each year; consumers lose about 12 billion euros a year by replacing rather than repairing. These are Commission estimates, not independently checked."
+    status_after_deadline_2026:
+      status: partly confirmed
+      statement: "On 2026-09-25 the European Commission opened infringement proceedings (letters of formal notice) against 18 Member States for not notifying full transposition, according to EUnews; Right to Repair Europe (advocacy) lists the 18 and noted on 30 July 2026 that only a handful of states had notified completion. I could not open the Commission press release itself (press corner page needs JavaScript), so the country list is not verified."
+    sources:
+      - "https://www.europarl.europa.eu/pdfs/news/expert/2024/4/press_release/20240419IPR20590/20240419IPR20590_en.pdf"
+      - "https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-right-to-repair"
+      - "https://sustainable-legislative-framework.gzs.si/espr/right-to-repair/"
+      - "https://eur-lex.europa.eu/eli/dir/2024/1799/oj"
+      - "https://repair.eu/news/the-right-to-repair-directive/"
+      - "https://www.eunews.it/en/2026/09/25/right-to-repair-italy-and-17-other-countries-have-failed-to-transpose-the-directive-eu-infringement-proceedings-begin/"
+  smartphone_and_tablet_rules:
+    status: confirmed
+    what: "EU ecodesign and energy-label rules for smartphones, cordless phones and tablets (Commission Regulation (EU) 2023/1670 and Delegated Regulation (EU) 2023/1669) started applying on 2025-06-20. Per the Commission: batteries must withstand at least 800 charge cycles while keeping at least 80% of capacity; key spare parts must be supplied within 5-10 working days and for at least 7 years after the model stops being sold in the EU; operating-system updates for at least 5 years; fair access for professional repairers to software/firmware needed for repairs; and an A-to-E repairability score on the energy label for the first time."
+    caution: "The Commission news item ends by saying the rules 'exclude tablets, products with flexible main displays, and smartphones for high-security communication', which seems to contradict its own opening sentence about tablets; I did not resolve this. Do not state exclusions on a slide."
+    sources:
+      - "https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en"
+  batteries_regulation:
+    status: partly confirmed
+    what: "Regulation (EU) 2023/1542 (Batteries Regulation) requires portable batteries in products to be readily removable and replaceable by the end-user; Article 11 applies from 18 February 2027, with derogations. The Commission's batteries page confirms Article 11 'establishes derogations from the removability and replaceability requirements' and lists Commission guidelines (Notice C/2025/214). The 18 February 2027 date comes from the notice's description in search results and a law-firm summary; I did not read it on a page I could open."
+    sources:
+      - "https://environment.ec.europa.eu/topics/waste-and-recycling/batteries_en"
+      - "https://eur-lex.europa.eu/eli/C/2025/214/oj/eng"
+
+# ---------------------------------------------------------------------------
+# 5. COMPANY RESPONSES
+# ---------------------------------------------------------------------------
+companies:
+  - company: "Apple"
+    program: "Self Service Repair"
+    status: confirmed
+    announced: 2021-11-17
+    launched: 2022-04-27
+    details:
+      - "Announced 2021-11-17 (Apple Newsroom): genuine parts, tools and manuals for individuals; first for iPhone 12 and iPhone 13 lineups, with Apple-silicon Macs to follow; 'available early next year in the US'."
+      - "Launched in the US on 2022-04-27: more than 200 parts and tools for iPhone 12, iPhone 13 and iPhone SE (3rd generation); Apple says the parts are 'the same ones - at the same price - as those available to Apple's network of authorized repair providers'; tool rental kits cost $49; expansion to Europe and Macs promised for later in 2022."
+      - "Apple's wording: Self Service Repair is 'intended for individuals who are experienced with the complexities of repairing electronic devices'; for most customers a professional provider 'is the safest and most reliable way to get a repair'."
+      - "2024-04-11: Apple announced support for used genuine parts in repairs (starting with select iPhones that fall), on-device calibration, and extending Activation Lock to iPhone parts 'to deter stolen iPhones from being disassembled for parts'. Apple said Self Service Repair then supported 40 Apple products in 33 countries."
+      - "August 2023: Apple wrote to Sen. Eggman's office saying it supported SB 244, as long as the law did not let shops turn off Apple's anti-theft locks and required disclosure of non-genuine or used parts (CNBC, 2023-08-24)."
+    sources:
+      - "https://www.apple.com/newsroom/2021/11/apple-announces-self-service-repair/"
+      - "https://www.apple.com/newsroom/2022/04/apples-self-service-repair-now-available/"
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+      - "https://www.cnbc.com/2023/08/24/apple-backs-california-right-to-repair-bill-in-major-policy-shift.html"
+  - company: "Samsung"
+    program: "Self-Repair program (with iFixit)"
+    status: partly confirmed (dates come from search-result snippets of Samsung Newsroom pages and from PetaPixel and TechRadar; Samsung's newsroom pages timed out when I tried to open them)
+    announced: 2022-03-31
+    launched: 2022-08-02
+    details:
+      - "Announced 2022-03-31 (Samsung Newsroom, per search snippet): Galaxy owners could do their own repairs on the Galaxy S20 and S21 families and Galaxy Tab S7+ starting that summer, with parts sold through iFixit; first repairs were display, back glass and charging port. Samsung's follow-up release dated 2022-08-02 reported the launch."
+      - "Samsung added the Galaxy S22 series and Galaxy Book Pro laptops in January 2023 (per search snippet of a Samsung Newsroom page)."
+      - "iFixit ended its Samsung partnership effective 2024-06-17, saying Samsung's approach 'does not align with [its] mission' and citing high part prices and hard-to-repair Galaxy phones (TechRadar, 2024-05-23, citing iFixit and The Verge). This is iFixit's account; Samsung's response was not found."
+    sources:
+      - "https://news.samsung.com/us/samsung-expands-customer-first-care-experience-with-new-self-repair-program/"
+      - "https://news.samsung.com/us/samsung-self-repair-program-now-available-galaxy-customers/"
+      - "https://petapixel.com/2022/04/08/google-and-samsung-partner-with-ifixit-for-smartphone-repairs"
+      - "https://www.techradar.com/phones/ifixit-terminates-samsung-partnership-due-to-costs-difficulty-of-repairs-and-lack-of-trust"
+  - company: "Google"
+    program: "Genuine Pixel parts through iFixit"
+    status: partly confirmed (announcement date and terms read on Google's blog; exact go-live date not confirmed)
+    announced: 2022-04-08
+    launched: "2022 (press coverage I did not open says late June 2022 - unconfirmed)"
+    details:
+      - "Google blog 2022-04-08: 'Starting later this year, genuine Pixel spare parts will be available for purchase at ifixit.com for Pixel 2 through Pixel 6 Pro, as well as future Pixel models, in the U.S., UK, Canada, Australia and EU countries where Pixel is available'; parts sold individually or in iFixit Fix Kits with tools."
+      - "Google blog 2023-12-14: says 'we also launched a partnership with iFixit in 2022', that repair fixtures and tools are also available from Shyft Global Services, and that Pixel 8 gets seven years of software and hardware support."
+    sources:
+      - "https://blog.google/company-news/outreach-and-initiatives/sustainability/pixel-phone-repairs/"
+      - "https://blog.google/products-and-platforms/devices/pixel/pixel-phone-repair-update/"
+  - company: "Others (not researched)"
+    status: unconfirmed
+    note: "PetaPixel (2022-04-08) says Microsoft, Motorola and Valve (Steam) also announced repair programs around the same time; I did not verify any of them."
+    sources: ["https://petapixel.com/2022/04/08/google-and-samsung-partner-with-ifixit-for-smartphone-repairs"]
+
+# ---------------------------------------------------------------------------
+# 6. ARGUMENTS FOR (each attributed to who makes it)
+# ---------------------------------------------------------------------------
+arguments_for:
+  - id: for_cost
+    argument: "Lower repair costs and faster repairs: when only the manufacturer's network can get parts and tools, repair prices are higher and wait times longer; competition from independent shops lowers prices."
+    made_by:
+      - {who: "U.S. Federal Trade Commission (federal agency), 2021", type: primary_government}
+      - {who: "U.S. PIRG, iFixit, Repair Association (advocacy groups)", type: advocacy_group}
+    evidence_or_context:
+      - "FTC policy statement: restricting how people repair 'can substantially increase the total cost of repairs, generate harmful electronic waste, and unnecessarily increase wait times'; more choice 'can lead to lower costs'."
+      - "FTC report: no comment or research 'rebuts' the advocates' argument that repair restrictions raise the price consumers pay for repairs."
+      - "A ConnPIRG Education Fund 2023 report (via PIRG) estimates repairing instead of replacing electronics and appliances could save the average family $382 a year (a Connecticut estimate). This is an advocacy estimate; I did not check its method."
+    counterpoint: "Manufacturers (e.g., Apple) say third-party repairs can be cheaper because they may use non-genuine parts and tools whose safety and reliability the maker 'can't stand behind'. The FTC findings come from a 2019-2021 record, mostly about phones and cars."
+    status: confirmed (the quotes); unconfirmed (the $382 estimate's method)
+    sources:
+      - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://pirg.org/articles/connecticut-right-to-repair-law-comes-into-force/"
+  - id: for_ewaste
+    argument: "Less electronic waste: if devices can be fixed, they last longer and fewer are thrown away or replaced early."
+    made_by:
+      - {who: "FTC (2021 policy statement and report)", type: primary_government}
+      - {who: "European Parliament and Commission (EU directive)", type: primary_government}
+      - {who: "U.S. PIRG and iFixit (advocacy)", type: advocacy_group}
+    evidence_or_context:
+      - "UN Global E-waste Monitor 2024 (ITU and UNITAR): a record 62 million tonnes of e-waste was produced worldwide in 2022 and only 22.3% was documented as properly collected and recycled; 'limited repair options' is listed among the challenges contributing to the widening gap, and the lead author calls for 'more promotion of repair and reuse'."
+      - "FTC report: 'extending the life of consumer products unquestionably delays these products' entry into the waste stream and reduces the amount of energy used to generate replacement products' (it cites a European Environmental Bureau study estimating that one extra year of life for all smartphones in the EU would avoid about 2.1 million tonnes of CO2 a year by 2030)."
+    counterpoint: "Industry groups dispute the e-waste link (see arguments_against: against_ewaste). The UN figures are global and cover all electronics; they do not measure how much of that waste better repair access would prevent."
+    status: confirmed
+    sources:
+      - "https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://www.europarl.europa.eu/pdfs/news/expert/2024/4/press_release/20240419IPR20590/20240419IPR20590_en.pdf"
+  - id: for_independent_shops
+    argument: "Independent repair shops and small businesses can only compete if they can get parts, tools and manuals; restrictions funnel customers to manufacturer networks."
+    made_by:
+      - {who: "FTC (2021)", type: primary_government}
+      - {who: "NY Assemblymember Patricia Fahy, sponsor of New York's law (quoted by the Governor's office, 2022)", type: primary_government}
+      - {who: "iFixit (advocacy; sells parts and tools)", type: advocacy_group}
+    evidence_or_context:
+      - "FTC report: 'Many Black-owned small businesses are in the repair and maintenance industries' and repair restrictions can hit them and lower-income smartphone-dependent consumers harder."
+      - "FTC policy statement: more repair choice can 'provide economic opportunities for entrepreneurs and local businesses'."
+    counterpoint: "Commissioners Phillips and Wilson wrote that the claim about burdens on minority communities 'is not supported by the evidence cited'. Manufacturers say authorized networks (Apple cites more than 10,000 independent and authorized providers in 2024) already include small local businesses."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+      - "https://www.governor.ny.gov/news/governor-hochul-signs-digital-fair-repair-act-law"
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+  - id: for_ownership
+    argument: "Ownership and choice: once you buy a device it is yours, so you (or a shop you pick) should be able to fix it, and a manufacturer should not decide who may touch it."
+    made_by:
+      - {who: "U.S. PIRG (advocacy), Right to Repair campaign", type: advocacy_group}
+      - {who: "iFixit (advocacy)", type: advocacy_group}
+      - {who: "FTC policy statement (framing: consumers 'choosing how they repair products')", type: primary_government}
+    evidence_or_context:
+      - "PIRG: Right to Repair 'seeks to restore repair access to all of us, so that once you buy something, you truly own it, rather than the manufacturer still having a say in what you do with it.'"
+      - "Federal warranty law already bars conditioning a warranty on using the manufacturer's own service or branded parts, with limited exceptions (FTC policy statement, footnote 6)."
+    counterpoint: "This is a values argument, not an empirical one. Manufacturers reply that owners are free to repair, but that they should not be forced to hand over sensitive tools, software or trade secrets, and that they remain responsible for product safety and security."
+    status: confirmed (that the groups say this); it is an opinion, not a fact
+    sources:
+      - "https://pirg.org/articles/more-than-one-quarter-of-americans-covered-by-right-to-repair-come-jan-1/"
+      - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+  - id: for_justifications_weak
+    argument: "Manufacturers' safety, security and IP reasons for restricting repair are not backed by data, and parts and manuals could make repairs safer."
+    made_by:
+      - {who: "FTC (2021 report; again in 2024 testimony to Colorado)", type: primary_government}
+    evidence_or_context:
+      - "FTC report: 'there is scant evidence to support manufacturers' justifications for repair restrictions'; no data tying injuries to independent or consumer repairs; no empirical evidence that independent shops mishandle customer data more than authorized shops; and withholding parts and manuals 'may be exacerbating the very safety concerns they have raised'."
+      - "FTC (2024, Colorado): the report 'debunked' manufacturers' claims that restrictions are needed to protect consumers and repair workers and prevent cybersecurity risks."
+    counterpoint: "The FTC's finding is about the evidence submitted in 2019-2021, not proof that no risk exists; manufacturers and industry groups still argue the risks are real (see arguments_against). The FTC itself acknowledged battery and other safety concerns are 'critical' to discuss."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-testifies-support-colorados-right-repair-law"
+  - id: for_parts_pairing
+    argument: "Parts pairing (software that ties a part to one device) makes repair and used-parts reuse harder than it needs to be, and its anti-theft and security rationale is overstated."
+    made_by:
+      - {who: "iFixit (Dr. Elizabeth Chamberlain, testimony to the Oregon House Business and Labor Committee, 2024-02-26)", type: advocacy_group}
+      - {who: "U.S. PIRG (advocacy)", type: advocacy_group}
+      - {who: "FTC (supported Colorado's parts-pairing limits, 2024)", type: primary_government}
+    evidence_or_context:
+      - "iFixit: in its iPhone 15 testing, replacing some parts disables features or triggers repeated warnings; it says Apple's Activation Lock and carrier blacklists would remain intact under Oregon's bill and that pairing 'does nothing to identify stolen parts'. These are iFixit's findings and claims, not independently verified here."
+      - "Laws (Oregon, Colorado, Washington) ban parts pairing that blocks or degrades functional replacement parts, while keeping carve-outs for biometric components (Colorado, Washington) and battery thermal events (Oregon)."
+    counterpoint: "Apple and CTA defend parts pairing (see against_parts_pairing). Apple's 2024 announcement shows it changed its own system (used genuine parts, Activation Lock on parts) while saying pairing is critical to security."
+    status: confirmed (testimony and statute text); iFixit's technical claims are unconfirmed by me
+    sources:
+      - "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/115699"
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+      - "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-testifies-support-colorados-right-repair-law"
+
+# ---------------------------------------------------------------------------
+# 7. ARGUMENTS AGAINST OR CAUTIONS (each attributed to who makes it)
+# ---------------------------------------------------------------------------
+arguments_against:
+  - id: against_safety
+    argument: "Safety: modern devices contain high-energy lithium-ion batteries and other hazardous parts, and untrained repair can cause burns, fires or injuries."
+    made_by:
+      - {who: "CompTIA, PRBA - The Rechargeable Battery Association, National Association of Manufacturers, GE Appliances, Association of Home Appliance Manufacturers (industry groups/manufacturers, as recorded in the FTC report)", type: industry_group}
+      - {who: "Apple (April 2022 paper 'Expanding Access to Service and Repairs for Apple Devices')", type: company}
+      - {who: "Opponents of California SB 244 (as quoted in the Assembly committee analysis), who cite a January 2021 U.S. Consumer Product Safety Commission warning on loose lithium-ion cells", type: industry_group}
+    evidence_or_context:
+      - "FTC report quotes CompTIA: improper handling of high-energy lithium batteries 'could potentially lead to serious injuries such as burns or blindness'; PRBA cites a 2011 incident in which a misplaced screw from an earlier non-authorized repair was probably the cause of a phone battery fire on an airplane."
+      - "Apple: iPhone batteries 'should be handled and replaced with care because in some instances, non-genuine parts and tools or poor workmanship during a repair have led to Apple devices being damaged or becoming unsafe.'"
+    counterpoint_or_response: "The FTC found manufacturers gave no data tying injuries to consumer or independent repairs (other than the 2011 incident) and noted new phones have also had battery fires (e.g., Galaxy Note 7). Laws respond partly: New York, Texas, California and Connecticut let makers sell parts as pre-assembled units (e.g., batteries); Oregon allows pairing to limit battery function after a thermal event; Texas lets a maker decline parts critical to life safety if it shows physical evidence."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/programs/Expanding_Access_to_Service_and_Repairs.pdf"
+      - "https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf"
+      - "https://newyork.public.law/laws/n.y._general_business_law_section_399-nn"
+      - "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm"
+  - id: against_security_privacy
+    argument: "Security and privacy: repair tools and diagnostic software can give access to a device's data and security features; unvetted shops could misuse data, disable protections or install malware."
+    made_by:
+      - {who: "Microsoft, CompTIA, National Association of Manufacturers, Association of Home Appliance Manufacturers, Consumer Technology Association (as recorded in the FTC report)", type: industry_group}
+      - {who: "TechNet (technology-industry trade group), letter opposing Maine LD 1487, 2023-04-18", type: industry_group}
+      - {who: "Apple (John Perry, testimony on Oregon SB 1596, Feb 2024)", type: company}
+    evidence_or_context:
+      - "TechNet: the Maine bill would force makers to give 'unvetted third parties sensitive diagnostic information, software, tools, and parts - without the critical consumer protections afforded by authorized repair networks'."
+      - "Apple (via TechCrunch, 2024-02-09): the bill's parts-pairing language 'will undermine the security, safety, and privacy of Oregonians by forcing device manufacturers to allow the use of parts of unknown origin in consumer devices'; Apple also said it 'agrees with the vast majority of Senate Bill 1596'."
+    counterpoint_or_response: "FTC: 'no empirical evidence' that independent shops are more or less likely than authorized shops to compromise customer data; advocates say they seek diagnostics and firmware patches, not security keys. Laws include security carve-outs: owner-set anti-theft measures (all eight laws; Oregon, Colorado and Washington also name privacy measures), cybersecurity tools (MN), biometric components (CO, WA), and privacy-notice duties for shops (OR, WA)."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://legislature.maine.gov/testimony/resources/IDEA20230418Gilrein133262126920107476.pdf"
+      - "https://techcrunch.com/2024/02/09/apple-defends-parts-pairing-as-oregon-mulls-right-to-repair-bill/"
+  - id: against_ip
+    argument: "Intellectual property and trade secrets: repair manuals, software and tools can contain protected code and trade secrets, and anti-piracy protections on game consoles could be weakened."
+    made_by:
+      - {who: "National Association of Manufacturers, Entertainment Software Association, Microsoft, CompTIA (as recorded in the FTC report)", type: industry_group}
+    evidence_or_context:
+      - "FTC report: the Entertainment Software Association said some console repairs may require circumventing anti-piracy protections; the National Association of Manufacturers said patent owners may choose to whom they sell; CompTIA warned of being forced 'to reveal sensitive technical information about their products, including source code, tools, and trade secrets'."
+    counterpoint_or_response: "The FTC concluded intellectual property is not an insurmountable obstacle in many instances, citing Copyright Act sec. 117(c) and Librarian of Congress anti-circumvention exemptions for repair of smartphones, vehicles and home appliances (as of 2021); it noted manufacturers did not explain which trade secrets repair would expose. The state laws I read in full (all but Colorado, where I read only the legislature's summary) say manufacturers need not disclose trade secrets, and all eight laws exclude or carve out video game consoles."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+  - id: against_part_quality
+    argument: "Quality and counterfeit parts: cheap, non-genuine or counterfeit parts may be unsafe or unreliable, and consumers (especially used-device buyers) may not know a device was repaired with them."
+    made_by:
+      - {who: "Apple (April 2022 paper)", type: company}
+      - {who: "TechNet (Maine letter, 2023-04-18)", type: industry_group}
+      - {who: "Consumer Technology Association (comments on the Oregon bill draft, 2024-02-01)", type: industry_group}
+    evidence_or_context:
+      - "Apple: 'Non-genuine parts or tools used in repairs may cost less, but we can't stand behind their safety or reliability.'"
+      - "TechNet: counterfeit parts 'will be far easier to fabricate if OEMs are forced to hand over detailed schematics'."
+      - "CTA: the Oregon bill lacks any ban on installing counterfeit spare parts and only requires disclosure of non-approved parts; it says the expectations of someone buying a used smartphone differ from buying a used car."
+    counterpoint_or_response: "Laws in California, Connecticut and Oregon require shops to disclose non-authorized status and use of used or non-manufacturer parts (New York requires a warranty-rights notice). iFixit (advocacy) says manufacturers 'are not expected to guarantee the quality of third-party or secondhand parts'."
+    status: confirmed
+    sources:
+      - "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/programs/Expanding_Access_to_Service_and_Repairs.pdf"
+      - "https://legislature.maine.gov/testimony/resources/IDEA20230418Gilrein133262126920107476.pdf"
+      - "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/105682"
+      - "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/115699"
+  - id: against_parts_pairing
+    argument: "Parts pairing is an anti-theft, security and quality tool, not just a barrier to repair: it helps keep stolen or counterfeit parts out and keeps sensitive components (like biometric sensors and batteries) working safely."
+    made_by:
+      - {who: "Apple (Newsroom, 2024-04-11; Oregon testimony, Feb 2024; letter on California SB 244, Aug 2023)", type: company}
+      - {who: "Consumer Technology Association (Walter Alcorn, comments on Oregon bill draft, 2024-02-01)", type: industry_group}
+    evidence_or_context:
+      - "Apple (2024): the process of confirming a part is genuine - 'pairing' - 'is critical to preserving the privacy, security, and safety of iPhone'; it extended Activation Lock to parts 'to deter stolen iPhones from being disassembled for parts'."
+      - "Apple's SB 244 letter (reported by CNBC): Apple would not support the bill if it let repair shops turn off Apple's anti-theft remote locks."
+      - "CTA: parts pairing 'is the latest mechanism to assure that replacement parts are not counterfeit and support the continued functionality and security of the device'; it asked Oregon to delete the ban."
+      - "Oregon testimony (per TechCrunch): Apple said pairing 'is not to make repair more difficult' but to keep devices and data secure and ensure optimal performance and safe operation of components like the battery."
+    counterpoint_or_response: "Oregon, Colorado and Washington banned the abusive forms of pairing anyway, with carve-outs (biometrics, batteries, repair-history records); every state law protects owner-set anti-theft measures. iFixit (advocacy) disputes that pairing stops theft (see for_parts_pairing)."
+    status: confirmed
+    sources:
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+      - "https://techcrunch.com/2024/02/09/apple-defends-parts-pairing-as-oregon-mulls-right-to-repair-bill/"
+      - "https://www.cnbc.com/2023/08/24/apple-backs-california-right-to-repair-bill-in-major-policy-shift.html"
+      - "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/105682"
+  - id: against_design_tradeoffs
+    argument: "Design trade-offs: features customers want - thin, light, water-resistant, durable devices - can make repair harder; mandates could push designs in a direction customers do not prefer, and rules should focus on information, not product design."
+    made_by:
+      - {who: "Consumer Technology Association and Microsoft (as recorded in the FTC report)", type: industry_group}
+      - {who: "Apple (April 2022 paper)", type: company}
+    evidence_or_context:
+      - "CTA (via FTC): 'customer preferences for a lighter device may require the use of materials that are not as durable', and a smaller profile may mean a component is glued rather than fastened with 'a space-eating bracket'."
+      - "Apple: 'The challenge is to design for both durability and ease of repair, since the technologies that increase durability, such as the use of adhesives to achieve water resistance, can make repair more challenging.'"
+    counterpoint_or_response: "FTC: whether consumers would trade repairability for other features 'remains open' and needs more research. The EU is requiring some design changes anyway (e.g., user-replaceable portable batteries under the Batteries Regulation, from 18 February 2027 - date only partly confirmed, see eu.batteries_regulation)."
+    status: confirmed
+    sources:
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/programs/Expanding_Access_to_Service_and_Repairs.pdf"
+  - id: against_authorized_networks
+    argument: "Authorized repair networks already provide trained, accountable and increasingly widespread repair options, and manufacturers can be held responsible when something goes wrong."
+    made_by:
+      - {who: "Apple (Newsroom 2021, 2022, 2024)", type: company}
+      - {who: "Association of Home Appliance Manufacturers (as recorded in the FTC report)", type: industry_group}
+      - {who: "TechNet (Maine letter)", type: industry_group}
+    evidence_or_context:
+      - "Apple (2022): 'eight out of 10 Apple customers' in the US are within 20 minutes of an authorized service provider, and it has nearly doubled locations with access to genuine parts in three years; in 2024 it cited more than 10,000 independent repair providers and authorized providers."
+      - "AHAM (via FTC): manufacturers require background checks and drug screening for technicians at affiliated servicers, which gives 'a layer of security to customers as well as a layer of traceability'."
+      - "TechNet: authorized networks create an 'accountability link' between the manufacturer and repair shop so the consumer has recourse."
+    counterpoint_or_response: "FTC: no data showing authorized repairers are more careful than independent ones. These are company-reported statistics."
+    status: confirmed (that companies say this); statistics unconfirmed
+    sources:
+      - "https://www.apple.com/newsroom/2022/04/apples-self-service-repair-now-available/"
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://legislature.maine.gov/testimony/resources/IDEA20230418Gilrein133262126920107476.pdf"
+  - id: against_ewaste
+    argument: "The e-waste benefit is overstated: industry says e-waste is declining and manufacturers already run reuse and recycling programs."
+    made_by:
+      - {who: "TechNet (Maine letter, 2023), citing a Yale/Rochester Institute of Technology study and EPA data", type: industry_group}
+      - {who: "CompTIA and Consumer Technology Association (as recorded in the FTC report)", type: industry_group}
+      - {who: "Coalition of manufacturers and trade associations opposing California SB 244 (per Assembly analysis)", type: industry_group}
+    evidence_or_context:
+      - "TechNet: e-waste 'is in significant decline and has been since 2015' per researchers at Yale and RIT, and EPA data show consumer electronics are the fastest-declining part of the solid waste stream."
+    counterpoint_or_response: "The FTC wrote in a footnote that neither the RIT study nor the EPA report cited by CompTIA 'appear to support a conclusion that e-waste peaked in 2013-2014 and is in a period of steep decline', though it also said extending product life reduces waste 'regardless of whether the total amount of e-waste is on the rise or decline'. The UN Global E-waste Monitor 2024 reports global e-waste rising to a record 62 million tonnes in 2022. U.S. and global figures measure different things, so the two statements are not necessarily in direct conflict."
+    status: confirmed (positions); the underlying studies were not read
+    sources:
+      - "https://legislature.maine.gov/testimony/resources/IDEA20230418Gilrein133262126920107476.pdf"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling"
+      - "https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf"
+  - id: against_retroactivity_cost
+    argument: "Retroactive coverage and compliance costs: applying rules to products already on the market (for example, products sold since July 1, 2021) imposes unanticipated costs on manufacturers and may be legally vulnerable."
+    made_by:
+      - {who: "California Chamber of Commerce and TechNet (letter on SB 244, per Assembly analysis, 2023)", type: industry_group}
+      - {who: "Consumer Technology Association (comments on the Oregon bill draft, 2024-02-01)", type: industry_group}
+    evidence_or_context:
+      - "Chamber/TechNet (per Assembly analysis): 'Requiring existing electronic products to meet retroactive repair standards imposes new unanticipated costs on manufacturers and creates an unfair competitive landscape.'"
+      - "CTA: manufacturers must align supply-chain contracts, and laws applying going-forward duties to products sold earlier are 'subject to constitutional challenge' (CTA's claim; not tested by me)."
+    counterpoint_or_response: "Several laws chose newer cut-off dates in response: New York (products from 2023-07-01), Connecticut (from 2026-07-01), Texas (from 2026-09-01), while California, Minnesota, Colorado and Washington use 2021-07-01."
+    status: confirmed (positions); legal claim unconfirmed
+    sources:
+      - "https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf"
+      - "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/105682"
+
+# ---------------------------------------------------------------------------
+# 8. SAFE CLAIMS (plain-language sentences a slide could safely say)
+# ---------------------------------------------------------------------------
+safe_claims:
+  - claim: "Right to repair is the idea that owners, and the independent shops they hire, should be able to get the parts, tools, manuals and diagnostic software needed to fix a device, on fair terms."
+    support:
+      - "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf"
+      - "https://newyork.public.law/laws/n.y._general_business_law_section_399-nn"
+    caveats: "It is a policy idea, not a single legal definition; each law defines 'fair and reasonable terms' differently."
+  - claim: "Between 2022 and 2025, eight U.S. states - New York, Minnesota, California, Oregon, Colorado, Washington, Connecticut and Texas - passed repair laws covering consumer electronics, and by September 2026 all eight were in effect, each with its own exclusions (such as video game consoles) and its own cut-off for which products are covered."
+    support:
+      - "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A07006&term=2021&Summary=Y&Actions=Y&Memo=Y&Text=Y"
+      - "https://www.revisor.mn.gov/laws/2023/0/Session+Law/Chapter/57/"
+      - "https://calmatters.digitaldemocracy.org/bills/ca_202320240sb244"
+      - "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?$filter=SessionKey%20eq%20%272024R1%27%20and%20MeasureNumber%20eq%201596%20and%20MeasurePrefix%20eq%20%27SB%27&$format=json"
+      - "https://leg.colorado.gov/bills/hb24-1121"
+      - "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1483-S.SL.pdf"
+      - "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00044-R00SB-00003-PA.PDF"
+      - "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm"
+    caveats: "Say 'at least eight' if unsure: this is the count I could confirm from legislature sources, and other states may have narrower or newer laws (e.g., wheelchair-only or farm-equipment laws are not counted). New York was first (signed December 2022). Texas took effect 2026-09-01 and Connecticut 2026-07-01; Connecticut and Texas cover only newer products."
+  - claim: "In 2021 the Federal Trade Commission told Congress it found 'scant evidence' to support manufacturers' reasons for restricting repairs, but manufacturers and industry groups still argue that batteries, personal data security and counterfeit parts are real risks, and many state laws include protections for them."
+    support:
+      - "https://www.ftc.gov/news-events/news/press-releases/2021/05/ftc-report-congress-examines-anti-competitive-repair-restrictions-recommends-ways-expand-consumers"
+      - "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf"
+      - "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/"
+    caveats: "The FTC finding is about the evidence submitted to its 2019 workshop and comments, and two commissioners noted limits (IP not analyzed; equity claim not supported by evidence cited). Do not say the FTC 'proved' the risks are false."
+  - claim: "Apple, Google and Samsung each launched programs in 2022 that sell genuine repair parts to the public, and the European Union's right-to-repair directive required member states to adopt national rules by 31 July 2026."
+    support:
+      - "https://www.apple.com/newsroom/2022/04/apples-self-service-repair-now-available/"
+      - "https://blog.google/company-news/outreach-and-initiatives/sustainability/pixel-phone-repairs/"
+      - "https://news.samsung.com/us/samsung-self-repair-program-now-available-galaxy-customers/"
+      - "https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-right-to-repair"
+    caveats: "Apple's program launched in the US in April 2022 (announced November 2021); Google's was announced April 2022; Samsung's launched August 2022 (Samsung page not opened - date from search snippet), and iFixit ended its Samsung partnership in June 2024. Do not claim the laws caused the company programs: sources describe timing, not cause. As of late September 2026 the Commission was opening infringement proceedings against 18 member states that had not notified full transposition (news report)."
+
+do_not_say:
+  - "Do not say New York's law was signed with no changes. It was signed with an approval memo, and a chapter amendment (Chapter 48 of 2023, signed 2023-03-03) narrowed it (product cut-off date, business-to-business exclusion, security-lock requirement removed, appliances/alarms carved out)."
+  - "Do not say Oregon's law is the only parts-pairing ban. Colorado (2026-01-01) and Washington (2026-01-01) have similar bans; Oregon was first (signed 2024-03-27, effective 2025-01-01)."
+  - "Do not say California requires 3 years of parts for all products: it is 3 years for $50-$99.99 wholesale and 7 years for $100 and up. Connecticut is 3 and 5 years. One news article (CNBC) described California as three years for products over $100; the statute says seven."
+  - "Do not say these laws apply to all old devices: each has a product cut-off (e.g., New York 2023-07-01; California, Minnesota, Colorado, Washington 2021-07-01; Oregon phones 2021-07-01 and other devices 2015-07-01; Connecticut 2026-07-01; Texas 2026-09-01)."
+  - "Do not say the EU directive covers every product. The manufacturer repair duty applies to product categories that already have EU repairability rules (listed in Annex II), such as washing machines and smartphones."
+  - "Do not quote advocacy or industry numbers (e.g., PIRG's $382-per-family savings, Apple's 'eight out of 10 customers within 20 minutes') as established facts; they are the groups' own estimates."
+
+# ---------------------------------------------------------------------------
+# 9. SOURCES (accessed 2026-10-22 unless a retrieval note says otherwise)
+# ---------------------------------------------------------------------------
+sources:
+  # --- U.S. federal (FTC) ---
+  - {url: "https://www.ftc.gov/reports/nixing-fix-ftc-report-congress-repair-restrictions", publisher: "U.S. Federal Trade Commission", type: primary_government, date: "May 2021", accessed: 2026-10-22, used_for: "Report landing page; title and date"}
+  - {url: "https://www.ftc.gov/system/files/documents/reports/nixing-fix-ftc-report-congress-repair-restrictions/nixing_the_fix_report_final_5521_630pm-508_002.pdf", publisher: "U.S. Federal Trade Commission", type: primary_government, date: "May 2021", accessed: 2026-10-22, used_for: "Nixing the Fix full text: 'scant evidence' finding; sections on safety, cybersecurity, IP, price, e-waste, design; commissioner footnotes"}
+  - {url: "https://www.ftc.gov/news-events/news/press-releases/2021/05/ftc-report-congress-examines-anti-competitive-repair-restrictions-recommends-ways-expand-consumers", publisher: "U.S. Federal Trade Commission (press release)", type: primary_government, date: "2021-05-06", accessed: 2026-10-22, used_for: "Date and 4-0 vote for the report; quote of 'scant evidence'"}
+  - {url: "https://www.ftc.gov/system/files/documents/public_statements/1592330/p194400repairrestrictionspolicystatement.pdf", publisher: "U.S. Federal Trade Commission", type: primary_government, date: "2021-07-21 (date from the press release; the PDF itself shows no date)", accessed: 2026-10-22, used_for: "Policy statement text; Magnuson-Moss footnote"}
+  - {url: "https://www.ftc.gov/news-events/news/press-releases/2021/07/ftc-ramp-law-enforcement-against-illegal-repair-restrictions", publisher: "U.S. Federal Trade Commission (press release)", type: primary_government, date: "2021-07-21", accessed: 2026-10-22, used_for: "5-0 vote; Khan quote; date of the policy statement"}
+  - {url: "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-testifies-support-colorados-right-repair-law", publisher: "U.S. Federal Trade Commission (press release)", type: primary_government, date: "2024-02-29", accessed: 2026-10-22, used_for: "FTC testimony supporting Colorado HB24-1121; 3-0 vote"}
+  - {url: "https://www.ftc.gov/system/files/ftc_gov/pdf/letter-assemblymember-fahy.pdf", publisher: "U.S. Federal Trade Commission (staff letter)", type: primary_government, date: "2022-08-19", accessed: 2026-10-22, used_for: "FTC support for New York Digital Fair Repair Act"}
+  # --- New York ---
+  - {url: "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=A07006&term=2021&Summary=Y&Actions=Y&Memo=Y&Text=Y", publisher: "New York State Assembly", type: primary_government, date: "action log through 2022-12-28", accessed: 2026-10-22, used_for: "Delivered to Governor 2022-12-16; signed Chapter 810 and Approval Memo 93 on 2022-12-28"}
+  - {url: "https://www.nysenate.gov/legislation/bills/2021/S4104", publisher: "New York State Senate", type: primary_government, date: "2022", accessed: 2026-10-22, used_for: "S4104-A passage dates; effective-date clause 'one year after it shall have become a law'"}
+  - {url: "https://legislation.nysenate.gov/pdf/bills/2021/S4104A", publisher: "New York State Senate", type: primary_government, date: "2022-05-27 (amended print)", accessed: 2026-10-22, used_for: "Text of the bill as passed, for comparison with the final law"}
+  - {url: "https://www.nysenate.gov/legislation/bills/2023/S1320", publisher: "New York State Senate", type: primary_government, date: "2023-03-03", accessed: 2026-10-22, used_for: "Chapter amendment (Chapter 48 of 2023) summary, sponsor memo, signing date"}
+  - {url: "https://legislation.nysenate.gov/pdf/bills/2023/S1320", publisher: "New York State Senate", type: primary_government, date: "2023", accessed: 2026-10-22, used_for: "Text of the chapter amendment (confirms it amends the 2022 chapter and its effective-date section)"}
+  - {url: "https://newyork.public.law/laws/n.y._general_business_law_section_399-nn", publisher: "Public.Law (compilation of N.Y. General Business Law sec. 399-nn; cites nysenate.gov, updated 2023-12-29)", type: law_firm_or_reference, date: "updated 2023-12-29", accessed: 2026-10-22, used_for: "Final statute text (the official nysenate.gov law page returned HTTP 403)"}
+  - {url: "https://www.governor.ny.gov/news/governor-hochul-signs-digital-fair-repair-act-law", publisher: "Office of the Governor of New York", type: primary_government, date: "2022-12-29", accessed: 2026-10-22, used_for: "Signing announcement; sponsor quotes"}
+  - {url: "https://www.clm.com/latent-ambiguities-in-new-yorks-digital-fair-repair-act-as-finally-enacted/", publisher: "CLM (law firm client alert at clm.com)", type: law_firm_or_reference, date: "2023", accessed: 2026-10-22, used_for: "Secondary account: chapter amendments signed 2023-03-03; law effective Dec 28, 2023. NOTE: it misprints the original signing year as 2023"}
+  - {url: "https://www.nysenate.gov/legislation/bills/2025/S4655", publisher: "New York State Senate", type: primary_government, date: "2025-2026 session", accessed: 2026-10-22, used_for: "Pending expansion bill (see notes)"}
+  # --- Minnesota ---
+  - {url: "https://www.revisor.mn.gov/statutes/cite/325E.72", publisher: "Minnesota Office of the Revisor of Statutes", type: primary_government, date: "2023 c 57 art 4 s 11", accessed: 2026-10-22, used_for: "Statute text, exclusions, applicability 2021-07-01"}
+  - {url: "https://www.revisor.mn.gov/laws/2023/0/Session+Law/Chapter/57/", publisher: "Minnesota Office of the Revisor of Statutes", type: primary_government, date: "signed 2023-05-24", accessed: 2026-10-22, used_for: "Session law: effective July 1, 2024; signed by the governor May 24, 2023; S.F. No. 2744"}
+  # --- California ---
+  - {url: "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42488-2/", publisher: "FindLaw (mirror of California Public Resources Code, current as of 2026-01-01)", type: law_firm_or_reference, date: "2026-01-01", accessed: 2026-10-22, used_for: "Statute text: 3-year / 7-year periods, exclusions, July 1, 2021 product date, operative July 1, 2024 (official leginfo returned HTTP 403)"}
+  - {url: "https://codes.findlaw.com/ca/public-resources-code/prc-sect-42488-3/", publisher: "FindLaw (mirror of California Public Resources Code)", type: law_firm_or_reference, date: "2026-01-01", accessed: 2026-10-22, used_for: "Enforcement and penalties; operative July 1, 2024"}
+  - {url: "https://bhgs.dca.ca.gov/forms_pubs/right_to_repair_act_guide.pdf", publisher: "California Bureau of Household Goods and Services (Department of Consumer Affairs)", type: primary_government, date: "REV. 07-25", accessed: 2026-10-22, used_for: "Consumer guide: coverage, $50 threshold, 3 vs 7 years, exclusions"}
+  - {url: "https://privacycp.assembly.ca.gov/sites/privacycp.assembly.ca.gov/files/SB%20244%20%28Eggman%29%20APCP%20analysis.pdf", publisher: "California Assembly Committee on Privacy and Consumer Protection (bill analysis)", type: primary_government, date: "hearing 2023-06-27", accessed: 2026-10-22, used_for: "What the bill does; opponents' and supporters' arguments; Biden executive order quote"}
+  - {url: "https://calmatters.digitaldemocracy.org/bills/ca_202320240sb244", publisher: "CalMatters Digital Democracy", type: journalism, date: "2023-10-10", accessed: 2026-10-22, used_for: "Chaptered 2023-10-10, Chapter 704, Statutes of 2023"}
+  - {url: "https://www.dwt.com/insights/2023/10/california-right-to-repair-electronics-equipment", publisher: "Davis Wright Tremaine (law firm summary)", type: law_firm_or_reference, date: "2023-10", accessed: 2026-10-22, used_for: "Signing date Oct 10, 2023; effective July 1, 2024; scope vs NY and MN"}
+  - {url: "https://pirg.org/california/media-center/statement-governor-newsom-signs-right-to-repair-act/", publisher: "CALPIRG / U.S. PIRG (advocacy)", type: advocacy_group, date: "2023-10-10", accessed: 2026-10-22, used_for: "Signing date; Apple had supported the bill"}
+  - {url: "https://www.cnbc.com/2023/08/24/apple-backs-california-right-to-repair-bill-in-major-policy-shift.html", publisher: "CNBC", type: journalism, date: "2023-08-24", accessed: 2026-10-22, used_for: "Apple's letter backing SB 244 and its conditions (anti-theft locks, disclosure of non-genuine parts). Its description of the parts-availability period (three years for products over $100) disagrees with the statute (seven years)"}
+  # --- Oregon ---
+  - {url: "https://olis.oregonlegislature.gov/liz/2024R1/Downloads/MeasureDocument/SB1596/Enrolled", publisher: "Oregon Legislative Assembly (OLIS)", type: primary_government, date: "passed 2024-03-04", accessed: 2026-10-22, used_for: "Enrolled SB 1596 text"}
+  - {url: "https://olis.oregonlegislature.gov/liz/2024R1/Measures/Overview/SB1596", publisher: "Oregon Legislative Assembly (OLIS)", type: primary_government, date: "2024", accessed: 2026-10-22, used_for: "Chapter 69; digest"}
+  - {url: "https://api.oregonlegislature.gov/odata/odataservice.svc/MeasureHistoryActions?$filter=SessionKey%20eq%20%272024R1%27%20and%20MeasureNumber%20eq%201596%20and%20MeasurePrefix%20eq%20%27SB%27&$format=json", publisher: "Oregon Legislative Assembly (official OData API)", type: primary_government, date: "2024-03-27/28", accessed: 2026-10-22, used_for: "Action log: Governor signed 2024-03-27; Chapter 69; 'Effective date, January 1, 2025'"}
+  - {url: "https://www.oregonlegislature.gov/bills_laws/ors/ors646A.html", publisher: "Oregon Legislature (Oregon Revised Statutes chapter 646A)", type: primary_government, date: "current compilation (cites 2025 c.139, c.290)", accessed: 2026-10-22, used_for: "ORS 646A.850-646A.859 current text"}
+  - {url: "https://www.engadget.com/oregons-right-to-repair-bill-is-now-a-law-064955635.html", publisher: "Engadget", type: journalism, date: "2024-03-28", accessed: 2026-10-22, used_for: "News report of the signing and the first parts-pairing ban"}
+  - {url: "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/105682", publisher: "Consumer Technology Association (comments in the Oregon legislative record)", type: industry_group, date: "2024-02-01", accessed: 2026-10-22, used_for: "CTA's objections to parts-pairing ban and retroactivity"}
+  - {url: "https://apps.oregonlegislature.gov/liz/2024R1/Downloads/PublicTestimonyDocument/115699", publisher: "iFixit (testimony in the Oregon legislative record)", type: advocacy_group, date: "2024-02-26", accessed: 2026-10-22, used_for: "iFixit's parts-pairing arguments and rebuttal of Apple"}
+  - {url: "https://techcrunch.com/2024/02/09/apple-defends-parts-pairing-as-oregon-mulls-right-to-repair-bill/", publisher: "TechCrunch", type: journalism, date: "2024-02-09", accessed: 2026-10-22, used_for: "Apple's testimony on Oregon SB 1596 (quotes from John Perry)"}
+  # --- Colorado, Washington, Connecticut, Texas ---
+  - {url: "https://leg.colorado.gov/bills/hb24-1121", publisher: "Colorado General Assembly", type: primary_government, date: "approved 2024-05-28", accessed: 2026-10-22, used_for: "Bill summary as enacted; effective 2026-01-01"}
+  - {url: "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/1483-S.SL.pdf", publisher: "Washington State Legislature", type: primary_government, date: "approved 2025-05-19", accessed: 2026-10-22, used_for: "Chapter 353, Laws of 2025 (ESHB 1483) full text"}
+  - {url: "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00044-R00SB-00003-PA.PDF", publisher: "Connecticut General Assembly", type: primary_government, date: "approved 2025-06-10", accessed: 2026-10-22, used_for: "Public Act 25-44 section 3 text. Retrieval note: certificate validation failed in my environment; downloaded with certificate checking off"}
+  - {url: "https://pirg.org/articles/connecticut-right-to-repair-law-comes-into-force/", publisher: "U.S. PIRG (advocacy)", type: advocacy_group, date: "2026-06-30", accessed: 2026-10-22, used_for: "Cross-check of Connecticut dates; ConnPIRG $382 savings estimate"}
+  - {url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB02963F.htm", publisher: "Texas Legislature Online", type: primary_government, date: "enrolled 2025", accessed: 2026-10-22, used_for: "HB 2963 enrolled text; takes effect 2026-09-01"}
+  - {url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB2963", publisher: "Texas Legislature Online", type: primary_government, date: "signed 2025-06-20", accessed: 2026-10-22, used_for: "Signed by the Governor 2025-06-20; effective September 1, 2026"}
+  - {url: "https://pirg.org/articles/more-than-one-quarter-of-americans-covered-by-right-to-repair-come-jan-1/", publisher: "U.S. PIRG (advocacy)", type: advocacy_group, date: "late 2025", accessed: 2026-10-22, used_for: "Which states had laws as of end of 2025; PIRG's 'once you buy something, you truly own it' framing"}
+  # --- EU ---
+  - {url: "https://www.europarl.europa.eu/pdfs/news/expert/2024/4/press_release/20240419IPR20590/20240419IPR20590_en.pdf", publisher: "European Parliament (press release)", type: primary_government, date: "2024-04-23", accessed: 2026-10-22, used_for: "Vote count; content of the directive; Commission impact figures"}
+  - {url: "https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-right-to-repair", publisher: "European Parliament (Legislative Train)", type: primary_government, date: "2026", accessed: 2026-10-22, used_for: "Council adoption 2024-05-30; signature 2024-06-13; Official Journal 2024-07-10; entry into force 2024-07-30"}
+  - {url: "https://sustainable-legislative-framework.gzs.si/espr/right-to-repair/", publisher: "Chamber of Commerce and Industry of Slovenia (copy of directive text)", type: law_firm_or_reference, date: "n/a", accessed: 2026-10-22, used_for: "Wording of entry-into-force/transposition provisions: 31 July 2026; Commission common interface by 31 July 2027 (EUR-Lex original not retrievable)"}
+  - {url: "https://eur-lex.europa.eu/eli/dir/2024/1799/oj", publisher: "EUR-Lex (Publications Office of the EU)", type: primary_government, date: "2024-07-10", accessed: 2026-10-22, used_for: "Authoritative text location - NOT retrieved (returns an empty page to scripted requests); listed so the text can be checked by hand"}
+  - {url: "https://repair.eu/news/the-right-to-repair-directive/", publisher: "Right to Repair Europe (advocacy)", type: advocacy_group, date: "2026-07-30, updated 2026-09-28", accessed: 2026-10-22, used_for: "Status of transposition; Annex II product list (advocacy reading); infringement update"}
+  - {url: "https://www.eunews.it/en/2026/09/25/right-to-repair-italy-and-17-other-countries-have-failed-to-transpose-the-directive-eu-infringement-proceedings-begin/", publisher: "EUnews", type: journalism, date: "2026-09-25", accessed: 2026-10-22, used_for: "Commission letters of formal notice to 18 Member States"}
+  - {url: "https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en", publisher: "European Commission (DG GROW news)", type: primary_government, date: "2025-06-20", accessed: 2026-10-22, used_for: "Smartphone/tablet ecodesign and energy label rules in force 2025-06-20"}
+  - {url: "https://environment.ec.europa.eu/topics/waste-and-recycling/batteries_en", publisher: "European Commission (DG Environment)", type: primary_government, date: "2025-2026", accessed: 2026-10-22, used_for: "Batteries Regulation 2023/1542; Article 11 removability derogations"}
+  - {url: "https://eur-lex.europa.eu/eli/C/2025/214/oj/eng", publisher: "EUR-Lex (Commission Notice C/2025/214)", type: primary_government, date: "2025-01-08", accessed: 2026-10-22, used_for: "Guidelines on battery removability; listed from search results - NOT retrieved"}
+  - {url: "https://pirg.org/topics/right-to-repair/", publisher: "U.S. PIRG (advocacy), Right to Repair topic page", type: advocacy_group, date: "listing current on 2026-10-22", accessed: 2026-10-22, used_for: "Headlines only: NY repair-score bill passed legislature (June 2026), Iowa House farm repair bill (April 2026), Texas law in force (Sept 2026), House military right-to-repair item (June 2026). Article bodies not read"}
+  - {url: "https://resource-recycling.com/e-scrap/2026/06/08/ny-sends-repairability-labeling-bill-to-governor/", publisher: "Resource Recycling", type: journalism, date: "2026-06-08", accessed: 2026-10-22, used_for: "Headline and search-engine summary only: NY Electronics Repair Scores Act (A3058) sent to the Governor. Article body not read"}
+  # --- Companies ---
+  - {url: "https://www.apple.com/newsroom/2021/11/apple-announces-self-service-repair/", publisher: "Apple Newsroom", type: company, date: "2021-11-17", accessed: 2026-10-22, used_for: "Self Service Repair announcement"}
+  - {url: "https://www.apple.com/newsroom/2022/04/apples-self-service-repair-now-available/", publisher: "Apple Newsroom", type: company, date: "2022-04-27", accessed: 2026-10-22, used_for: "US launch; prices; tool rental; 'safest and most reliable' wording"}
+  - {url: "https://www.apple.com/newsroom/2024/04/apple-to-expand-repair-options-with-support-for-used-genuine-parts/", publisher: "Apple Newsroom", type: company, date: "2024-04-11", accessed: 2026-10-22, used_for: "Used genuine parts; Activation Lock on parts; pairing quote; program size"}
+  - {url: "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/programs/Expanding_Access_to_Service_and_Repairs.pdf", publisher: "Apple", type: company, date: "April 2022", accessed: 2026-10-22, used_for: "Apple's position paper: battery safety, genuine parts, durability vs repairability"}
+  - {url: "https://news.samsung.com/us/samsung-expands-customer-first-care-experience-with-new-self-repair-program/", publisher: "Samsung Newsroom U.S.", type: company, date: "2022-03-31 (per search result; not opened)", accessed: 2026-10-22, used_for: "Samsung Self-Repair announcement. Retrieval note: page timed out; date and details are from search-result text"}
+  - {url: "https://news.samsung.com/us/samsung-self-repair-program-now-available-galaxy-customers/", publisher: "Samsung Newsroom U.S.", type: company, date: "2022-08-02 (per search result; not opened)", accessed: 2026-10-22, used_for: "Samsung program launch. Retrieval note: page timed out"}
+  - {url: "https://petapixel.com/2022/04/08/google-and-samsung-partner-with-ifixit-for-smartphone-repairs", publisher: "PetaPixel", type: journalism, date: "2022-04-08", accessed: 2026-10-22, used_for: "Google/Samsung/iFixit partnerships; says Samsung announced in March"}
+  - {url: "https://www.techradar.com/phones/ifixit-terminates-samsung-partnership-due-to-costs-difficulty-of-repairs-and-lack-of-trust", publisher: "TechRadar", type: journalism, date: "2024-05-23", accessed: 2026-10-22, used_for: "iFixit ends Samsung partnership effective June 17 (2024)"}
+  - {url: "https://blog.google/company-news/outreach-and-initiatives/sustainability/pixel-phone-repairs/", publisher: "Google (The Keyword blog)", type: company, date: "2022-04-08", accessed: 2026-10-22, used_for: "Google/iFixit genuine Pixel parts announcement"}
+  - {url: "https://blog.google/products-and-platforms/devices/pixel/pixel-phone-repair-update/", publisher: "Google (The Keyword blog)", type: company, date: "2023-12-14", accessed: 2026-10-22, used_for: "Update on Pixel repair; partnership 'launched ... in 2022'"}
+  # --- Industry / other arguments ---
+  - {url: "https://legislature.maine.gov/testimony/resources/IDEA20230418Gilrein133262126920107476.pdf", publisher: "TechNet (letter to the Maine Legislature, LD 1487)", type: industry_group, date: "2023-04-18", accessed: 2026-10-22, used_for: "Industry arguments on security, counterfeit parts, e-waste, accountability"}
+  - {url: "https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling", publisher: "UNITAR / ITU (Global E-waste Monitor 2024 press release)", type: primary_government, date: "2024-03-20", accessed: 2026-10-22, used_for: "62 million tonnes of e-waste in 2022; 22.3% documented as formally collected and recycled; 'limited repair options' among causes"}
+
+# ---------------------------------------------------------------------------
+# 10. NOTES: uncertainty, conflicts, things not done
+# ---------------------------------------------------------------------------
+notes:
+  - "New York dates: the Assembly action log shows 'SIGNED CHAP.810' on 2022-12-28; the Governor's press release is dated 2022-12-29; one law-firm article misprints the signing year as 2023. Effective date 2023-12-28 is computed from 'one year after it shall have become a law'; a tracker lists 2023-12-29. Separately, several websites say the law 'takes effect July 1, 2023'; that is the product cut-off date in the statute, not the effective date."
+  - "New York vote counts conflict across sources (the FTC letter cites 49-14 in the Senate, which was the 2021 vote; the Senate page shows 59-4 on 2022-06-01). Do not put vote counts on a slide."
+  - "I did not read the Governor's approval memorandum (Memo 93 of 2022). The list of changes in the New York entry comes from comparing the passed bill with the final statute text plus Chapter 48's sponsor memo. Chapter 48 of 2023 (S1320/A1285) was read on the legislature's S1320 page; its sponsor memo says it is 'a chapter amendment that makes changes to a chapter of the laws of 2022, enacting S.4104A and A.7006B'."
+  - "New York follow-up bills (status unconfirmed): (a) S4655/A8405 (https://www.nysenate.gov/legislation/bills/2025/S4655) would move the product cut-off to 2021-07-01, drop the business-to-business exclusion and the home-appliance carve-out and drop battery/assembly and training provisions; S4655 passed the Senate 56-3 on 2025-06-12, the page shows it 'returned to Senate' on 2026-01-07 marked as dying in the Assembly, and I found no evidence of Assembly passage. (b) A 2026 Electronics Repair Scores Act (A3058) was reported to have passed both houses in June 2026 (headlines on https://resource-recycling.com/e-scrap/2026/06/08/ny-sends-repairability-labeling-bill-to-governor/ and the PIRG topic page https://pirg.org/topics/right-to-repair/; I saw the headlines and a search-engine summary, not the article bodies); I found no report that the Governor signed it. Neither is counted as law."
+  - "Oregon effective date: see the Oregon entry's conflict_note. Aggregator sites that say Oregon took effect 2026 or that Minnesota took effect July 1, 2026 contradict the legislatures' own text (Minnesota: effective July 1, 2024)."
+  - "California: the official leginfo site returned HTTP 403, so the statute text was read on a FindLaw mirror (current as of 2026-01-01), plus the California consumer-affairs guide, the Assembly committee analysis (on the bill as amended June 2023) and CalMatters for the chapter number (704). The 'bill is Chapter 704, Statutes of 2023' detail is from CalMatters only."
+  - "CNBC (2023-08-24) says the bill would require parts for 'at least three years' for products over $100; the statute and state guide say seven years for $100+. I treated the statute as correct."
+  - "Connecticut's Public Act was downloaded with certificate checking disabled (cga.ct.gov certificate chain failed). Content matches PIRG's dates (signed 2025-06-10, effective 2026-07-01). The act's Connecticut enforcement is by the Attorney General only."
+  - "Colorado: I read only the legislature's summary page, not the full enrolled text, so details such as exact exclusions, notice rules and the parts availability period are not recorded."
+  - "State count: 'eight' = New York, Minnesota, California, Oregon, Colorado, Washington, Connecticut, Texas, the general consumer-electronics laws I could confirm. PIRG's June 2026 article counts 'eight states' differently (it lists Nevada, which appears to have a wheelchair-only law, and says Kansas and Texas also passed laws). I did not research Kansas, Nevada, Iowa (a farm-equipment bill passed the Iowa House in April 2026 per a PIRG headline) or Maine (a PIRG action page asks Maine lawmakers to act); none are counted. Colorado, Oregon and Washington also have separate wheelchair or farm-equipment laws that are not counted."
+  - "EU: EUR-Lex returned an empty page to automated requests, so I could not read the directive or Annex II directly; dates and content come from the European Parliament press release (2024-04-23), Parliament's Legislative Train page and a copy of the text on a Slovenian chamber-of-commerce site. The Legislative Train says Member States have '24 months from the entry into force' to transpose (which would be 2026-07-30); the directive text copy says 31 July 2026, which is also what Right to Repair Europe and the Council page snippet say. I used 31 July 2026. The Council press release (2024-05-30) could not be opened (HTTP 403)."
+  - "EU infringement step (2026-09-25): reported by EUnews and Right to Repair Europe (advocacy). EUnews says the same 18 countries also received letters on a related delegated directive extending the scope to indoor heating appliances; the country list for the main directive was not independently verified. The Commission press corner page needs JavaScript and could not be read."
+  - "Samsung and Google program details come from search-result snippets and press coverage, because Samsung's newsroom pages timed out. Samsung's response to iFixit's 2024 exit was not found. Whether Google's iFixit partnership is still running in 2026 was not checked."
+  - "Ars Technica and The Verge were not accessible to my tools (the search service blocks them), so nothing here is cited to them; the TechRadar article cites The Verge for iFixit's Samsung exit. AP, Reuters, NPR and Wired were not retrieved. Journalism used: CNBC, TechCrunch, Engadget, PetaPixel, TechRadar, CalMatters, EUnews."
+  - "Advocacy numbers: PIRG's $382-per-family estimate is from a ConnPIRG Education Fund 2023 report as cited by PIRG; I did not read the report. iFixit's testimony that repair work is much safer than average jobs and that pairing does not identify stolen parts are iFixit's claims. Apple's coverage statistics (service locations, provider counts) are Apple's own."
+  - "Evidence vs opinion: the FTC 'scant evidence' finding is about the 2019-2021 record, mostly phones and cars; it is not a general proof that safety or security risks do not exist. The FTC report itself also states safety is a critical part of the discussion. Two commissioners (Phillips, Wilson) added footnotes on equity and IP; the vote on the report was 4-0 and on the policy statement 5-0."
+  - "E-waste: TechNet/CompTIA say e-waste is declining; the FTC said the studies cited do not appear to support a 'steep decline'; the UN says global e-waste hit a record in 2022. They measure different scopes (U.S. consumer electronics vs. all electronics worldwide), so say 'disputed' and attribute."
+  - "Not researched: Library of Congress DMCA repair exemptions (only the FTC report's 2021 description was recorded), FTC warranty enforcement after 2021 (the policy statement's footnote 4 mentions FTC staff warning letters in April 2018; I did not verify later letters or cases), Biden executive order status in 2026, the House/Senate military 'Warrior Right to Repair Act' (a PIRG headline from June 2026 says the House added right-to-repair language to the military budget; not read), repair-cost data for specific devices, and independent studies of repair safety."
+  - "Email addresses appear in some source documents (a press release, the CTA comments). None were copied into this file, and no request used an email address in a User-Agent string."

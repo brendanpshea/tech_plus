@@ -1,0 +1,569 @@
+# Research facts for the lecture history segment:
+#   "From vacuum tubes to transistors to chips: ENIAC and the six women who programmed it"
+# Audience: late high school / early college.
+# Prepared and sources accessed: 2026-10-22.
+#
+# Conventions
+#   - status: confirmed   = read on the cited page (or in the cited file) during this research.
+#   - status: confirmed (single source) = read on one reliable page only; no second source found.
+#   - status: disputed    = reliable sources disagree; each version is recorded with its source. Do not pick one silently.
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT put it on a slide as fact.
+#   - Numbers and quotations are copied as the source states them. Anything I computed is labelled "derived".
+#   - Every claim carries a source URL (source / sources); the sources section lists publisher, date, access date.
+#   - Wikipedia was used only as a pointer to find better sources; no fact below rests on it.
+#   - Companion file (not modified): curriculum/data/moores-law.yml covers the Moore's law material in the previous lecture.
+
+topic: "ENIAC, the six women who programmed it, and the step from vacuum tubes to transistors to integrated circuits"
+accessed: 2026-10-22
+
+# ---------------------------------------------------------------------------
+# 1. THE MACHINE
+# ---------------------------------------------------------------------------
+machine:
+  name:
+    status: confirmed
+    acronym: "ENIAC"
+    stands_for: "Electronic Numerical Integrator and Computer"
+    note: "The June 1943 contract itself called for 'research and development of an electronic numerical integrator and computer'; the initial letters formed the name (Kempf, Chapter II)."
+    sources:
+      - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+      - "https://ftp.arl.army.mil/~mike/comphist/96summary/"
+      - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+
+  designers_and_place:
+    status: confirmed
+    claim: "ENIAC was designed and built at the Moore School of Electrical Engineering, University of Pennsylvania (Philadelphia). John W. Mauchly (a physicist) originated the concept and J. Presper Eckert Jr. (an engineer) was chief engineer. Prof. John Grist Brainerd supervised the project."
+    army_wording: "The so-called 'Project PX' was placed under the supervision of Brainerd, with Eckert as chief engineer and Mauchly as principal consultant. (Moye, 1996)"
+    penn_wording: "Mauchly was very much the visionary of the ENIAC's use of mechanical and vacuum tube technologies. Eckert was the engineer of the project who solved its technical problems. The chief challenge was tube reliability... Eckert was able to get good reliability by running the tubes at one-quarter power. (Penn Engineering)"
+    other_people_named_by_the_army:
+      - "Capt. (later Lt.) Herman Goldstine, Army Ordnance's resident supervisor at the Moore School."
+      - "Arthur W. Burks, Thomas Kite Sharpless and Robert F. Shaw as other principal designers (Moye)."
+      - "Lt. Col. Paul N. Gillon of Army Ordnance, who obtained the authorization and supported the project (Kempf; Moye)."
+    sources:
+      - "https://ftp.arl.army.mil/~mike/comphist/96summary/"
+      - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+      - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+      - "https://spectrum.ieee.org/eniac-80-ieee-milestone"
+
+  who_paid_and_why:
+    status: confirmed
+    claim: "The U.S. Army Ordnance Department paid for it, to speed up and improve the accuracy of artillery firing and bombing tables. Before ENIAC the tables were computed by people with desk calculators plus the Bush differential analyzer, and the work was piling up."
+    contract:
+      proposal_submitted: "8 April 1943 (to the Chief of Ordnance)"
+      agreement_date: "5 June 1943, between the United States and the trustees of the University of Pennsylvania"
+      initial_amount: "$61,700"
+      total_after_nine_supplements: "$486,804.22"
+      source_wording: "This initial contract... committed $61,700 in Ordnance Department funds... Nine supplements to this contract extended the work to 1946, increased the amount ultimately to a total of $486,804.22, assigned technical supervision to the Ballistic Research Laboratory at Aberdeen Proving Ground... (Kempf, Chapter II)"
+    why_wording: "Of extreme importance in this program was the preparation of firing and bombing tables. (Kempf, Chapter II) / BRL could not keep up with new demands for tables, coming in at the rate of about six a day. (Moye, 1996)"
+    sources:
+      - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+      - "https://ftp.arl.army.mil/~mike/comphist/96summary/"
+      - "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"
+    cost_discrepancy:
+      status: disputed
+      detail: "The Army's 1961 technical data sheet (Kempf, Appendix I) lists the 'Approximate cost of basic system' as $750,000, versus $486,804.22 in the contract total in Kempf Chapter II and Moye. The sources do not explain the difference (different accounting basis is likely, but that is my guess, not a sourced statement). Use 'about half a million dollars in contract funds' only with the $486,804.22 attribution."
+      sources:
+        - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html"
+        - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+
+  timeline:
+    - date: "1942"
+      event: "Mauchly proposes an all-electronic calculating machine (a fall 1942 memo, per Moye; 'conceived by Dr. J. Mauchly in 1942', per Kempf)."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/96summary/", "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"]
+    - date: "1943-06-05"
+      event: "Army Ordnance contract with the University of Pennsylvania signed (see who_paid_and_why)."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"]
+    - date: "1944-06"
+      event: "Construction at the Moore School begins component by component with the cycling unit and an accumulator; final assembly in fall 1945."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"]
+    - date: "1945-12"
+      event: "First real job: a calculation for the hydrogen-bomb ('Super') project at Los Alamos, run at Penn. (Army ARL 2023 gives 'first put to work for practical purposes Dec. 10, 1945'.) Note: the first real job was NOT the ballistics trajectory."
+      status: confirmed
+      sources: ["https://ethw.org/ENIAC", "https://www.army.mil/article/270930/army_welcomes_new_supercomputers_honors_pioneering_women", "https://ftp.arl.army.mil/~mike/comphist/96summary/"]
+    - date: "1946-02-14"
+      event: "ENIAC publicly announced (Penn Engineering: 'Originally announced on February 14, 1946')."
+      status: confirmed (single source for the 14th)
+      sources: ["https://www.seas.upenn.edu/about/history-heritage/eniac/"]
+    - date: "1946-02-15"
+      event: "Formal dedication and demonstration at the Moore School; dedication dinner in Houston Hall on the Penn campus. The New York Times front page of 15 February 1946 revealed the machine to the public."
+      status: confirmed
+      sources:
+        - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+        - "https://ftp.arl.army.mil/~mike/comphist/96summary/"
+        - "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78"
+        - "https://spectrum.ieee.org/eniac-80-ieee-milestone"
+      caveat: "Some sources say 'unveiled February 14', others 'February 15'. Both are defensible: announced the 14th, dedicated and demonstrated the 15th. A closed press demonstration on 1 February 1946 is mentioned by Bartik and by Light (1999); see notes."
+    - date: "1946-07"
+      event: "Acceptance by the Ordnance Department."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"]
+    - date: "1946-1947"
+      event: "Dismantled at the Moore School in winter 1946-47; first units reached Aberdeen Proving Ground in January 1947; operational again August 1947."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"]
+    - date: "1948"
+      event: "Converted into an internally stored fixed-program (stored-program style) machine using a 'converter code' after a suggestion from John von Neumann (installed early 1948)."
+      status: confirmed
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", "https://ftp.arl.army.mil/~mike/comphist/96summary/"]
+    - date: "1955-10-02"
+      event: "ENIAC shut down for good after almost nine years of use (IEEE Spectrum 2026 says decommissioned 2 October 1955; Weik refers to 'the fateful evening of October 2, 1955'; the CHM page attributes the end to a 1955 lightning strike, which I did not corroborate)."
+      status: confirmed (date); unconfirmed (lightning strike)
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/eniac-story.html", "https://spectrum.ieee.org/eniac-80-ieee-milestone", "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78"]
+
+  size_and_power:
+    status: disputed
+    summary: "Every source agrees ENIAC was enormous, but the exact figures differ from source to source (and even between chapters of the same Army document). For a slide use rounded figures and attribute them."
+    figures_by_source:
+      vacuum_tubes:
+        - {figure: "17,468", source_wording: "Tubes 17,468 (and Crystal diodes 7,200; Tube types 16)", source: "Army Ordnance technical data sheet, Kempf (1961), Appendix I", url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html"}
+        - {figure: "about 18,000", source_wording: "ENIAC was a monster with its 18,000 vacuum tubes (Moye); the 18,000 vacuum tubes required were more than 20 times as many as the total employed by all various systems aboard a wartime B-29 bomber (Penn Engineering)", source: "Moye (Army Research Laboratory historian, 1996); Penn Engineering; CHM ('an unprecedented 18,000 vacuum tubes'); IEEE Spectrum 2026 ('about 18,000')", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+        - {figure: "19,000", source_wording: "Its 19,000 vacuum tubes (16 different types), 1,500 relays... (Kempf Chapter II); Its 19,000 vacuum tubes, 1,500 relays... (Weik 1961)", source: "Kempf Chapter II; Weik", url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"}
+        - {figure: "more than 17,000", source_wording: "Using more than 17,000 vacuum tubes as near-instant switches", source: "Penn Today / Almanac (Magubane, Feb 2026)", url: "https://almanac.upenn.edu/articles/penns-eniac-the-worlds-first-electronic-computer-turns-80"}
+      weight:
+        - {figure: "over thirty tons", source_wording: "Its thirty separate units, plus power supply and forced-air cooling, weighed over thirty tons.", source: "Weik 1961 (Army Ordnance); Kempf Chapter II says the same", url: "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"}
+        - {figure: "30 tons", source_wording: "When fully operational, ENIAC occupied a room 30 by 50 feet in size and weighed 30 tons.", source: "Penn Engineering; IEEE Spectrum 2026 ('30 tons (30,000 kilograms...)')", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+        - {figure: "more than 27 tons", source_wording: "weighed more than 27 tons, occupied 1800 square feet of space, and consumed 150 kilowatts of power", source: "National Museum of the United States Army (page undated; see notes on its reliability)", url: "https://www.thenmusa.org/armyinnovations/innovationeniaccomputer/"}
+      floor_area:
+        - {figure: "1,800 square feet", source_wording: "Space occupied, Computer 1,800 sq ft", source: "Army technical data sheet, Kempf Appendix I; Kempf Chapter II ('occupied 1,800 square feet')", url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html"}
+        - {figure: "a room 30 by 50 feet (= 1,500 sq ft, derived)", source_wording: "ENIAC occupied a room 30 by 50 feet in size", source: "Penn Engineering; IEEE Spectrum 2026 ('a large 30 feet by 50 feet room')", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+        - {figure: "panels in a U-shape about 80 feet long at the front; almost 100 feet long", source_wording: "A total of 40 panels were arranged in a U-shape that measured 80 feet long at the front (Penn); almost 100 feet long (IEEE Spectrum 2026); main part of ENIAC consisted of 42 panels arranged around three sides of a room, each about 9 feet high, 2 feet wide and 1 foot thick (Kempf)", source: "Penn Engineering; IEEE Spectrum 2026; Kempf Chapter II", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+      power:
+        - {figure: "174 kW", source_wording: "Power consumption, Computer 174 K.W. (Appendix I); consumed about 174 kilowatts of electrical power (Chapter II)", source: "Kempf (Army Ordnance Corps, 1961)", url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html"}
+        - {figure: "150 kW", source_wording: "ENIAC also had its own dedicated power lines and used 150 kilowatts of electricity.", source: "Penn Engineering; National Museum of the U.S. Army", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+        - {figure: "almost 200 kW", source_wording: "consumed almost 200 kilowatts of electrical power", source: "Weik 1961", url: "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"}
+    best_rounded_values_for_a_slide:
+      vacuum_tubes: "roughly 18,000 (the Army's own 1961 data sheet counts 17,468; other Army text says 19,000)"
+      weight: "about 30 tons"
+      size: "filled a large room, on the order of 1,500 to 1,800 square feet"
+      power: "on the order of 150 to 175 kilowatts"
+    tube_reliability:
+      status: confirmed
+      claim: "Tube failures caused about 90 percent of service interruptions (Kempf); CHM says it lost 'one vacuum tube roughly every day or two' (this CHM figure is a general statement on a museum page, not a measurement I could check against the Army records)."
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78"]
+
+  how_it_was_programmed:
+    status: confirmed
+    claim: "ENIAC was not originally designed as a stored-program computer. A program was set up by hand: setting switches (including on the 'function tables') and plugging cables, with data and program 'trays' of coaxial cable linking the units (accumulators, multiplier, divider/square-rooter, etc.). Programming a new problem meant weeks of checking and set-up. It was reworked into a stored-program-style machine in 1948."
+    wording_army: "The ENIAC was not originally designed as an internally-programmed computer. The program was set up manually by varying switches and cable connections. (Kempf, Chapter II; same sentence in Weik 1961)"
+    wording_army_2: "Programming new problems meant weeks of checking and set-up time. (Kempf, Chapter II)"
+    wording_penn: "Because ENIAC lacked internal program storage, the programmers had to configure each computation manually. They stood between the machine's 30-ton panels, rewiring plugboards and setting switches to route electric signals (pulses). (Penn Engineering 80th-anniversary story, as printed in the Penn Almanac)"
+    wording_ieee: "ENIAC did not have stored programs, so to reprogram the machine, operators manually reconfigured cables with switches and plugboards, a process that took several days. (IEEE Spectrum, 2026)"
+    caveat: "Sources use 'plugboards', 'patch cords', 'cables' and 'switches' loosely. The Army documents say 'switches and cable connections'. Both the cable and the switch settings were part of a program."
+    sources:
+      - "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+      - "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"
+      - "https://almanac.upenn.edu/articles/penns-eniac-the-worlds-first-electronic-computer-turns-80"
+      - "https://spectrum.ieee.org/eniac-80-ieee-milestone"
+
+  speed:
+    status: confirmed (figures); disputed (the hand-calculation baseline)
+    electronic_speed:
+      claim: "One addition took 200 microseconds, which is 5,000 additions per second (derived: 1 / 0.0002 s). Multiplication took 2,800 microseconds and division 24,000 microseconds."
+      source_wording: "Add time (excluding storage access) 200 microsec; Multiply time 2,800 microsec; Divide time 24,000 microsec (Kempf Appendix I). The over-all timing cycle or repetition rate was 200 microseconds, which was the time required for one addition. (Kempf Chapter II)"
+      sources: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html", "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"]
+    trajectory_vs_desk_calculator:
+      - {source: "Army: Weik (1961) and Moye (1996)", wording: "a skilled person with a desk calculator could compute a 60-second trajectory in about 20 hours; the Bush differential analyzer produced the same result in 15 minutes; but the ENIAC required only 30 seconds, less than the flight time.", derived_ratio: "about 2,400 times faster than the desk-calculator figure (20 h = 72,000 s, divided by 30 s; derived)", url: "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"}
+      - {source: "Penn Engineering", wording: "The ballistics calculation that previously took 12 hours on a hand calculator could be done in just 30 seconds. That means the ENIAC was faster by a factor of 1,440.", derived_ratio: "Penn states 1,440 itself; 12 h = 43,200 s divided by 30 s = 1,440, so it checks out", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+      - {source: "Jean Bartik, CHM oral history, 2008 (her recollection)", wording: "each firing table had about a thousand trajectories, thousand to 1200. And it took about 40 hours, 30 to 40 hours to do one by hand.", derived_ratio: "not stated", url: "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"}
+      - {source: "Kathy Kleiman, TED Ideas 2018", wording: "it took them about 40 hours to do by hand", derived_ratio: "not stated", url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/"}
+    status_note: "The hand-calculation time for one trajectory is given as 12, 20, or 30-40 hours depending on the source (and on the kind of trajectory). All agree ENIAC needed seconds. A slide can safely say 'hours by hand versus seconds', or 'over a thousand times faster', but should attribute any one number."
+    do_not_use: "The widely repeated '5,000 operations per second' does not appear in that form on any page I read; the 5,000 additions per second above is my own derivation from the Army's 200-microsecond addition time, so label it 'derived' or say 'one addition took 200 microseconds'."
+
+# ---------------------------------------------------------------------------
+# 2. THE SIX PROGRAMMERS: group-level facts
+# ---------------------------------------------------------------------------
+programmer_group:
+  selection:
+    status: confirmed (the outline); disputed (the details)
+    claim: "The six were drawn from the roughly 80 or more women working at the Moore School and Aberdeen as human 'computers', people who calculated artillery trajectories by hand with desk calculators and the differential analyzer. They were chosen in 1945 to be the first programmers (operators) of the new machine."
+    penn_wording: "These women were hired as civil service employees by the U.S. Army during World War II to calculate bullet and missile trajectories at the Ballistic Research Laboratory, which consisted of staff from both the Army and The Moore School at Penn. They then went on to become the developers and eventual programmers of ENIAC. (Penn Engineering)"
+    ieee_cs_wording: "These women were original employed as 'computers' to do ballistics calculations as part of the Women's Army Corp during WWII. They were later selected to learn how to program the newly designed ENIAC."
+    moye_wording: "During World War II, a 'computer' was a person who calculated artillery firing tables using a desk calculator. Six women 'computers' were assigned to serve as ENIAC's original programming group. (Moye, Army Research Laboratory historian, 1996)"
+    bartik_account: "Jean Bartik says 13 people applied for five places, that she was only the second alternate, and that she got the job after the first two choices declined (CHM oral history, 2008). She was told on a Friday to be ready for Aberdeen on Monday 'as one of the ENIAC operators'. She also says the other women had never seen her before and that Kay McNulty had worked on the differential analyzer."
+    number_of_human_computers:
+      status: disputed
+      versions:
+        - {figure: "about 80 (more than 80)", source: "ETHW biographies; Daily Pennsylvanian 1998; IEEE Spectrum search summary", url: "https://ethw.org/Frances_Spence"}
+        - {figure: "between 80 and 100", source: "Kathy Kleiman (TED Ideas 2018)", url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/"}
+        - {figure: "approximately 100", source: "IEEE Spectrum / The Institute, Nov 2022 (Kleiman interview)", url: "https://spectrum.ieee.org/the-women-behind-eniac"}
+        - {figure: "over 200 hired at the Moore School for trajectory tables", source: "Smithsonian Magazine, 2019 (Clive Thompson)", url: "https://www.smithsonianmag.com/science-nature/history-human-computers-180972202/"}
+      advice: "Say 'dozens of women' or 'about 80 or more'; do not give one exact figure."
+    civilian_or_military:
+      status: disputed
+      detail: "Penn Engineering and Light (1999) describe the six as civilian civil-service employees. The IEEE Computer Society page says the women computers worked 'as part of the Women's Army Corp'. Light distinguishes civil-service computers from separate groups of WACs assigned to the Ballistic Research Laboratory. Prefer 'hired by the Army as civilian mathematicians' (Penn, Light)."
+      sources:
+        - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+        - "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf"
+        - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+
+  what_they_did:
+    status: confirmed
+    claim: "With no manuals and no programming languages, they taught themselves the machine from its block and wiring diagrams (they were not allowed to see the machine itself at first because their security clearance was too low), learned to diagnose faults almost down to the individual tube, and worked out how to set it up for jobs. A ballistics-trajectory program was run in the 15 February 1946 demonstration. Beyond that, Penn says they 'programmed it for each job by plugging in cables and setting switches, and partnered with scientists to develop programs for new problems' (the Army's Moye adds that the 'girls' set the switches for the Los Alamos physicists' program); IEEE Spectrum says they helped teach the next generation of ENIAC programmers."
+    bartik_oral_history_wording: "They just gave us these block diagrams of the ENIAC and told us to study them, learn how it works. Well we couldn't see the ENIAC because it was a secret clearance... (CHM oral history, 2008)"
+    mcnulty_wording_quoted_by_light: "Somebody gave us a whole stack of blueprints, and these were the wiring diagrams for all the panels, and they said 'Here, figure out how the machine works and then figure out how to program it.' (Kathleen McNulty, quoted in Light 1999, citing Shurkin)"
+    jennings_wording_quoted_by_light: "The biggest advantage of learning the ENIAC from the diagrams was that we began to understand what it could and what it could not do. As a result we could diagnose troubles almost down to the individual vacuum tube. (Betty Jean Jennings, quoted in Light 1999, citing Fritz 1996, pp. 19-20)"
+    chm_wording: "With ENIAC's 40 panels still under construction... the engineers had no time for programming manuals or classes. Bartik and the other women taught themselves ENIAC's operation from its logical and electrical block diagrams, and then figured out how to program it. (CHM event page, 2008)"
+    sources:
+      - "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"
+      - "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf"
+      - "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/"
+      - "https://almanac.upenn.edu/articles/penns-eniac-the-worlds-first-electronic-computer-turns-80"
+
+  who_wrote_the_february_1946_demonstration_program:
+    status: disputed
+    summary: "All sources agree women programmers prepared the ballistics trajectory used in the demonstration. They disagree on which women, and Herman Goldstine claimed the credit for himself and his wife Adele."
+    versions:
+      - {source: "Penn Today, 13 Feb 2019 (Gwyneth K. Shaw)", wording: "It was a missile-trajectory calculation, devised by Bartik and Holberton, that was the basis for the 1946 demonstration for the press. (and, elsewhere in the article:) two women had created the test run that wowed the media.", url: "https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers"}
+      - {source: "Light 1999 (Technology and Culture), citing Fritz 1996 pp. 20-21", wording: "Indeed, Elizabeth Snyder and Betty Jean Jennings developed the demonstration trajectory program.", url: "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf"}
+      - {source: "Jean Bartik, CHM oral history 2008", wording: "she and Betty Snyder Holberton prepared and ran the trajectory; she says Herman Goldstine 'said that he and Adele programmed the trajectory for the demonstration' in his book and that he 'wasn't even there'. (This is her recollection and her accusation; treat as one participant's account.)", url: "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"}
+      - {source: "Herman Goldstine, The Computer from Pascal to von Neumann (1972), p. 229, as quoted by Light", wording: "The actual preparation of the problems put on at the demonstration was done by Adele Goldstine and me with some help on the simpler problems from John Holberton and his girls.", url: "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf"}
+      - {source: "Penn Engineering history page", wording: "Marlyn Wescoff Meltzer... was one of the two women who carried out the 1946 public demonstration of ENIAC. [Ruth Lichterman Teitelbaum]... With Marlyn Meltzer, she carried out the February 1946 public demonstration of ENIAC.", url: "https://www.seas.upenn.edu/about/history-heritage/eniac/"}
+      - {source: "Kathy Kleiman, TED Ideas 2018", wording: "ENIAC was programmed by six young women, who had been brought in specifically to write ENIAC's first program for the Army: a ballistics trajectory.", url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/"}
+    reading: "These are compatible if Bartik and Holberton (Jennings and Snyder in 1946) wrote the trajectory program while Meltzer and Lichterman helped set up and run the demonstration; but no source I read says so explicitly, so I have not merged them. A safe slide wording: 'the ENIAC women prepared the trajectory program for the public demonstration'."
+
+# ---------------------------------------------------------------------------
+# 3. THE SIX PROGRAMMERS: one entry per person
+#    Birth/death years only; exact dates differ between sources (see notes).
+# ---------------------------------------------------------------------------
+programmers:
+  - id: antonelli
+    status: confirmed
+    name_in_1946: "Kathleen (Kay) McNulty"
+    birth_name: "Kathleen Rita McNulty"
+    names_often_listed:
+      - "Kathleen McNulty Mauchly Antonelli"
+      - "Kay McNulty Mauchly Antonelli"
+      - "Kathleen Antonelli"
+      - "Kay McNulty"
+      - "Kay Mauchly"
+    name_history: "Married ENIAC co-designer John Mauchly on 7 February 1948 (hence Mauchly); married Severo Antonelli 'some years after John Mauchly's death in 1980' (hence Antonelli). MacTutor gives no exact date for the second marriage."
+    name_history_sources: ["https://mathshistory.st-andrews.ac.uk/Biographies/Antonelli/"]
+    lifespan_years: "1921-2006"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/", "https://mathshistory.st-andrews.ac.uk/Biographies/Antonelli/"]
+    background: "Born in Ireland; mathematics degree from Chestnut Hill College in 1942; answered a Moore School advertisement for math majors and was hired as a 'computer' preparing firing tables; had worked on the differential analyzer."
+    background_sources:
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://mathshistory.st-andrews.ac.uk/Biographies/Antonelli/"
+      - "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"
+    selected_as_programmer: "1945 (IEEE Computer Society)."
+    notes_on_work: "Quoted by Light 1999 describing being handed the wiring diagrams ('figure out how the machine works and then figure out how to program it'). Goldstine said he arranged for her to be physicist Douglas Hartree's programmer (Light 1999 quoting Goldstine)."
+    recognition: ["WITI Hall of Fame 1997 (all six)", "Irish American Hall of Fame, 2019 (accepted by family; ENIAC Programmers Project)", "honorary doctorate from Chestnut Hill College and a computer science building renamed for her at Dublin City University in 2017 (MacTutor)"]
+    recognition_sources: ["https://eniacprogrammers.org/eniac-programmers-project/awards/", "https://mathshistory.st-andrews.ac.uk/Biographies/Antonelli/"]
+
+  - id: bartik
+    status: confirmed
+    name_in_1946: "Betty Jean Jennings"
+    birth_name: "Betty Jean Jennings"
+    names_often_listed:
+      - "Jean Jennings Bartik"
+      - "Jean Bartik"
+      - "Betty Jean Jennings Bartik"
+      - "Betty Jennings"
+    name_history: "Bartik is her married name (she married engineer William Bartik in 1946, per ETHW)."
+    name_history_sources: ["https://ethw.org/Jean_Bartik"]
+    lifespan_years: "1924-2011"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/", "https://ethw.org/Jean_Bartik"]
+    birth_date_conflict: "The ENIAC Programmers Project memorial page prints 'b. 10/27/1924'; ETHW prints 1924/12/27. Use the year only."
+    background: "From rural Missouri; mathematics degree from Northwest Missouri State Teachers College in 1945; answered an Army call for math graduates and joined the Moore School in 1945; by her own account she was the newest arrival of the six. The IEEE Computer Society calls her co-lead programmer of ENIAC with Betty Holberton, says she later led a group of programmers that converted ENIAC into a stored-program computer, and credits her with pioneering work on BINAC and UNIVAC I. (The IEEE Computer Society's pioneer list also credits Richard F. Clippinger of Aberdeen with converting ENIAC to a stored program, and the Army documents date the conversion to early 1948, so treat it as a team effort.)"
+    background_sources:
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/"
+      - "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"
+    selected_as_programmer: "1945; her own account is in the CHM oral history (13 applicants, five places, second alternate)."
+    notes_on_work: "Photographed at the main control panel with Frances Bilas (CHM and Army photo captions). Her 2008 CHM oral history is the richest first-person account: she says she and Betty Snyder were not invited to the 1946 celebration dinner."
+    recognition: ["WITI Hall of Fame 1997 (all six)", "Computer History Museum Fellow, 2008", "IEEE Computer Society Computer Pioneer Award, listed as 2008 by the IEEE Computer Society (ENIAC Programmers Project describes a presentation on June 4, 2009)"]
+    recognition_sources:
+      - "https://eniacprogrammers.org/eniac-programmers-project/awards/"
+      - "https://www.computer.org/volunteering/awards/pioneer"
+      - "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/"
+
+  - id: holberton
+    status: confirmed
+    name_in_1946: "Betty Snyder"
+    birth_name: "Frances Elizabeth Snyder"
+    names_often_listed:
+      - "Frances Elizabeth 'Betty' Snyder Holberton"
+      - "Frances (Betty) Snyder Holberton"
+      - "Betty Holberton"
+      - "Betty Snyder"
+      - "Elizabeth Snyder Holberton"
+      - "Frances Elizabeth Holberton"
+    name_history: "Holberton is her married name (she married John W. Holberton, per Light 1999 citing Fritz)."
+    name_history_sources: ["https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf", "https://ethw.org/Betty_Holberton"]
+    lifespan_years: "1917-2001"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/", "https://ethw.org/Betty_Holberton"]
+    background: "Born in Philadelphia; studied journalism at the University of Pennsylvania. Co-lead programmer with Jean Bartik (IEEE Computer Society). IEEE and Penn credit her with inventing 'break points' for debugging. After ENIAC she worked on BINAC and UNIVAC; the IEEE citation credits her with the first sort-merge generator, and later work on COBOL and FORTRAN standards."
+    background_sources:
+      - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://ethw.org/Betty_Holberton"
+    selected_as_programmer: "1945"
+    notes_on_work: "Kleiman's TED piece recounts the women finding a bug in the program 'the night before ENIAC's first big demonstration'; Bartik's oral history tells the same night from her side (the trajectory 'didn't stop when it hit the ground, it dug a hole') and says they left (Betty lived in Narberth; the last train was about 12:30) and that next morning Betty came in knowing which switch on the master programmer was set wrong, flipped it, and the shell 'stopped when it hit the ground'."
+    notes_on_work_status: "confirmed (anecdote is Bartik's recollection; single first-hand source)"
+    recognition: ["WITI Hall of Fame 1997 (all six)", "IEEE Computer Society Computer Pioneer Award 1997 ('For the development of the first sort-merge generator for the Univac which inspired the first ideas about compilation')", "Association for Women in Computing, Augusta Ada Lovelace Award, 1997"]
+    recognition_sources:
+      - "https://www.computer.org/volunteering/awards/pioneer"
+      - "https://eniacprogrammers.org/eniac-programmers-project/awards/"
+      - "https://ethw.org/Betty_Holberton"
+
+  - id: meltzer
+    status: confirmed
+    name_in_1946: "Marlyn Wescoff"
+    birth_name: "Marlyn Wescoff"
+    names_often_listed:
+      - "Marlyn Wescoff Meltzer"
+      - "Marlyn Meltzer"
+    spelling_variants_seen: "Marilyn (Daily Pennsylvanian 1998); 'Wesco' (ENIAC Programmers Project awards page). Penn, IEEE and the Army use Marlyn Wescoff."
+    name_history: "Meltzer is her married name; ETHW says she resigned from the team in 1947 to get married."
+    name_history_sources: ["https://ethw.org/Marlyn_Meltzer"]
+    lifespan_years: "1922-2008"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/"]
+    background: "Temple University graduate (1942). Hired by the Moore School for weather calculations because she could run an adding machine; moved to ballistics calculations in 1943. Penn says she was one of the two women who carried out the February 1946 public demonstration, with Ruth Lichterman."
+    background_sources:
+      - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://ethw.org/Marlyn_Meltzer"
+    selected_as_programmer: "1945"
+    recognition: ["WITI Hall of Fame 1997 (all six; she was present)"]
+    recognition_sources: ["https://eniacprogrammers.org/eniac-programmers-project/awards/", "https://www.thedp.com/article/1998/10/four_eniac_programmers_honored_by_womens_group"]
+
+  - id: spence
+    status: confirmed
+    name_in_1946: "Frances Bilas (Fran)"
+    birth_name: "Frances Bilas (the Army's 2024 article prints 'Frances V. Bilas')"
+    names_often_listed:
+      - "Frances Bilas Spence"
+      - "Frances V. 'Fran' Bilas Spence"
+      - "Fran Bilas"
+      - "Fran Spence"
+    name_history: "Spence is her married name: she married Homer Spence, an Army engineer who worked on ENIAC, in 1947 (ETHW; Light 1999 citing Fritz)."
+    name_history_sources: ["https://ethw.org/Frances_Spence", "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf"]
+    lifespan_years: "born 1922; died 2012 or 2013 (disputed)"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/"]
+    lifespan_status: "The ENIAC Programmers Project memorial page prints 1922-2013. A search result for Wikipedia (used only as a pointer, not read as a source) gives 18 July 2012. I did not find a reliable source that settles it. Use 'born 1922' only."
+    background: "From Philadelphia; mathematics major (physics minor) at Chestnut Hill College, graduated 1942 with Kay McNulty. Operated the Moore School's differential analyzer before joining the ENIAC project (CHM photo caption). Left the field after marriage and raising three sons (ETHW; single source)."
+    background_sources:
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78"
+      - "https://ethw.org/Frances_Spence"
+    selected_as_programmer: "1945"
+    photos: "Appears with Jean Bartik at the ENIAC main control panel in widely used Army photographs (captioned 'Betty Jennings' and 'Frances Bilas' in the Army Research Laboratory archive caption reproduced on ETHW; 'Frances Bilas and Betty Jean Jennings' at CHM). Kleiman says these are the women she was told were 'models'."
+    photos_sources: ["https://ethw.org/ENIAC", "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78", "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/"]
+    recognition: ["WITI Hall of Fame 1997 (all six; she did not attend the 1998 WITI summit event per the Daily Pennsylvanian)", "Army supercomputer 'Fran' named for her (delivery scheduled December 2024)"]
+    recognition_sources: ["https://eniacprogrammers.org/eniac-programmers-project/awards/", "https://www.thedp.com/article/1998/10/four_eniac_programmers_honored_by_womens_group", "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers"]
+
+  - id: teitelbaum
+    status: confirmed
+    name_in_1946: "Ruth Lichterman"
+    birth_name: "Ruth Lichterman"
+    names_often_listed:
+      - "Ruth Lichterman Teitelbaum"
+      - "Ruth Teitelbaum"
+    spelling_variants_seen: "'Licherman' on one Penn page (ENIAC Programmers Project book page); the Army, IEEE, Penn Engineering history page and CHM use Lichterman."
+    name_history: "Teitelbaum is her married name."
+    lifespan_years: "1924-1986"
+    lifespan_sources: ["https://eniacprogrammers.org/eniac-programmers-project/memorials/", "https://ethw.org/Ruth_Teitelbaum"]
+    background: "Hunter College graduate (mathematics). Hired by the Moore School to compute ballistic trajectories. Penn says she and Marlyn Meltzer carried out the February 1946 public demonstration. ETHW (single source, which also contains errors, see notes) says she moved with ENIAC to Aberdeen and taught the next generation of programmers for two years."
+    background_sources:
+      - "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+      - "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"
+      - "https://ethw.org/Ruth_Teitelbaum"
+    selected_as_programmer: "1945"
+    recognition: ["WITI Hall of Fame 1997 (all six; she had died, and her husband accepted for her)"]
+    recognition_sources: ["https://eniacprogrammers.org/eniac-programmers-project/awards/", "https://www.thedp.com/article/1998/10/four_eniac_programmers_honored_by_womens_group"]
+    caveat: "The ENIAC Programmers Project awards page spells her husband's name 'Adolph Teitelman'; I did not confirm the spelling elsewhere, so no husband's name is given."
+
+# ---------------------------------------------------------------------------
+# 4. HOW THEY WERE TREATED, AND HOW THEY WERE RECOGNIZED
+# ---------------------------------------------------------------------------
+recognition:
+  treatment_in_1946:
+    not_introduced_at_the_unveiling:
+      status: confirmed
+      claim: "At the February 1946 public unveiling the Army introduced the machine and its two male hardware inventors, Mauchly and Eckert, but did not introduce the women who programmed it."
+      sources:
+        - {url: "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/", wording: "In a special ceremony, the Army introduced ENIAC and its hardware inventors Dr. John Mauchly and J. Presper Eckert. ... The Army never introduced the ENIAC women. No one gave them any credit or discussed their critical part in the event that day. Their faces, but not their names, became part of the beautiful press pictures of the ENIAC. (Computer History Museum, event page for Bartik's talk, Oct 2008)"}
+        - {url: "https://www.smithsonianmag.com/science-nature/history-human-computers-180972202/", wording: "When the Army showed off the Eniac to the press, running lightning-fast ballistics-crunching algorithms, it didn't introduce the women who'd written the code. (Smithsonian Magazine, Clive Thompson, 23 May 2019)"}
+      caveat: "Both wordings are from publications that rely on Kleiman's research and on the women's own accounts; I did not find a 1946 program or transcript that lists who was introduced. The CHM sentence about the Army introducing Eckert and Mauchly also comes from a promotional event page."
+    not_invited_to_the_celebration_dinner:
+      status: confirmed (two sources, one of them a participant)
+      claim: "After the demonstration there was a celebratory dinner at Houston Hall. Penn Today says the women were not invited, and Jean Bartik says she and Betty Snyder were not invited."
+      sources:
+        - {url: "https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers", wording: "the women weren't invited to a celebratory dinner at Houston Hall. (Penn Today, 13 Feb 2019, Gwyneth K. Shaw)"}
+        - {url: "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf", wording: "Well, they went out to dinner with all the people, but guess what, Betty and I weren't invited so we were sort of horrified. (Bartik, CHM oral history, 1 July 2008)"}
+      caveat: "Bartik speaks only for herself and Betty Snyder Holberton. Penn Today states it for 'the women'. Say 'the women programmers were not invited' only with attribution to Penn Today, or 'Bartik said she and Holberton were not invited'."
+    photographs_and_captions:
+      status: confirmed (with a correction to a common overstatement)
+      claim: "Photographs from the time show women at the machine, but the captions did not name them. Some were later misread as models posing in front of the machine."
+      sources:
+        - {url: "https://spectrum.ieee.org/the-women-behind-eniac", wording: "Some of the photos had just women in front of the computer, but they weren't named in any of the photos' captions. (Kathy Kleiman, interviewed in IEEE Spectrum / The Institute, 21 Nov 2022)"}
+        - {url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/", wording: "In a photo of ENIAC from 1946... I saw men and women. However, only the men's names were listed in the captions. ... She rolled her eyes and said, 'They're models.' She told me the women were posed in front of the machine to make it look good. (Kleiman, 17 Apr 2018; her own caption on this passage reads 'The cofounder of the Computer History Museum told me that the women were models'; she says the women in the vintage photograph are Jean Bartik and Frances Spence)"}
+        - {url: "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf", wording: "One photograph accompanying the New York Times story foregrounds a man in uniform plugging wires into a machine. While the caption describes the 'attendants preparing the machine to solve a hydrodynamical problem,' the figures of two women in the background can be seen only by close scrutiny. (Light 1999)"}
+      correction: "Penn's history page says 'the articles and pictures published at the time feature only men.' Kleiman (photos with unnamed women) and Light (two women visible in a New York Times photo) show that is too strong: women appear in some photographs; they are not named. Use 'unnamed'."
+    pay_and_status:
+      status: confirmed (Army wording); confirmed (IEEE wording)
+      claim: "The women were classified at a lower job grade than the men and their work was seen as clerical."
+      sources:
+        - {url: "https://ftp.arl.army.mil/~mike/comphist/96summary/", wording: "Although most were college graduates, the 'girls' were told that only 'men' could get professional ratings. Finally, in November 1946, many of the women received professional ratings. (Moye, Army Research Laboratory historian, 1996)"}
+        - {url: "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac", wording: "Although their work at the time was largely viewed as clerical and thus omitted from contemporary accounts of the ENIAC... (IEEE Computer Society)"}
+    forgotten_for_decades:
+      status: confirmed
+      claim: "For decades their role was left out of ENIAC histories. Kathy Kleiman, then a college student in the mid-1980s, found photos of unnamed women with ENIAC; by the 50th anniversary (1996) a Penn dean she called did not know who she was talking about."
+      sources:
+        - {url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/", wording: "he didn't know who I was talking about... their names and roles had been forgotten. (Kleiman, 2018)"}
+        - {url: "https://www.army.mil/article/270930/army_welcomes_new_supercomputers_honors_pioneering_women", wording: "The story we are celebrating was lost for over 50 years. (Kleiman, quoted in Army DEVCOM ARL, 19 Oct 2023)"}
+        - {url: "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/", wording: "For forty years, their roles and their pioneering work were forgotten and their story lost to history. The ENIAC Women's story was discovered by Kathy Kleiman in 1985. (CHM, 2008)"}
+      date_conflict: "Kleiman places her discovery in 'the mid-1980s' and the 40th-anniversary meeting in 1986; CHM says 1985. Say 'in the mid-1980s'."
+
+  later_recognition:
+    - {year: 1997, status: confirmed, item: "All six were inducted into the Women in Technology International (WITI) Hall of Fame. Holberton, Antonelli, Bartik and Meltzer attended; Teitelbaum's husband accepted for her.", sources: ["https://www.seas.upenn.edu/about/history-heritage/eniac/", "https://spectrum.ieee.org/eniac-80-ieee-milestone", "https://eniacprogrammers.org/eniac-programmers-project/awards/", "https://www.thedp.com/article/1998/10/four_eniac_programmers_honored_by_womens_group", "https://ethw.org/Ruth_Teitelbaum"]}
+    - {year: 1997, status: confirmed, item: "Betty Holberton received the IEEE Computer Society's Computer Pioneer Award and the Association for Women in Computing's Augusta Ada Lovelace Award.", sources: ["https://www.computer.org/volunteering/awards/pioneer", "https://eniacprogrammers.org/eniac-programmers-project/awards/"]}
+    - {year: 2008, status: confirmed, item: "Jean Bartik was named a Fellow of the Computer History Museum and gave a talk at CHM on 22 October 2008; she also gave CHM an oral history (1 July 2008).", sources: ["https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/", "https://eniacprogrammers.org/eniac-programmers-project/awards/", "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf"]}
+    - {year: "2008 (IEEE list) or 2009 (ENIAC Programmers Project)", status: disputed, item: "Jean Bartik received the IEEE Computer Society's Computer Pioneer Award. The IEEE Computer Society recipients list and IEEE Spectrum (2026) say 2008; the ENIAC Programmers Project describes the presentation on June 4, 2009.", sources: ["https://www.computer.org/volunteering/awards/pioneer", "https://spectrum.ieee.org/eniac-80-ieee-milestone", "https://eniacprogrammers.org/eniac-programmers-project/awards/"]}
+    - {year: "date not shown on the page", status: confirmed, item: "The IEEE Computer Society's Computer Pioneer Award is now titled 'Computer Pioneer Award in Honor of the Women of ENIAC'; the Society says it renamed the award for the six.", sources: ["https://www.computer.org/volunteering/awards/pioneer", "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac"]}
+    - {year: 2014, status: confirmed (single source), item: "Kleiman's documentary 'The Computers: The Remarkable Story of the ENIAC Programmers' premiered at the Seattle International Film Festival in 2014 and won Best Documentary Short at the 2016 U.N. Association Film Festival (per IEEE Spectrum; eniacprogrammers.org lists awards but I did not verify the festival dates there).", sources: ["https://spectrum.ieee.org/the-women-behind-eniac"]}
+    - {year: 2022, status: confirmed, item: "Kathy Kleiman's book 'Proving Ground: The Untold Story of the Six Women Who Programmed the World's First Modern Computer' (Grand Central Publishing, Hachette; on sale 26 July 2022). IEEE Spectrum reports the book received the 2023 IEEE William and Joyce Middleton Electrical Engineering History Award.", sources: ["https://www.hachettebookgroup.com/titles/kathy-kleiman/proving-ground/9781538718278", "https://spectrum.ieee.org/the-women-behind-eniac"]}
+    - {year: "2023-2024", status: confirmed, item: "The Army Research Laboratory's supercomputing center at Aberdeen Proving Ground (the 'ARL DSRC', run by U.S. Army DEVCOM Army Research Laboratory) named its supercomputers after the six programmers: five at a ribbon cutting on 28 September 2023, the sixth ('Fran', for Frances Bilas Spence) announced 19 September 2024 with delivery scheduled for December 2024. Descendants of three of the families attended the 2023 event.", sources: ["https://www.army.mil/article/270930/army_welcomes_new_supercomputers_honors_pioneering_women", "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers"]}
+    - {year: 2026, status: confirmed, item: "Penn's 80th-anniversary story (Feb 2026) names all six as the ENIAC programmers and credits them with the 'physical hack' of programming it; Penn displays four of the original 40 panels at the Moore School Building.", sources: ["https://www.seas.upenn.edu/stories/penns-eniac-the-worlds-first-electronic-computer-turns-80/", "https://almanac.upenn.edu/articles/penns-eniac-the-worlds-first-electronic-computer-turns-80"]}
+  institutional_recognition_of_the_machine:
+    - {year: 1987, status: confirmed, item: "IEEE designated ENIAC a Milestone in Electrical Engineering and Computing (September 1987).", sources: ["https://ethw.org/ENIAC", "https://spectrum.ieee.org/eniac-80-ieee-milestone"]}
+
+# ---------------------------------------------------------------------------
+# 5. VACUUM TUBES TO TRANSISTORS TO CHIPS (bridge to the Moore's law lecture)
+# ---------------------------------------------------------------------------
+tubes_to_chips:
+  transistor:
+    status: confirmed
+    claim: "At Bell Labs, John Bardeen and Walter Brattain achieved transistor action in a germanium point-contact device in December 1947 (first working amplifier on 16 December, shown to lab officials on 23 December; announced publicly 30 June 1948). The research was explicitly aimed at finding 'semiconductor replacements for unreliable vacuum tubes and electromechanical switches'. Their group was led by William Shockley; Shockley, Bardeen and Brattain shared the 1956 Nobel Prize in Physics."
+    wording: "Bell Labs' solid-state group pursued research on 'semiconductor replacements for unreliable vacuum tubes and electromechanical switches then used in the Bell Telephone System'; 'On December 16, 1947, their research culminated in the first successful semiconductor amplifier.' (Computer History Museum, The Silicon Engine, 1947)"
+    nobel_wording: "The Nobel Prize in Physics 1956 was awarded jointly to William Bradford Shockley, John Bardeen and Walter Houser Brattain 'for their researches on semiconductors and their discovery of the transistor effect'."
+    sources:
+      - "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/"
+      - "https://www.nobelprize.org/prizes/physics/1956/summary/"
+  integrated_circuit:
+    status: confirmed
+    claim: "Jack Kilby at Texas Instruments built a working 'solid circuit' with transistor, capacitor and resistor elements on 12 September 1958 (still joined by fine 'flying wires'). Robert Noyce at Fairchild conceived the monolithic integrated circuit with the elements connected by metal lines on the chip, and filed his patent in July 1959. Kilby and Noyce are both celebrated as co-inventors of the integrated circuit; Kilby shared the 2000 Nobel Prize in Physics 'for his part in the invention of the integrated circuit'."
+    kilby_wording: "On September 12, 1958, Jack Kilby of Texas Instruments built a circuit using germanium mesa p-n-p transistor slices he had etched to form transistor, capacitor, and resistor elements. (CHM)"
+    noyce_wording: "Noyce filed his 'Semiconductor device-and-lead structure' patent in July 1959 and a team of Fairchild engineers produced the first working monolithic ICs in May 1960. ... Kilby is credited with building the first working circuit with all components formed using semiconductor material; Noyce with the metallization... (CHM, wording truncated at the end; the full sentence continues on the CHM page)"
+    nobel_note: "The Nobel Prize page says 'Independently of one another, in 1959 Jack Kilby and Robert Noyce showed that many transistors, resistors, and capacitors could be grouped on a single board of semiconductor material.' CHM dates Kilby's first circuit to September 1958. The two are consistent if 1958 is the first demonstration and 1959 the announcement and patent filings (TI announced the 'solid circuit' in March 1959)."
+    sources:
+      - "https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/"
+      - "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/"
+      - "https://www.nobelprize.org/prizes/physics/2000/kilby/facts/"
+  penn_summary:
+    status: confirmed
+    wording: "Vacuum tubes gave way to transistors, and in turn led to smaller, faster, cheaper computers. The integrated circuit paved the way for the microprocessor. (Penn Engineering, ENIAC history page)"
+    source: "https://www.seas.upenn.edu/about/history-heritage/eniac/"
+  eniac_on_a_chip:
+    status: confirmed
+    claim: "For ENIAC's 50th anniversary (1996), Penn engineering students led by Prof. Jan Van der Spiegel rebuilt ENIAC on a single chip: a 0.5-micron CMOS chip, 7.44 mm by 5.29 mm, with about 174,569 transistors."
+    wording: "The full ENIAC-on-a-Chip has been fabricated in a 0.5 micron, triple metal, nwell CMOS process. The chip has a size of 7.44mm by 5.29mm and contains about 174,569 transistors. (Penn project page)"
+    caveat: "A February 1996 Daily Pennsylvanian story gave different figures (more than a quarter-million transistors; I saw this only in a search snippet, not on the page). The university's own page is the figure to use. 174,569 is the project page's figure; the page says 'about'."
+    sources:
+      - "https://www.seas.upenn.edu/~jan/eniacproj.html"
+      - "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78"
+  bridge_to_moores_law:
+    status: confirmed (pointer)
+    note: "The previous lecture's material (curriculum/data/moores-law.yml) starts from Gordon Moore's 1965 Electronics article on components per integrated circuit. This file does not repeat it. Suggested hand-off: ENIAC needed about 18,000 tubes; the ENIAC-on-a-chip rebuild fit about 175 thousand transistors on a fingernail-sized chip; Moore's law is the observation about how fast that kind of packing improved."
+    slide_sentence: "ENIAC's roughly 18,000 vacuum tubes were replaced first by transistors (invented at Bell Labs in December 1947) and then by integrated circuits (Jack Kilby at Texas Instruments in 1958; Robert Noyce at Fairchild in 1959), which put whole circuits on one piece of silicon."
+    slide_sentence_support: ["https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/", "https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/", "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/", "https://www.seas.upenn.edu/about/history-heritage/eniac/"]
+    slide_sentence_caveat: "'Replaced' is a simplification: the first generations of transistorized computers and later ICs overlapped for years. Kilby's 1958 circuit still used hand-wired 'flying wires'; the monolithic version came from Noyce's 1959 patent and Fairchild's 1960 chips (CHM)."
+
+# ---------------------------------------------------------------------------
+# 6. CLAIMS A SLIDE CAN SAFELY MAKE (plain language)
+# ---------------------------------------------------------------------------
+safe_claims:
+  - claim: "ENIAC (the Electronic Numerical Integrator and Computer) was built at the University of Pennsylvania's Moore School by J. Presper Eckert and John Mauchly. The U.S. Army paid for it so it could calculate artillery firing tables faster, and it was dedicated in February 1946."
+    support: ["https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", "https://ftp.arl.army.mil/~mike/comphist/96summary/", "https://www.seas.upenn.edu/about/history-heritage/eniac/"]
+    caveats: "Say 'announced February 14 and dedicated February 15, 1946' if you want to be exact; sources vary on which day to call the unveiling. 'First' claims (first general-purpose electronic computer) are the Army's and Penn's wording and should be attributed; I did not research rival claims."
+  - claim: "It used roughly 18,000 vacuum tubes, weighed about 30 tons and filled a large room. It had no stored program at first, so to change the job people reset switches and replugged cables."
+    support: ["https://www.seas.upenn.edu/about/history-heritage/eniac/", "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html"]
+    caveats: "Tube counts range from 17,468 (Army data sheet) to 19,000 (other Army text); weight from 'more than 27' to 'over 30' tons. Use 'roughly' and 'about'. Do not use 17,468 as if it were the only count."
+  - claim: "A trajectory that took a person with a desk calculator many hours took ENIAC about 30 seconds; the Army said about 20 hours, Penn says 12."
+    support: ["https://ftp.arl.army.mil/~mike/comphist/eniac-story.html", "https://www.seas.upenn.edu/about/history-heritage/eniac/"]
+    caveats: "The hand-calculation baseline varies by source (12, 20, or 30-40 hours). The Army's figure is for a 60-second trajectory. Always attribute the number."
+  - claim: "ENIAC was programmed by six women who had been human 'computers' calculating firing tables: Kathleen (Kay) McNulty Mauchly Antonelli, Jean Jennings Bartik, Betty Snyder Holberton, Marlyn Wescoff Meltzer, Frances (Fran) Bilas Spence and Ruth Lichterman Teitelbaum. They taught themselves the machine from its wiring diagrams, were not introduced at the 1946 unveiling, and were honored decades later, including in the Women in Technology International Hall of Fame in 1997."
+    support: ["https://www.seas.upenn.edu/about/history-heritage/eniac/", "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/", "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac", "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers"]
+    caveats: "Do not say exactly which of the six wrote the demonstration program (sources differ). Do not say 'they were never photographed': they were photographed, but not named in the captions."
+
+do_not_say:
+  - "Do not say 'the women were not in any photographs' or 'only men appear'. Women appear in several 1946 photographs; the captions did not name them. Light (1999) and Kleiman both say so."
+  - "Do not say 'the women were the first programmers ever' or that ENIAC was the first computer: the sources say 'first general-purpose electronic digital computer' (Army, Penn) and 'one of the first programmers' (IEEE, ETHW). Rival priority claims were not researched."
+  - "Do not say the six wrote the program for the first job ENIAC ran. The first practical job (December 1945) was the Los Alamos hydrogen-bomb calculation, not a ballistics trajectory."
+  - "Do not give one exact figure for the number of women computers (80, 100, 200 depending on source)."
+  - "Do not state Bartik's, Spence's or McNulty's exact birth or death dates; sources disagree (see notes)."
+  - "Do not describe ENIAC as 'analog'. The ETHW biographies say the women 'used analog technology to calculate ballistic trajectory equations'; that is wrong for ENIAC (the Army describes a decimal digital machine; the analog machine was the differential analyzer)."
+
+# ---------------------------------------------------------------------------
+# 7. SOURCES  (all accessed 2026-10-22; 'date' is the date shown on the page)
+# ---------------------------------------------------------------------------
+sources:
+  # Army (primary / institutional)
+  - {url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html", publisher: "U.S. Army Research Laboratory (host); text of Karl Kempf, 'Electronic Computers Within the Ordnance Corps', Chapter II, ENIAC (Army Ordnance Corps historical monograph)", date: "1961 (monograph); hosted copy undated", accessed: 2026-10-22, used_for: "Contract (5 June 1943; $61,700; $486,804.22), purpose, timeline, 19,000 tubes, 'over thirty tons', 1,800 sq ft, 174 kW, switch-and-cable programming, 1948 conversion"}
+  - {url: "https://ftp.arl.army.mil/~mike/comphist/61ordnance/app1.html", publisher: "U.S. Army Research Laboratory (host); Kempf 1961, Appendix I, ENIAC technical data sheet", date: "1961 (monograph); hosted copy undated", accessed: 2026-10-22, used_for: "17,468 tubes, 7,200 diodes, 174 kW, 1,800 sq ft, add time 200 microseconds, approx. cost $750,000"}
+  - {url: "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html", publisher: "U.S. Army Research Laboratory (host); Martin H. Weik, 'The ENIAC Story', reprinted from ORDNANCE, Journal of the American Ordnance Association", date: "January-February 1961", accessed: 2026-10-22, used_for: "19,000 tubes, over thirty tons, almost 200 kW, switch-and-cable programming, 20 hours vs 30 seconds, shutdown 2 Oct 1955"}
+  - {url: "https://ftp.arl.army.mil/~mike/comphist/96summary/", publisher: "U.S. Army Research Laboratory; William T. Moye (ARL Historian), 'ENIAC: The Army-Sponsored Revolution'", date: "January 1996", accessed: 2026-10-22, used_for: "Project PX roles, $486,804.22, 18,000 tubes, 20 hours vs 30 seconds, six women 'computers' as the original programming group, professional ratings, Feb 15 1946 dinner at Houston Hall"}
+  - {url: "https://www.army.mil/article/270930/army_welcomes_new_supercomputers_honors_pioneering_women", publisher: "army.mil (U.S. Army DEVCOM Army Research Laboratory Office of Strategic Communications)", date: "2023-10-19", accessed: 2026-10-22, used_for: "Supercomputers named for the six; 'lost for over 50 years'; first practical use Dec 10 1945", read_via: "WebFetch summarizer (site returned 403 to curl); key quotes re-checked in a second verbatim pass"}
+  - {url: "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers", publisher: "army.mil (U.S. Army DEVCOM Army Research Laboratory Public Affairs)", date: "2024-09-19", accessed: 2026-10-22, used_for: "Names as printed by the Army; 'Fran' supercomputer; decades passed before contributions were honored", read_via: "WebFetch summarizer (site returned 403 to curl)"}
+  - {url: "https://www.thenmusa.org/armyinnovations/innovationeniaccomputer/", publisher: "National Museum of the United States Army", date: "not shown (site copyright 2000-2026)", accessed: 2026-10-22, used_for: "Only to document the 'more than 27 tons' weight variant", reliability_note: "Contains errors (says ENIAC was born 'In 1948'; lists women such as Gloria Gordon and Ester Gerston as ENIAC programmers). Do not use for the women or the dates."}
+  # Penn (institutional)
+  - {url: "https://www.seas.upenn.edu/about/history-heritage/eniac/", publisher: "Penn Engineering (University of Pennsylvania), 'Celebrating Penn Engineering History: ENIAC'", date: "not shown", accessed: 2026-10-22, used_for: "Acronym, announced Feb 14 1946, 18,000 tubes, 30 tons, 30 x 50 ft room, 150 kW, 12 hours vs 30 seconds (x1,440), six women, WITI 1997, tubes to transistors to ICs sentence", read_via: "curl with a generic browser user-agent (WebFetch rejected the certificate); same page mirrored at https://www.engineering.upenn.edu/about/history-heritage/eniac/"}
+  - {url: "https://www.seas.upenn.edu/stories/penns-eniac-the-worlds-first-electronic-computer-turns-80/", publisher: "Penn Engineering / Penn Today, Nathi Magubane, 'Penn's ENIAC, the World's First Electronic Computer, Turns 80'", date: "2026-02-16 (Penn Engineering posting)", accessed: 2026-10-22, used_for: "More than 17,000 tubes; four of 40 panels on display; six pioneering women"}
+  - {url: "https://almanac.upenn.edu/articles/penns-eniac-the-worlds-first-electronic-computer-turns-80", publisher: "Penn Almanac, vol. 72 no. 26 (adapted from a Penn Today article by Nathi Magubane, February 11, 2026)", date: "2026-03-03", accessed: 2026-10-22, used_for: "Names as printed by Penn; plugboards and switches; 30-ton panels"}
+  - {url: "https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers", publisher: "Penn Today (University of Pennsylvania), Gwyneth K. Shaw, 'On ENIAC's Anniversary, a Nod to Its Female Computers'", date: "2019-02-13", accessed: 2026-10-22, used_for: "Dinner not invited; demonstration trajectory devised by Bartik and Holberton", read_via: "WebFetch summarizer plus a verbatim-quote pass (site returned 403 to curl); a search result lists a republication at https://blog.seas.upenn.edu/?p=349, but the page I fetched there returned the blog index, so I did not read it"}
+  - {url: "https://www.seas.upenn.edu/~jan/eniacproj.html", publisher: "Penn Electrical Engineering, Jan Van der Spiegel, ENIAC-on-a-Chip project page", date: "created 1995-06-09 (update date not captured)", accessed: 2026-10-22, used_for: "ENIAC-on-a-chip: 0.5 micron CMOS, 7.44 mm x 5.29 mm, about 174,569 transistors"}
+  - {url: "https://www.thedp.com/article/1998/10/four_eniac_programmers_honored_by_womens_group", publisher: "The Daily Pennsylvanian (Penn student newspaper)", date: "1998-10-27", accessed: 2026-10-22, used_for: "Four of the six honored at the 1998 WITI summit; WITI Hall of Fame 1997; Teitelbaum represented by her husband"}
+  # Museums and professional societies
+  - {url: "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78", publisher: "Computer History Museum, 'ENIAC' (Revolution exhibit)", date: "not shown (copyright 1996-2026)", accessed: 2026-10-22, used_for: "18,000 tubes; NYT front page 15 Feb 1946; photo captions (Bilas, Jennings)"}
+  - {url: "https://computerhistory.org/events/an-evening-with-jean-jennings-bartik/", publisher: "Computer History Museum, event page 'An Evening with 2008 Fellow Awardee, Jean Jennings Bartik'", date: "event of 2008-10-22 (per ENIAC Programmers Project)", accessed: 2026-10-22, used_for: "Women not introduced; taught themselves from block diagrams; Kleiman's discovery in 1985; Bartik CHM Fellow 2008"}
+  - {url: "http://archive.computerhistory.org/resources/text/Oral_History/Bartik_Jean/102658322.05.01.acc.pdf", publisher: "Computer History Museum, Oral History of Jean Bartik, interviewed by Gardner Hendrie (catalog: https://www.computerhistory.org/collections/catalog/102658322)", date: "recorded 2008-07-01", accessed: 2026-10-22, used_for: "First-person account of selection, block diagrams, demonstration, dinner; hand-calculation time"}
+  - {url: "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/", publisher: "Computer History Museum, The Silicon Engine, '1947: Invention of the Point-Contact Transistor'", date: "not shown", accessed: 2026-10-22, used_for: "Bell Labs transistor, December 1947"}
+  - {url: "https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/", publisher: "Computer History Museum, The Silicon Engine, '1958: All Semiconductor Solid Circuit is Demonstrated'", date: "not shown", accessed: 2026-10-22, used_for: "Kilby, Texas Instruments, 12 September 1958"}
+  - {url: "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/", publisher: "Computer History Museum, The Silicon Engine, '1959: Practical Monolithic Integrated Circuit Concept Patented'", date: "not shown", accessed: 2026-10-22, used_for: "Noyce, Fairchild, patent filed July 1959"}
+  - {url: "https://www.nobelprize.org/prizes/physics/1956/summary/", publisher: "NobelPrize.org (Nobel Foundation)", date: "1956 prize", accessed: 2026-10-22, used_for: "Shockley, Bardeen, Brattain 'for their researches on semiconductors and their discovery of the transistor effect'"}
+  - {url: "https://www.nobelprize.org/prizes/physics/2000/kilby/facts/", publisher: "NobelPrize.org (Nobel Foundation)", date: "2000 prize", accessed: 2026-10-22, used_for: "Kilby 'for his part in the invention of the integrated circuit'; Kilby and Noyce 'in 1959'"}
+  - {url: "https://computer.org/volunteering/awards/pioneer/about-women-of-eniac", publisher: "IEEE Computer Society, 'About Women of ENIAC'", date: "not shown", accessed: 2026-10-22, used_for: "Names, short biographies, 'largely viewed as clerical'"}
+  - {url: "https://www.computer.org/volunteering/awards/pioneer", publisher: "IEEE Computer Society, Computer Pioneer Award in Honor of the Women of ENIAC (recipients list)", date: "page shows 2026 award cycle", accessed: 2026-10-22, used_for: "Holberton 1997 and Bartik 2008 listings; award renamed for the women of ENIAC"}
+  - {url: "https://spectrum.ieee.org/eniac-80-ieee-milestone", publisher: "IEEE Spectrum, San Murugesan, 'ENIAC, the First General-Purpose Digital Computer, Turns 80'", date: "2026-03-18 (updated 2026-04-22)", accessed: 2026-10-22, used_for: "About 18,000 tubes; 30 tons; 30 x 50 ft; Feb 15 1946; WITI 1997; Bartik 2008 award; 1987 Milestone", reliability_note: "An early version was reported as saying 30 kilograms (a reader comment points this out); the version read says 30 tons (30,000 kilograms)."}
+  - {url: "https://spectrum.ieee.org/the-women-behind-eniac", publisher: "IEEE Spectrum / The Institute, Joanna Goodrich, 'The Women Behind ENIAC' (Kleiman interview)", date: "2022-11-21", accessed: 2026-10-22, used_for: "Photo captions not naming the women; approximately 100 human computers; documentary; Middleton award"}
+  - {url: "https://ethw.org/ENIAC", publisher: "Engineering and Technology History Wiki (IEEE / ETHW)", date: "page shows last edited 22 October 2026", accessed: 2026-10-22, used_for: "December 1945 hydrogen-bomb problem; 1987 IEEE Milestone; photo caption", reliability_note: "A wiki; ETHW biographies contain errors (e.g., 'analog technology'). Used only for facts that other sources support or as a labelled single source."}
+  - {url: "https://ethw.org/Jean_Bartik", publisher: "Engineering and Technology History Wiki", date: "last edited 29 January 2016", accessed: 2026-10-22, used_for: "Married William Bartik 1946; lifespan"}
+  - {url: "https://ethw.org/Betty_Holberton", publisher: "Engineering and Technology History Wiki", date: "oldid 145374 (2016)", accessed: 2026-10-22, used_for: "Birth name; career; 1997 awards"}
+  - {url: "https://ethw.org/Marlyn_Meltzer", publisher: "Engineering and Technology History Wiki", date: "last edited 4 February 2016", accessed: 2026-10-22, used_for: "Left in 1947 to marry"}
+  - {url: "https://ethw.org/Frances_Spence", publisher: "Engineering and Technology History Wiki", date: "2016", accessed: 2026-10-22, used_for: "Married Homer Spence 1947; about 80 women computers"}
+  - {url: "https://ethw.org/Ruth_Teitelbaum", publisher: "Engineering and Technology History Wiki", date: "last edited 25 February 2016", accessed: 2026-10-22, used_for: "Taught later programmers at Aberdeen (single source); died 1986"}
+  # Journalism, scholarship, books
+  - {url: "https://www.smithsonianmag.com/science-nature/history-human-computers-180972202/", publisher: "Smithsonian Magazine, Clive Thompson, 'The Gendered History of Human Computers'", date: "2019-05-23", accessed: 2026-10-22, used_for: "Army 'didn't introduce the women who'd written the code'; 'over 200 women' hired at the Moore School"}
+  - {url: "https://ideas.ted.com/how-i-discovered-six-pioneering-women-who-helped-create-modern-computers-and-why-we-should-never-forget-them/", publisher: "TED Ideas, Kathy Kleiman, 'How I discovered six pioneering women who helped create modern computers'", date: "2018-04-17", accessed: 2026-10-22, used_for: "Kleiman's own account of the photos, being told 'They're models', the 40th and 50th anniversaries"}
+  - {url: "https://www.hachettebookgroup.com/titles/kathy-kleiman/proving-ground/9781538718278", publisher: "Hachette Book Group (Grand Central Publishing), 'Proving Ground' by Kathy Kleiman", date: "on sale 2022-07-26", accessed: 2026-10-22, used_for: "Book citation and publisher description. The book itself was not read."}
+  - {url: "https://eniacprogrammers.org/eniac-programmers-project/awards/", publisher: "ENIAC Programmers Project (Kathy Kleiman, First Byte Productions)", date: "not shown", accessed: 2026-10-22, used_for: "Awards list: WITI 1997, Holberton 1997 awards, Bartik 2008-2009, Antonelli 2019", reliability_note: "Advocacy/archive site run by the author of Proving Ground; used with attribution and cross-checked where possible."}
+  - {url: "https://eniacprogrammers.org/eniac-programmers-project/memorials/", publisher: "ENIAC Programmers Project", date: "not shown", accessed: 2026-10-22, used_for: "Lifespan years for all six"}
+  - {url: "https://cs.brown.edu/courses/cs1951i/lightWhenComputersWereWomen.pdf", publisher: "Jennifer S. Light, 'When Computers Were Women', Technology and Culture 40(3), July 1999, pp. 455-483 (Johns Hopkins University Press / Society for the History of Technology); course-hosted JSTOR copy; stable URL https://www.jstor.org/stable/25147356", date: "1999-07", accessed: 2026-10-22, used_for: "Peer-reviewed account: demonstration program, McNulty and Jennings quotations, NYT 15 Feb 1946 photo with unnamed women, civil-service status, marriages"}
+  - {url: "https://doi.org/10.1109/85.511940", publisher: "IEEE Annals of the History of Computing, W. Barkley Fritz, 'The Women of ENIAC', vol. 18 no. 3, pp. 13-28 (metadata verified via Crossref https://api.crossref.org/works/10.1109/85.511940)", date: "1996", accessed: 2026-10-22, used_for: "Citation only. Full text NOT read (the only copy I found was behind a login). Claims attributed to Fritz come through Light (1999)."}
+  - {url: "https://api.crossref.org/works/10.1109/85.511940", publisher: "Crossref REST API (open bibliographic metadata)", date: "record for the 1996 article", accessed: 2026-10-22, used_for: "Verifying the Fritz citation: 'The women of ENIAC', IEEE Annals of the History of Computing, vol. 18, no. 3, pp. 13-28, 1996, author W.B. Fritz"}
+  - {url: "https://mathshistory.st-andrews.ac.uk/Biographies/Antonelli/", publisher: "MacTutor History of Mathematics, University of St Andrews, 'Kathleen Rita McNulty Mauchly Antonelli'", date: "not shown", accessed: 2026-10-22, used_for: "Birth name; marriages; honors"}
+
+# ---------------------------------------------------------------------------
+# 8. NOTES: uncertainty, conflicts, things not done
+# ---------------------------------------------------------------------------
+notes:
+  - "Biggest caveat: the 'size and power' figures conflict between sources and even inside the Army's own 1961 monograph (17,468 tubes in Appendix I; 19,000 in Chapter II). Treat all as approximate. Wikipedia and several blogs print different figures again (including a much smaller floor area); none of those were used."
+  - "Fritz (1996), 'The Women of ENIAC', the standard first-hand source, was not read: the only copy I could reach was behind a login. I checked its citation (Crossref, DOI 10.1109/85.511940) and relied on Light (1999), which quotes and cites it, plus Bartik's oral history, for what it contains. If a library copy is available, check pp. 19-21 on the demonstration program."
+  - "Who wrote the 1946 demonstration program is disputed (Bartik/Holberton per Bartik, Light and Penn Today; Meltzer/Lichterman 'carried out' the demonstration per Penn Engineering; Herman and Adele Goldstine per Goldstine's own 1972 book). See programmer_group.who_wrote_the_february_1946_demonstration_program. Bartik's accusation that Goldstine 'lied' is her opinion in an oral history; it is recorded here as her account, not as a finding."
+  - "Demonstration run time: Moye/Weik say a 60-second trajectory took ENIAC 30 seconds; Bartik recalls that the demonstration shell 'took 30 seconds' to fly and ENIAC computed it in 20 seconds; the New York Times (quoted by Light) reported a different problem solved in 'exactly 15 seconds'. These are three different statements; do not mix them."
+  - "Closed press demonstration: Light (1999) and Bartik both mention a press conference on 1 February 1946 before the 15 February dedication. Bartik says the ENIAC women 'had nothing to do with the 1st' and that it was 'very unimpressive'. I did not verify this elsewhere."
+  - "Which women appear where: the Army and CHM photo captions give 'Betty Jennings' and 'Frances Bilas' at the main control panel. Kleiman's TED piece says the women in the vintage photograph she was told were models are Bartik and Spence. ETHW also reproduces an Army Research Laboratory caption with the same two names."
+  - "The 'models' story: Kleiman says (TED Ideas 2018) that the cofounder of the Computer History Museum dismissed the women in the photos as models. It is one person's recollection of a conversation in the mid-1980s, with no second source; I have recorded it as Kleiman's account and not named the individual. CHM itself, in its 2008 Bartik event page and Revolution exhibit, now credits the women. The nickname 'refrigerator ladies' appears in secondary pieces (e.g., Mental Floss) and in a web-search summary of an American University article that I could not open (HTTP 403); it does NOT appear in Kleiman's TED article, so I have not used it."
+  - "Number of human computers, civilian-versus-WAC status, cost ($486,804.22 vs about $750,000), and the Bartik IEEE award year (2008 vs 2009) are all listed as disputed above with sources for each version."
+  - "Lifespans: only birth and death years are given. Exact dates differ between sources (Bartik born 27 October vs 27 December 1924 on two pages; McNulty died 20 April vs 29 April 2006; Spence died 2012 vs 2013). If you need exact dates, check an obituary: the ENIAC Programmers Project memorial page links New York Times obituaries for Bartik (7 April 2011) and Holberton (17 December 2001), which I did not open."
+  - "Dates of the first real job: ENIAC's first practical job (Los Alamos, December 1945) is supported by ETHW and the Army 2023 article ('first put to work for practical purposes Dec. 10, 1945'). Moye says its first application was a problem for the Manhattan Project. I treat the hydrogen-bomb (Super) study as the first job; the sources do not make it easy to name the exact date, so 'December 1945' is the safe wording."
+  - "Army 'cost' and 'tubes' figures come from a 1961 retrospective, 15 years after the dedication, and describe ENIAC after modifications (Kempf says changes eliminated about 3,000 tubes). The count at the 1946 dedication may differ from the 1961 data sheet."
+  - "Web pages that blocked or failed in my fetches and were therefore not used: Smithsonian Women's History Museum Human Computer Project and blog (HTTP 403), Smithsonian object page for the ENIAC accumulator (403), American University magazine page (403 and a certificate error), Penn Today page via curl (403; read via a different fetch tool), IEEE Xplore page for Fritz (empty), the UW-hosted PDF of Fritz (login page). The Smithsonian's National Museum of American History holds ENIAC parts and 1973 oral histories with Bartik and Holberton (per a search-result snippet; not verified on the museum's own site)."
+  - "Not researched: rival priority claims (Colossus, Zuse, Atanasoff-Berry) and the Eckert-Mauchly/Atanasoff patent dispute. Moye's page links to a section on the patent dispute at https://ftp.arl.army.mil/~mike/comphist/91moore/ ; it was not opened."
+  - "ETHW's biography pages say the six used 'analog technology' and '3000 switches'; the 'analog' wording is an error (ENIAC was a decimal digital machine; Kempf describes it). The 3,000-switches figure appears there and on the CHM page ('hundreds of wires and 3,000 switches'); Penn's page says '6,000 switches and cables'. I recorded neither as a firm figure."
+  - "Secondary and unreliable pages seen in search results and NOT used for any claim: Wikipedia (pointer only), Techopedia, Mental Floss, Silicon Canals, TILScience Substack, encyclopedai.stavros.io, eniac.vc, Laughing Squid."
+  - "Derived numbers are my own arithmetic from the cited inputs and are labelled: 5,000 additions per second (from the 200-microsecond addition time); about 2,400x (Army 20 hours vs 30 seconds); 1,440x (Penn states this and I checked the arithmetic)."
+  - "Privacy and method: all web requests used either the fetch tools' built-in user-agent or a generic browser user-agent string containing no email address or personal identifier. No account sign-ins were used. Downloaded pages were kept in the session scratchpad and read as text only."

@@ -1,0 +1,840 @@
+# Hardware specifications and career data for the lecture on computer components and storage.
+# Prepared 2026-10-22. Audience: late high school / early college.
+#
+# How to read this file
+#   - Every factual item carries source_urls (full records are in the `sources` section at the bottom,
+#     keyed by id). Figures are quoted exactly as the source prints them; nothing is rounded.
+#   - status: confirmed   = read in the cited source text (raw page HTML or PDF text, unless `read_via` says otherwise)
+#   - status: computed    = arithmetic or inference done by the researcher (Claude); the formula is shown
+#   - status: secondary   = reported by a reputable source that is not the standards body or maker
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` fields is copied from the source. Normalizations only: curly quotes and en/em dashes
+#     converted to ASCII, extra whitespace collapsed, trademark symbols dropped.
+#   - "GB" and "MB" are decimal where a source says so; each place a source defines the unit is flagged.
+
+meta:
+  topic: Computer components and storage - drive interfaces, PCI Express, memory, optical discs, hardware-engineer career data
+  prepared_on: "2026-10-22"
+  accessed_default: "2026-10-22"
+  audience: late high school / early college
+  headline_findings:
+    - "SATA Revision 3.0 = 6 Gb/s; SATA-IO's own white paper calls ~600 MB/s the 'theoretical maximum throughput' of SATA 6Gb/s."
+    - "Samsung 870 EVO (2.5-inch SATA): 'Up to 560 MB/s Sequential Read'. Samsung 9100 PRO (PCIe 5.0 x4 NVMe): 'Up to 14,800 MB/s'. Samsung 990 PRO (PCIe 4.0 x4 NVMe): 'Up to 7,450 MB/s'. Seagate BarraCuda ST24000DM001 (HDD): '190MB/s' max sustained, 7200RPM."
+    - "NVMe is not PCIe-only: NVM Express says the specs define how host software talks to non-volatile memory 'across multiple transports like PCI Express (PCIe), RDMA, TCP and more'."
+    - "PCI-SIG: PCIe 3.0 = 8.0 GT/s (~1.0 GB/s per lane per direction), 4.0 = 16.0 GT/s, 5.0 = 32.0 GT/s. PCI-SIG prints a GB/s per-lane figure only for 3.0; the 4.0 and 5.0 per-lane GB/s values here are the researcher's arithmetic."
+    - "ECMA-267 (DVD-ROM): nominal 4,7 Gbytes single layer, 8,5 Gbytes dual layer. Panasonic BD-R/BD-RE: 25GB single layer, 50GB dual layer, with 'GB=1 billion bytes'."
+    - "BLS Computer Hardware Engineers: $161,740 median pay (2025), Bachelor's degree, 76,100 jobs (2025), 9% (Much faster than average) growth 2025-35, about 4,100 openings a year. Identical to the existing local BLS file."
+  how_the_web_was_read:
+    - "bls.gov refused a plain scripted request (HTTP 403 'Access Denied', default curl user agent). Every BLS figure below was therefore seen ONLY through the WebFetch tool's summary of the page (two separate fetches agreed). See career_computer_hardware_engineers.read_via."
+    - "All other pages and PDFs were downloaded and read as raw HTML/PDF text, except where a source entry says web_fetch_summary."
+    - "No email address was used in any user agent or request."
+
+# ---------------------------------------------------------------------------
+# 1a. SATA
+# ---------------------------------------------------------------------------
+sata:
+  what_it_is:
+    claim: "SATA (Serial ATA) is a storage interface standard whose specifications are owned and managed by SATA-IO."
+    status: confirmed
+    source_urls:
+      - https://sata-io.org/sites/default/files/documents/SATA%20Spec%20Rev%203%205%20FINAL.pdf
+    quote: "Formed in September 2004, the SATA-IO is the International Organization that owns and manages Serial ATA specifications as open industry standards."
+  revision_3:
+    name: "SATA Revision 3.0 (called 'SATA 6Gb/s' by SATA-IO)"
+    line_rate:
+      value: "6 Gb/s"
+      status: confirmed
+      source_urls:
+        - https://sata-io.org/20th-anniversary
+        - https://www.sata-io.org/sites/default/files/documents/SATA-6Gbs-Fast-Just-Got-Faster_1.pdf
+      quotes:
+        - speaker: "SATA-IO revisions table (20th-anniversary page): row 'SATA Revision 3.0'"
+          text: "6 Gb/s"
+        - speaker: "SATA-IO white paper 'Fast Just Got Faster: SATA 6Gb/s' (dated May 27, 2009), Abstract"
+          text: "The new Serial ATA Revision 3.0 specification from the Serial ATA International Organization (SATA-IO) increases throughput for the world's most popular storage interface from 3 to 6Gb/s."
+    usable_throughput:
+      value: "~600 MB/s"
+      meaning: "SATA-IO calls this the 'theoretical maximum throughput' of the link, not what a drive delivers."
+      status: confirmed
+      source_urls:
+        - https://www.sata-io.org/sites/default/files/documents/SATA-6Gbs-Fast-Just-Got-Faster_1.pdf
+      quote: "Today, an average hard drive operating off its rotating media (not its cache) might sustain 80 MB/s, a figure much lower than the theoretical maximum throughput of ~600 MB/s offered by SATA 6Gb/s."
+      quote_note: "Dated 2009; the 80 MB/s hard-drive figure is a 2009 statement and is NOT used as a current spec. Use a current data sheet (see drives.hdd)."
+    why_600_not_750:
+      status: computed
+      computed_by: "Claude (arithmetic)"
+      claim: "6 Gb/s x 8/10 = 4.8 Gb/s = 600 MB/s. The 8/10 factor is SATA's 8b/10b line coding (10 bits on the wire carry 8 bits of data)."
+      note: "The SATA-IO pages read here give '6 Gb/s' and '~600 MB/s' but do not spell out 8b/10b; the encoding explanation comes from a secondary summary (Wikipedia, seen only in a search summary) and is not confirmed from SATA-IO. Treat the 'why' as an unconfirmed teaching explanation; the two figures themselves are confirmed."
+      status_of_encoding_detail: unconfirmed
+    backward_compatible:
+      claim: "Revision 3.0 reuses the connectors and cabling of 3 Gb/s SATA, and the Samsung 870 EVO page says its 6 Gb/s interface is 'compatible with SATA 3 Gb/s & SATA 1.5 Gb/s interface'."
+      status: confirmed
+      source_urls:
+        - https://www.sata-io.org/sites/default/files/documents/SATA-6Gbs-Fast-Just-Got-Faster_1.pdf
+        - https://www.samsung.com/nz/memory-storage/sata-ssd/870-evo-2tb-sata-3-2-5-ssd-mz-77e2t0bw
+      quote: "SATA Revision 3.0 is backward compatible so that the same connectors and cabling used for SATA 3 Gb/s under SATA Revision 2.6 can be used for SATA 6Gb/s."
+  speed_history:
+    status: confirmed
+    source_urls:
+      - https://sata-io.org/20th-anniversary
+    rows:
+      - {revision: "SATA Revision 1.0a", speed: "1.5 Gb/s", release: "January 2003"}
+      - {revision: "SATA Revision 2.0", speed: "3 Gb/s", release: "April 2004"}
+      - {revision: "SATA Revision 3.0", speed: "6 Gb/s", release: "August 2008"}
+    note: "Release dates are as printed in SATA-IO's table. The 6 Gb/s white paper is dated May 27, 2009 and says SATA-IO 'has released' Revision 3.0, so the date for Revision 3.0 is not consistent across SATA-IO documents (see notes)."
+  latest_revision_seen:
+    claim: "SATA Revision 3.5, announced 2020-07-15. The press release lists new features (Device Transmit Emphasis for Gen 3 PHY, Defined Ordered NCQ Commands, Command Duration Limit) and does not mention a speed above 6 Gb/s."
+    status: confirmed
+    source_urls:
+      - https://sata-io.org/sites/default/files/documents/SATA%20Spec%20Rev%203%205%20FINAL.pdf
+      - https://sata-io.org/
+    quote: "The Serial ATA International Organization (SATA-IO) ... today announced the publication of the SATA Revision 3.5 Specification."
+    quote_note: "Ellipsis marks text omitted from the middle of the sentence. The sata-io.org home page banner (seen through a fetch summary on 2026-10-22) still reads 'SATA Revision 3.5 Specification Now Available'."
+    read_via_for_home_page: web_fetch_summary
+
+# ---------------------------------------------------------------------------
+# 1b. NVMe
+# ---------------------------------------------------------------------------
+nvme:
+  what_it_is:
+    claim: "NVMe (NVM Express) is the specification that defines how host software talks to non-volatile memory (flash storage); on consumer PCs it is used for SSDs attached over PCI Express."
+    status: confirmed
+    source_urls:
+      - https://nvmexpress.org/
+      - https://nvmexpress.org/about/
+    quotes:
+      - speaker: "NVM Express home page, 'What is NVMe Technology?'"
+        text: "The NVM Express (NVMe) specifications define how host software communicates with non-volatile memory across multiple transports like PCI Express (PCIe), RDMA, TCP and more. It is the industry standard for solid state drives (SSDs) in all form factors (U.2, M.2, AIC, EDSFF)."
+      - speaker: "NVM Express About page"
+        text: "NVM Express (NVMe) Specification - The register interface and command set for PCI Express technology attached storage with industry standard software available for numerous operating systems. NVMe is widely considered the defacto industry standard for PCIe SSDs."
+      - speaker: "NVM Express About page"
+        text: "NVMe is designed from the ground up to deliver high bandwidth and low latency storage access for current and future NVM technologies."
+    note: "Neither page uses the word 'protocol' in these sentences ('register interface and command set' / 'specifications define how host software communicates'). Calling NVMe 'a protocol for SSDs over PCI Express' is a fair classroom summary but it is the lecturer's wording, and NVMe is not PCIe-only (RDMA and TCP transports exist)."
+  organization:
+    claim: "The NVM Express work group was incorporated as NVM Express in 2014; the consortium has over 100 member companies."
+    status: confirmed
+    source_urls:
+      - https://nvmexpress.org/about/
+    quote: "The original NVM Express Work Group was incorporated as NVM Express in 2014 and is the consortium responsible for the development of the NVM Express specification. The organization currently has over 100 member companies."
+  rated_drive_examples: "See drives.nvme_ssd (Samsung 9100 PRO and 990 PRO). Both use a PCIe x4 link (confirmed on Samsung's pages)."
+
+# ---------------------------------------------------------------------------
+# 1c. Drives (one labeled example of each kind)
+# ---------------------------------------------------------------------------
+drives:
+  caveat: "'Current' here means the model is listed on the maker's own site on 2026-10-22. Rated speeds are the maker's peak 'up to' / 'max' numbers, not typical real-world speeds."
+  hdd:
+    label: "Seagate BarraCuda 3.5-inch HDD, model ST24000DM001 (24TB)"
+    status: confirmed
+    source_urls:
+      - https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf
+    data_sheet: "Seagate '3.5 HDD DATA SHEET', document DS17.2-2603US, copyright 2026 (PDF created 2026-04-22)"
+    interface: "SATA 6 Gb/s"
+    max_sustained_data_rate_od_read: "190MB/s"
+    rotational_speed: "7200RPM"
+    cache: "512MB"
+    recording_technology: "CMR"
+    row_labels_as_printed:
+      - "Max Sustained Data Rate, OD Read (MB/s)"
+      - "Rotational Speed (RPM)"
+    same_sheet_range:
+      claim: "Across all BarraCuda models in this data sheet, 'Max Sustained Data Rate, OD Read' runs from 185MB/s to 220MB/s, and spindle speed is 7200RPM on some models and 5400RPM on others (for example ST8000DM004, 8TB, is 5400RPM)."
+      status: confirmed
+    unit_footnote: "When referring to drive capacity, one gigabyte, or GB, equals one billion bytes and one terabyte, or TB, equals one trillion bytes."
+    rate_footnote: "Actual data rates may vary depending on operating environment and other factors."
+    note: "Seagate does not define 'OD' on the sheet. 'Outer diameter' (the fastest part of the platter) is the researcher's reading, so describe 190MB/s as a best-case sustained rate rather than an average."
+  sata_ssd:
+    label: "Samsung 870 EVO 2TB 2.5-inch SATA SSD, model MZ-77E2T0BW"
+    status: confirmed
+    source_urls:
+      - https://www.samsung.com/nz/memory-storage/sata-ssd/870-evo-2tb-sata-3-2-5-ssd-mz-77e2t0bw
+    sequential_read: "Up to 560 MB/s Sequential Read"
+    sequential_write: "Up to 530 MB/s Sequential Write"
+    interface: "SATA 6 Gb/s Interface, compatible with SATA 3 Gb/s & SATA 1.5 Gb/s interface"
+    form_factor: "2.5 inch"
+    capacity_as_printed: "2,000 GB (1 GB=1 Billion byte by IDEMA)"
+    footnotes_as_printed:
+      - "Performance may vary based on system hardware & configuration"
+      - "Measured with Intelligent TurboWrite technology being activated"
+    observation:
+      status: computed
+      claim: "560 MB/s is just under SATA's ~600 MB/s ceiling from SATA-IO, so SATA, not the flash, limits this drive."
+      note: "Inference from two confirmed figures; neither source states it."
+  nvme_ssd:
+    - label: "Samsung 9100 PRO 4TB, M.2 (2280), PCIe 5.0 x4, NVMe 2.0, model MZ-VAP4T0BW"
+      status: confirmed
+      source_urls:
+        - https://www.samsung.com/ie/business/memory-storage/nvme-ssd/9100-pro-4tb-nvme-pcie-gen-5-mz-vap4t0bw
+        - https://www.samsung.com/us/computing/memory-storage/solid-state-drives/9100-pro-2tb-ssd-nvme-m-2-mz-vap2t0b-am/
+      sequential_read: "Up to 14,800 MB/s"
+      sequential_write: "Up to 13,400 MB/s"
+      interface: "PCIe 5.0 x4, NVMe 2.0"
+      capacity_as_printed: "4,000GB (1GB=1 Billion byte by IDEMA)"
+      footnote_as_printed: "Performance may vary based on system hardware & configuration"
+      write_footnote_as_printed: "Sequential and random write performance was measured with Intelligent Turbo Write technology activated, which only operates within a specific data transfer size."
+      us_page_check: "Samsung's U.S. 2TB page (MZ-VAP2T0B/AM) says 'Up to 14,800 MB/s sequential read and 13,400 MB/s write'; its 1TB, 2TB and 4TB listing lines all read '14,800MB/s Read | 13,400MB/s Write'."
+      conflict: "Third-party listings of Samsung's launch table give 14,700 MB/s for the 1TB and 2TB sizes (see notes). Samsung's own pages say 14,800."
+    - label: "Samsung 990 PRO 2TB, M.2 (2280), PCIe Gen 4.0 x4, NVMe 2.0, model MZ-V9P2T0BW"
+      status: confirmed
+      source_urls:
+        - https://www.samsung.com/sg/memory-storage/nvme-ssd/980-pro-2tb-nvme-pcie-gen-4-mz-v8p2t0bw/
+      sequential_read: "Up to 7,450 MB/s"
+      sequential_write: "Up to 6,900 MB/s"
+      interface: "PCIe Gen 4.0 x4, NVMe 2.0"
+      capacity_as_printed: "2,000GB (1GB=1 Billion byte by IDEMA)"
+      footnote_as_printed: "Performance may vary based on system hardware & configuration"
+      note: "The Samsung Singapore URL still has a '980-pro' slug, but the page title and model code are 990 PRO (MZ-V9P2T0BW)."
+  pcie_link_vs_rating:
+    status: computed
+    computed_by: "Claude (arithmetic; uses the per-lane figures in pcie.per_lane)"
+    claim: "A x4 link at about 2 GB/s per lane (PCIe 4.0) is about 8 GB/s, versus the 990 PRO's 'Up to 7,450 MB/s'. A x4 link at about 4 GB/s per lane (PCIe 5.0) is about 16 GB/s, versus the 9100 PRO's 'Up to 14,800 MB/s'. Both drives rate somewhat below their link's raw ceiling."
+    note: "Rough teaching comparison only: the per-lane GB/s values for 4.0 and 5.0 are themselves the researcher's arithmetic."
+
+# ---------------------------------------------------------------------------
+# 2. PCI Express
+# ---------------------------------------------------------------------------
+pcie:
+  what_it_is:
+    claim: "PCI Express (PCIe) is an industry standard, high-performance, general-purpose serial I/O interconnect, maintained by PCI-SIG."
+    status: confirmed
+    source_urls:
+      - https://pcisig.com/faq
+    quote: "PCI Express architecture is an industry standard high-performance, general-purpose serial I/O interconnect designed for use in enterprise, desktop, mobile, communications and embedded platforms."
+    note: "This FAQ answer is legacy text from PCIe's early years; PCI-SIG still hosts it on its current FAQ page."
+  lanes:
+    claim: "A PCIe link is built from 1, 2, 4, 8, 12, 16 or 32 lanes; x1, x4 and x16 are all in that list. Bandwidth scales with the number of lanes."
+    status: confirmed
+    source_urls:
+      - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0
+      - https://pcisig.com/faq
+    quotes:
+      - speaker: "PCI-SIG PCIe 5.0 FAQ"
+        text: "A PCIe Link consists of 1, 2, 4, 8, 12, 16, or 32 Lanes, all operating at one of the supported signaling rates."
+      - speaker: "PCI-SIG general FAQ (attributes of PCIe)"
+        text: "Support for multiple interconnect widths via 1, 2, 4, 8, 12, 16 and 32 lane configurations aggregated to match application bandwidth needs"
+    which_widths_are_used_where:
+      m2_nvme_ssds: "x4 (confirmed on Samsung's pages: 'PCIe 5.0 x4', 'PCIe Gen 4.0 x4')"
+      graphics_cards: "PCI-SIG lists a 'PCI Express x16 Graphics 150W-ATX 1.0 Specification' for graphics and multimedia platforms (confirmed in the PCI-SIG FAQ)."
+      x1: "unconfirmed: the PCI-SIG pages read do not say which consumer cards use x1."
+  per_lane:
+    note: "Per lane, per direction. GT/s is the raw signaling rate (giga-transfers per second); GB/s is usable data after encoding overhead. Totals for an x16 link in PCI-SIG's 3.0 table count both directions."
+    pcie_1_x:
+      raw_bit_rate: "2.5 GT/s"
+      bandwidth_per_lane_per_direction: "~250.0 MB/s"
+      x16_total_both_directions: "~8.0 GB/s"
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_3.0
+    pcie_2_x:
+      raw_bit_rate: "5.0 GT/s"
+      bandwidth_per_lane_per_direction: "~500.0 MB/s"
+      x16_total_both_directions: "~16.0 GB/s"
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_3.0
+    pcie_3_0:
+      raw_bit_rate: "8.0 GT/s"
+      interconnect_bandwidth: "8Gbps"
+      bandwidth_per_lane_per_direction: "~1.0 GB/s"
+      x16_total_both_directions: "~32.0 GB/s"
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_3.0
+      quote: |-
+        The following table summarizes the bit rate and approximate bandwidths for the various generations of the PCIe architecture: PCIe architecture / Raw bit rate / Interconnect bandwidth / Bandwidth per lane per direction / Total bandwidth for x16 link. ... PCIe 3.0 8.0 GT/s 8Gbps ~1.0 GB/s ~32.0 GB/s ... Total bandwidth represents the aggregate interconnect bandwidth in both directions.
+      quote_note: "Table cells joined onto one line with ' / ' separators; '...' marks rows omitted. Same table also lists PCIe 1.x and 2.x as shown above."
+      encoding_note: "PCI-SIG says PCIe 3.0 replaced 8b/10b with 128b/130b encoding, which is why 8.0 GT/s gives 8Gbps usable."
+    pcie_4_0:
+      raw_bit_rate: "16.0 GT/s"
+      raw_bit_rate_status: confirmed
+      source_urls:
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_4.0
+      quotes:
+        - speaker: "PCI-SIG PCIe 5.0 FAQ"
+          text: "PCIe 4.0 added support for 16.0 Gigabits/second/Lane/direction of raw bandwidth."
+        - speaker: "PCI-SIG PCIe 4.0 FAQ"
+          text: "At 16.0 GT/s bit rate, the interconnect performance bandwidth will be doubled over the PCIe 3.0 specification, while preserving compatibility with software and mechanical interfaces."
+      bandwidth_per_lane_per_direction: "~2 GB/s"
+      bandwidth_status: computed
+      computed_by: "Claude (arithmetic)"
+      arithmetic: "PCI-SIG states 4.0 doubles 3.0's bandwidth; 2 x '~1.0 GB/s' (PCI-SIG's 3.0 figure) = ~2 GB/s. PCI-SIG pages read do not print this number."
+      x4_link: "~8 GB/s per direction (4 x ~2 GB/s, computed)"
+      x16_link: "~32 GB/s per direction (16 x ~2 GB/s, computed)"
+    pcie_5_0:
+      raw_bit_rate: "32.0 GT/s"
+      raw_bit_rate_status: confirmed
+      source_urls:
+        - https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0
+      quotes:
+        - speaker: "PCI-SIG PCIe 5.0 FAQ"
+          text: "PCIe 5.0 adds support for 32.0 Gigabits/second/Lane/direction of raw bandwidth."
+        - speaker: "PCI-SIG PCIe 5.0 FAQ"
+          text: "A PCIe 5.0 Link consisting of 32 Lanes and operating at a bit rate of 32.0 GT/s provides an effective raw bandwidth of 128.0 Gigabytes/second in each direction simultaneously."
+      bandwidth_per_lane_per_direction: "~4 GB/s"
+      bandwidth_status: computed
+      computed_by: "Claude (arithmetic)"
+      arithmetic: "128.0 GB/s per direction / 32 lanes = 4.0 GB/s per lane per direction (PCI-SIG's figure is described as 'effective raw bandwidth', so treat ~4 GB/s as approximate)."
+      x4_link: "~16 GB/s per direction (4 x 4.0, computed)"
+      x16_link: "~64 GB/s per direction (16 x 4.0, computed)"
+    doubling_each_generation:
+      claim: "PCI-SIG says each generation doubles bandwidth while keeping backward compatibility."
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/blog/evolution-pci-express-specification-its-sixth-generation-third-decade-and-still-going-strong
+      quote: "PCI Express technology just debuted its sixth generation at 64.0 GT/s, as part of its evolution, doubling the bandwidth every generation, while maintaining full backwards compatibility (Figure 1)."
+  newer_generations:
+    pcie_6_0:
+      claim: "PCIe 6.0: 64.0 GT/s raw data rate and up to 256.0 GB/s via x16."
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/pci-express-6.0-specification
+      quote: "64.0 GT/s raw data rate and up to 256.0 GB/s via x16 configuration"
+      note: "The PCI-SIG 6.0 blog describes the 256 GB/s as 'maximum bidirectional bandwidth' (https://pcisig.com/blog/pcie%C2%AE-60-specification-released-members-double-bandwidth-next-generation-applications), i.e. both directions combined."
+    pcie_8_0_draft:
+      claim: "PCI-SIG's home page (2026-10-22) lists a PCIe 8.0 specification, Draft 0.5, 'On Track for 256.0 GT/s Transfer Speeds by 2028'."
+      status: confirmed
+      source_urls:
+        - https://pcisig.com/
+      quote: "PCIe 8.0 Specification, Draft 0.5 Now Available: On Track for 256.0 GT/s Transfer Speeds by 2028"
+    pcie_7_0:
+      claim: "PCI-SIG's site lists a PCIe 7.0 specification; its transfer rate and release status were not read."
+      status: unconfirmed
+  pci_the_older_parallel_bus:
+    claim: "Conventional PCI is a parallel bus. PCI-SIG says emerging platforms' interconnect demands 'exceed the capabilities of traditional parallel buses such as PCI', and describes PCIe as a serial interconnect that keeps PCI's software model."
+    status: confirmed
+    source_urls:
+      - https://pcisig.com/faq
+    quotes:
+      - speaker: "PCI-SIG FAQ, 'What prompted the creation of PCI Express architecture?'"
+        text: "The interconnect demands of emerging computing and communications platforms exceed the capabilities of traditional parallel buses such as PCI."
+      - speaker: "PCI-SIG FAQ (attributes of PCIe)"
+        text: "PCI compatibility using the established PCI software programming models, thus facilitating a smooth transition to new hardware while allowing software to evolve to take advantage of PCI Express features"
+    caution: "PCI-SIG's wording is 'exceed the capabilities of', not 'replaced'. Its FAQ also still calls Conventional PCI 3.0 'the current standard for Conventional PCI'. 'PCIe replaced PCI' is a fair classroom summary but not PCI-SIG's phrase."
+
+# ---------------------------------------------------------------------------
+# 3. Memory
+# ---------------------------------------------------------------------------
+memory:
+  ddr_meaning:
+    expansion:
+      claim: "DDR = Double Data Rate (JEDEC writes 'Synchronous DDR4 (Double Data Rate 4)')."
+      status: confirmed
+      source_urls:
+        - https://www.jedec.org/news/pressreleases/jedec-announces-publication-ddr4-standard
+      quote: "today announced the initial publication of its widely-anticipated Synchronous DDR4 (Double Data Rate 4) standard."
+    what_double_means:
+      claim: "Per clock cycle the memory chip's pins transfer two data words (two transfers, each lasting half a clock cycle), which is why the rate is quoted in transfers per second rather than clock cycles."
+      status: confirmed
+      source_urls:
+        - https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8734/MT40A1G8SA-062E.pdf
+      quote: "The DDR4 SDRAM uses an 8n-prefetch architecture to achieve high-speed operation. The 8n-prefetch architecture is combined with an interface designed to transfer two data words per clock cycle at the I/O pins."
+      quote_2: "A single READ or WRITE operation for the DDR4 SDRAM consists of a single 8n-bit wide, four-clock data transfer at the internal DRAM core and two corresponding n-bit wide, one-half-clock-cycle data transfers at the I/O pins."
+      note: "Source is a manufacturer (Micron) data sheet, '8Gb: x4, x8, x16 DDR4 SDRAM', Rev. N 06/18, read from a copy hosted by Digi-Key. JEDEC's own JESD79 standard PDFs are gated (HTTP 403) so the mechanism could not be read in JEDEC's words. The phrase 'both rising and falling edges of the clock' does not appear in the Micron sentences above and is not quoted."
+  generations:
+    ddr4:
+      jedec_standard: "JESD79-4"
+      first_published: "September 25, 2012"
+      per_pin_data_rate: "The per-pin data rate for DDR4 is specified as 1.6 giga transfers per second to an initial maximum objective of 3.2 giga transfers per second."
+      status: confirmed
+      source_urls:
+        - https://www.jedec.org/news/pressreleases/jedec-announces-publication-ddr4-standard
+        - https://www.jedec.org/standards-documents/docs/jesd79-4a
+      jedec_page_says: "JEDEC's DDR4 SDRAM STANDARD page: 'Published: Jul 2021' (page heading JESD79-4D)."
+      note: "JEDEC's Main Memory page lists 'JESD79-4C: JEDEC DDR4' under 'DDR and HBM Prior Versions' while the document page shows JESD79-4D; the revision letter is inconsistent on jedec.org, so cite 'JESD79-4' without a letter."
+    ddr5:
+      jedec_standard: "JESD79-5"
+      first_published: "July 14, 2020"
+      latest_update_seen: "JESD79-5D, November 2025"
+      status: confirmed
+      source_urls:
+        - https://www.jedec.org/news/pressreleases/jedec-publishes-new-ddr5-standard-advancing-next-generation-high-performance
+        - https://www.jedec.org/category/technology-focus-area/main-memory-ddr-sdram
+        - https://www.jedec.org/standards-documents/docs/jesd79-5c01
+      quotes:
+        - speaker: "JEDEC press release, 2020-07-14"
+          text: "DDR5 supports double the bandwidth as compared to its predecessor, DDR4, and is expected to be launched at 4.8 Gbps (50% higher than DDR4's end of life speed of 3.2 Gbps)."
+        - speaker: "JEDEC press release, 2020-07-14"
+          text: "Improved power efficiency enabled by Vdd going from 1.2V to 1.1V as compared to DDR4."
+        - speaker: "JEDEC Main Memory page"
+          text: "JEDEC published its widely-anticipated JESD79-5 DDR5 SDRAM standard in July 2020, and the most recent update, JESD79-5D, in November 2025."
+      jedec_doc_page: "JEDEC DDR5 SDRAM page: 'Release Number: Version 1.41', 'Published: Nov 2025'."
+    ddr6:
+      claim: "JEDEC says DDR6 is in development in its JC-42 committee (not published)."
+      status: confirmed
+      source_urls:
+        - https://www.jedec.org/category/technology-focus-area/main-memory-ddr-sdram
+      quote: "DDR6 and HBM5 are in development in JEDEC's JC-42 Committee for Solid State Memories and JC-42.2 High Bandwidth Memory (HBM) Subcommittee, respectively."
+    current_consumer_generations: "DDR4 and DDR5 (the two requested). DDR5 is the newer; DDR4 is the earlier."
+  dimm:
+    claim: "A DIMM (dual in-line memory module) is a set of RAM chips mounted on a circuit board, with connectors on both sides of one card edge."
+    status: confirmed
+    source_urls:
+      - https://www.snia.org/education/online-dictionary/term/dual-inline-memory-module
+    quote: "A set of random access memory integrated circuits or chips mounted on a circuit board, providing a 64-bit or greater data path using connectors on both sides of a single card edge."
+    quote_note: "SNIA's dictionary entry is headed 'dual inline memory module' and ends 'Abbreviated as DIMM.' SNIA is the Storage Networking Industry Association, not JEDEC; no JEDEC dictionary definition was found."
+    jedec_mention:
+      claim: "JEDEC's DDR5 release refers to the module: 'the DDR5 DIMM has two 40-bit fully independent sub-channels on the same module for efficiency and improved reliability.'"
+      status: confirmed
+      source_urls:
+        - https://www.jedec.org/news/pressreleases/jedec-publishes-new-ddr5-standard-advancing-next-generation-high-performance
+  typical_sizes: "Not collected (optional in the brief)."
+
+# ---------------------------------------------------------------------------
+# 4. Optical discs
+# ---------------------------------------------------------------------------
+optical:
+  unit_warning: "Decimal GB is confirmed only for Blu-ray (Panasonic: '1 GB=1 billion bytes'). For CD and DVD the sources read print 'MB'/'GB'/'Gbytes' without defining them. Do not state decimal vs binary for CD or DVD without a further source."
+  cd:
+    cd_r_700mb:
+      claim: "CD-R: up to 700MB of data or 80 minutes of CD-quality audio."
+      status: confirmed
+      source_urls:
+        - https://www.verbatim.com/en/cd/products/97955-cd-r-700mb-52x-with-branded-surface-10pk-bulk-box
+      quote: "CD-Recordable discs store up to 700MB of data or 80 minutes of CD-quality audio on a single disc."
+      source_type: "manufacturer (Verbatim Americas product page)"
+    cd_650mb:
+      claim: "CD capacity of 650 MB (the 74-minute CD)."
+      status: unconfirmed
+      note: "No manufacturer or standards-body page showing 650MB/74 min was found. ECMA-130 (CD-ROM) landing page gives no capacity."
+    cd_rom_standard:
+      claim: "ECMA-130 is titled 'Data interchange on read-only 120 mm optical data disks (CD-ROM)'."
+      status: confirmed
+      source_urls:
+        - https://ecma-international.org/publications-and-standards/standards/ecma-130/
+  dvd:
+    single_layer_4_7gb:
+      claim: "DVD single layer: nominal capacity 4,7 Gbytes (ECMA writes decimal commas)."
+      status: confirmed
+      source_urls:
+        - https://ecma-international.org/wp-content/uploads/ECMA-267_3rd_edition_april_2001.pdf
+        - https://www.verbatim.com/en/dvd/products/96525-dvd-r-47gb-16x-with-branded-surface-100pk-tape-wrap
+      quotes:
+        - speaker: "ECMA-267 (3rd edition, April 2001), clause 7: Type A"
+          text: "Type A consists of a substrate, a single recorded layer and a dummy substrate. The recorded layer can be accessed from one side only. The nominal capacity is 4,7 Gbytes."
+        - speaker: "Verbatim DVD-R page"
+          text: "Verbatim DVD-R offer 4.7GB or 120 Minutes of write-once storage capacity, superior recording quality, and compatibility with 1X to 16X DVD-R writers."
+    dual_layer_8_5gb:
+      claim: "DVD dual layer, readable from one side: nominal capacity 8,5 Gbytes."
+      status: confirmed
+      source_urls:
+        - https://ecma-international.org/wp-content/uploads/ECMA-267_3rd_edition_april_2001.pdf
+        - https://www.verbatim.com/en/dvd/products/95310-dvdplusr-dl-85gb-8x-with-branded-surface-20pk-spindle
+      quotes:
+        - speaker: "ECMA-267, clause 7: Type C"
+          text: "Type C consists of a substrate, a dummy substrate and two recorded layers with a spacer between them. Both recorded layers can be accessed from one side only. The nominal capacity is 8,5 Gbytes."
+        - speaker: "Verbatim DVD+R DL page"
+          text: "8.5GB of storage capacity on a single-sided disc--No need to flip the disc"
+    ecma_267_overall: "ECMA-267 says it 'specifies four Types of DVD - Read-Only disks with a nominal capacity from 4,7 Gbytes to 17,0 Gbytes' (Types A, B, C, D). Types A and B are single-layer disks; C and D are dual-layer. Type B (9,4 Gbytes) and D (17,0 Gbytes) are two-sided discs."
+    dvd_r_standard:
+      claim: "ECMA-359 title: '80 mm (1,46 Gbytes per side) and 120 mm (4,70 Gbytes per side) DVD Recordable Disk (DVD-R)'."
+      status: confirmed
+      source_urls:
+        - https://www.ecma-international.org/wp-content/uploads/ECMA-359_1st_edition_december_2004.pdf
+    dvd_forum:
+      claim: "The DVD Forum's own site (dvdforum.org) could not be reached (hostname did not resolve on 2026-10-22), so no DVD Forum page is cited."
+      status: unconfirmed
+  blu_ray:
+    single_layer_25gb_dual_layer_50gb:
+      claim: "Blu-ray recordable and rewritable discs: 25GB single layer, 50GB dual layer."
+      status: confirmed
+      source_urls:
+        - https://docs.connect.panasonic.com/blu-ray_disc/
+        - https://www.blu-raydisc.info/docs/Spec_Info/AllBooksAugust-14-2020.pdf
+        - https://www.blu-raydisc.info/format-spec.php
+      panasonic_page:
+        - {format_name: "Blu-ray Disc Rewritable Format Ver.2.1", models: "LM-BE50WE / LM-BES25WE10", data_capacity: "50GB / 25GB", layer_constitution: "Single Sided / Dual Layer / Single Sided / Single Layer"}
+        - {format_name: "Blu-ray Disc Recordable Format Ver. 1.3", models: "LM-BR50MWE / LM-BRS2MWE10, LM-BRS2MWE25", data_capacity: "50GB / 25GB", layer_constitution: "Single Sided / Dual Layer / Single Sided / Single Layer"}
+        - {format_name: "Blu-ray Disc Recordable Format Ver.1.2", models: "LM-BR50LWE3", data_capacity: "50GB", layer_constitution: "Single Sided / Dual Layer"}
+      panasonic_decimal_footnote: "* The capacity of Blu-ray discs is expressed in units of 1 GB=1 billion bytes, but the capacity is slightly below that after formatting, so that the actual amount area that can be used will be less."
+      panasonic_footnote_note: "'amount area' is as printed by Panasonic."
+      bda_chart:
+        claim: "The Blu-ray Disc Association's 'All Books' format chart (as of August 14, 2020) labels the standard BD-R/BD-RE/BD-ROM formats '25/50GB', BDXL recordable '100/128GB', and Ultra HD Blu-ray (ROM 4.0) '50/66/100GB'."
+        source_urls:
+          - https://www.blu-raydisc.info/docs/Spec_Info/AllBooksAugust-14-2020.pdf
+      bda_layers_statement: "Every formats are defined the specifications not only for single layer but also for dual layer in the Part 1 Basic Format Specifications."
+      bda_layers_statement_source: https://www.blu-raydisc.info/format-spec.php
+      bda_note: "BDA's pages pair '25/50GB' with single and dual layer implicitly; the explicit '25GB = single layer, 50GB = dual layer' wording comes from Panasonic's page, a manufacturer, not from the BDA."
+  suffixes:
+    ROM:
+      meaning: "Read-only: the disc's content is fixed before it reaches the user and the user cannot record on it. (Meaning paraphrased by the researcher from the standards' 'Read-only' / 'Read-Only (ROM)' titles; the sources read do not spell out 'ROM'.)"
+      status: confirmed
+      source_urls:
+        - https://ecma-international.org/publications-and-standards/standards/ecma-267/
+        - https://www.blu-raydisc.info/format-spec.php
+      quote: "120 mm DVD - Read-only disk"
+      quote_source: "ECMA-267 title"
+    R:
+      meaning: "Recordable: writable once ('write-once', 'one-time record')."
+      status: confirmed
+      source_urls:
+        - https://www.verbatim.com/en/cd/products/97955-cd-r-700mb-52x-with-branded-surface-10pk-bulk-box
+        - https://www.verbatim.com/en/dvd/products/96525-dvd-r-47gb-16x-with-branded-surface-100pk-tape-wrap
+        - https://www.ecma-international.org/wp-content/uploads/ECMA-359_1st_edition_december_2004.pdf
+      quotes:
+        - speaker: "Verbatim CD-R page"
+          text: "These are one-time record discs, ensuring that your music, images or data will not be erased."
+        - speaker: "Verbatim DVD-R page"
+          text: "Verbatim DVD-R offer 4.7GB or 120 Minutes of write-once storage capacity"
+    RW:
+      meaning: "Rewritable (re-writable): can be erased and recorded again. Blu-ray uses the letters 'RE' (BD-RE) for rewritable."
+      status: confirmed
+      source_urls:
+        - https://www.verbatim.com/en/dvd/products/95179-dvd-rw-47gb-4x-with-branded-surface-30pk-spindle
+        - https://www.blu-raydisc.info/format-spec.php
+      quotes:
+        - speaker: "Verbatim DVD-RW page"
+          text: "These discs offer 4.7GB or 120 minutes of DVD-quality storage capacity and are re-writable up to 1,000 times."
+        - speaker: "Blu-ray Disc Association format page"
+          text: "By the kinds of medias (discs), BD Formats are classified three types as 1) Rewritable (RE) Formats , 2) Recordable (R) Formats , and Read-Only (ROM) Format."
+      note: "Verbatim's '1,000 times' is a manufacturer rating. Do not teach it as a hard limit."
+  decimal_gb_notes:
+    - "Blu-ray: decimal, explicit (Panasonic footnote above)."
+    - "DVD: ECMA-267 and ECMA-359 print 'Gbytes' without a definition in the text read; Verbatim prints '4.7GB' without defining GB on the optical pages read. Decimal is the usual convention but is NOT confirmed here."
+    - "CD: Verbatim prints '700MB' without defining MB. Unconfirmed whether decimal or binary; do not state."
+
+# ---------------------------------------------------------------------------
+# 5. Career: Computer Hardware Engineers (BLS Occupational Outlook Handbook)
+# ---------------------------------------------------------------------------
+career_computer_hardware_engineers:
+  occupation: "Computer Hardware Engineers"
+  url: https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm
+  soc_code: "17-2061"
+  soc_code_status: "confirmed via fetch summary (shown as a table label 'SOC 17-2061' in the summary)"
+  accessed: "2026-10-22"
+  page_last_modified: "August 27, 2026"
+  read_via: "web_fetch_summary"
+  read_via_detail: "A plain scripted request to this URL returned HTTP 403 'Access Denied' (default curl user agent, no spoofing attempted). Every figure in this section was seen only through the WebFetch tool's summary of the page, run three times with different prompts; all runs agreed. Strings in quotation marks are the summary's quotations of the page. The page itself was not read directly, so a quick human look at the live page is advisable before the lecture."
+  status: "confirmed (via fetch summary)"
+  source_urls:
+    - https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm
+  what_they_do: "Computer hardware engineers research, design, develop, and test computers and related equipment."
+  median_pay:
+    value: "$161,740 per year"
+    hourly: "$77.76 per hour"
+    year: 2025
+    label_as_printed: "2025 Median Pay"
+    pay_tab_sentence: "The median annual wage for computer hardware engineers was $161,740 in May 2025."
+    usd: 161740
+  typical_entry_level_education: "Bachelor's degree"
+  work_experience_in_related_occupation: "None"
+  on_the_job_training: "None"
+  number_of_jobs:
+    value: "76,100"
+    year: 2025
+    label_as_printed: "Number of Jobs, 2025"
+  job_outlook:
+    label_as_printed: "Job Outlook, 2025-35"
+    value_as_printed: "9% (Much faster than average)"
+    percent: "9%"
+    descriptor: "Much faster than average"
+    projection_period: "2025-35"
+    summary_sentence: "Employment of computer hardware engineers is projected to grow 9 percent from 2025 to 2035, much faster than the average for all occupations."
+    summary_sentence_note: "The fetch summary returned this sentence in two quoted pieces ('Employment of computer hardware engineers is projected to grow 9 percent' and 'from 2025 to 2035, much faster than the average for all occupations.'); the joined sentence is assembled from them."
+  employment_change:
+    label_as_printed: "Employment Change, 2025-35"
+    value: "6,900"
+    projected_employment_2035: "83,000"
+  annual_openings: "About 4,100 openings for computer hardware engineers are projected each year, on average, over the decade."
+  how_to_become_one_summary: "Computer hardware engineers typically need a bachelor's degree in computer engineering or a related field."
+  work_environment_summary: "Computer hardware engineers work in a variety of settings, such as laboratories and manufacturing facilities."
+  consistency_check:
+    status: computed
+    computed_by: "Claude (arithmetic)"
+    claim: "76,100 + 6,900 = 83,000 (matches the projected-employment figure), and 6,900 / 76,100 = 9.07%, consistent with the stated 9%."
+  comparison_with_local_file:
+    local_file: C:\Github\tech_plus\curriculum\data\bls-computer-it-occupations.yml
+    local_values:
+      median_pay: 161740
+      pay_year: 2025
+      education: "Bachelor's degree"
+      growth_percent: 9
+      growth_descriptor: "Much faster than average"
+      projection_period: "2025-35"
+    result: "No difference. Pay ($161,740, 2025), education (Bachelor's degree), growth (9%, 'Much faster than average') and projection period (2025-35) match the local file exactly."
+    not_in_local_file: "Number of jobs (76,100, 2025), annual openings (about 4,100), employment change (6,900), the 'what they do' sentence and the on-the-job-training / work-experience fields."
+    caveat: "The local file's values were not independently re-checked against bls.gov beyond this fetch; agreement of two sources that both rely on the same BLS page is not a second source."
+
+# ---------------------------------------------------------------------------
+# SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  - id: sataio_whitepaper
+    url: https://www.sata-io.org/sites/default/files/documents/SATA-6Gbs-Fast-Just-Got-Faster_1.pdf
+    publisher: "SATA-IO (Serial ATA International Organization)"
+    title: "Fast Just Got Faster: SATA 6Gb/s (white paper, dated May 27, 2009)"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: sataio_20th
+    url: https://sata-io.org/20th-anniversary
+    publisher: "SATA-IO"
+    title: "SATA 20th anniversary page (revisions table)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: sataio_rev35
+    url: https://sata-io.org/sites/default/files/documents/SATA%20Spec%20Rev%203%205%20FINAL.pdf
+    publisher: "SATA-IO"
+    title: "SATA-IO Increases Interoperability Features with Revision 3.5 Specification (press release, July 15, 2020)"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: sataio_home
+    url: https://sata-io.org/
+    publisher: "SATA-IO"
+    title: "SATA-IO home page (checked for speed statements and Revision 3.5 banner)"
+    accessed: "2026-10-22"
+    read_via: web_fetch_summary
+  - id: nvme_home
+    url: https://nvmexpress.org/
+    publisher: "NVM Express, Inc."
+    title: "NVM Express home page"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: nvme_about
+    url: https://nvmexpress.org/about/
+    publisher: "NVM Express, Inc."
+    title: "About - NVM Express"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_faq
+    url: https://pcisig.com/faq
+    publisher: "PCI-SIG"
+    title: "PCI-SIG FAQ (general PCI Express and Conventional PCI entries)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_faq_3_0
+    url: "https://pcisig.com/faq?field_category_value%5B%5D=pci_express_3.0"
+    publisher: "PCI-SIG"
+    title: "PCI-SIG FAQ filtered to PCI Express 3.0 (per-generation bandwidth table)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_faq_4_0
+    url: "https://pcisig.com/faq?field_category_value%5B%5D=pci_express_4.0"
+    publisher: "PCI-SIG"
+    title: "PCI-SIG FAQ filtered to PCI Express 4.0"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_faq_5_0
+    url: "https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0"
+    publisher: "PCI-SIG"
+    title: "PCI-SIG FAQ filtered to PCI Express 5.0 (per-lane raw bandwidth statements)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_6_0
+    url: https://pcisig.com/pci-express-6.0-specification
+    publisher: "PCI-SIG"
+    title: "PCI Express 6.0 Specification"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_6_0_blog
+    url: "https://pcisig.com/blog/pcie%C2%AE-60-specification-released-members-double-bandwidth-next-generation-applications"
+    publisher: "PCI-SIG"
+    title: "PCIe 6.0 Specification Released to Members: Double the Bandwidth for Next-Generation Applications"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_evolution_blog
+    url: https://pcisig.com/blog/evolution-pci-express-specification-its-sixth-generation-third-decade-and-still-going-strong
+    publisher: "PCI-SIG"
+    title: "The Evolution of the PCI Express Specification: On its Sixth Generation, Third Decade and Still Going Strong"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: pcisig_home
+    url: https://pcisig.com/
+    publisher: "PCI-SIG"
+    title: "PCI-SIG home page (PCIe 8.0 draft 0.5 item)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: jedec_ddr4_pr
+    url: https://www.jedec.org/news/pressreleases/jedec-announces-publication-ddr4-standard
+    publisher: "JEDEC Solid State Technology Association"
+    title: "JEDEC Announces Publication of DDR4 Standard (press release, September 25, 2012)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: jedec_ddr4_doc
+    url: https://www.jedec.org/standards-documents/docs/jesd79-4a
+    publisher: "JEDEC"
+    title: "DDR4 SDRAM STANDARD (document page; heading JESD79-4D; Published Jul 2021)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: jedec_ddr5_pr
+    url: https://www.jedec.org/news/pressreleases/jedec-publishes-new-ddr5-standard-advancing-next-generation-high-performance
+    publisher: "JEDEC"
+    title: "JEDEC Publishes New DDR5 Standard for Advancing Next-Generation High Performance Computing Systems (press release, July 14, 2020)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: jedec_ddr5_doc
+    url: https://www.jedec.org/standards-documents/docs/jesd79-5c01
+    publisher: "JEDEC"
+    title: "DDR5 SDRAM (document page; canonical link /jesd79-5d; Version 1.41; Published Nov 2025)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+    note: "The canonical URL https://www.jedec.org/standards-documents/docs/jesd79-5d returned HTTP 403 to scripted requests; the jesd79-5c01 address returned the same page."
+  - id: jedec_main_memory
+    url: https://www.jedec.org/category/technology-focus-area/main-memory-ddr-sdram
+    publisher: "JEDEC"
+    title: "Main Memory: DDR SDRAM, HBM (technology focus area page)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: micron_ddr4_datasheet
+    url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8734/MT40A1G8SA-062E.pdf
+    publisher: "Micron Technology, Inc. (data sheet copy hosted by Digi-Key)"
+    title: "8Gb: x4, x8, x16 DDR4 SDRAM data sheet, Rev. N 06/18 (parts MT40A2G4, MT40A1G8, MT40A512M16)"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: snia_dimm
+    url: https://www.snia.org/education/online-dictionary/term/dual-inline-memory-module
+    publisher: "SNIA (Storage Networking Industry Association)"
+    title: "SNIA Dictionary: dual inline memory module"
+    accessed: "2026-10-22"
+    read_via: web_fetch_summary
+  - id: samsung_9100_pro_ie_4tb
+    url: https://www.samsung.com/ie/business/memory-storage/nvme-ssd/9100-pro-4tb-nvme-pcie-gen-5-mz-vap4t0bw
+    publisher: "Samsung Electronics"
+    title: "9100 PRO PCIe 5.0 NVMe M.2 SSD 4TB (MZ-VAP4T0BW), Samsung Ireland"
+    accessed: "2026-10-22"
+    read_via: raw_html_and_web_fetch_summary
+  - id: samsung_9100_pro_us_2tb
+    url: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/9100-pro-2tb-ssd-nvme-m-2-mz-vap2t0b-am/
+    publisher: "Samsung Electronics America"
+    title: "2TB PCIe 5.0 NVMe M.2 SSD 9100 PRO (MZ-VAP2T0B/AM)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: samsung_990_pro_sg_2tb
+    url: https://www.samsung.com/sg/memory-storage/nvme-ssd/980-pro-2tb-nvme-pcie-gen-4-mz-v8p2t0bw/
+    publisher: "Samsung Electronics"
+    title: "990 PRO NVMe M.2 SSD 2TB (MZ-V9P2T0BW), Samsung Singapore"
+    accessed: "2026-10-22"
+    read_via: raw_html_and_web_fetch_summary
+  - id: samsung_870_evo_nz_2tb
+    url: https://www.samsung.com/nz/memory-storage/sata-ssd/870-evo-2tb-sata-3-2-5-ssd-mz-77e2t0bw
+    publisher: "Samsung Electronics"
+    title: "870 EVO SATA 2.5 inch SSD 2TB (MZ-77E2T0BW), Samsung New Zealand"
+    accessed: "2026-10-22"
+    read_via: raw_html_and_web_fetch_summary
+  - id: seagate_barracuda_datasheet
+    url: https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf
+    publisher: "Seagate Technology LLC"
+    title: "BarraCuda 3.5 HDD data sheet, DS17.2-2603US"
+    accessed: "2026-10-22"
+    read_via: pdf_text_and_rendered_page_image
+  - id: bda_format_spec
+    url: https://www.blu-raydisc.info/format-spec.php
+    publisher: "Blu-ray Disc Association"
+    title: "Blu-ray Disc format specifications page"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: bda_all_books
+    url: https://www.blu-raydisc.info/docs/Spec_Info/AllBooksAugust-14-2020.pdf
+    publisher: "Blu-ray Disc Association"
+    title: "BD format 'All Books' chart (as of August 14, 2020)"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: panasonic_bd
+    url: https://docs.connect.panasonic.com/blu-ray_disc/
+    publisher: "Panasonic Connect (Panasonic Global)"
+    title: "Blu-ray Disc (recordable and rewritable media specifications)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: ecma_267
+    url: https://ecma-international.org/wp-content/uploads/ECMA-267_3rd_edition_april_2001.pdf
+    publisher: "Ecma International"
+    title: "ECMA-267, 120 mm DVD - Read-Only Disk, 3rd edition, April 2001"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: ecma_267_page
+    url: https://ecma-international.org/publications-and-standards/standards/ecma-267/
+    publisher: "Ecma International"
+    title: "ECMA-267 landing page (title '120 mm DVD - Read-only disk')"
+    accessed: "2026-10-22"
+    read_via: web_fetch_summary
+  - id: ecma_359
+    url: https://www.ecma-international.org/wp-content/uploads/ECMA-359_1st_edition_december_2004.pdf
+    publisher: "Ecma International"
+    title: "ECMA-359, 80 mm (1,46 Gbytes per side) and 120 mm (4,70 Gbytes per side) DVD Recordable Disk (DVD-R), 1st edition, December 2004"
+    accessed: "2026-10-22"
+    read_via: pdf_text
+  - id: ecma_130_page
+    url: https://ecma-international.org/publications-and-standards/standards/ecma-130/
+    publisher: "Ecma International"
+    title: "ECMA-130 landing page (Data interchange on read-only 120 mm optical data disks (CD-ROM))"
+    accessed: "2026-10-22"
+    read_via: web_fetch_summary
+  - id: verbatim_cdr_97955
+    url: https://www.verbatim.com/en/cd/products/97955-cd-r-700mb-52x-with-branded-surface-10pk-bulk-box
+    publisher: "Verbatim Americas (manufacturer)"
+    title: "CD-R 700MB 52X with Branded Surface - 10pk Bulk Box (97955)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: verbatim_dvdr_96525
+    url: https://www.verbatim.com/en/dvd/products/96525-dvd-r-47gb-16x-with-branded-surface-100pk-tape-wrap
+    publisher: "Verbatim Americas (manufacturer)"
+    title: "DVD-R 4.7GB 16X with Branded Surface - 100pk Tape Wrap (96525)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: verbatim_dvdplusr_dl_95310
+    url: https://www.verbatim.com/en/dvd/products/95310-dvdplusr-dl-85gb-8x-with-branded-surface-20pk-spindle
+    publisher: "Verbatim Americas (manufacturer)"
+    title: "DVD+R DL 8.5GB 8X with Branded Surface - 20pk Spindle (95310)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: verbatim_dvdrw_95179
+    url: https://www.verbatim.com/en/dvd/products/95179-dvd-rw-47gb-4x-with-branded-surface-30pk-spindle
+    publisher: "Verbatim Americas (manufacturer)"
+    title: "DVD-RW 4.7GB 4X with Branded Surface - 30pk Spindle (95179)"
+    accessed: "2026-10-22"
+    read_via: raw_html
+  - id: bls_chesm
+    url: https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm
+    publisher: "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook"
+    title: "Computer Hardware Engineers (page last modified August 27, 2026, per fetch summary)"
+    accessed: "2026-10-22"
+    read_via: web_fetch_summary
+    note: "Direct scripted request returned HTTP 403."
+  - id: local_bls_yaml
+    url: "file:///C:/Github/tech_plus/curriculum/data/bls-computer-it-occupations.yml"
+    publisher: "This repository (BLS OOH figures copied by an earlier research pass)"
+    title: "bls-computer-it-occupations.yml"
+    accessed: "2026-10-22"
+    read_via: local_file
+
+# ---------------------------------------------------------------------------
+# NOTES: uncertain, conflicting, or not-found items
+# ---------------------------------------------------------------------------
+notes:
+  - topic: BLS figures seen only through a summary
+    text: "bls.gov returned HTTP 403 to a plain scripted request. All BLS figures (pay, education, jobs, outlook, openings, last-modified date, SOC code) come from the WebFetch tool's summary, not from the raw page; the summary quotes could in principle be paraphrased. Three fetches with different prompts gave identical values, and they match the earlier local file, but open the live page once before the lecture."
+  - topic: BLS vs local file
+    text: "No difference found for pay, education, growth percent, growth descriptor or projection period. The local file has no entries for number of jobs or annual openings."
+  - topic: SATA Revision 3.0 release date
+    text: "SATA-IO's revisions table says 'August 2008'; SATA-IO's white paper announcing the release is dated May 27, 2009. Do not put a precise date for Revision 3.0 on a slide; '2008-2009' or no date is safe."
+  - topic: SATA 600 MB/s is a ceiling
+    text: "SATA-IO calls ~600 MB/s the 'theoretical maximum throughput' (white paper, 2009). Real drives deliver less; the Samsung 870 EVO is rated 560 MB/s. SATA-IO's 6 Gb/s-to-MB/s explanation (8b/10b coding) was not read on a SATA-IO page and is marked unconfirmed."
+  - topic: NVMe wording
+    text: "NVM Express describes NVMe as a 'register interface and command set' and as specifications that define host software communication 'across multiple transports like PCI Express (PCIe), RDMA, TCP and more'. 'A protocol for SSDs over PCIe' is the lecture's summary, accurate for consumer M.2 SSDs but not the whole story."
+  - topic: Samsung 9100 PRO read speed conflict
+    text: "Samsung's own pages (Ireland 4TB spec table, U.S. 1TB/2TB/4TB listing lines) say up to 14,800 MB/s read / 13,400 MB/s write. A table reproduced from Samsung's launch material on third-party sites (ElevenForum, seen only in a search summary) and a B&H listing give 14,700 MB/s for the 1TB and 2TB models. Not resolved; this file uses Samsung's own pages and identifies the 4TB model. If the lecture names a capacity, check Samsung's page for that exact capacity."
+  - topic: "'Current' consumer drive"
+    text: "The 870 EVO (launched before 2026) is still listed on Samsung's New Zealand site; a retailer snippet seen in a search summary marked one capacity discontinued. Do not call it 'currently manufactured' without checking. The 9100 PRO and 990 PRO are listed on Samsung's sites; whether Samsung has a newer consumer NVMe drive than the 9100 PRO was not checked."
+  - topic: Seagate OD read
+    text: "Seagate's row is 'Max Sustained Data Rate, OD Read (MB/s)'. 'OD' is not defined on the sheet; 'outer diameter' is the researcher's reading. The sheet gives 7200RPM for ST24000DM001 but 5400RPM for some other BarraCuda models, so state the model with the speed."
+  - topic: PCIe per-lane GB/s for 4.0 and 5.0
+    text: "PCI-SIG pages read print GB/s per lane only for PCIe 3.0 (~1.0 GB/s, in an 'approximate bandwidths' table). For 4.0 and 5.0 they print GT/s (16.0, 32.0) and, for 5.0, '128.0 Gigabytes/second in each direction' for a 32-lane link. The ~2 GB/s and ~4 GB/s per-lane values here are the researcher's arithmetic. The PCI-SIG FAQ pages are legacy text written when each generation was announced (the 4.0 FAQ is in future tense)."
+  - topic: GT/s versus GB/s
+    text: "GT/s is raw signaling rate; GB/s is usable data. PCI-SIG describes the 5.0 figure as 'effective raw bandwidth', so treat GB/s values as approximate. 'x16 total' in PCI-SIG's 3.0 table counts both directions."
+  - topic: PCI replaced by PCIe
+    text: "PCI-SIG says traditional parallel buses such as PCI cannot meet new bandwidth demands and PCIe is a serial interconnect keeping PCI's software model. It does not say 'replaced', and it still lists Conventional PCI 3.0 as the current Conventional PCI standard."
+  - topic: PCI-SIG web search
+    text: "pcisig.com cannot be searched by the web-search tool (domain blocked), so PCI-SIG pages were found by following links on pcisig.com itself; PCI-SIG's formal press releases for 4.0 and 5.0 were not retrieved."
+  - topic: JEDEC pages and standards PDFs
+    text: "JEDEC's JESD79-4 and JESD79-5 PDFs are gated (HTTP 403), so the DDR mechanism was taken from a Micron DDR4 data sheet (Rev. N, 06/18, read from a Digi-Key-hosted copy). JEDEC's DDR4 document page shows JESD79-4D (Jul 2021) while its Main Memory page lists JESD79-4C; cite 'JESD79-4' without a letter. Direct requests to jedec.org/.../jesd79-5d returned 403; the jesd79-5c01 address worked."
+  - topic: DIMM definition source
+    text: "No JEDEC dictionary entry for DIMM was found. The definition is SNIA's, read through a fetch summary of the page (three quoted segments), and says '64-bit or greater data path', which is a general description, not a DDR5-specific one."
+  - topic: Optical - 650 MB CD
+    text: "A 650 MB figure for 74-minute CDs was not found on any manufacturer or standards-body page read, so it is marked unconfirmed. Verbatim's 700MB / 80-minute figure is confirmed."
+  - topic: Optical - DVD Forum and Blu-ray Disc Association sources
+    text: "dvdforum.org did not resolve (DNS failure) on 2026-10-22, and blu-raydisc.com (the BDA consumer site) timed out, so no DVD Forum page is cited. The BDA's blu-raydisc.info pages show '25/50GB' on its format chart and say formats cover single and dual layer, but do not print '25GB single layer / 50GB dual layer' as a sentence; that wording comes from Panasonic."
+  - topic: Optical - decimal GB
+    text: "Confirmed decimal: Blu-ray (Panasonic '1 GB=1 billion bytes'), Samsung SSDs ('1GB=1 Billion byte by IDEMA'), Seagate HDD ('one gigabyte, or GB, equals one billion bytes'). Not defined in the CD or DVD sources read (ECMA uses 'Gbytes' with a decimal comma; Verbatim uses '4.7GB'/'700MB'), so a decimal claim for CD/DVD is unconfirmed here."
+  - topic: Optical - DVD layers and sides
+    text: "ECMA-267's Type A/B/C/D include two-sided discs (9,4 and 17,0 Gbytes). The classroom 'DVD-5 4.7 GB / DVD-9 8.5 GB' pair corresponds to Type A (single layer) and Type C (dual layer, one side)."
+  - topic: Not collected
+    text: "WD Blue hard drive data sheet (optional example), typical DDR4/DDR5 DIMM sizes (optional), PCIe 7.0 transfer rate and release status, and PCI-SIG press releases for 4.0 and 5.0."

@@ -1,0 +1,482 @@
+---
+title: "Inside the Box"
+subtitle: "Computing Concepts · Lecture 4"
+date: last-modified
+lecture-id: components-and-storage
+tech-plus: ["2.2", "2.3"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s07-br-pc-cutaway.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[If you could upgrade one part of your phone or computer, what would it be, and why?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** storage is counted in **bytes**, throughput in **bits per second**, and processor speed in **hertz**.
+:::
+
+[Quick check]{.kicker}
+
+[Which is faster: a 500 Mbps connection, or a copy running at 50 MB/s?]{.prompt-question}
+
+::: {.answer .two-col}
+- **500 Mbps ÷ 8 = 62.5 MB/s**
+- **So the 500 Mbps connection is faster**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** what each main internal part does: motherboard, power supply, firmware, CPU, GPU, RAM, and storage. [Tech+ 2.2]{.objective}
+2. **Compare** network cards: onboard or expansion, wired or wireless. [Tech+ 2.2]{.objective}
+3. **Distinguish** volatile memory from non-volatile storage. [Tech+ 2.3]{.objective}
+4. **Compare** local storage: RAM, ROM, hard drives, SSDs, NVMe, discs, and flash drives. [Tech+ 2.3]{.objective}
+5. **Choose** storage for a job, and work out how much you need. [Tech+ 2.3]{.objective}
+
+# Part 1: The Parts
+
+## Before you open the case: unplug, and ground yourself
+
+- **Electrostatic discharge (ESD)** is the spark of static electricity you sometimes feel from a doorknob. A spark too small to feel can still damage a chip.
+- Shut down and unplug the computer first.
+- Touch bare metal on the case, or wear an anti-static wrist strap clipped to it, to drain your static.
+- Hold parts by their edges, and keep them in their anti-static bags until they go in.
+
+## Everything plugs into the motherboard
+
+:::: {.columns}
+::: {.column width="60%"}
+![Where the main parts plug in (not to scale).](../images/diagrams/motherboard.webp){fig-alt="A schematic of a desktop motherboard, labeled: rear ports including the onboard network port at the top left, the CPU socket near the top, four memory (DIMM) slots beside it, main power from the PSU at the right edge, PCIe expansion slots across the lower half with an M.2 slot for an NVMe SSD between them, SATA ports for drives at the lower right, and the firmware chip (BIOS/UEFI) near the bottom left."}
+:::
+
+::: {.column width="40%"}
+![A real motherboard, turned to match.](../images/photos/P10-motherboard.webp){fig-alt="A desktop motherboard lying flat on a white background, seen from directly above, with no processor or memory installed. Near the top center is an empty square CPU socket with a grid of tiny pin holes inside a black frame; four long blue and black memory (DIMM) slots run down the right side; long expansion slots in blue, white, and black run across the lower half, with two short blue ones; a cluster of small SATA drive ports sits at the lower right, and the rear USB, network, and audio ports line the left edge." height="380px"}
+:::
+::::
+
+- The **motherboard** (or system board) connects every part: the processor, memory, drives, expansion cards, and the ports on the back.
+
+## The power supply turns wall power into what the parts need
+
+:::: {.columns}
+::: {.column width="40%"}
+![A desktop power supply with its cables.](../images/photos/P11-power-supply.webp){fig-alt="A boxy gray metal computer power supply unit lying on a light wooden floor, with a large black fan behind a round wire guard on its top face. A thick bundle of red, yellow, black and other colored wires leaves the side of the box and fans out into separate cables ending in plastic plugs: a wide main multi-pin connector, flat L-shaped SATA power plugs, chunkier four-pin plugs and a few smaller square ones."}
+:::
+
+::: {.column width="60%"}
+- The **power supply unit (PSU)** converts the wall's alternating current (AC) into the steady direct current (DC) the parts need, at a few low voltages.
+- Its cables run to the motherboard, the processor, the graphics card, and the drives.
+- It's rated in **watts**: enough for every part, with room to spare.
+:::
+::::
+
+## Firmware wakes the computer up
+
+- **Firmware** is a program stored on a chip on the motherboard: the classic **BIOS** (basic input/output system), or its modern successor, **UEFI**. It sits in **non-volatile** memory, traditionally **ROM** (read-only memory), so it's ready the moment the power comes on.
+
+::: {.incremental}
+1. Power on: the firmware runs first.
+2. It checks the hardware: the power-on self-test (POST).
+3. It finds a drive to start from.
+4. It hands control to the operating system.
+:::
+
+::: {.more}
+Most PCs made since the 2010s use UEFI (Unified Extensible Firmware Interface) rather than the original BIOS, though people still call the setup screen "the BIOS." UEFI can start from very large drives and can check that the operating system it loads hasn't been tampered with, a feature called Secure Boot. Today's firmware chips are usually flash memory, which can be updated, rather than true read-only memory; what matters is that they are non-volatile.
+:::
+
+## The CPU follows the program's instructions
+
+:::: {.columns}
+::: {.column width="30%"}
+![](../images/props/cpu.webp){fig-alt="A pixel-art processor chip with gold contacts." height="260px"}
+:::
+
+::: {.column width="70%"}
+- The **central processing unit (CPU)** carries out a program's instructions one small step at a time: the processing in input, processing, output, and storage.
+- It has several **cores** working at once, a **clock** that sets the pace (Lecture 3), and a small, very fast memory called **cache**.
+- It sits in a socket on the motherboard, under a cooler that carries its heat away.
+:::
+::::
+
+## Two families of processors: x86 and ARM
+
+| | x86 | ARM |
+|:--|:--|:--|
+| Designed by | Intel and AMD | Arm, which licenses its designs to many chip makers |
+| Found in | most Windows desktops and laptops | phones, tablets, Apple's Macs, and many newer laptops |
+| Instructions | a large, complex set | a smaller, simpler set: **RISC**, a reduced instruction set computer |
+| Known for | speed, and running decades of older software | doing more work per watt, for long battery life |
+
+- Software is built for one family. Running it on the other takes a new version, or a translator.
+
+::: {.more}
+ARM originally stood for Acorn RISC Machine, after the British company that designed the first one in the 1980s; it now stands for Advanced RISC Machines. A RISC processor keeps each instruction simple, so it needs more of them for some jobs but can carry out each one quickly and with little power.
+:::
+
+## The GPU does thousands of small jobs at once
+
+![Not to scale: a real GPU has thousands of cores.](../images/diagrams/cpu-gpu.webp){fig-alt="Two panels. On the left, labeled CPU, eight large gold squares stand for a few powerful cores. On the right, labeled GPU, a grid of hundreds of small cyan squares stands for many small cores." width="850px" fig-align="center"}
+
+- A **graphics processing unit (GPU)** uses many small cores to do the same simple job on lots of data at once: every pixel in a frame, or the math behind AI.
+- It can be built into the processor or sit on its own expansion card.
+
+## Expansion slots add abilities
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/motherboard-pcie.webp){fig-alt="The motherboard schematic with the PCIe expansion slots outlined in gold and the rest of the board dimmed: one short x1 slot and two long x16 slots across the lower half."}
+:::
+
+::: {.column width="45%"}
+- **PCIe** (PCI Express) slots take expansion cards: graphics cards, network cards, sound cards, and more.
+- Slots come in widths, from **x1** (one lane) to **x16** (sixteen lanes); more lanes move more data.
+- **PCI** (Peripheral Component Interconnect) is the older, slower slot that came before PCIe.
+:::
+::::
+
+## A NIC connects the computer to a network
+
+- A **network interface card (NIC)** connects a computer to a network. Most are built in today, but a card can add one or upgrade it.
+
+| | Wired (Ethernet cable) | Wireless (Wi-Fi) |
+|:--|:--|:--|
+| **Onboard:** built into the motherboard | the Ethernet port on the back of most desktops | the Wi-Fi in most laptops |
+| **Expansion card:** added in a slot | a PCIe card with extra or faster Ethernet ports | a PCIe card with Wi-Fi antennas |
+
+## Check your understanding {.check}
+
+You press the power button. Which part's built-in program checks the hardware and starts the operating system?
+
+A.  The CPU
+B.  The firmware (BIOS or UEFI)
+C.  The power supply
+D.  The RAM
+
+::: {.answer}
+**B.** The firmware is the program that runs first and starts everything else. The CPU carries out its instructions (A), the power supply only provides power (C), and RAM starts out empty (D).
+:::
+
+## ENIAC filled a room, and six women programmed it {.perspective}
+
+:::: {.columns}
+::: {.column width="45%"}
+![ENIAC at the Moore School in 1946 (U.S. Army photo).](../images/photos/P15-eniac.webp){fig-alt="A black-and-white photograph of ENIAC filling a large room. Long walls of dark panels, dials and bundles of thick cables run along the left side and across the back, with tall wheeled cabinets covered in rows of switches, two oscilloscopes on a draped table and a white pillar in the middle. In the foreground a soldier in uniform stands at one of the tall cabinets with his hand on its switches, while in the background a second man in uniform and two women in skirts or dresses work at the machine, one reaching up to the switches on a cabinet and the other standing at the wall of panels."}
+:::
+
+::: {.column width="55%"}
+- In 1946, the Army unveiled **ENIAC**, built at the University of Pennsylvania to compute artillery tables: roughly 18,000 vacuum tubes and about 30 tons [@penn_eniac].
+- Six women programmed it, learning it from its diagrams: Kay McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas, and Ruth Lichterman. None was introduced at the unveiling [@chm_bartik].
+:::
+::::
+
+::: {.more}
+ENIAC had no stored program at first: to change its job, people reset switches and replugged cables. A trajectory that took a person with a desk calculator many hours (the Army said about 20, Penn says 12) took ENIAC about 30 seconds [@moye1996eniac; @penn_eniac]. The six programmers had been human "computers" calculating firing tables by hand. They were honored decades later: all six entered the Women in Technology International Hall of Fame in 1997 [@eniac_awards], and in 2023 and 2024 the Army named new supercomputers after them [@army2024eniac]. Kathy Kleiman's book *Proving Ground* tells their story [@kleiman2022proving].
+
+ENIAC's vacuum tubes were switches, like Lecture 2's relays but with no moving parts. Transistors, invented at Bell Labs in 1947, did the same job far smaller and cooler, and integrated circuits (1958–59) put many transistors on one chip: the start of Lecture 3's Moore's law.
+:::
+
+## Discuss {.prompt}
+
+[The ENIAC programmers were left out of the story for fifty years. Why are some people who build technology remembered, and others forgotten?]{.prompt-question}
+
+# Part 2: Memory and Storage
+
+## RAM forgets; storage remembers
+
+:::: {.columns}
+::: {.column width="45%"}
+![RAM: the workbench, cleared each night. Storage: the vault.](../images/scenes/s01-mc-workbench-vault.webp){fig-alt="A pixel-art workshop in cutaway: a wooden workbench covered with glowing cyan crystals and tools, a broom leaning beside it, and a heavy steel vault door in the opposite wall."}
+:::
+
+::: {.column width="55%"}
+- **Volatile** memory loses its contents when the power goes off: **RAM** and the CPU's cache.
+- **Non-volatile** storage keeps its data without power: ROM, SSDs, hard drives, discs, and flash drives.
+- That's why an unsaved essay disappears in a power cut, but your photos don't.
+:::
+::::
+
+::: {.more}
+Each new DDR generation moves data faster: DDR5 doubled DDR4's bandwidth [@jedec_ddr5]. RAM stores each bit as a tiny electric charge that leaks away within a fraction of a second, so the memory constantly refreshes it. When the power stops, the refreshing stops, and the charges fade. Flash storage traps its charges behind insulation, where they stay put for years.
+:::
+
+## RAM holds what you're working on right now
+
+![A DDR4 memory stick (DIMM): eight memory chips and a row of gold contacts with a notch.](../images/photos/P12-ram.webp){fig-alt="A DDR4 memory stick seen flat from one side, filling the frame: a long green circuit board with eight black rectangular memory chips in two groups of four, a row of tiny electronic parts below them, and a strip of gold-colored edge contacts along the bottom with a notch near the middle. Swirling copper traces run across the green board between the two groups of chips." width="1000px" fig-align="center"}
+
+- **Random-access memory (RAM)** holds the programs and files in use, so the CPU can reach them quickly. More RAM means more can be open at once.
+- It comes on sticks called **DIMMs** (dual in-line memory modules). Generations of **DDR** (double data rate) memory, such as DDR4 and DDR5, are notched differently, so each fits only its own slots.
+
+## From fast and small to slow and huge
+
+![The memory ladder: each step down holds more, costs less per gigabyte, and runs slower.](../images/diagrams/memory-ladder.webp){fig-alt="A stepped pyramid of four bands, widening toward the bottom: cache, inside the CPU, megabytes; RAM, the working space, gigabytes; SSD, flash storage, hundreds of GB to TBs; hard drive, spinning disks, terabytes. An arrow pointing up is labeled faster and costlier per gigabyte; an arrow pointing down is labeled bigger and cheaper per gigabyte. A dashed red line between RAM and SSD separates volatile, forgets without power, from non-volatile, keeps its data." width="1000px" fig-align="center"}
+
+## Hard drives spin; solid-state drives don't
+
+:::: {.columns}
+::: {.column width="45%"}
+![A hard disk drive with its cover off.](../images/photos/P13-hard-drive.webp){fig-alt="A hard disk drive seen from directly above with its cover off, on a plain white background. A large round, mirror-like platter with a silver hub in the middle fills the left side, and a slim silver arm swings out over the platter from a pivot on the right, ending in a tiny read/write head. Beside the pivot is a white plastic block with an orange wire coil, and above it a yellow flexible circuit with a black chip sits in the black metal frame." height="230px"}
+:::
+
+::: {.column width="55%"}
+![An M.2 NVMe solid-state drive, about 8 cm long.](../images/photos/P14-m2-ssd.webp){fig-alt="A single long, narrow black circuit card lying flat on a plain light-gray background. Most of the card is covered by a black label printed with white text and bar codes, including the words 'WD_BLACK SN850X NVMe SSD' and '8TB'. A row of gold contacts runs along the right end, and a semicircular notch is cut into the left end." height="230px"}
+:::
+::::
+
+- A **hard disk drive (HDD)** stores bits as magnetic spots on spinning platters, read by an arm that swings across them: cheap per gigabyte, but slower, and moving parts can break.
+- A **solid-state drive (SSD)** stores bits in flash memory chips, with no moving parts: faster, quieter, and tougher.
+
+## SATA and NVMe: how drives connect
+
+| Drive | Connects by | Rated read speed |
+|:--|:--|--:|
+| Hard drive, 7,200 rpm | SATA cable | about 190 MB/s |
+| SSD, 2.5-inch | SATA cable | up to 560 MB/s |
+| NVMe SSD, M.2 | M.2 slot, over PCIe 5.0 | up to 14,800 MB/s |
+
+[Rated speeds of current drives, from their makers [@seagate_barracuda; @samsung_870evo; @samsung_9100pro].]{.source-line}
+
+- **SATA** (Serial ATA) cables connect hard drives and many SSDs; its fastest version tops out around 600 MB/s [@sataio2009].
+- **NVMe** (Non-Volatile Memory Express) lets an SSD talk over PCIe instead, the same fast lanes graphics cards use [@nvme_about].
+
+## Discs and flash drives you can carry
+
+| Disc | Holds | Kinds |
+|:--|:--|:--|
+| CD | 700 MB | CD-ROM · CD-R · CD-RW |
+| DVD | 4.7 GB, or 8.5 GB with two layers | DVD-ROM · DVD-R · DVD-RW |
+| Blu-ray | 25 GB, or 50 GB with two layers | BD-ROM · BD-R · BD-RE |
+
+[Capacities from the DVD standard and a Blu-ray maker [@ecma267; @panasonic_bd].]{.source-line}
+
+- Discs are read and written by a laser: ROM discs come pre-recorded, R discs record once, RW (and Blu-ray's RE) can be erased and rewritten.
+- **USB flash drives** hold the same flash memory as an SSD in a pocket-sized stick.
+
+## How to work out how many discs or drives you need
+
+1. **Put both in the same unit**, as in Lecture 3.
+2. **Divide** the data by one disc's or drive's capacity.
+3. **Round up**: a partly filled disc is still a whole disc.
+
+## Worked examples: backups
+
+**Example 1:** 100 GB of photos on DVDs (4.7 GB each)
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Same unit? | both in GB already |
+| Divide | 100 ÷ 4.7 = 21.3 |
+| Round up | **22 DVDs** |
+:::
+
+. . .
+
+**Example 2:** the same 100 GB on Blu-ray discs (25 GB each)
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Divide | 100 ÷ 25 = 4 |
+| Round up | exactly **4 discs** (nothing to round) |
+:::
+
+. . .
+
+A single 1 TB drive holds the same photos ten times over.
+
+## Your turn {.check}
+
+A 60 GB game library needs backing up. How many **25 GB Blu-ray discs** would it take? How many **8 GB flash drives**?
+
+::: {.answer}
+| Step | Work |
+|:-----|:-----|
+| Blu-ray | 60 ÷ 25 = 2.4, so round up to **3 discs** |
+| Flash drives | 60 ÷ 8 = 7.5, so round up to **8 drives** |
+:::
+
+## Check your understanding {.check}
+
+Which of these is **volatile**?
+
+A.  RAM
+B.  ROM
+C.  An SSD
+D.  A DVD
+
+::: {.answer}
+**A.** RAM loses its contents when the power goes off. ROM, SSDs, and DVDs are all non-volatile: they keep their data without power.
+:::
+
+## Who gets to fix your device? {.perspective}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s08-tr-repair-bench.webp){fig-alt="A pixel-art repair bench with an opened smartphone, its battery lifted out beside it, a tray of tiny screws, precision screwdrivers, a magnifying lamp, and a replacement battery in a box."}
+:::
+
+::: {.column width="66%"}
+- **Right to repair** means owners and independent shops can get the parts, tools, manuals, and software needed to fix a device, on fair terms.
+- Eight U.S. states passed electronics repair laws from 2022 to 2025 [@ny2022repair]. Oregon's bans "parts pairing," which locks a phone to its original parts [@or2024repair].
+- The FTC found "scant evidence" for makers' repair limits [@ftc2021nixing]; makers cite battery safety, security, and fake parts.
+:::
+::::
+
+::: {.more}
+Apple, Samsung, and Google began selling parts and tools to the public in 2022 [@apple2021repair]. The European Union's right-to-repair directive requires its member countries to apply new repair rules from July 2026 [@ep2024repair]. The state laws differ in what they cover: several exclude video game consoles, some exclude appliances, and each applies only to devices sold after a certain date.
+:::
+
+## Career spotlight: computer hardware engineers {.career}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s01-bl-hardware-engineer.webp){fig-alt="A pixel-art hardware engineer with gray hair and safety glasses holds a green circuit board, beside a magnifying lamp on a workbench."}
+:::
+
+::: {.column width="66%"}
+- **What they do:** "research, design, develop, and test computers and related equipment" [@bls_hardware].
+- **How people start:** typically a bachelor's degree.
+- **Pay and outlook:** median pay of $161,740 (2025); 9% growth for 2025–35, much faster than average.
+- **Why here:** they design the parts in this lecture, from chips to circuit boards.
+:::
+::::
+
+## Choosing parts, at a glance
+
+| Part | Its job | What to compare |
+|:--|:--|:--|
+| CPU | runs the instructions | cores and clock speed (GHz); x86 or ARM |
+| GPU | graphics and parallel math | built in, or a separate card |
+| RAM | holds what's in use | how many GB |
+| Storage | keeps everything | SSD or hard drive; NVMe or SATA; how many GB or TB |
+| NIC | connects to networks | wired or wireless; built in, or a card |
+
+## Discuss {.prompt}
+
+[Should you have the right to fix your own phone, even if its maker says that's less safe or less secure? Where would you draw the line?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 5: Making Connections.** How can one USB-C port charge a laptop, drive a monitor, and connect a drive?
+:::
+
+::: {.column width="45%"}
+![](../images/scenes/s08-br-laptop-connections.webp){fig-alt="A pixel-art desk with an open laptop joined by single cables to an external monitor, a small external drive, and a charger plugged into the wall."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Motherboard (system board)
+: The main circuit board that every part of a computer connects to.
+
+Power supply unit (PSU)
+: The part that turns wall power (AC) into the low-voltage DC the parts need.
+
+Firmware (BIOS, UEFI)
+: The program stored on the motherboard that checks the hardware and starts the operating system.
+
+Electrostatic discharge (ESD)
+: A spark of static electricity, strong enough to damage chips even when you can't feel it.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Central processing unit (CPU)
+: The chip that carries out a program's instructions.
+
+Core and cache
+: One of several processors on a CPU chip; a small, very fast memory inside the CPU.
+
+ARM and RISC
+: A family of processors (Advanced RISC Machines) built on a reduced instruction set computer design: fewer, simpler instructions.
+
+Graphics processing unit (GPU)
+: A processor with many small cores that do the same job on lots of data at once.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+PCI and PCIe
+: Expansion slots: the older Peripheral Component Interconnect, and the faster PCI Express.
+
+Network interface card (NIC)
+: The part that connects a computer to a network, wired or wireless, built in or on a card.
+
+Random-access memory (RAM)
+: Volatile memory that holds the programs and data in use.
+
+DIMM and DDR
+: A memory stick (dual in-line memory module); double data rate, the kind of memory on it (DDR4, DDR5).
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Volatile and non-volatile
+: Loses its contents without power; keeps them without power.
+
+Read-only memory (ROM)
+: Non-volatile memory written once and then only read, traditionally used for firmware.
+
+Hard disk drive (HDD)
+: Storage on spinning magnetic platters, read by a moving arm.
+
+Solid-state drive (SSD)
+: Storage on flash memory chips, with no moving parts.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+SATA and NVMe
+: Serial ATA, the cable connection for hard drives and many SSDs; Non-Volatile Memory Express, which connects SSDs over PCIe.
+
+CD, DVD, and Blu-ray (BD)
+: Laser-read discs holding about 700 MB, 4.7 GB, and 25 GB per layer.
+
+-ROM, -R, -RW
+: A disc that's read-only, recordable once, or rewritable (CD-ROM, DVD-R, DVD-RW, BD-ROM, and so on).
+
+Flash drive
+: A pocket-sized USB stick of flash memory.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+<!-- Photo credits: the attribution lines from images/photos/P10-P15 *.yml -->
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- ASUS M5A99X EVO desktop motherboard (Rev1.01), top view, photographed 6 January 2012 by D-Kuru, [CC BY-SA 3.0 AT](https://creativecommons.org/licenses/by-sa/3.0/at/deed.en), via Wikimedia Commons (resized, and rotated a quarter turn clockwise).
+- Take Me TM450 Silent 450 W computer power supply unit with its cables laid out, photographed 25 December 2021 by Maciej Ławrecki, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons (resized).
+- DDR4 RAM module (Samsung M378A2K43CB1-CTD, 16 GiB), high-resolution scan of 12 June 2021 by PantheraLeo1359531, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (resized).
+- Toshiba MK4309MAT hard disk drive with its cover and upper magnet removed, photographed 11 February 2021, (c) Raimond Spekking, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons (resized).
+- Western Digital SN850X 8 TB NVMe solid-state drive (front side), photographed 23 June 2026 by 4300streetcar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (resized).
+- ENIAC at the Moore School of Electrical Engineering, 1946. U.S. Army Photo (unidentified U.S. Army photographer), public domain, via Wikimedia Commons.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
