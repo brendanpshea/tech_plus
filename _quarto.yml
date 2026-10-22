@@ -1,0 +1,44 @@
+# Computing Concepts: every lecture renders two ways from one source.
+#   slides   (revealjs)  lectures/NN-<id>.html        for class; carry themselves
+#   reading  (html)      lectures/NN-<id>.notes.html  the same slides, plus ::: {.more}
+#                                                     blocks, for online study and review
+# Start a lecture from lectures/_template.qmd. Render with:  quarto render
+# Citations use Quarto's default style, Chicago author-date.
+
+project:
+  type: default
+  output-dir: _site
+  render:
+    - lectures/*.qmd
+
+author: "Brendan Shea, PhD"
+license: "CC BY-NC"
+lang: en
+bibliography: refs.bib
+link-citations: true
+filters:
+  - filters/codex.lua
+
+format:
+  revealjs:
+    theme: [default, theme/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    slide-number: c/t
+    hash-type: number
+    transition: none
+    background-transition: none
+    controls-tutorial: false
+    preview-links: false
+    menu: true
+    reference-location: document
+    citations-hover: true
+  html:
+    output-ext: notes.html
+    theme: [cosmo, theme/reading.scss]
+    toc: true
+    toc-depth: 2
+    toc-title: "In this lecture"
+    reference-location: document
+    citations-hover: true

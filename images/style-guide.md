@@ -99,7 +99,7 @@ graphviz, and CSS.
 
 | Name | Hex | Means |
 |---|---|---|
-| Midnight indigo | `#1C1838` | Scene background, deep shadows |
+| Midnight indigo | `#2D2C42` | Scene background, deep shadows. This is what Gemini renders for the name; slides and diagrams use it so tiles blend in |
 | Parchment cream | `#F1E4C3` | Sheet gutters, paper, light surfaces |
 | Hearth gold | `#F2B544` | Power, value, keys, things that matter |
 | Crystal cyan | `#4CD3E6` | Data, signals, information in motion |

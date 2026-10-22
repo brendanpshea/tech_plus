@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "images"
 OUT = IMAGES / "diagrams"
 
-INDIGO = (28, 24, 56)
-SHADOW = (19, 16, 39)
+INDIGO = (45, 44, 66)      # what Gemini renders for "midnight indigo"; matches the tiles
+SHADOW = (33, 32, 50)
 PARCHMENT = (241, 228, 195)
 GOLD = (242, 181, 68)
 CYAN = (76, 211, 230)

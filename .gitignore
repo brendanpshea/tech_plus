@@ -11,3 +11,6 @@ _site/
 # Raw generator output and local previews
 gemini-web/
 build/
+
+/.quarto/
+**/*.quarto_ipynb

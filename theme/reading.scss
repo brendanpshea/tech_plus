@@ -1,0 +1,86 @@
+/*-- scss:defaults --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+// Pixel Codex palette, darkened where needed so text clears WCAG AA (4.5:1) on white.
+$codex-indigo: #1C1838;
+$codex-teal: #0B6E80;
+$codex-green: #3E7D32;
+$codex-amber: #9A5B00;
+$codex-violet: #5B3FB5;
+$codex-red: #B33A28;
+$codex-paper: #F7F3E8;
+
+$font-family-sans-serif: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+$body-color: #22202E;
+$headings-color: $codex-indigo;
+$link-color: $codex-teal;
+
+/*-- scss:rules --*/
+
+// The same slide kinds as the slides, marked by their heading color.
+section.prompt > h2 { color: $codex-teal; }
+section.check > h2 { color: $codex-amber; }
+section.career > h2 { color: $codex-green; }
+section.perspective > h2 { color: $codex-violet; }
+section.ticket > h2 { color: $codex-red; }
+
+.kicker {
+  color: $codex-teal;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+p:has(> .kicker) { margin-bottom: 0.2rem; }
+
+.last-time {
+  margin: 1rem 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 5px solid #8A93A6;
+  background: $codex-paper;
+}
+
+.prompt-question {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+details.answer,
+.exam-tip {
+  margin: 1rem 0;
+  padding: 0.6rem 0.9rem;
+  background: $codex-paper;
+  border-left: 5px solid;
+}
+details.answer { border-color: $codex-green; }
+details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green; }
+.exam-tip { border-color: $codex-amber; }
+
+.objective {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.6rem;
+  background: #ECE8F6;
+  color: #3A3460;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+// Reading-only depth and detail (::: {.more}); left out of the slides.
+.more {
+  margin: 0.75rem 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid #D8D3C4;
+}
+
+.two-col :is(ul, ol) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 2rem;
+}
+
+.glossary dt { font-weight: 700; margin-top: 0.6rem; }
+
+// Answer choices (see slides.scss).
+.upper-alpha > ol { list-style-type: upper-alpha; }

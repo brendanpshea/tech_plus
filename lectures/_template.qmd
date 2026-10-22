@@ -1,0 +1,270 @@
+---
+# LECTURE TEMPLATE. Copy to lectures/NN-<lecture-id>.qmd (e.g. 01-what-is-a-computer.qmd).
+#
+# One source, two outputs:
+#   slides   NN-<id>.html        for class. Slides carry themselves: no speaker notes.
+#   reading  NN-<id>.notes.html  the same slides as a page, plus ::: {.more} blocks
+#                                with depth that would crowd a slide.
+#
+# Budget: 30-40 slides, 50-75 minutes.
+#   Opening (4)       title, bell ringer, where we left off, learning outcomes
+#   Part 1 (10-14)    content, a check, a perspective (history/philosophy/ethics)
+#   Middle (1)        discussion question
+#   Part 2 (10-14)    content, a check, career spotlight, troubleshooting ticket (L06 on)
+#   Closing (6-8)     discussion question, exit ticket, coming up next, glossary,
+#                     references, image credits
+#
+# Conventions:
+#   - Slide titles state the takeaway as a sentence when they can ("RAM forgets when
+#     the power goes off", not "RAM"). The title is what a student remembers, and what
+#     a screen reader announces.
+#   - Every image has a caption (the point) and fig-alt (what it shows). The render
+#     warns about any image without fig-alt.
+#   - Reveal by click where the pause does work: answers, steps in a process, a
+#     prediction before the reveal. Not on every list.
+#   - Spell out each acronym the first time it appears, and add it to the glossary.
+#   - Cite with [@key] from refs.bib (Chicago author-date).
+title: "Lecture Title: A Question or a Promise"
+subtitle: "Computing Concepts · Lecture 00"
+date: last-modified
+lecture-id: lecture-id         # this lecture's id in curriculum/outline.yml
+tech-plus: ["0.0"]             # the Tech+ objectives it teaches (its primary items)
+title-slide-attributes:        # optional art beside the title; the tiles share the slide color
+  data-background-image: ../images/scenes/s01-tl-ipos-engine.webp
+  data-background-size: 40%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- Open-ended, rooted in students' own experience or opinions, with no single right
+answer, so every student has something to say. Avoid quiz questions in disguise. Ask it
+directly; whether students write or talk it over is a choice made in the moment. -->
+
+[Which device in your home do you think is secretly the most powerful computer? What makes you think so?]{.prompt-question}
+
+## Where we left off
+
+<!-- Skip in Lecture 1. A one-sentence recap, then one quick retrieval question about
+last time with its answer revealed on click; spaced retrieval is what makes earlier
+material stick. Keep the answer short and structured; {.two-col} puts a short list in
+two columns. -->
+
+::: {.last-time}
+**Last time:** every computer takes **input**, **processes** it, produces **output**, and **stores** data.
+:::
+
+[Quick check]{.kicker}
+
+[Name the input, processing, output, and storage in a smart thermostat.]{.prompt-question}
+
+::: {.answer .two-col}
+- **Input:** the room's temperature
+- **Processing:** comparing it to your setting
+- **Output:** switching the heat on or off
+- **Storage:** your saved schedule
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** why computers store everything as binary digits. [Tech+ 1.2]{.objective}
+2. **Convert** a number between binary and decimal. [Tech+ 1.2]{.objective}
+3. **Distinguish** bits from bytes, and storage units from throughput units. [Tech+ 1.3]{.objective}
+
+<!-- Three to five outcomes, each starting with a measurable verb (explain, identify,
+compare, configure...), each tagged with the Tech+ objective it serves. Together they
+should cover the lecture's tech-plus list. -->
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for.
+:::
+
+# Part 1: A Section Title
+
+<!-- Level-1 headings make section slides; use two or three per lecture. -->
+
+## A computer stores every number as a pattern of switches, on or off
+
+![The byte 01000001: the lanterns for 64 and 1 are lit, so the byte stores 64 + 1 = 65.](../images/diagrams/byte-01000001-value.webp){fig-alt="Eight brass lanterns hang from a wooden beam. The second and the eighth glow cyan and the rest are dark. Under each lantern are its bit, 0 or 1, and its place value, from 128 down to 1. Beneath them all: 64 + 1 = 65."}
+
+<!-- Assertion-evidence: the title makes the claim, the figure is the evidence. The
+caption says what to notice; the fig-alt describes what is there for someone who
+can't see it. -->
+
+## Some points are best revealed one at a time
+
+::: {.incremental}
+- Use a build when order matters: steps, causes and effects, a growing argument.
+- Each click adds one idea, so the class looks at the same thing at the same time.
+- Lists that are simply facts can appear all at once.
+:::
+
+## Predict first, then reveal
+
+If a byte has 8 bits, how many different values can it store?
+
+. . .
+
+**256.** Each bit doubles the possibilities: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 2^8^ = 256, which is why one byte holds the numbers 0 through 255.
+
+::: {.exam-tip}
+**Exam tip:** CompTIA's objectives list "Terabytes per second (Tbps)." Tbps actually means terabits per second; expect the exam's wording, but know the difference.
+:::
+
+## Pictures and points can share a slide
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../images/scenes/s03-tr-throughput-aqueducts.webp){fig-alt="Three stone aqueduct channels run from a mountain spring. The narrow one carries boats in single file; the widest carries many boats side by side."}
+:::
+
+::: {.column width="55%"}
+- **Bandwidth** is how wide the channel is: the most it could carry.
+- **Throughput** is how much actually gets through.
+- A wider channel helps only if the boats can fill it.
+:::
+::::
+
+<!-- An image whose meaning is carried by the text beside it needs no caption, but it
+still needs fig-alt. -->
+
+::: {.more}
+Internet providers advertise bandwidth. The throughput you measure is almost always lower, because every link between you and the server shares capacity with other traffic, and the slowest link sets the pace.
+:::
+
+## Check your understanding {.check}
+
+<!-- Exam-style multiple choice, two or three per lecture. The answer explains why the
+best distractor is wrong. -->
+
+A home internet plan is advertised at 500 Mbps. About how long does a 5 GB download take?
+
+A.  About 10 seconds
+B.  About 80 seconds
+C.  About 10 minutes
+D.  About 80 minutes
+
+::: {.answer}
+**B.** 5 GB is 40 gigabits (8 bits per byte), and 40 Gb ÷ 0.5 Gbps = 80 seconds. Answer A forgets that a byte is eight bits.
+:::
+
+## Then and now: before the transistor, computers filled rooms {.perspective}
+
+<!-- One history, philosophy, or ethics segment from the outline's perspectives. History
+images show machines and places, never real people; use archival photos for people. -->
+
+:::: {.columns}
+::: {.column width="45%"}
+![A 1940s computer room, drawn for this course.](../images/scenes/s01-mr-1940s-computer-room.webp){fig-alt="Tall black cabinets covered in dials, switches, and vacuum tubes stand in a wood-floored room, linked by thick patch cables. An empty wooden chair sits in front of them."}
+:::
+
+::: {.column width="55%"}
+- Early electronic computers used thousands of vacuum tubes and filled whole rooms.
+- Each tube was a switch, like one lantern in a byte.
+- Today a single chip holds billions of transistor switches.
+:::
+::::
+
+# Part 2: Another Section Title
+
+## Discuss {.prompt}
+
+<!-- The middle discussion question: open-ended, connected to what was just taught. -->
+
+[Is there any information that *can't* be stored as 0s and 1s? What would be lost if we tried?]{.prompt-question}
+
+
+## Career spotlight: Computer support specialist {.career}
+
+<!-- From the outline's career for this lecture. Check the current source and update
+its urldate in refs.bib before teaching; pay and outlook change every year. The
+portrait is literal, and its age, skin tone, and gender come from tools/draw_people.py. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+![](../images/scenes/s03-bl-support-specialist.webp){fig-alt="A smiling support specialist in a green cardigan and a headset holds an open laptop and gives a thumbs-up, with a toolkit beside her feet."}
+:::
+
+::: {.column width="60%"}
+- **What they do:** help people and organizations solve computer problems, in person, by phone, or remotely [@bls_ooh].
+- **How people start:** some positions require a degree; others accept certifications and experience.
+- **Pay and outlook:** median pay and projected growth, from the current Handbook.
+:::
+::::
+
+## Troubleshooting ticket {.ticket}
+
+<!-- From Lecture 6 on: a short scenario that applies the troubleshooting method to
+this lecture's topic. -->
+
+> **Ticket:** "My new webcam isn't showing up in my video calls."
+
+Which step of the troubleshooting method comes first, and what would you ask?
+
+::: {.answer}
+**Identify the problem.** Ask questions and gather information first: Does the webcam appear in other apps? Did it ever work? What changed?
+:::
+
+## Discuss {.prompt}
+
+<!-- The closing discussion question: reflective, looking outward. -->
+
+[Should every home device be "smart"? Name one you'd keep "dumb" on purpose, and explain why.]{.prompt-question}
+
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+
+## Coming up next
+
+**Lecture 00 + 1: Next Lecture's Title.** A one-sentence hook for what comes next.
+
+# Review
+
+## Glossary {.glossary-slide}
+
+<!-- Standard form: "TERM is a CATEGORY that DISTINGUISHING FEATURE." Include every
+acronym the outline assigns to this lecture. In the slides each definition appears
+on click, so students can test themselves first. Four to six terms per slide. -->
+
+::: {.glossary}
+Bit
+: The smallest unit of digital data: a single binary digit, either 0 or 1.
+
+Byte
+: A unit of data made of eight bits, enough to store one of 256 values.
+
+Bandwidth
+: The maximum rate at which a connection can carry data, usually given in bits per second.
+
+Throughput
+: The rate at which data actually moves across a connection, which is at most its bandwidth.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Mbps
+: Megabits per second: a unit of throughput equal to one million bits per second.
+
+Binary
+: A number system that uses only two digits, 0 and 1, with place values that are powers of two.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts; each one's prompt is recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- **Photos:** title, creator, source, license (one line for each).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

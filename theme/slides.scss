@@ -1,0 +1,135 @@
+/*-- scss:defaults --*/
+
+// Atkinson Hyperlegible was designed for readers with low vision.
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+// Pixel Codex palette (images/style-guide.md). The *-text variants are lightened
+// so text clears WCAG AA contrast (4.5:1) on the slide background; checked ratios
+// range from 4.9 (violet) to 10.7 (parchment).
+$codex-indigo: #2D2C42;          // the indigo Gemini actually renders, so tiles blend in
+$codex-indigo-raised: #3B3A55;   // boxes; violet and red text are too dim on it
+$codex-parchment: #F1E4C3;
+$codex-gold: #F2B544;
+$codex-cyan: #4CD3E6;
+$codex-moss: #6BBF59;
+$codex-ember-text: #F07A66;
+$codex-violet-text: #A98BF0;
+$codex-slate-text: #9AA7BC;
+
+$body-bg: $codex-indigo;
+$body-color: $codex-parchment;
+$link-color: $codex-cyan;
+$font-family-sans-serif: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $codex-gold;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 37px;
+$presentation-h2-font-size: 1.4em;
+$presentation-title-slide-text-align: left;
+$code-block-bg: $codex-indigo-raised;
+$code-color: $codex-cyan;
+$selection-bg: $codex-cyan;
+
+/*-- scss:rules --*/
+
+.reveal .footer,
+.reveal .slide-number {
+  color: $codex-slate-text;
+}
+
+// The title slide is #title-slide, or section.quarto-title-block when it has
+// background art. Keep its text to the left, clear of any art placed beside it.
+.reveal .slides :is(#title-slide, section.quarto-title-block) {
+  > * { max-width: 54%; }
+  .title { color: $codex-gold; }
+  .subtitle { color: $codex-cyan; }
+  .quarto-title-author-name, .date { color: $codex-parchment; }
+}
+
+// Answer choices (A, B, C, D). HTML matches type="a" without regard to case, and
+// Chromium ignores the case-sensitive "s" selector flag, so the filter wraps these
+// lists in .upper-alpha instead.
+.reveal .slides .upper-alpha > ol { list-style-type: upper-alpha; }
+
+// Each kind of slide gets an accent on its title, so students learn the rhythm:
+// discussion (cyan), check (gold), career (green), perspective (violet), ticket (red).
+.reveal section.prompt h2 { color: $codex-cyan; }
+.reveal section.check h2 { color: $codex-gold; }
+.reveal section.career h2 { color: $codex-moss; }
+.reveal section.perspective h2 { color: $codex-violet-text; }
+.reveal section.ticket h2 { color: $codex-ember-text; }
+.reveal section:is(.prompt, .check, .career, .perspective, .ticket) h2 {
+  border-bottom: 4px solid currentColor;
+  padding-bottom: 0.15em;
+}
+
+// A small label above a question, e.g. "Quick check".
+.reveal .kicker {
+  color: $codex-cyan;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.reveal p:has(> .kicker) { margin-bottom: 0.1em; }
+
+// The recap on "Where we left off": context, so quieter than new material.
+.reveal .last-time {
+  margin-bottom: 1em;
+  padding: 0.45em 0.9em;
+  border-left: 6px solid $codex-slate-text;
+  background: $codex-indigo-raised;
+  font-size: 0.85em;
+}
+
+// A question set apart from the text. On a discussion slide (.prompt) it is the
+// whole slide, so it can afford larger type.
+.reveal section.prompt .prompt-question { font-size: 1.4em; }
+.reveal .prompt-question {
+  font-size: 1.15em;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.reveal :is(.answer, .exam-tip) {
+  margin-top: 0.9em;
+  padding: 0.5em 0.9em;
+  background: $codex-indigo-raised;
+  border-left: 6px solid;
+  font-size: 0.8em;
+}
+.reveal .answer { border-color: $codex-moss; }
+.reveal .exam-tip { border-color: $codex-gold; }
+
+.reveal .objective {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.55em;
+  border-radius: 0.7em;
+  background: $codex-indigo-raised;
+  color: $codex-slate-text;
+  font-size: 0.6em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+// Short lists (answers, comparisons) in two columns: ::: {.two-col}. A grid keeps
+// the rows aligned (CSS columns drifted), reading left to right, top to bottom.
+.reveal .two-col :is(ul, ol) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em 2em;
+  margin: 0 0 0 1em;
+}
+
+.reveal .glossary {
+  font-size: 0.8em;
+  dt { color: $codex-gold; font-weight: 700; margin-top: 0.45em; }
+  dd { margin-left: 1.2em; }
+}
+
+.reveal figcaption,
+.reveal .figure-caption {
+  color: $codex-slate-text;
+  font-size: 0.6em;
+}
