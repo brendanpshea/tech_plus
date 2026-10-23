@@ -301,7 +301,7 @@ The setup is the hard part: which numbers matter, and what to compare them with.
 
 :::: {.columns}
 ::: {.column width="50%"}
-![The back of a graphics card.](../images/photos/P17-display-ports.webp){fig-alt="Close-up of the metal rear bracket of a graphics card, seen at an angle on a wooden surface, with part of its black cooling fan above. A wide port with a grid of pin holes and two silver thumbscrew posts sits at the upper right. Along the bottom is a row of four smaller ports: the first, third, and fourth each have one cut corner; the second has two."}
+![](../images/photos/P17-display-ports.webp){fig-alt="Close-up of the metal rear bracket of a graphics card, seen at an angle on a wooden surface, with part of its black cooling fan above. A wide port with a grid of pin holes and two silver thumbscrew posts sits at the upper right. Along the bottom is a row of four smaller ports: the first, third, and fourth each have one cut corner; the second has two."}
 :::
 
 ::: {.column width="50%"}

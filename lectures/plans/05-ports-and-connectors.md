@@ -153,7 +153,8 @@ cable before a paired question.
   steps are opened, because they run past the bottom of slides 24 and 25. A
   `.listing` style sets off product listings.
 - **P17** (a graphics card's bracket) carries the "one cut corner" check (slide 27),
-  and D1 alone illustrates "Four display connectors."
+  with no caption so the revealed answer fits, and D1 alone illustrates "Four display
+  connectors."
 - **Wireless peripherals** is a table only; the D3 sprite row wasn't needed.
 - **Drawn but unused:** D2's `usb-c-jobs-power` and `usb-c-jobs-data` highlights,
   left for Lecture 6 or the problem set.
@@ -184,6 +185,8 @@ cable before a paired question.
 colors; storage units, how many fit, download time; how many discs), and
 `calculators.qmd` collects them all on one page (`calculators.html`).
 
-**Template fix, later:** in Lectures 4 and 5, the credits slide's last line ("These
-materials are licensed...") meets the menu button, as do some figure captions in a
-column (Lecture 3's throughput slide, Lecture 4's RAM slide).
+**Template fix, done:** the menu button and slide number used to sit on top of the
+slides' last lines (credits slides, figure captions in a column). They're now smaller
+and placed in the empty band reveal leaves beside and below each slide, which
+`margin: 0.08` in `_quarto.yml` keeps at least 4% of the window wide
+(`theme/slides.scss`).

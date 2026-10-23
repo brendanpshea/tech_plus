@@ -39,6 +39,26 @@ $selection-bg: $codex-cyan;
   color: $codex-slate-text;
 }
 
+// The menu button and slide number sit in the empty band reveal leaves around the
+// slide (margin: 0.08 in _quarto.yml: at least 4% of the window on each side and
+// below), so they never cover a slide's last line, whatever the window's shape.
+// The menu icon is left of the slide; the slide number is in the corner below it.
+body .reveal .slide-menu-button {
+  left: 3px;
+  bottom: 3px;
+  .fas.fa-bars::before {
+    width: 22px;
+    height: 22px;
+    background-size: 22px 22px;
+  }
+}
+.reveal .slide-number {
+  right: 3px;
+  bottom: 3px;
+  padding: 3px 4px;
+  font-size: 11px;
+}
+
 // The title slide is #title-slide, or section.quarto-title-block when it has
 // background art. Keep its text to the left, clear of any art placed beside it.
 .reveal .slides :is(#title-slide, section.quarto-title-block) {
