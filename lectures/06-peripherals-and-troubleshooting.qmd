@@ -1,0 +1,419 @@
+---
+title: "It Worked Yesterday"
+subtitle: "Computing Concepts · Lecture 6"
+date: last-modified
+lecture-id: peripherals-and-troubleshooting
+tech-plus: ["2.4", "1.4"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s03-br-printer-bug.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[Think of the last time a device stopped working. What did you try first?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** a **port**, a **connector**, and a **standard** are different things. USB-C is a shape; the standard behind it decides what it can do.
+:::
+
+[Quick check]{.kicker}
+
+[A USB-C port won't run your monitor. Name one reason. And which connector carries video and sound to most TVs?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The port or the cable doesn't carry video**
+- **HDMI**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** how a device gets its driver: plug and play vs. driver installation. [Tech+ 2.4]{.objective}
+2. **Set up** common peripherals, including the steps after the driver. [Tech+ 2.4]{.objective}
+3. **Explain** what a UPS does, and how to size one. [Tech+ 2.4]{.objective}
+4. **Apply** the six-step troubleshooting method, with or without AI's help. [Tech+ 1.4]{.objective}
+5. **Connect** troubleshooting to the scientific method.
+
+## Think about it
+
+The printer worked yesterday. Today, nothing prints.
+
+Where do you start? Write down your first three moves; we'll work through it in Part 2.
+
+# Part 1: Setting Up Peripherals
+
+## Most devices set themselves up: plug and play
+
+![Each of these uses a driver already built into the operating system.](../images/diagrams/pnp-devices.webp){fig-alt="A row of five devices, labeled: a keyboard, a wired mouse, a webcam on a stand, a headset with a microphone, and a USB flash drive." width="1000px" fig-align="center"}
+
+- **Plug and play:** connect a device, and the operating system recognizes it and loads a driver for it, from the computer or from Windows Update [@ms_pnp; @ms_driver_rules].
+- Many devices belong to a standard **device class**: keyboards and mice (HID), storage, webcams (video), audio. One driver built into the OS works with every brand in the class [@ms_usb_classes].
+
+## Plugging in starts a conversation
+
+![](../images/diagrams/device-handshake.webp){fig-alt="A laptop and a USB device. A cyan arrow from the laptop to the device is labeled 1, Who are you? A gold arrow back is labeled 2, Vendor 045E, product 078E, plus class codes: what kind of device it is. Below, 3: the OS finds a driver that matches." width="1000px" fig-align="center"}
+
+- The device sends its **vendor ID** (its maker), **product ID** (its model), and **class codes**; Windows builds them into a hardware ID and finds a matching driver [@ms_usb_descriptors; @ms_hardware_ids].
+- The IDs are in hex (Lecture 2). Microsoft's own example is `USB\VID_045E&PID_078E`; 045E is Microsoft's vendor ID [@ms_usbdevice; @ms_usb_device_descriptors].
+
+::: {.more}
+Windows' Device Manager lists each device with its type, its status, and its maker [@ms_device_manager]. A device's properties there include its hardware IDs, the identifiers Windows matches to a driver package [@ms_hardware_ids]. The USB Implementers Forum assigns every vendor ID, so no two companies share one [@usbif_vid].
+:::
+
+## A driver translates between the OS and the device
+
+![](../images/diagrams/device-stack.webp){fig-alt="Three stacked layers: App, Operating system, Driver. On the left, cyan arrows go down from the app to a printer: print this page, then a print job, then the printer's own commands. On the right, gold arrows go up from a keyboard to the app: a code for the key, then key A pressed, then the letter A." width="900px" fig-align="center"}
+
+- A **driver** is software that lets the operating system and a device communicate [@ms_driver].
+- Windows Update brings most drivers. Otherwise, get them from the maker's own website, never another download site [@ms_update_drivers].
+
+## Plug and play, or a driver to install?
+
+| Device | Usually | Why |
+|:--|:--|:--|
+| Keyboard, mouse | plug and play | a standard class (HID) |
+| Webcam, headset | plug and play | standard video and audio classes |
+| External drive, flash drive | plug and play | the standard storage class |
+| Printer, scanner | usually Windows' built-in driver | the maker's app adds extras; older models may need the maker's driver |
+| Graphics card (Lecture 4) | the maker's driver | without it, Windows uses a basic display driver |
+
+[From Microsoft [@ms_usb_classes; @ms_printer_eos; @ms_basic_display].]{.source-line}
+
+## Check your understanding {.check}
+
+A new USB mouse works seconds after you plug it in. What did the computer learn from it?
+
+A.  Its vendor ID, product ID, and class, so a standard driver fits
+B.  Its serial number, so it could download the maker's driver
+C.  Nothing: mice don't use drivers
+D.  Its speed, so it could pick a faster port
+
+::: {.answer}
+**A.** The mouse said what it is, and its class (HID) has a driver built into the OS. Nothing was downloaded (B); every device needs a driver, even if it's built in (C); and the IDs, not the speed, decide the driver (D).
+:::
+
+## The driver isn't the last step
+
+| Device | Other steps |
+|:--|:--|
+| Printer | load paper; install the ink or toner; set it as the default printer; print a test page |
+| Scanner | install its scan app, or use the OS's |
+| Webcam | allow apps to use the camera, in the privacy settings |
+| Speakers, headset | choose it as the sound output (and microphone) |
+| External drive | format it for the computers that will use it; eject it before unplugging |
+| Displays | next slide |
+
+[Steps from Microsoft and Apple support [@ms_scanner; @PENDING_setup_steps].]{.source-line}
+
+## Monitors, projectors, and smart TVs
+
+:::: {.columns}
+::: {.column width="30%"}
+![](../images/props/monitor.webp){fig-alt="A pixel-art flat-screen monitor on a stand, its screen blank and pale blue."}
+:::
+
+::: {.column width="70%"}
+- **Monitor:** set the resolution and refresh rate.
+- **Projector:** choose its input source, then focus, and fix the keystone (squaring the picture) [@PENDING_projector].
+- **Smart TV:** choose the HDMI input it's plugged into, or cast to it (Lecture 5) [@PENDING_tv_input].
+- Duplicate or extend with the Windows key + P [@microsoft_monitors].
+:::
+::::
+
+## How to set up a peripheral
+
+1. **Fit:** check the port, connector, and standard (Lecture 5), and that the device works with your OS.
+2. **Connect** it, and power it on.
+3. **Driver:** let the OS find one, or install the maker's.
+4. **Other steps:** whatever this device needs: paper, permissions, formatting.
+5. **Test** it.
+
+## Worked example: a USB printer
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| Fit | USB-B on the printer, USB-A on the laptop: the cable in the box. The maker lists Windows 11 |
+| Connect | plug it in, and switch it on |
+| Driver | Windows installs its built-in driver; the maker's app adds scanning and ink levels |
+| Other steps | load paper, install the ink, set it as the default printer |
+| Test | print a test page |
+:::
+
+## Your turn {.check}
+
+A student's new external drive needs to work on their Windows laptop **and** on the library's Mac. Walk through the five steps. Which one is the catch?
+
+::: {.answer}
+| Step | Work |
+|:----|:--------------------|
+| Fit and connect | USB-C or USB-A, with an adapter if needed; plug it in |
+| Driver | plug and play: the storage class |
+| Other steps | **the catch:** format it as **exFAT**, which both Windows and macOS can read and write; eject it before unplugging [@PENDING_exfat] |
+| Test | copy a file to it on each computer |
+:::
+
+## A UPS buys time to shut down safely
+
+:::: {.columns}
+::: {.column width="46%"}
+![](../images/diagrams/ups-outlets.webp){fig-alt="Wall power runs into a box labeled UPS with a battery icon. Its battery outlets feed a desktop computer and a monitor, labeled keep running for minutes; its surge-only outlets feed a printer, labeled protected, but no battery. A dashed USB line from the UPS to the computer is labeled shut down now."}
+:::
+
+::: {.column width="54%"}
+- A **UPS** (uninterruptible power supply): a few minutes of battery power when the wall power fails, plus surge protection [@eaton_ups_faq].
+- **Battery outlets** (computer, monitor) keep running; **surge-only outlets** don't. A **USB cable** tells the computer to shut down [@apc_be600m1_manual].
+- **Size it:** total the watts on the battery outlets; stay under about 80% of the rating [@apc_ups_sizing].
+:::
+::::
+
+::: {.more}
+A UPS carries two ratings, VA (volt-amperes) and watts. Compare your equipment's watts with the watt rating, and exceed neither [@eaton_va_watts; @apc_va_watts]. A small UPS such as CyberPower's SX650U (650 VA, 360 W) runs for about nine minutes at half its load and two at full load [@cyberpower_sx650u]: enough to shut down, not to keep working. APC adds two cautions: don't plug a laser printer into either kind of outlet [@apc_laser_printer], and expect to replace the battery every three to five years [@apc_battery_life]. A Mac can be set to shut itself down when a USB-connected UPS runs low [@apple_mac_ups].
+:::
+
+## Discuss {.prompt}
+
+[Have you ever fixed something by restarting it? Why might that work, and what doesn't it tell you?]{.prompt-question}
+
+# Part 2: Troubleshooting
+
+## Why a problem is called a "bug" {.perspective}
+
+:::: {.columns}
+::: {.column width="30%"}
+![](../images/scenes/s01-bc-moth-logbook.webp){fig-alt="A pixel-art open laboratory logbook with a small gray moth taped flat on its left page and a pair of tweezers on the right page."}
+:::
+
+::: {.column width="70%"}
+- On 9 September 1947, operators testing the Harvard Mark II found a moth in Relay #70 and taped it into the logbook: "First actual case of bug being found" [@nhhc_bug].
+- "Bug" already meant a fault: Thomas Edison wrote of "bugs" in 1878 [@ieee_edison_bug].
+- Grace Hopper, who worked on the Mark II, often told the story [@chm_bug]. The logbook is at the Smithsonian [@nmah_bug].
+:::
+::::
+
+## Troubleshooting takes six steps
+
+![CompTIA's six steps [@comptia2024techplus]; a failed test sends you back around the loop.](../images/diagrams/troubleshooting-flow.webp){fig-alt="Six numbered boxes in two rows. Find the cause: 1 Identify the problem (ask, reproduce it, find what changed), 2 Establish a theory (question the obvious; research the problem), 3 Test the theory (confirmed? plan the fix). An arc from 3 back to 2 is labeled not confirmed: a new theory, or escalate. An arrow runs down from 3 to the second row, Fix it, and close it out, which runs right to left: 4 Plan and fix, 5 Verify (it all works; prevent a repeat), 6 Document (what you found, did, and learned)." width="1000px" fig-align="center"}
+
+## Step 1: Identify the problem
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/troubleshooting-flow-1.webp){fig-alt="The six-step troubleshooting diagram with only step 1, Identify the problem, lit; the other steps are dimmed."}
+:::
+
+::: {.column width="52%"}
+- **Gather information:** ask what happened, and read any error message.
+- **Reproduce it:** can you make it happen again?
+- **Ask what changed:** a move, an update, a new cable.
+- **One problem at a time.**
+:::
+::::
+
+## Steps 2 and 3: Theorize, then test
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/troubleshooting-flow-2-3.webp){fig-alt="The six-step troubleshooting diagram with steps 2, Establish a theory, and 3, Test the theory, lit, along with the loop from 3 back to 2; the other steps are dimmed."}
+:::
+
+::: {.column width="52%"}
+- **Question the obvious:** is it on, plugged in, set to the right input, out of paper?
+- **Research it:** the maker's knowledge base, or the error code, often in hex (Lecture 2) [@comptia2024techplus].
+- **Test the theory.** Confirmed: plan the fix. Not confirmed: back to step 2 with a new theory, or escalate it to someone who can help.
+:::
+::::
+
+## Steps 4 to 6: Fix, verify, document
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/troubleshooting-flow-4-5-6.webp){fig-alt="The six-step troubleshooting diagram with steps 4, Plan and fix, 5, Verify, and 6, Document, lit; the other steps are dimmed."}
+:::
+
+::: {.column width="52%"}
+- **Plan, then fix:** think about side effects; back up and get permission before a big change.
+- **Verify** the whole system works, not just the part you fixed, and prevent a repeat.
+- **Document** what you found, what you did, and how it turned out, so the next person starts ahead [@comptia2024techplus].
+:::
+::::
+
+## AI can research a problem; it can't test the theory
+
+- Chatbots now take many first questions [@bls_support], and AI assistants help support staff: in a study of more than 5,000 customer-support agents, an AI assistant raised the issues resolved per hour by about 15%, and by about 30% for less experienced agents [@brynjolfsson2025genai].
+- AI can state wrong answers with confidence; NIST calls it **confabulation** [@nist2024genai]. In 2024, a tribunal ruled that Air Canada was responsible for wrong refund advice from its website's chatbot [@moffatt2024aircanada].
+- So treat an AI's answer as a **theory**: test it (step 3) before you act on it. And keep sensitive information, such as passwords, out of public chatbots [@ncsc2023llm].
+
+::: {.more}
+The study followed customer-support agents at one software company as an AI assistant was rolled out. The least experienced agents gained the most; the most experienced gained a little speed and lost a little quality [@brynjolfsson2025genai]. In the Air Canada case, the airline's chatbot told a customer they could book a regular fare and claim the bereavement discount after travel; the airline's own policy didn't allow that. The tribunal held that a company is responsible for all the information on its website, whether it comes from a static page or a chatbot, and ordered Air Canada to pay about C$812 [@moffatt2024aircanada]. A small-claims ruling like this one doesn't bind other courts, but it shows where the responsibility falls.
+:::
+
+## Troubleshooting is the scientific method {.perspective}
+
+- A theory of probable cause is a **hypothesis**; a test is an **experiment** [@PENDING_sep_method].
+- Change one thing at a time, or you won't know which change worked.
+- **Confirmation bias** is the habit of looking only for evidence that fits what you already believe [@PENDING_apa_bias]. As Richard Feynman put it: "The first principle is that you must not fool yourself, and you are the easiest person to fool" [@PENDING_feynman].
+
+## Check your understanding {.check}
+
+You've reseated a printer's loose cable, and a test page prints. What's the next step?
+
+A.  Document what you did
+B.  Verify the whole system: print from the apps the user needs
+C.  Establish a new theory
+D.  Escalate the problem
+
+::: {.answer}
+**B.** A test page proves the printer works, not that the user's work does; verify that first, then document (A). The theory was confirmed, so there's no need for a new one (C) or for help (D).
+:::
+
+## Worked example: the printer worked yesterday
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| 1. Identify | the laptop shows the printer as "offline"; the user says it was moved yesterday |
+| 2. Theory | question the obvious: its USB cable came loose in the move |
+| 3. Test | the cable is half out at the printer: confirmed |
+| 4. Plan and fix | reseat the cable: nothing to back up, no side effects |
+| 5. Verify | print a test page, then a document from the user's own app |
+| 6. Document | note the cause and the fix in the ticket: "cable loose after move" |
+:::
+
+. . .
+
+That's the answer to "Where do you start?": **identify** the problem, then **question the obvious**.
+
+## Your turn {.check}
+
+A headset makes no sound. Put these steps in order.
+
+A.  Choose the headset as the sound output, and play a video
+B.  Note in the ticket that the output switched after an update
+C.  Ask what changed, and play a test sound to reproduce it
+D.  Theory: the sound is going to the laptop's own speakers
+E.  Open the sound settings: the speakers are selected. Confirmed
+F.  Make a test call in the user's video app, too
+
+::: {.answer}
+**C, D, E, A, F, B:** identify (C), theory (D), test (E), plan and fix (A), verify (F), document (B).
+:::
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "My second monitor just says 'No signal.'"
+
+Which step comes first, and what's the most obvious theory?
+
+::: {.answer}
+**Identify the problem** first: what changed, and does the monitor still show its own menu? Then question the obvious, from Lecture 5: the monitor's **input source**, a loose cable, or a USB-C port that doesn't carry video. And check that the Windows key + P setting isn't "PC screen only."
+:::
+
+## Career spotlight: computer support specialists {.career}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s03-bl-support-specialist.webp){fig-alt="A pixel-art computer support specialist in a moss-green cardigan and a headset with a small microphone, holding an open laptop and giving a thumbs up, with a small toolkit beside her shoes."}
+:::
+
+::: {.column width="66%"}
+- **What they do:** keep computer networks running and give technical help to computer users [@bls_support].
+- **How people start:** it varies: an associate's degree, some college, or certifications; some employers want a bachelor's.
+- **Pay and outlook:** median pay of $62,890 (May 2025); jobs projected to decline 3% from 2025 to 2035, as employers use automated tools, such as chatbots, for troubleshooting.
+- **Why here:** this lecture's six steps are the job.
+:::
+::::
+
+## Discuss {.prompt}
+
+[Would you let an AI chatbot fix your computer? What would you check before following its advice?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 7: What an Operating System Does.** Your phone, your laptop, and your game console all run one. What is it doing for you?
+:::
+
+::: {.column width="45%"}
+![](../images/diagrams/os-devices-unlabeled.webp){fig-alt="A smartphone, a laptop, and a game console with its controller."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Plug and play
+: A device works when connected: the operating system recognizes it and loads a driver itself.
+
+Driver
+: Software that lets the operating system and a device communicate.
+
+Device class
+: A standard kind of device, such as keyboards or storage, that one built-in driver can serve.
+
+Vendor ID and product ID
+: Numbers, written in hex, that a USB device sends to say who made it and which model it is.
+
+Default device
+: The printer, speaker, or microphone the computer uses unless you choose another.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+UPS
+: Uninterruptible power supply: a battery with surge protection that keeps a computer running for a few minutes when the power fails.
+
+VA and watts
+: Two ratings on a UPS; compare the watts with what your equipment uses.
+
+Surge protection
+: Protection from sudden spikes in electrical voltage.
+
+Bug
+: A fault in a computer or program; older than computers, but made famous by a moth in 1947.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Troubleshooting method
+: CompTIA's six steps: identify, theorize, test, plan and fix, verify, document.
+
+Theory of probable cause
+: Your best guess at what's wrong, to be tested; start with the obvious.
+
+Escalate
+: Hand a problem to someone with more knowledge or access.
+
+Knowledge base
+: A maker's or organization's searchable collection of known problems and fixes.
+
+Verify and document
+: Check that the whole system works, then record what you found, did, and learned.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

@@ -1,0 +1,671 @@
+# UPS (uninterruptible power supply) facts for the lecture
+#   "Setting Up Peripherals, and Fixing Them When They Break" (Lecture 6), slide 16 "A UPS keeps the
+#   power on long enough to save your work" and the optional slides 17-18 (choosing a UPS, the `ups`
+#   calculator, "Your turn")
+# Prepared 2026-10-23. Audience: late high school / early college.
+#
+# How to read this file
+#   - Same conventions as curriculum/data/display-bandwidth.yml and connectors.yml. Every factual item
+#     carries source_urls (full records are in the `sources` list at the bottom, matched by url).
+#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes. In THIS
+#                           file every source has read_via: websearch_summary (see below), so 'confirmed'
+#                           here means 'the maker's (or OS vendor's) own wording, as shown in search results'.
+#   - status: secondary   = taken from a reliable source that is not the maker's own page (here: a
+#                           maker's datasheet hosted by a distributor; a maker's manual hosted by a retailer)
+#   - status: computed    = arithmetic or inference done by the researcher (Claude); the formula is shown
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is the source's wording as it reached the researcher. Normalizations
+#     only: curly quotes, en/em dashes and non-breaking spaces converted to ASCII, extra whitespace
+#     collapsed, trademark symbols dropped, inner double quotes written as single quotes, line breaks joined.
+#   - read_via values: as in display-bandwidth.yml.
+#       websearch_summary = the page was NOT opened. The text was seen only inside the WebSearch tool's
+#                           result summary for a search restricted to (or naming) that page. Such quotes
+#                           COULD BE PARAPHRASED or slightly reworded by the tool. Re-open the page and
+#                           compare before putting any of these quotes on a slide verbatim.
+#   - Why: in this session plain curl and the WebFetch tool fail for every host (the same block recorded
+#     in display-bandwidth.yml); only WebSearch worked, so curl/WebFetch were not retried here.
+#   - Items marked 'seen in two searches' came back with the same wording from a second, differently
+#     worded search. That raises confidence but is still not a read of the page.
+#   - The session's shared web-search budget ran out (the tool reported its 200-call limit) before the
+#     last cross-checks: the Eaton 'UPS basics' white paper quotes (definition, 'five to 15 minutes',
+#     shutdown software) were seen in one search only. Those items say so.
+#   - Preferred sources: the UPS makers' own pages and manuals (APC / Schneider Electric, Eaton including
+#     Tripp Lite, CyberPower) and the OS vendors (Apple, Microsoft). APC is a Schneider Electric brand;
+#     APC's support FAQs are served from both apc.com and se.com with the same FA/FAQ number.
+#   - Wikipedia, forums (including the Schneider Electric Community forum) and retailer listings were not
+#     used as evidence (they appeared in results and were ignored, except where a note says a retailer
+#     figure was seen and rejected).
+#   - No email address was used in any request.
+
+meta:
+  topic: UPS - what it does and for how long, battery-backup vs surge-only outlets, USB shutdown software, VA vs watts, sizing headroom, what not to plug in, battery life, the three designs
+  prepared_on: "2026-10-23"
+  accessed_default: "2026-10-23"
+  audience: late high school / early college
+  lecture_keys:
+    what_a_ups_is: "eaton_ups_faq (definition) + eaton_ups_basics (five to 15 minutes; graceful shutdown) + apc_be600m1_manual ('for a limited period of time')"
+    typical_runtime: "cyberpower_sx650u (650 VA / 360 W: 9 min at half load, 2 min at full load) or apc_be600m1 (600 VA / 330 W; 3 min 12 s at 100%)"
+    two_kinds_of_outlets: "apc_be600m1_manual (battery backup outlets vs surge protection outlets) + cyberpower_sx650u (4 + 4)"
+    usb_shutdown: "apc_be600m1_manual (Data port to computer USB; PowerChute) + apple_mac_ups + microsoft_battery"
+    va_and_watts: "apc_va_watts (neither rating may be exceeded) + eaton_va_watts (watts is the key rating)"
+    headroom: "apc_ups_sizing (preferably around 80%) + eaton_desktop_guide ('Never load a UPS at more than 80% of its capacity.')"
+    not_on_battery_outlets: "apc_laser_printer + apc_motor_loads (space heaters) + cyberpower_manual"
+    battery_life: "apc_battery_life (three to five years)"
+  headline_findings:
+    - "Definition: Eaton calls a UPS 'an electrical apparatus that provides emergency power to a load when the input power source or mains power fails' (search summary). APC's BE600M1 guide: battery backup outlets get battery power 'for a limited period of time'. Eaton's white paper: a typical UPS battery gives five to 15 minutes."
+    - "Runtime of a real small UPS: CyberPower SX650U (650 VA / 360 W) - 9 min at half load, 2 min at full load (maker's page). APC BE600M1 (600 VA / 330 W) - 3 min 12 s at 100% on se.com; about 10 min at 180 W in an APC datasheet copied by a distributor."
+    - "Two outlet kinds: BE600M1 has 7 outlets, 5 battery backup + surge, 2 surge only. APC's guide: connect a computer and monitor to battery backup outlets; printer, scanner etc. to surge protection outlets."
+    - "Shutdown: APC's guide says to connect the UPS's Data port to the computer's USB port and install PowerChute. macOS (desktop Macs) and Windows (HID battery driver for USB UPSs) have built-in UPS support."
+    - "VA vs watts: APC - 'neither the Watt nor the VA rating of a UPS may be exceeded'; the VA rating is always equal to or larger than the watt rating. Eaton - 'Watts measures real power and is the key rating.'"
+    - "Headroom: YES, makers give 80%. Eaton: 'Never load a UPS at more than 80% of its capacity.' APC: load 'preferably around 80% of the UPS' maximum capacity'."
+    - "Do not plug in: APC does not recommend protecting laser printers with a UPS at all (not even the surge-only outlets). APC: Back-UPS is for computer-type loads only, not space heaters. CyberPower manuals: no laser printer, shredder, copier, space heater, vacuum or sump pump on the battery outlets."
+    - "Battery life: APC - 'Most APC batteries should last three to five years.' CyberPower says the same range."
+  how_the_web_was_read:
+    - "Only the WebSearch tool was used (see header). Every source below has read_via: websearch_summary: the page was not opened, and quotes could be paraphrased."
+    - "Search-result titles (for example 'APC Back-UPS Pro, 700VA/420W, ...') are the page titles as the search engine returned them and are the most reliable verbatim text here."
+    - "No email address was used in any request."
+
+# ---------------------------------------------------------------------------
+# 1. WHAT A UPS IS, AND HOW LONG IT RUNS  (slide 16)
+# ---------------------------------------------------------------------------
+what_a_ups_is:
+  lecture_text: "A UPS contains a battery; when wall power fails, it keeps connected equipment running on battery for a short time, long enough to save work and shut down (minutes, not hours)."
+  definition:
+    claim: "A UPS supplies power from its battery to connected equipment when the wall (utility) power fails; makers describe the purpose as riding through short outages and allowing an orderly shutdown."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html
+      - https://www.eaton.com/content/dam/eaton/markets/data-center/documents/en-gb-ups-basics-white-paper.pdf
+      - https://www.se.com/us/en/download/document/SPD_AHUG-9XB6SU_EN/
+    quotes:
+      - speaker: "Eaton, 'UPS Fundamentals & FAQs' (search summary; a differently worded search returned 'an electrical device that provides emergency power to connected equipment when the main power source (typically utility power) fails', unattributed, so the wording is not pinned down)"
+        text: "an electrical apparatus that provides emergency power to a load when the input power source or mains power fails"
+      - speaker: "Eaton FAQ, the three functions (search summary, partly paraphrased)"
+        text: "conditioning incoming power, providing ride-through power to cover for sags or short-term outages, and enabling a controlled shutdown during a full outage"
+      - speaker: "APC by Schneider Electric, Back-UPS BE600M1/BN650M1 user guide (search summary)"
+        text: "Battery backup outlets receive power from the battery for a limited period of time when a power outage, or brownout condition occurs."
+    note: "Eaton's 'UPS basics' white paper was summarized in two searches as defining a UPS as a device that provides power conditioning and backup power when utility power fails, long enough for a graceful (clean) shutdown or until a generator starts. The two summaries were worded differently, so that is a paraphrase, not a quote."
+  minutes_not_hours:
+    claim: "A typical small UPS battery gives minutes of backup, not hours."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.eaton.com/content/dam/eaton/markets/data-center/documents/en-gb-ups-basics-white-paper.pdf
+      - https://www.se.com/us/en/work/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system/
+    quotes:
+      - speaker: "Eaton, 'UPS basics: Everything you ever wanted to know about uninterruptible power' white paper (search summary; seen in one search only - the search budget ran out before the cross-check; the PDF looks about 11 years old)"
+        text: "a typical UPS battery provides five to 15 minutes of backup power"
+    supporting_detail:
+      claim: "APC/Schneider Electric's UPS buying guide gives typical runtime as about 5-20 minutes depending on load and model, and its FAQ section says basic units often give 5-15 minutes for a safe shutdown; longer runtime needs external battery packs."
+      status: confirmed
+      read_via: websearch_summary
+      note: "From the search tool's summary of the guide (seen in two searches with the same figures), not a quote."
+  real_model_runtime:
+    cyberpower_sx650u:
+      value: "650 VA / 360 W; 9 min at half load, 2 min at full load"
+      claim: "CyberPower's SX650U (a small consumer standby UPS) is rated 650 VA / 360 W and lists 9 minutes of runtime at half load and 2 minutes at full load, measured on new, fully charged batteries."
+      status: confirmed
+      read_via: websearch_summary
+      source_urls:
+        - https://www.cyberpowersystems.com/product/ups/battery-backup/sx650u/
+        - https://www.cyberpowersystems.com/capacity-va/650-va/
+      quotes:
+        - speaker: "CyberPower, SX650U product page - seen in two searches"
+          text: "Capacity: 650 VA / 360 W"
+        - speaker: "CyberPower 650 VA category page (search summary)"
+          text: "Runtime Half Load: 9 min. Runtime Full Load: 2 min."
+      note: "The product page also says (search summary) that the runtimes come from testing fully-charged new batteries and that the runtime curve varies with battery age. The sibling SX650U-FC page has an inconsistent '9 minutes / 3 minutes' in its metadata; use the SX650U."
+      half_load_watts:
+        status: computed
+        formula: "half load = 360 W / 2 = 180 W (a desktop PC and monitor is in this range)"
+    apc_be600m1:
+      value: "600 VA / 330 W; 3 min 12 s at 100% load; about 10 min at 180 W"
+      claim: "APC's Back-UPS BE600M1 is rated 600 VA / 330 W. Schneider Electric's product page gives a run time of 3 min 12 s at 100% of capacity (load range 33-330 W). An APC Back-UPS datasheet (copy hosted by RS Components) lists about 10 minutes at 180 W ('midrange PC with 20 inch LCD, notebook, and network gateway'), about 30 minutes at 80 W and about 67 minutes at 40 W."
+      status: confirmed
+      read_via: websearch_summary
+      source_urls:
+        - https://www.se.com/us/en/product/BE600M1/apc-backups-600va-120v-1-usb-charging-port-7-nema-outlets-2-surge/
+        - https://assets.rs-online.com/v1699884503/Datasheets/883559c063c811408f1b70c90129c5a2.pdf
+      quotes:
+        - speaker: "Schneider Electric BE600M1 product page (search summary) - seen in two searches"
+          text: "3 min 12 s at 100% capacity used"
+        - speaker: "same page"
+          text: "Rated power in W 330 W"
+      datasheet_status: secondary
+      datasheet_note: "The 180 W / 10 min row was seen in two searches, both from the RS Components-hosted PDF of APC's BE425M/BE600M1/BE850M2 technical table; the same table was not found on apc.com or se.com. Retailer listings (Micro Center, Newegg, distributor SHI) give 11.75-11.8 min at half load and 3.2 min at full load; retailers were not used as evidence."
+      half_load_check:
+        status: computed
+        formula: "half load = 330 W / 2 = 165 W; the datasheet's 10 min at 180 W is consistent with the retailers' ~11.8 min at 165 W"
+  caveat: "Runtime depends on load and falls as the battery ages (APC: 'As a battery ages, the runtime capability decreases.' - search summary of APC material, seen in two searches). 'Minutes, not hours' is safe. 'Long enough to save work' is the purpose makers give ('controlled shutdown'); at full load a small UPS may give only 2-3 minutes, so the slide could say 'a few minutes to save and shut down'."
+
+# ---------------------------------------------------------------------------
+# 2. BATTERY-BACKUP OUTLETS VS SURGE-ONLY OUTLETS  (slide 16)
+# ---------------------------------------------------------------------------
+outlets:
+  lecture_text: "Many consumer UPSs have two kinds of outlets: battery backup with surge protection, and surge protection only."
+  claim: "Consumer UPSs commonly have battery backup outlets (which also have surge protection) and surge-protection-only outlets, which do not stay on in an outage. Makers say to put the computer and monitor on battery outlets and peripherals such as a printer or scanner on the surge-only outlets."
+  status: confirmed
+  read_via: websearch_summary
+  source_urls:
+    - https://www.se.com/us/en/download/document/SPD_AHUG-9XB6SU_EN/
+    - https://www.se.com/us/en/product/BE600M1/apc-backups-600va-120v-1-usb-charging-port-7-nema-outlets-2-surge/
+    - https://www.cyberpowersystems.com/product/ups/battery-backup/sx650u/
+    - https://dl4jz3rbrsfum.cloudfront.net/documents/CyberPower_UM_LX1500G.pdf
+  quotes:
+    - speaker: "APC by Schneider Electric, Back-UPS BE600M1/600M1-LM, BN650M1/650M1-CA/675M1 user guide (search summary)"
+      text: "Battery backup outlets provide protection to connected equipment when the Back-UPS is turned on and connected to AC power. Battery backup outlets receive power from the battery for a limited period of time when a power outage, or brownout condition occurs. Battery backup outlets provide protection from power surges or spikes. Connect a computer, monitor and other peripheral devices to these outlets."
+    - speaker: "same guide"
+      text: "Surge protection outlets provide protection to connected equipment when the Back-UPS is connected to AC power, and is switched on or off. Surge protection outlets provide protection from power surges or spikes. Connect peripheral devices (such as printer, scanner, etc.) that do not need to remain on during power outages or AC problems to the surge protection outlets."
+    - speaker: "Schneider Electric / APC listing for the BE600M1 (search summary) - seen in two searches"
+      text: "7 total outlets, 5 of which are battery back up and surge protection, and 2 that are surge protection only"
+    - speaker: "CyberPower, SX650U product page spec list - seen in two searches"
+      text: "Outlets - Battery & Surge Protected · 4 ... Outlets - Surge-Only Protected · 4 ... Outlets - Total · 8"
+    - speaker: "CyberPower user manuals (CP825LCD/CP600LCD and others; search summary) - seen in two searches"
+      text: "Plug the other peripheral equipment (eg. printer, scanner, speakers, etc.) into the full-time surge protection outlets."
+  supporting_detail:
+    claim: "APC/Schneider Electric's buying guide says surge-only outlets protect secondary electronics from surges without using up the battery power meant for the primary equipment during an outage."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.se.com/us/en/work/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system/
+    note: "From the search tool's summary of the guide, not a quote."
+  extra_wrinkle:
+    claim: "On some line-interactive models the voltage correction (AVR) works only on the battery outlets."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyberpowersystems.com/product/ups/battery-backup/lx1325gu3/
+    quote: "AVR functionality is only for the Battery/Surge outlets. It will not correct the voltage on the Surge only outlets."
+    note: "Seen in one search. Optional detail only."
+  lecture_use: "The slide wording is supported. The APC guide's own labels are 'battery backup outlets' and 'surge protection outlets'; CyberPower's are 'Battery & Surge Protected' and 'Surge-Only Protected'."
+
+# ---------------------------------------------------------------------------
+# 3. USB CABLE AND SHUTDOWN SOFTWARE  (slide 16)
+# ---------------------------------------------------------------------------
+shutdown:
+  lecture_text: "A USB (or serial) cable from the UPS to the computer lets software shut the computer down safely when the battery runs low (e.g., APC PowerChute, or the OS's built-in UPS support)."
+  apc_powerchute:
+    claim: "APC's Back-UPS guide says to connect the UPS's Data port to the computer's USB port with a USB cable and install PowerChute, which shuts the computer down during an outage."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.se.com/us/en/download/document/SPD_AHUG-9XB6SU_EN/
+      - https://m.media-amazon.com/images/I/913sZX-cT4L.pdf
+    quotes:
+      - speaker: "APC Back-UPS BE600M1/BN650M1 user guide (search summary)"
+        text: "Use a USB cable to connect the Data port on the rear panel of the UPS to the USB port on your computer. On the computer, go to www.apc.com/tools/download."
+      - speaker: "APC Back-UPS Pro BX1350M/BX1500M user guide (copy hosted on Amazon; found by an exact-phrase search)"
+        text: "PowerChute will save any open files on your computer and shut it down"
+        status: secondary
+    note: "The first search summary attributed the 'save any open files ... and shut it down' wording to the BE600M1 guide too; the exact-phrase search found it in the BX-series guide. Other APC guides (summaries) say PowerChute can preserve work by putting the computer into Hibernate, and that PowerChute runs on Windows only (Mac users are pointed to the Mac's built-in shutdown). Whether open files are actually saved depends on hibernate being enabled, so 'shut down safely' is the safer claim than 'saves your work'."
+  powerchute_name_change:
+    claim: "PowerChute Personal Edition, the home version, is being replaced by PowerChute Serial Shutdown."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.se.com/in/en/product-range/61934-powerchute-personal-edition/
+    quote: "PowerChute Personal Edition is now being directly replaced by PowerChute Serial Shutdown."
+    note: "Seen in two searches. So say 'APC's PowerChute software' without the edition name."
+  cyberpower_powerpanel:
+    claim: "CyberPower's equivalent software is PowerPanel, which can shut a computer down automatically in an outage."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyberpowersystems.com/blog/how-does-a-ups-work/
+    note: "From the search tool's summary of CyberPower's pages, not a quote. Optional."
+  eaton_software:
+    claim: "Eaton's white paper says UPSs come with software that signals the computer that AC power is lost and the UPS is on battery, and that closes open applications before the battery runs out."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.eaton.com/content/dam/eaton/markets/data-center/documents/en-gb-ups-basics-white-paper.pdf
+    quote: "If AC does not return and the battery energy is near depletion, the software closes all open applications to prevent any data loss."
+    note: "Seen in one search only (search budget ran out). Written about servers."
+  macos_builtin:
+    claim: "macOS has built-in UPS settings: on a Mac desktop with a UPS connected by USB, System Settings > Energy > UPS Options sets when the Mac shuts down after a power outage (by time on UPS or battery level)."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://support.apple.com/guide/mac-help/mchlp2987/mac
+    quotes:
+      - speaker: "Apple, Mac User Guide, 'Set when your Mac shuts down while using a UPS' (page title, verbatim)"
+        text: "Set when your Mac shuts down while using a UPS"
+      - speaker: "same page (search summary) - seen in two searches"
+        text: "If you choose more than one option, the Mac desktop computer shuts down when the first condition is met."
+    note: "Older macOS: System Preferences > Energy Saver > UPS > Shutdown Options. Apple's page is about desktop Macs."
+  windows_builtin:
+    claim: "Windows has a built-in driver for USB UPSs (the HID battery miniport), so a USB-connected UPS can appear as a battery, and Windows' 'critical battery action' can be set to shut down."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/battery-and-charging
+      - https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/battery-settings-critical-battery-action
+    quotes:
+      - speaker: "Microsoft Learn, 'Battery and charging' (search summary; the HID battery miniport is one of two battery miniports in significant use) - seen in two searches"
+        text: "USB-attached Uninterruptible Power Supply (UPS) devices"
+      - speaker: "Microsoft Learn, 'Critical battery action' (search summary)"
+        text: "the system shuts down when the critical battery level is reached"
+    caveat: "These are Microsoft's hardware-design reference pages, not a consumer how-to. No Microsoft Support page saying 'plug in a UPS and Windows will shut down' was found. Say 'Windows and macOS can also do this themselves' only loosely, or cite just the Mac page."
+  serial_cable:
+    status: unconfirmed
+    note: "Older and business UPSs used a serial (RS-232) cable; this was not searched for. Leave 'or serial' off the slide or keep it as a parenthesis without a source."
+  lecture_use: "Supported. Suggested: 'A USB cable from the UPS lets software (APC's PowerChute, or the settings built into macOS and Windows) shut the computer down safely before the battery runs out.'"
+
+# ---------------------------------------------------------------------------
+# 4. VA AND WATTS  (slide 16)
+# ---------------------------------------------------------------------------
+va_and_watts:
+  lecture_text: "UPSs are rated in VA (volt-amperes) and watts; the watt rating is the one to compare with the equipment's power draw; the two differ (power factor)."
+  definitions:
+    claim: "Watts are the real power equipment draws; volt-amperes (VA) are the 'apparent power', voltage times current. The VA rating is always equal to or larger than the watt rating; the ratio is the power factor. A UPS has a maximum for each, and neither may be exceeded."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.apc.com/ca/en/faqs/FA157485/
+    quotes:
+      - speaker: "APC by Schneider Electric FAQ FA157485, 'Watt Ratings Differs From Volt Amp Ratings' (title verbatim)"
+        text: "The power in Watts is the real power drawn by the equipment. Volt-Amps is called the 'apparent power' and is the product of the voltage applied to the equipment times the current drawn by the equipment."
+      - speaker: "same FAQ"
+        text: "The VA rating is always equal to or larger than the Watt rating."
+      - speaker: "same FAQ - exact-phrase search returned the apc.com and se.com copies of FA157485 (seen in two searches)"
+        text: "neither the Watt nor the VA rating of a UPS may be exceeded"
+      - speaker: "same FAQ - seen in two searches"
+        text: "it is a standard in the industry that the Watt rating is approximately 60% of the VA rating"
+      - speaker: "same FAQ"
+        text: "In recent times this has begun to change as many UPS' have begun to have closer Watt and VA output ratings."
+  watts_is_the_key_rating:
+    claim: "Eaton calls the watt rating the key rating."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/va-versus-watts--eaton.html
+    quotes:
+      - speaker: "Eaton, 'VA Versus Watts' (search summary)"
+        text: "Watts measures real power and is the key rating. For example a UPS rated at 1000 VA / 900 watts provides one third more power than one rated at 1000 VA / 600 watts."
+      - speaker: "same page"
+        text: "Watts = VA * Power Factor or VA = Watts / Power Factor"
+      - speaker: "same page (search summary)"
+        text: "for many newer types of IT equipment, such as computer servers, the typical PF is 0.9 or greater. For legacy personal computers (PCs), this value can be 0.60 - 0.75."
+    note: "Seen in one search each (the 'key rating' sentence came back in two searches but the second was restricted to eaton.com and may have re-used the same snippet). Eaton's handbook adds (search summary) 'be sure that the total VA requirement of supported equipment does not exceed the VA rating of the UPS' - i.e. Eaton also says both ratings matter."
+  paired_ratings:
+    claim: "Real consumer models list both numbers, with the watt number smaller."
+    status: confirmed
+    read_via: websearch_summary
+    examples:
+      - model: "APC Back-UPS BE600M1"
+        rating: "600 VA / 330 W"
+        source_url: https://www.se.com/us/en/product/BE600M1/apc-backups-600va-120v-1-usb-charging-port-7-nema-outlets-2-surge/
+        note: "se.com spec: 'Rated power in W 330 W'; retailer titles '600VA/330W'"
+      - model: "APC Back-UPS Pro BR700G"
+        rating: "700VA/420W"
+        source_url: https://www.se.com/us/en/product/BR700G/apc-backups-pro-700va-420w-tower-120v-6x-nema-515r-outlets-avr-lcd-user-replaceable-battery/
+        note: "verbatim se.com page title: 'BR700G - APC Back-UPS Pro, 700VA/420W, Tower, 120V, 6x NEMA 5-15R outlets, AVR, LCD, User Replaceable Battery'"
+      - model: "CyberPower SX650U"
+        rating: "650 VA / 360 W"
+        source_url: https://www.cyberpowersystems.com/product/ups/battery-backup/sx650u/
+  power_factor_arithmetic:
+    status: computed
+    formula:
+      - "BE600M1: 330 / 600 = 0.55"
+      - "BR700G: 420 / 700 = 0.60"
+      - "SX650U: 360 / 650 = 0.55"
+      - "Eaton's example: 525 W / 0.7 = 750 VA"
+      - "APC's '60% rule' applied to the BE600M1: 600 x 0.6 = 360 W, which is MORE than its real 330 W rating - so use the published watt rating, not the 60% rule"
+  lecture_use: "Mostly right. 'The watt rating is the one to compare' matches Eaton ('the key rating'), but APC says 'neither the Watt nor the VA rating of a UPS may be exceeded'. Safer: 'Compare your equipment's watts with the UPS's watt rating, the smaller of its two numbers (and don't exceed either rating).' For computer loads the watt limit is normally the one reached first, since the watt rating is the smaller number."
+
+# ---------------------------------------------------------------------------
+# 5. SIZING AND HEADROOM  (optional slide 17)
+# ---------------------------------------------------------------------------
+sizing:
+  lecture_text: "Add up the watts of what will plug into the battery outlets and choose a UPS rated above that, with headroom."
+  headroom_80_percent:
+    value: "load the UPS to no more than about 80% of its capacity"
+    claim: "Both Eaton and APC give an 80% loading figure: keep the connected load at or below about 80% of the UPS's capacity."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.eaton.com/sg/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/desktop-ups-buying-guide.html
+      - https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/desktop-ups-buying-guide.html
+      - https://www.se.com/us/en/faqs/FAQ000268376/
+      - https://tripplite.eaton.com/support/top-12-questions-to-consider-when-choosing-ups-systems-for-network-server-applications
+    quotes:
+      - speaker: "Eaton, 'Desktop UPS buyers guide' - seen in two searches restricted to eaton.com (an exact-phrase search of the open web did not return it)"
+        text: "Never load a UPS at more than 80% of its capacity. This will provide a cushion if you reach peak conditions, as well as account for normal battery degradation"
+      - speaker: "APC by Schneider Electric FAQ FAQ000268376, 'Things to consider in sizing a UPS and load' - seen in two searches"
+        text: "it's generally recommended to size the UPS with the connected load that is comfortably within the UPS capacity, preferably around 80% of the UPS' maximum capacity."
+      - speaker: "Tripp Lite by Eaton, 'Top 12 Questions to Consider When Choosing UPS Systems for Network/Server Applications' (search summary, one search)"
+        text: "UPS manufacturers typically recommend limiting IT equipment loads to 80% of capacity."
+    note: "APC's FAQ illustrates with a 1000 W SMT1500C: 80% = 800 W, about 9 min 34 s of runtime at that load vs about 6 min 30 s at full load (search summary, one search). Neither maker says whether '80% of capacity' means watts or VA; for a computer load, applying it to the watt rating is the cautious reading."
+  other_maker_figures:
+    status: confirmed
+    read_via: websearch_summary
+    note: "Makers' figures vary; 80% is the one that recurs. Seen in search summaries, not all quoted verbatim."
+    items:
+      - "Eaton desktop guide: choose a VA rating about 20% above the estimated load (summary)."
+      - "Eaton UPS sizing guide: rating greater than the total needed 'by at least 15%' (summary)."
+      - "Eaton fundamentals handbook: install a UPS at 'approximately 75 percent capacity' to allow for expansion (summary)."
+      - "APC/Schneider Electric buying guide: a UPS with 'a watt capacity that's 20-30% higher than that total' (seen in two searches) - but the same page also says 20-25% and frames a 20-30% margin in VA elsewhere, so it is internally inconsistent; do not cite it for a number."
+      - "APC FAQ FA157485: if the loads' watt ratings are uncertain, keep the sum of load nameplate ratings below 60% of the UPS VA rating (summary; conservative)."
+      - "Schneider Electric UPS Selector (summary): 'equipment nameplate ratings are often higher that actual power draw' - so adding nameplate watts overestimates the load."
+  arithmetic:
+    status: computed
+    formula:
+      - "load <= 80% of rating  <=>  rating >= load / 0.8 = 1.25 x load (25% headroom over the load)"
+      - "BE600M1: 0.8 x 330 W = 264 W of equipment at most"
+      - "SX650U: 0.8 x 360 W = 288 W"
+      - "BR700G: 0.8 x 420 W = 336 W"
+  lecture_use: "A maker's figure exists, so slide 17 need not invent a rule of thumb: 'Keep the total at or below about 80% of the UPS's watt rating (Eaton, APC).' Equivalently: choose a UPS whose watt rating is at least 1.25 times your total."
+
+# ---------------------------------------------------------------------------
+# 6. WHAT NOT TO PLUG INTO BATTERY OUTLETS  (slide 16 or 17)
+# ---------------------------------------------------------------------------
+do_not_plug_in:
+  lecture_text: "What not to plug into battery outlets: laser printers, space heaters."
+  laser_printers:
+    claim: "APC does not recommend protecting laser printers with a UPS at all: not on the battery outlets and not on the surge-only outlets. The printer's high current draw sags the line voltage, which can make a Back-UPS switch to battery repeatedly and run its battery down. APC suggests a separate surge protector on a dedicated circuit."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.se.com/us/en/faqs/FA158812/
+      - https://iportal.se.com/Contents/docs/UPS-EALN-7PTLTW_R0_EN.PDF
+    quotes:
+      - speaker: "APC by Schneider Electric FAQ FA158812, 'Recommendations for protecting a laser printer' (title verbatim) - seen in two searches"
+        text: "Due to the large amount of power consumed by these devices, APC does not recommend protecting laser printers with a UPS."
+      - speaker: "same FAQ (search summary)"
+        text: "The Laser Printer should not be plugged into a UPS's Battery Outlets OR into its Surge Only Outlets."
+      - speaker: "same FAQ (search summary)"
+        text: "These low voltage situations may cause an APC Back-UPS to transfer to battery operation repeatedly, eventually exhausting the unit's internal battery unnecessarily."
+      - speaker: "APC Back-UPS RS 700 Installation & Operation guide (search summary, one search)"
+        text: "Do not connect a laser printer or hair dryer to the unit."
+  space_heaters_and_motors:
+    claim: "APC's Back-UPS and Smart-UPS SC lines are designed for computer-type loads only; APC names space heaters among the loads they are not meant for. CyberPower's manuals say not to plug a laser printer, paper shredder, copier, space heater, vacuum or sump pump into the battery outlets, because they can overload the UPS."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.se.com/us/en/faqs/FA158851/
+      - https://dl4jz3rbrsfum.cloudfront.net/documents/CyberPower_UM_RT650.pdf
+      - https://dl4jz3rbrsfum.cloudfront.net/documents/CyberPower_UM_LX1500G.pdf
+    quotes:
+      - speaker: "APC by Schneider Electric FAQ FA158851, 'The use of non computer type loads with a UPS, specific to Back-UPS, Smart-UPS SC' (title verbatim) - space heaters seen in two searches"
+        text: "designed for use with computer type loads only"
+      - speaker: "same FAQ, the list of loads (search summary)"
+        text: "fish filters, air conditioning units, space heaters, vacuum cleaners or any other machinery"
+      - speaker: "CyberPower user manuals (RT650, LX1500G and others; search summary) - seen in two searches (also in CyberPower manuals copied by Ingram Micro)"
+        text: "DO NOT plug a laser printer, paper shredder, copier, space heater, vacuum, sump pump or other large electrical devices into the 'Battery and Surge Protected Outlets'. The power demands of these devices may overload"
+    note: "The sentence is cut off where the summary cut it; the RT650 manual is summarized as continuing 'and possibly damage the unit'. Wording differs slightly by manual ('device' / 'devices'). That dl4jz3rbrsfum.cloudfront.net is CyberPower's document host is inferred from the file names (CyberPower_UM_*), not confirmed."
+  conflict:
+    note: "APC says a laser printer should not go on a UPS's surge-only outlets either; CyberPower's manuals send 'printer, scanner, speakers' to the surge-only outlets while banning laser printers from the battery outlets. Both agree: no laser printer on the battery outlets."
+  lecture_use: "Supported. Safer wording: 'Keep laser printers and space heaters off the battery outlets: they draw too much power (APC advises keeping laser printers off a UPS altogether).'"
+
+# ---------------------------------------------------------------------------
+# 7. BATTERIES WEAR OUT  (slide 16)
+# ---------------------------------------------------------------------------
+battery_life:
+  value: "3-5 years"
+  claim: "UPS batteries (sealed lead-acid / VRLA) typically last three to five years; heat shortens that. APC recommends replacing a VRLA battery before about five years."
+  status: confirmed
+  read_via: websearch_summary
+  source_urls:
+    - https://www.apc.com/us/en/faqs/FA158934/
+    - https://www.apc.com/us/en/product/download-pdf/BE600M1
+    - https://www.cyberpowersystems.com/blog/making-sure-your-battery-backup-has-your-back/
+  quotes:
+    - speaker: "APC by Schneider Electric FAQ FA158934, 'What is the expected life of my APC UPS battery?' - seen in two searches"
+      text: "Most APC batteries should last three to five years."
+    - speaker: "same FAQ (VRLA version) - seen in two searches"
+      text: "the typical end-of-life for VRLA batteries is approximately five (5) years"
+    - speaker: "same FAQ - seen in two searches"
+      text: "every 8°C (15°F) increase in temperature will cut the battery's life in half"
+    - speaker: "APC BE600M1 datasheet PDF (apc.com; search summary, one search)"
+      text: "3…5 year(s)"
+    - speaker: "CyberPower blog 'Making Sure Your Battery Backup Has Your Back' (search summary; the exact phrase was not confirmed)"
+      text: "Most UPS batteries have an expected life of 3-5 years"
+  note: "CyberPower adds (summary) replacing about every three years in hot, humid, storm-prone areas; lithium-ion UPS batteries are rated 8-10 years by both APC and CyberPower. APC and CyberPower suggest replacing the whole UPS rather than its battery once the unit is about 8 years old (summaries)."
+  lecture_use: "Supported: 'The battery wears out: plan to replace it every three to five years (APC).'"
+
+# ---------------------------------------------------------------------------
+# 8. THE THREE DESIGNS  (optional)
+# ---------------------------------------------------------------------------
+designs:
+  standby:
+    claim: "Standby (offline): equipment runs from wall power; the UPS switches to battery when the power fails or goes out of range."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyberpowersystems.com/blog/how-does-a-ups-work/
+    note: "Search summary of CyberPower's 'How does an Uninterruptible Power Supply (UPS) work?', not a quote. That the BE600M1 is a standby UPS came only from a retailer listing ('Topology: Standby') and is unconfirmed; its se.com output is a stepped-approximation sine wave and its transfer time 6 ms typical, 10 ms maximum (search summary)."
+  line_interactive:
+    claim: "Line-interactive: like standby, but it also corrects low or high voltage (brownouts and overvoltage) without using the battery, through an autotransformer (AVR)."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyberpowersystems.com/blog/how-does-a-ups-work/
+      - https://www.se.com/us/en/faqs/FAQ000268376/
+    quote: "Line interactive units have transfer time while Double Conversion Online has no transfer time."
+    note: "Quote from APC FAQ000268376 (search summary, one search); the autotransformer point is from the CyberPower summary, not a quote."
+  online_double_conversion:
+    claim: "Online (double-conversion): the equipment always runs from the UPS's inverter, so there is no switch-over (zero transfer time) when the power fails."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyberpowersystems.com/blog/how-does-a-ups-work/
+      - https://www.se.com/us/en/faqs/FAQ000268376/
+    note: "CyberPower summary says double-conversion units never switch because they run on conditioned power continuously; APC's FAQ (quote above) says double conversion online has no transfer time. A first, general search summary said online units 'operate on isolated DC power 100 percent of the time and have a zero transfer time' but did not say which maker's page that was, so it is not quoted."
+  lecture_use: "Fine as an optional one-liner each. Eaton also has a 'What Are the Different Types of UPS Technologies?' page (eaton.com/au) that was not quoted."
+
+# ---------------------------------------------------------------------------
+# 9. LECTURE CHECK (slide by slide)
+# ---------------------------------------------------------------------------
+lecture_check:
+  - slide: "16 - 'a battery and surge protection; when the power fails it switches to battery for minutes, not hours'"
+    verdict: "Supported (Eaton: five to 15 minutes typical; CyberPower SX650U: 9 min at half load, 2 at full). 'Switches to battery' describes standby and line-interactive UPSs; an online UPS is always on its inverter. Fine for this level."
+  - slide: "16 - 'long enough to save work and shut down'"
+    verdict: "Supported as the purpose (Eaton: 'controlled shutdown'). At full load a small UPS may give only 2-3 minutes; 'a few minutes' is honest."
+  - slide: "16 - 'Battery outlets vs. surge-only outlets'"
+    verdict: "Supported (APC BE600M1: 5 + 2; CyberPower SX650U: 4 + 4)."
+  - slide: "16 - 'a USB cable lets the computer shut itself down'"
+    verdict: "Supported (APC guide: Data port to computer USB, PowerChute; macOS UPS Options; Windows HID UPS driver). Name the software 'PowerChute' without 'Personal Edition'."
+  - slide: "16 - 'Rated in VA and watts'"
+    verdict: "Supported. Add: 'compare watts; don't exceed either' (APC FA157485)."
+  - slide: "17 - 'leave headroom (the maker's figure, if the research finds one)'"
+    verdict: "Found: 80%. Eaton: 'Never load a UPS at more than 80% of its capacity.' APC: 'preferably around 80% of the UPS' maximum capacity.' The calculator can use 80% of the watt rating as its line, cited to both."
+  - slide: "17/18 - laser printers and space heaters"
+    verdict: "Supported (APC FA158812 and FA158851; CyberPower manuals). APC goes further: no laser printer on a UPS at all."
+  - slide: "battery replacement"
+    verdict: "Supported: three to five years (APC FA158934)."
+
+# ---------------------------------------------------------------------------
+# SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  # --- APC by Schneider Electric -------------------------------------------
+  - url: https://www.se.com/us/en/work/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system/
+    publisher: "Schneider Electric (APC)"
+    title: "UPS buying guide: Choose the right battery backup"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Also served at https://www.apc.com/us/en/support/product-support/ups-buying-guide-for-selecting-a-battery-backup-system.jsp. Figures on the page are internally inconsistent (20-25% vs 20-30%)."
+  - url: https://www.se.com/us/en/faqs/FAQ000268376/
+    publisher: "Schneider Electric (APC) support FAQ"
+    title: "Things to consider in sizing a UPS and load (FAQ000268376)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.apc.com/ca/en/faqs/FA157485/
+    publisher: "APC by Schneider Electric support FAQ"
+    title: "Watt Ratings Differs From Volt Amp Ratings (FA157485)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.se.com/us/en/faqs/FA158812/
+    publisher: "Schneider Electric (APC) support FAQ"
+    title: "Recommendations for protecting a laser printer (FA158812)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.se.com/us/en/faqs/FA158851/
+    publisher: "Schneider Electric (APC) support FAQ"
+    title: "The use of non computer type loads with a UPS, specific to Back-UPS, Smart-UPS SC (FA158851)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.apc.com/us/en/faqs/FA158934/
+    publisher: "APC by Schneider Electric support FAQ"
+    title: "What is the expected life of my APC UPS battery? (FA158934; the se.com/ca copy is titled '... VRLA battery?')"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.se.com/us/en/product/BE600M1/apc-backups-600va-120v-1-usb-charging-port-7-nema-outlets-2-surge/
+    publisher: "Schneider Electric (APC)"
+    title: "BE600M1 - APC Back-UPS 600VA, 120V, 1 USB charging port, 7 NEMA outlets (2 surge)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.apc.com/us/en/product/download-pdf/BE600M1
+    publisher: "APC by Schneider Electric"
+    title: "APC Back-UPS 600VA, 120V, 1 USB charging port, 7 NEMA outlets (2 surge) BE600M1 (product datasheet PDF)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.se.com/us/en/download/document/SPD_AHUG-9XB6SU_EN/
+    publisher: "Schneider Electric (APC)"
+    title: "Back-UPS BE600M1/600M1-LM, BN650M1/650M1-CA/675M1 (user guide, 'Inventory Safety and General Information')"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Also at http://www.apc.com/salestools/AHUG-9XB6SU/AHUG-9XB6SU_R2_EN.pdf"
+  - url: https://www.se.com/us/en/product/BR700G/apc-backups-pro-700va-420w-tower-120v-6x-nema-515r-outlets-avr-lcd-user-replaceable-battery/
+    publisher: "Schneider Electric (APC)"
+    title: "BR700G - APC Back-UPS Pro, 700VA/420W, Tower, 120V, 6x NEMA 5-15R outlets, AVR, LCD, User Replaceable Battery"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://iportal.se.com/Contents/docs/UPS-EALN-7PTLTW_R0_EN.PDF
+    publisher: "Schneider Electric (APC)"
+    title: "Back-UPS RS 700 Installation & Operation"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.se.com/in/en/product-range/61934-powerchute-personal-edition/
+    publisher: "Schneider Electric (APC)"
+    title: "PowerChute Personal Edition (product range page)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://assets.rs-online.com/v1699884503/Datasheets/883559c063c811408f1b70c90129c5a2.pdf
+    publisher: "APC by Schneider Electric (copy hosted by RS Components, a distributor)"
+    title: "Back-UPS BE425M / BE600M1 / BE850M2 datasheet with runtime table"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "status secondary: maker's document, distributor's copy; title as given here is the researcher's description."
+  - url: https://m.media-amazon.com/images/I/913sZX-cT4L.pdf
+    publisher: "APC by Schneider Electric (copy hosted by Amazon)"
+    title: "Back-UPS Pro BX1350M/BX1500M user guide"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "status secondary: retailer-hosted copy; model identification from the search summary."
+  # --- Eaton / Tripp Lite ----------------------------------------------------
+  - url: https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/uninterruptible-power-supply-faq.html
+    publisher: "Eaton"
+    title: "UPS Fundamentals & FAQs"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.eaton.com/content/dam/eaton/markets/data-center/documents/en-gb-ups-basics-white-paper.pdf
+    publisher: "Eaton"
+    title: "UPS basics: Everything you ever wanted to know about uninterruptible power (white paper)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Another edition: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ferrups-tower-ups/Eaton-UPS-basics-whitepaper-WP1530005EN.pdf. Quotes seen in one search only."
+  - url: https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/va-versus-watts--eaton.html
+    publisher: "Eaton"
+    title: "Understanding the difference between VA versus Watts (VA Versus Watts)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.eaton.com/sg/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/desktop-ups-buying-guide.html
+    publisher: "Eaton"
+    title: "Desktop UPS buyers guide"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "US edition titled 'Desktop UPS Buying Guide for Home & Office': https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/desktop-ups-buying-guide.html. Which edition carries the 80% sentence verbatim was not pinned down; the summaries said 'Eaton's desktop guides'."
+  - url: https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html
+    publisher: "Eaton"
+    title: "UPS sizing guide"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-ups-fundamentals-handbook-en-us-2025.pdf
+    publisher: "Eaton"
+    title: "The Eaton UPS and power management Fundamentals handbook (2025)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://tripplite.eaton.com/support/top-12-questions-to-consider-when-choosing-ups-systems-for-network-server-applications
+    publisher: "Tripp Lite by Eaton"
+    title: "Top 12 Questions to Consider When Choosing UPS Systems for Network/Server Applications"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- CyberPower ------------------------------------------------------------
+  - url: https://www.cyberpowersystems.com/product/ups/battery-backup/sx650u/
+    publisher: "CyberPower Systems"
+    title: "SX650U - Battery Backup - Product Details, Specs, Downloads"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyberpowersystems.com/capacity-va/650-va/
+    publisher: "CyberPower Systems"
+    title: "650 VA UPS Products"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyberpowersystems.com/product/ups/battery-backup/lx1325gu3/
+    publisher: "CyberPower Systems"
+    title: "LX1325GU3 - Battery Backup - Product Details, Specs, Downloads"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://dl4jz3rbrsfum.cloudfront.net/documents/CyberPower_UM_RT650.pdf
+    publisher: "CyberPower Systems (document host inferred from file name)"
+    title: "RT650 User's Manual K01-0000485-00"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://dl4jz3rbrsfum.cloudfront.net/documents/CyberPower_UM_LX1500G.pdf
+    publisher: "CyberPower Systems (document host inferred from file name)"
+    title: "LX1325G / LX1500G User's Manual K01-0000294-01"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyberpowersystems.com/blog/how-does-a-ups-work/
+    publisher: "CyberPower Systems (blog)"
+    title: "How does an Uninterruptible Power Supply (UPS) work?"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyberpowersystems.com/blog/making-sure-your-battery-backup-has-your-back/
+    publisher: "CyberPower Systems (blog)"
+    title: "Making Sure Your Battery Backup Has Your Back"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Operating systems -----------------------------------------------------
+  - url: https://support.apple.com/guide/mac-help/mchlp2987/mac
+    publisher: "Apple (Mac User Guide)"
+    title: "Set when your Mac shuts down while using a UPS"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/battery-and-charging
+    publisher: "Microsoft Learn (Windows hardware design guidance)"
+    title: "Battery and charging"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/battery-settings-critical-battery-action
+    publisher: "Microsoft Learn (Windows hardware customization)"
+    title: "Critical battery action"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+
+# ---------------------------------------------------------------------------
+# NOTES: conflicts, uncertainty, things not to say
+# ---------------------------------------------------------------------------
+notes:
+  - topic: "Nothing in this file was read as a full page"
+    text: "Only WebSearch worked. Every quote is the search tool's rendering of the page and could be reworded. Before a slide quotes any sentence verbatim, open the page. Numbers (600 VA / 330 W, 650 VA / 360 W, 700VA/420W, 9 and 2 minutes, 3 min 12 s, 80%, three to five years) were consistent across every search that returned them."
+  - topic: "Search budget ran out"
+    text: "The session's shared WebSearch limit (200 calls) was reached before the Eaton white paper quotes ('five to 15 minutes', the definition, shutdown software) could be cross-checked, and before the three UPS designs were searched on Eaton's or APC's own pages. Those items rest on one search or on summaries."
+  - topic: "Watts vs VA: which to compare"
+    text: "Eaton: watts are 'the key rating'. APC: 'neither the Watt nor the VA rating of a UPS may be exceeded', and the VA rating is always equal to or larger than the watt rating. For computer equipment the watt limit is normally the binding one. Don't tell students to ignore VA; tell them to compare watts with the watt rating and keep under both."
+  - topic: "APC's '60% of VA' rule is out of date for some models"
+    text: "APC FA157485 says the industry standard is a watt rating about 60% of VA, but also that this is changing. For the BE600M1, 60% of 600 VA would be 360 W, but its actual rating is 330 W (55%). Use the published watt rating."
+  - topic: "Headroom: the 80% figure"
+    text: "Eaton ('Never load a UPS at more than 80% of its capacity.') and APC ('preferably around 80% of the UPS' maximum capacity') agree. Other maker figures exist (Eaton: 15%, 20%, 75%; APC buying guide: 20-30%, inconsistent on its own page). 80% is the one to cite. 'Capacity' is not defined as watts or VA in either quote."
+  - topic: "Laser printers: battery outlets only, or the whole UPS?"
+    text: "APC: not on a UPS at all, battery outlets 'OR' surge-only outlets, because the printer's current draw sags the line and makes a Back-UPS switch to battery repeatedly. CyberPower: not on the battery outlets; its manuals send printers in general to the surge-only outlets. The slide's 'not on battery outlets' is safe under both."
+  - topic: "PowerChute 'saves open files'"
+    text: "An APC BX-series guide says PowerChute 'will save any open files on your computer and shut it down'; other APC guides say it does this by hibernating the computer. If hibernation is off, files may not be saved (a forum report, not used as evidence). Say 'shuts the computer down safely', not 'saves your work for you'."
+  - topic: "Runtimes are for new batteries"
+    text: "CyberPower's runtimes are measured on new, fully charged batteries; APC says runtime falls as the battery ages. A three-year-old UPS will run for less than its spec."
+  - topic: "Retailer numbers not used"
+    text: "Retailers list the BE600M1 at 11.75-11.8 min half load / 3.2 min full load, B&H at 14.59 / 4.44 min, and Office Depot at '3 min'. These disagree with each other and are not the maker's own figures; the file uses CyberPower's page, se.com's 3 min 12 s at 100%, and the APC datasheet copy instead."
+  - topic: "Arithmetic in this file (researcher's own)"
+    text: "330 / 600 = 0.55; 420 / 700 = 0.60; 360 / 650 = 0.554; 525 / 0.7 = 750; 600 x 0.6 = 360; 0.8 x 330 = 264 W; 0.8 x 360 = 288 W; 0.8 x 420 = 336 W; 1 / 0.8 = 1.25; 0.8 x 1000 = 800 W; 330 / 2 = 165 W; 360 / 2 = 180 W."
