@@ -1,0 +1,556 @@
+# AI-in-tech-support facts for the lecture
+#   "Setting Up Peripherals, and Fixing Them When They Break" (Lecture 6): the slide "AI can research a
+#   problem for you; it can't test the theory for you", its discussion question, and one line on the
+#   career slide (computer support specialists)
+# Prepared 2026-10-23. Audience: late high school / early college.
+#
+# How to read this file
+#   - Same conventions as curriculum/data/display-bandwidth.yml (and connectors.yml). Every factual item
+#     carries source_urls (full records are in the `sources` list at the bottom, matched by url).
+#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes. In THIS
+#                           file every source has read_via: websearch_summary (see below), so 'confirmed'
+#                           here means 'the original source's wording (paper, tribunal decision, agency
+#                           page), as shown in search results'.
+#   - status: secondary   = taken from a reliable source that is not the original (here: news reports and
+#                           law-firm or CanLII commentary on the Air Canada decision; NBER's own digest)
+#   - status: computed    = arithmetic or inference done by the researcher (Claude); the formula is shown
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is the source's wording as it reached the researcher. Normalizations
+#     only: curly quotes, en/em dashes and non-breaking spaces converted to ASCII, extra whitespace
+#     collapsed, inner double quotes written as single quotes, line breaks joined.
+#   - read_via values: raw_html / pdf_text / webfetch_summary as in connectors.yml, plus
+#       websearch_summary = the page was NOT opened. The text was seen only inside the WebSearch tool's
+#                           result summary for a search restricted to (or naming) that page. Such quotes
+#                           COULD BE PARAPHRASED or slightly reworded by the tool. Re-open the page and
+#                           compare before putting any of these quotes on a slide verbatim.
+#   - Why: in this session plain curl and the WebFetch tool both failed for every host; only WebSearch
+#     worked. Partway through item 5 the WebSearch tool also stopped ('web search budget is used up',
+#     a 200-search limit shared by all agents in the turn), so item 5 is thinner than the others and
+#     marked accordingly.
+#   - Wikipedia was not used as evidence anywhere in this file.
+#   - No email address was used in any request.
+
+meta:
+  topic: AI in tech support - the Brynjolfsson/Li/Raymond customer-support study, Moffatt v. Air Canada (chatbot liability), NIST's 'confabulation', advice not to paste sensitive data into chatbots, vendor troubleshooting tools, and the BLS outlook for computer support specialists
+  prepared_on: "2026-10-23"
+  accessed_default: "2026-10-23"
+  audience: late high school / early college
+  lecture_keys:
+    brynjolfsson2025genai: "QJE 2025 article (15% average, 30% for less skilled/less experienced, 5,172 agents). Use brynjolfsson2023genai_wp ONLY if the slide keeps the 14% / 34% / 5,179 figures."
+    moffatt2024aircanada: "2024 BCCRT 149, decided 2024-02-14; holding quotes + C$650.88 damages (about C$812 with interest and fees)"
+    nist2024genai: "NIST AI 600-1 (July 2024), definition of 'confabulation'"
+    ncsc2023llm: "UK NCSC blog (March 2023): 'not to include sensitive information in queries to public LLMs'"
+    bls_support: "BLS OOH Computer Support Specialists (2025-35 edition): what they do, how to become one, -3% outlook tied to 'automated tools, such as chatbots'"
+  headline_findings:
+    - "Brynjolfsson, Li & Raymond: the PUBLISHED version (QJE 140(2), May 2025, pp. 889-942) reports 5,172 agents, +15% issues resolved per hour on average, +30% for less skilled and less experienced workers, and 'small gains in speed and small declines in quality' for the most experienced. The 14% / 34% / 5,179 figures are from the April 2023 NBER working paper (w31161). Do not mix the two."
+    - "Moffatt v. Air Canada, 2024 BCCRT 149 (Feb 14, 2024): 'It should be obvious to Air Canada that it is responsible for all the information on its website.' ... 'It makes no difference whether the information comes from a static page or a chatbot.' Damages C$650.88 plus C$36.14 interest and C$125 fees (about C$812)."
+    - "NIST AI 600-1 (July 2024): confabulation is 'The production of confidently stated but erroneous or false content (known colloquially as 'hallucinations' or 'fabrications') by which users may be misled or deceived.' Seen in two searches."
+    - "UK NCSC (March 2023): recommends 'not to include sensitive information in queries to public LLMs' and 'not to submit queries to public LLMs that would lead to issues were they made public'. Canada's Cyber Centre says much the same. No government source found that names passwords specifically; no FTC consumer page found."
+    - "BLS DOES tie the decline to automation: 'Employment of computer user support specialists is projected to decline as organizations continue to implement automated tools, such as chatbots, for troubleshooting.' The words 'AI' / 'artificial intelligence' were not seen on this OOH page; cloud and remote support were not mentioned."
+    - "Vendor AI support tools (item 5): only Microsoft's Get Help troubleshooters were confirmed, and they are described as automated troubleshooters/diagnostics, not as AI. Copilot troubleshooting and PC makers' AI assistants are unconfirmed (search budget ran out)."
+  how_the_web_was_read:
+    - "Only the WebSearch tool worked in this session (see header). Every source below has read_via: websearch_summary: the page was not opened, and quotes could be paraphrased."
+    - "Search-result titles (for example the CBC headline) are the page titles as the search engine returned them and are the most reliable verbatim text here."
+    - "Key figures were checked with a second, differently worded search; items say 'seen in two searches' when the wording or number came back the same. That raises confidence but is still not a read of the page."
+    - "Several exact-phrase searches returned nothing even for sentences that differently worded searches returned from the official page (for example the QJE '30%' sentence, the NBER '14%' sentence). The search tool's exact-phrase matching is unreliable, so a miss there is not evidence the sentence is absent; equally, a sentence seen only in summaries may be slightly reworded."
+    - "No email address was used in any request."
+
+# ---------------------------------------------------------------------------
+# 1. GENERATIVE AI AT WORK (Brynjolfsson, Li, Raymond)  (lecture key brynjolfsson2025genai)
+# ---------------------------------------------------------------------------
+genai_at_work:
+  published_version:
+    claim: "Erik Brynjolfsson, Danielle Li and Lindsey Raymond, 'Generative AI at Work', The Quarterly Journal of Economics, vol. 140, no. 2 (May 2025), pp. 889-942, doi 10.1093/qje/qjae044. Using data from 5,172 customer-support agents, they find that access to an AI assistant raised productivity, measured as issues resolved per hour, by 15% on average; less skilled and less experienced workers gained about 30% in issues resolved per hour; the most experienced and highest-skilled workers saw small gains in speed and small declines in quality."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://academic.oup.com/qje/article/140/2/889/7990658
+      - https://academic.oup.com/qje/article-pdf/140/2/889/61701561/qjae044.pdf
+      - https://digitaleconomy.stanford.edu/publication/generative-ai-at-work/
+    quotes:
+      - speaker: "QJE abstract (Oxford Academic) - seen in two searches"
+        text: "Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average, with substantial heterogeneity across workers."
+      - speaker: "QJE abstract - the 30% figure came back in two OUP-restricted searches (one of which did not name 30% in the query); an exact-phrase search for the first half of the sentence found nothing, so the wording may be slightly off"
+        text: "Less skilled and less experienced workers improve significantly across all productivity measures, including a 30% increase in the number of issues resolved per hour."
+      - speaker: "QJE abstract / Stanford Digital Economy Lab summary - seen in two searches"
+        text: "the most experienced and highest-skilled workers see small gains in speed and small declines in quality"
+      - speaker: "QJE article (search summary; one search)"
+        text: "Treated agents with two months of tenure perform just as well as untreated agents with more than six months of tenure"
+    sample:
+      value: "5,172 customer-support agents"
+      status: confirmed
+      note: "Seen in three searches for the QJE version. The setting is a Fortune 500 business-software firm's customer support (search summaries; the firm is not named)."
+    measure:
+      value: "issues resolved per hour"
+      status: confirmed
+      note: "The paper's headline productivity measure in both versions. The paper also looks at handle time, resolution rate and customer satisfaction (search summaries say 'all productivity measures'); those were not checked individually."
+    publication_details:
+      status: confirmed
+      text: "QJE vol. 140, issue 2, May 2025, pages 889-942, doi 10.1093/qje/qjae044; published online 04 February 2025 (online date seen in one search). One citing source gives pages 889-944; Oxford Academic's listing (889-942) is preferred. Replication data: Harvard Dataverse doi 10.7910/DVN/FSV1X7."
+  working_paper_version:
+    claim: "The April 2023 NBER working paper (No. 31161), same title and authors, used data from 5,179 customer support agents and reported a 14% average gain in issues resolved per hour, a 34% improvement for novice and low-skilled workers, and minimal impact on experienced and highly skilled workers."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.nber.org/papers/w31161
+      - https://www.nber.org/system/files/working_papers/w31161/w31161.pdf
+      - https://arxiv.org/abs/2304.11771
+    quotes:
+      - speaker: "NBER w31161 abstract (search summary) - seen in two searches"
+        text: "including a 34% improvement for novice and low-skilled workers but with minimal impact on experienced and highly skilled workers"
+      - speaker: "same abstract"
+        text: "data from 5,179 customer support agents"
+    other_versions:
+      status: secondary
+      note: "NBER Digest (June 2023) rounds the lowest-skilled gain to '35 percent'; the first arXiv draft (2304.11771v1) is summarized as giving 35% for the lowest-skill quintile. A November 2024 revision (Stanford DEL page) already had the QJE numbers (5,172; 15%)."
+      source_urls:
+        - https://www.nber.org/digest/20236/measuring-productivity-impact-generative-ai
+  affiliations:
+    claim: "The authors are economists at Stanford University and MIT (and NBER research associates). The QJE-version listing gives the affiliations as Stanford University; National Bureau of Economic Research; Massachusetts Institute of Technology (MIT)."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://academicnewsletter.sufe.edu.cn/info/344659
+      - https://authors.repec.org/pro/pra1202/
+      - https://digitaleconomy.stanford.edu/publication/generative-ai-at-work/
+    quotes:
+      - speaker: "Shanghai University of Finance and Economics academic newsletter listing of the QJE article (search summary)"
+        text: "Stanford University; National Bureau of Economic Research; Massachusetts Institute of Technology (MIT)"
+      - speaker: "RePEc author profile for Lindsey Raymond (search summary)"
+        text: "Massachusetts Institute of Technology (MIT) / Sloan School of Management"
+    per_author:
+      status: unconfirmed
+      note: "Brynjolfsson = Stanford (Digital Economy Lab, which hosts the paper page); Li = MIT Sloan; Raymond = MIT (Sloan) at the time of the study. Only Raymond's MIT Sloan affiliation was seen in a source; the rest is researcher's knowledge consistent with the group listing. Raymond's later affiliation was not checked. Slide-safe: 'economists at Stanford and MIT'."
+  lecture_use: "Planned wording ('about 14% more issues per hour on average, about 34% more for novice and low-skilled workers, little effect on the most experienced') is the 2023 working paper. If citing the 2025 QJE article, say: 'about 15% more issues resolved per hour on average, and about 30% more for less experienced, lower-skilled agents; the most experienced sped up only slightly, and their quality dipped a little.'"
+
+# ---------------------------------------------------------------------------
+# 2. MOFFATT v. AIR CANADA, 2024 BCCRT 149  (lecture key moffatt2024aircanada)
+# ---------------------------------------------------------------------------
+moffatt_v_air_canada:
+  case:
+    claim: "Moffatt v. Air Canada, 2024 BCCRT 149, British Columbia Civil Resolution Tribunal (a small-claims tribunal), decided February 14, 2024, tribunal member Christopher C. Rivers. Air Canada's website chatbot told Jake Moffatt he could book a regular fare and apply for the bereavement fare retroactively (within 90 days); Air Canada's bereavement policy did not allow refunds after travel. The tribunal found negligent misrepresentation and ordered Air Canada to pay."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
+      - https://blog.canlii.org/2024/03/
+      - https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416
+      - https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/
+    note: "The CRT URL above was the top result for a search on the case name and citation, but its page title came back only as 'civilresolutionbc.ca' and its text was not shown; the decision's wording below reached the researcher through CanLII blog excerpts, news reports and law-firm commentary. Date and member: seen in two searches. Background (grandmother died November 2022; Vancouver-Toronto trip; an Air Canada representative admitted the chatbot had provided 'misleading words') is from news summaries."
+  holding:
+    claim: "The tribunal rejected Air Canada's argument that it could not be liable for what its chatbot said; it held Air Canada responsible for all the information on its website, whether from a static page or a chatbot, and found Air Canada did not take reasonable care to make sure its chatbot was accurate."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://blog.canlii.org/2024/03/
+      - https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot
+      - https://www.cbsnews.com/news/aircanada-chatbot-discount-customer/
+    quotes:
+      - speaker: "Tribunal decision, as excerpted (CanLII blog; news) - Air Canada's argument"
+        text: "Air Canada argues it cannot be held liable for information provided by one of its agents, servants, or representatives - including a chatbot. It does not explain why it believes that is the case. In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions."
+      - speaker: "Tribunal decision - seen in two searches"
+        text: "This is a remarkable submission. While a chatbot has an interactive component, it is still just a part of Air Canada's website."
+      - speaker: "Tribunal decision - seen in two searches"
+        text: "It should be obvious to Air Canada that it is responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot."
+      - speaker: "Tribunal decision - seen in two searches"
+        text: "Air Canada did not take reasonable care to ensure its chatbot was accurate."
+      - speaker: "Tribunal decision (CanLII blog excerpt), on the argument that the correct policy was on another page"
+        text: "Air Canada does not explain why the webpage titled 'Bereavement travel' was inherently more trustworthy than its chatbot."
+    caveat: "These sentences reached the researcher through excerpts and search summaries, not the decision PDF. The joined form 'It should be obvious ... static page or a chatbot.' may be two sentences from one paragraph; open the decision before quoting it as one passage."
+  amount:
+    value: "C$650.88 damages + C$36.14 pre-judgment interest + C$125 CRT fees = about C$812"
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/
+      - https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416
+      - https://www.cbsnews.com/news/aircanada-chatbot-discount-customer/
+      - https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/
+    note: "Status is 'confirmed' for the three components as reported by several news outlets (CTV, Global, CBS, CBC) and law-firm summaries; the order paragraph of the decision itself was not seen, so strictly these are news reports of the order (secondary). Moffatt had claimed C$880. Air Canada's C$200 goodwill coupon was not set off (one search)."
+    arithmetic:
+      status: computed
+      formula: "fare paid C$1,630.36 - bereavement fare C$979.48 = C$650.88 (both figures from Business Standard / CBC summaries); 650.88 + 36.14 + 125.00 = C$812.02"
+  not_binding:
+    claim: "A CRT decision is a small-claims tribunal ruling; news coverage (CTV) and commentators note it does not set binding precedent."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.ctvnews.ca/business/air-canada-chatbot-decision-a-reminder-of-company-liability-experts-1.6770729
+  chatbot_technology:
+    claim: "Whether Air Canada's chatbot used generative AI."
+    status: unconfirmed
+    note: "News and commentary call it an 'AI chatbot' and some call it generative AI, but the decision text as seen does not describe the technology. Say 'the airline's website chatbot', not 'a generative AI made up a policy'."
+  cbc_headline:
+    quote: "How can I mislead you? Air Canada found liable for chatbot's bad advice on bereavement rates"
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416
+    note: "Verbatim search-result title of the CBC News story."
+  lecture_use: "Planned wording is right. Slide-safe: 'February 2024: a B.C. tribunal held Air Canada responsible for wrong bereavement-fare advice from its website chatbot and ordered it to pay about C$812. Air Canada had argued the chatbot was responsible for its own actions; the tribunal called that a remarkable submission.'"
+
+# ---------------------------------------------------------------------------
+# 3. NIST AI 600-1: CONFABULATION  (lecture key nist2024genai)
+# ---------------------------------------------------------------------------
+nist_confabulation:
+  definition:
+    claim: "NIST's Generative AI Profile (NIST AI 600-1, July 2024) lists 'confabulation' among risks unique to or made worse by generative AI and defines it as confidently stated but false content that can mislead users."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+      - https://www.nist.gov/itl/ai-risk-management-framework
+    quote: "The production of confidently stated but erroneous or false content (known colloquially as 'hallucinations' or 'fabrications') by which users may be misled or deceived."
+    note: "Seen in two searches restricted to nist.gov, both giving this wording for the final profile. The April 2024 initial public draft (airc.nist.gov ...ipd.pdf) is summarized as lacking the 'by which users may be misled or deceived' clause. NIST AI 700-2 is summarized as repeating the definition. NIST's AI RMF page dates the profile's release to July 26, 2024 (one search)."
+  related_points:
+    status: unconfirmed
+    note: "Search summaries (not quotes) say the profile (a) treats confabulation as a result of how generative models are trained (next-word prediction) rather than a defect of one model, (b) notes that 'hallucination' and 'fabrication' anthropomorphize AI, and (c) warns that users may believe false content because of its confident tone or supporting citations. Wording not pinned down; paraphrase only."
+  full_title:
+    status: unconfirmed
+    note: "'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile' and doi 10.6028/NIST.AI.600-1 are researcher's knowledge consistent with the search results (which showed the PDF title as 'NIST Trustworthy and Responsible AI NIST AI 600-1' and called it the 'Generative AI Profile'). Check the PDF cover before printing the full title."
+  ncsc_also_says:
+    claim: "The UK NCSC's 2023 LLM blog also warns that LLMs can get things wrong and 'hallucinate' incorrect facts."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+    quote: "they can get things wrong and 'hallucinate' incorrect facts"
+    note: "One search. A second government voice for the slide if wanted."
+  lecture_use: "Fits 'AI can research a problem for you; it can't test the theory for you': NIST's own word for confident-but-false output is 'confabulation'."
+
+# ---------------------------------------------------------------------------
+# 4. DON'T PUT SENSITIVE INFORMATION INTO CHATBOTS  (lecture key ncsc2023llm)
+# ---------------------------------------------------------------------------
+sensitive_information:
+  ncsc:
+    claim: "The UK National Cyber Security Centre (NCSC), in its March 2023 blog post 'ChatGPT and large language models: what's the risk?', recommends not putting sensitive information into queries to public LLMs, because queries are visible to the provider, are stored, and could be hacked, leaked or made public."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+      - https://www.ncsc.gov.uk/pdfs/blog-post/chatgpt-and-large-language-models-whats-the-risk.pdf
+    quotes:
+      - speaker: "NCSC blog (PDF copy credits 'David C, Paul J') - recommendation, seen in two searches"
+        text: "not to include sensitive information in queries to public LLMs"
+      - speaker: "same recommendation, second point - seen in two searches"
+        text: "not to submit queries to public LLMs that would lead to issues were they made public"
+      - speaker: "same post"
+        text: "A question might be sensitive because of data included in the query, or because who is asking the question (and when). Examples of the latter might be if a CEO is discovered to have asked 'how best to lay off an employee?'"
+      - speaker: "same post"
+        text: "an LLM does not (as of writing) automatically add information from queries to its model for others to query"
+      - speaker: "same post"
+        text: "queries stored online may be hacked, leaked, or more likely accidentally made publicly accessible"
+      - speaker: "same post, closing section (search summary)"
+        text: "individuals and organisations should take great care with the data they choose to submit in prompts"
+    date:
+      value: "14 March 2023"
+      status: secondary
+      note: "One search summary gave 14 March 2023; another said the cached NCSC page showed no date. Press coverage is dated mid-March 2023 (a repost of Infosecurity Magazine's story sits at a URL dated 2023/03/16). Safe: 'March 2023'."
+  canada_cyber_centre:
+    claim: "Canada's Canadian Centre for Cyber Security (guidance ITSAP.00.041, 'Generative artificial intelligence (AI)', July 2023 PDF) warns that users may unknowingly put sensitive corporate data or personally identifiable information (PII) into prompts and advises against it."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.cyber.gc.ca/en/guidance/generative-artificial-intelligence-ai-itsap00041
+      - https://www.cyber.gc.ca/sites/default/files/itsap-00-041-generative-ai-v4.pdf
+    quotes:
+      - speaker: "Cyber Centre (search summary; page not pinned down with certainty - may be ITSAP.00.041 or the related ITSAP.00.135)"
+        text: "avoid providing PII or sensitive corporate data as part of the queries or prompts"
+      - speaker: "Cyber Centre (search summary; same caveat)"
+        text: "Do not share private information with AI tools unless you understand what they are doing with your data."
+    note: "Each quote seen in one search only. Use as a second government voice, paraphrased."
+  ftc:
+    status: unconfirmed
+    note: "No FTC consumer-advice page telling people not to enter personal data into chatbots was found. The FTC items that surfaced are aimed at companies (Tech at FTC blog, January 2024, 'AI Companies: Uphold Your Privacy and Confidentiality Commitments') or are inquiries (September 2025 orders to companion-chatbot makers). Do not cite the FTC for this slide."
+    source_urls:
+      - https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/01/ai-companies-uphold-your-privacy-confidentiality-commitments
+  passwords_specifically:
+    status: unconfirmed
+    note: "No government source seen says 'passwords' in this context; the NCSC says 'sensitive information', Canada says PII and sensitive corporate data. Naming passwords as an example of sensitive information is the lecture's own (reasonable) example, not a quote. The National Cybersecurity Alliance (a US nonprofit, not a government body) is summarized as saying not to enter anything into a chatbot that you would not share in a press release or on social media."
+  lecture_use: "Slide-safe: 'Don't paste passwords, personal details or company data into a public chatbot. The UK's National Cyber Security Centre advises \"not to include sensitive information in queries to public LLMs\".'"
+
+# ---------------------------------------------------------------------------
+# 5. AI IN TECH SUPPORT TODAY, FROM THE COMPANIES  (no lecture key yet)
+# ---------------------------------------------------------------------------
+vendor_support_tools:
+  microsoft_get_help:
+    claim: "Windows' Get Help app hosts Microsoft's built-in troubleshooters (automated diagnostics, e.g. for Windows Update and audio); Microsoft says the Support and Recovery Assistant was replaced by troubleshooters integrated into Get Help, with categories for Windows, Microsoft 365, classic Outlook, classic Teams and Copilot."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://support.microsoft.com/en-us/support/get-help/running-troubleshooters-in-get-help
+      - https://support.microsoft.com/en-us/windows/windows-update-troubleshooter-19bc41ca-ad72-ae67-af3c-89ce169755dd
+      - https://prod.support.services.microsoft.com/en-us/windows/windows-troubleshooters-1c8cf7ce-0388-4ed3-985d-a305432ae702
+    quotes:
+      - speaker: "Microsoft Support, 'Running troubleshooters in Get Help' (search summary; one search)"
+        text: "The Microsoft Support and Recovery Assistant has been replaced with troubleshooters integrated into Get Help"
+    caveat: "Nothing seen describes these troubleshooters as AI; they are scripted diagnostics. Microsoft also says organizations can disable Get Help and that the troubleshooters are not optimized for virtual desktops (search summary). Do NOT present Get Help as an example of generative AI."
+  copilot_and_pc_makers:
+    status: unconfirmed
+    note: "Not checked: Copilot in Windows running troubleshooters, the Windows 11 'agent in Settings', and PC makers' AI support assistants (HP, Lenovo, Dell). The search budget ran out before these could be searched. If the slide needs a vendor example of AI support, someone must open the vendor's own page and quote it; until then, say only 'Windows and PC makers build automated troubleshooters into their support apps, and vendors are adding AI assistants to them.'"
+  lecture_use: "Weakest item in this file. The BLS outlook (item 6) itself names 'automated tools, such as chatbots, for troubleshooting', which can carry the point on the career slide without a vendor quote."
+
+# ---------------------------------------------------------------------------
+# 6. BLS: COMPUTER SUPPORT SPECIALISTS  (lecture key bls_support)
+# ---------------------------------------------------------------------------
+bls_computer_support:
+  what_they_do:
+    claim: "BLS's one-sentence summary: computer support specialists maintain computer networks and provide technical help to computer users."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm
+    quote: "Computer support specialists maintain computer networks and provide technical help to computer users."
+    note: "One search. An older edition (blsmon1.bls.gov mirror) said 'provide help and advice to computer users and organizations'; the current bls.gov page uses the wording above. The body text splits the job into network support specialists and user support specialists ('These specialists either maintain computer networks or provide technical help directly to computer users.')."
+  how_to_become_one:
+    claim: "BLS says education requirements vary: network support specialists typically need an associate's degree, user support specialists typically need some college; some candidates qualify with a high school diploma plus IT certifications; some large software companies want a bachelor's degree. Certifications come from vendors and vendor-neutral providers."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm
+    quotes:
+      - speaker: "BLS OOH, How to Become One (also quoted in curriculum/data/bls-computer-it-occupations.yml, accessed 2026-10-22)"
+        text: "Education requirements for computer support specialists vary."
+      - speaker: "same section (search summary)"
+        text: "Large software companies that provide support to business users who buy their products or services may require applicants to have a bachelor's degree."
+      - speaker: "same section (search summary)"
+        text: "Certification programs are generally offered by vendors or from vendor-neutral certification providers."
+    note: "The associate's-degree / some-college / high-school-plus-certifications points came back as summary wording, not clean quotes (one search). BLS's Occupational Requirements Survey is summarized as finding a high school diploma required for 43.6% and an associate's degree for 32.9% of computer user support specialist jobs (2025) - one search, not used."
+  outlook:
+    claim: "Overall employment of computer support specialists is projected to decline 3 percent from 2025 to 2035 (903,100 jobs in 2025, change -24,300), but about 48,700 openings a year are projected, all from replacing workers who leave. BLS attributes the decline in user support jobs to automated troubleshooting tools such as chatbots; network support grows 1 percent, held back by outsourcing and by some work shifting to computer network architects."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm
+    quotes:
+      - speaker: "BLS OOH, Job Outlook - seen in two searches (2025-35 figures)"
+        text: "Overall employment of computer support specialists is projected to decline 3 percent from 2025 to 2035."
+      - speaker: "same section - seen in two searches"
+        text: "Despite declining employment, about 48,700 openings for computer support specialists are projected each year, on average, over the decade. All of those openings are expected to result from the need to replace workers who transfer to different occupations or exit the labor force, such as to retire."
+      - speaker: "same page, Employment section - the reason; full sentence seen once verbatim, and described the same way (automation, chatbots, fewer needed overall) in three other searches"
+        text: "Employment of computer user support specialists is projected to decline as organizations continue to implement automated tools, such as chatbots, for troubleshooting. This use of automation may free up some computer user support specialists to handle more complex cases and troubleshooting that require attention, but fewer are expected to be needed overall."
+    network_support_reason:
+      status: confirmed
+      read_via: websearch_summary
+      note: "Summarized, not quoted: growth of network support specialists is limited because smaller organizations may find it cheaper to hire outside firms than to employ their own, and some may be displaced by computer network architects as the industry favors workers with broader skill sets that include design. Two searches agree on the substance; exact wording not seen."
+    does_bls_blame_ai:
+      status: confirmed
+      text: "YES for automation, NOT in those words for AI. The OOH page ties the user-support decline to 'automated tools, such as chatbots, for troubleshooting'. The words 'AI' or 'artificial intelligence' were not seen on this page (one search looked for them specifically; BLS uses them on other OOH pages such as Computer Programmers and Information Security Analysts). Cloud computing and remote support were not mentioned as causes in anything seen."
+    edition_caution:
+      status: secondary
+      note: "Search results mixed editions: the 2024-34 edition also showed -3% for the group (with about 50,500 openings a year) and -4% for user support; a blsmon1 mirror still shows 2020-30 growth. The 2025-35 numbers above (48,700; -24,300; 903,100) came back together in several searches with the chatbot reason; the chatbot sentence may also have been in the 2024-34 edition. BLS's broader 2025-35 projections release (August 2026) is summarized as naming automation and AI as reducing demand in some office and administrative support occupations (not this one)."
+  employment_table:
+    status: confirmed
+    read_via: websearch_summary
+    value: "user support 750,600 -> 724,400 (-26,200, -3%); network support 152,500 -> 154,400 (+1,900, +1%); total 903,100 -> 878,800 (-24,300, -3%)"
+    arithmetic:
+      status: computed
+      formula: "750,600 + 152,500 = 903,100; 724,400 + 154,400 = 878,800; -26,200 + 1,900 = -24,300; 24,300 / 903,100 = 2.7% (BLS rounds to 3); 26,200 / 750,600 = 3.5%; 1,900 / 152,500 = 1.2%"
+      note: "The parts add up to BLS's totals exactly."
+  pay:
+    value: "$62,890 (median annual wage, May 2025; $30.24 per hour)"
+    status: confirmed
+    read_via: websearch_summary
+    quote: "2025 Median Pay: $62,890 per year $30.24 per hour"
+    note: "Matches curriculum/data/bls-computer-it-occupations.yml (median_pay: 62890, growth_percent: -3, 2025-35). Seen in two searches. One search also gave $61,860 (May 2025) for computer user support specialists alone - not checked further."
+  lecture_use: "Career-slide line, safe: 'BLS projects computer support jobs to shrink 3% by 2035 as organizations automate troubleshooting with tools like chatbots, but still expects about 48,700 openings a year.' Do not say 'BLS says AI will cut support jobs'; say 'automated tools, such as chatbots'."
+
+# ---------------------------------------------------------------------------
+# 7. LECTURE CHECK
+# ---------------------------------------------------------------------------
+lecture_check:
+  - slide: "AI can research a problem for you; it can't test the theory for you"
+    verdict: "The framing is the lecture's own; NIST's 'confabulation' definition and the Air Canada case support it."
+  - slide: "Customer-support study: 14% on average, 34% for novice and low-skilled workers, little effect on the most experienced (5,179 agents) - cited as QJE 2025"
+    verdict: "MISMATCH: those are the 2023 NBER working-paper figures. The QJE 2025 article says 5,172 agents, 15% average, 30% for less skilled and less experienced workers, and for the most experienced 'small gains in speed and small declines in quality'. Use one version consistently (prefer QJE). 'Little effect' is acceptable for the experienced group but 'barely faster, slightly lower quality' is more accurate."
+  - slide: "Stanford and MIT economists"
+    verdict: "Supported at group level (listing: Stanford University; NBER; MIT)."
+  - slide: "Moffatt v. Air Canada: chatbot gave wrong bereavement-fare information; tribunal held Air Canada responsible and ordered it to pay"
+    verdict: "Supported. Feb 14, 2024; C$650.88 damages, about C$812 with interest and fees. Don't call the chatbot 'generative AI' (not stated in the decision as seen); it is a small-claims tribunal ruling, not binding precedent."
+  - slide: "NIST calls confident-but-false output 'confabulation'"
+    verdict: "Supported (NIST AI 600-1, July 2024; quote seen in two searches)."
+  - slide: "Don't put passwords or personal data into AI chatbots"
+    verdict: "Supported in substance by the UK NCSC ('sensitive information') and Canada's Cyber Centre (PII, corporate data). Passwords are the lecture's example, not the agencies' word. No FTC consumer page found."
+  - slide: "AI in tech support today (vendor examples)"
+    verdict: "Not verified. Microsoft Get Help troubleshooters are confirmed but are not described as AI. Copilot / PC-maker AI assistants unchecked."
+  - slide: "Career slide: computer support specialists"
+    verdict: "Supported: $62,890 (May 2025), -3% (2025-35), 48,700 openings/yr. BLS ties the user-support decline to 'automated tools, such as chatbots'; it does not use the word AI on this page as seen."
+
+# ---------------------------------------------------------------------------
+# SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  # --- Generative AI at Work -------------------------------------------
+  - url: https://academic.oup.com/qje/article/140/2/889/7990658
+    publisher: "Oxford University Press for the President and Fellows of Harvard College (The Quarterly Journal of Economics)"
+    title: "Generative AI at Work (Brynjolfsson, Li, Raymond), QJE 140(2): 889-942, May 2025, doi 10.1093/qje/qjae044"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://academic.oup.com/qje/article-pdf/140/2/889/61701561/qjae044.pdf
+    publisher: "Oxford University Press (QJE)"
+    title: "GENERATIVE AI AT WORK (article PDF)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.nber.org/papers/w31161
+    publisher: "National Bureau of Economic Research (NBER)"
+    title: "Generative AI at Work, NBER Working Paper No. 31161 (April 2023)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.nber.org/system/files/working_papers/w31161/w31161.pdf
+    publisher: "NBER"
+    title: "NBER Working Paper Series: Generative AI at Work (PDF)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://arxiv.org/abs/2304.11771
+    publisher: "arXiv (authors' preprint)"
+    title: "Generative AI at Work (arXiv:2304.11771)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.nber.org/digest/20236/measuring-productivity-impact-generative-ai
+    publisher: "NBER (The Digest, June 2023)"
+    title: "Measuring the Productivity Impact of Generative AI"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://digitaleconomy.stanford.edu/publication/generative-ai-at-work/
+    publisher: "Stanford Digital Economy Lab"
+    title: "Generative AI at Work (publication page)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://academicnewsletter.sufe.edu.cn/info/344659
+    publisher: "Shanghai University of Finance and Economics, academic newsletter (listing of the QJE article)"
+    title: "Generative AI at Work*"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Used only for the affiliation line."
+  - url: https://authors.repec.org/pro/pra1202/
+    publisher: "RePEc author service"
+    title: "Lindsey Rebecca Raymond (author profile)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Moffatt v. Air Canada --------------------------------------------
+  - url: https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
+    publisher: "Civil Resolution Tribunal (British Columbia), decisions database"
+    title: "Moffatt v. Air Canada, 2024 BCCRT 149 (decided 2024-02-14)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Top result for the case-name search; the page's text was not shown in any summary. Re-open to confirm it is this decision."
+  - url: https://blog.canlii.org/2024/03/
+    publisher: "CanLII Blog (Canadian Legal Information Institute), March 2024 posts"
+    title: "Hot on CanLII posts excerpting Moffatt v. Air Canada"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot
+    publisher: "McCarthy Tetrault LLP (TechLex blog)"
+    title: "Moffatt v. Air Canada: A Misrepresentation by an AI Chatbot"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416
+    publisher: "CBC News"
+    title: "How can I mislead you? Air Canada found liable for chatbot's bad advice on bereavement rates (February 2024)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cbsnews.com/news/aircanada-chatbot-discount-customer/
+    publisher: "CBS News"
+    title: "Air Canada chatbot costs airline discount it wrongly offered customer"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/
+    publisher: "CTV News Vancouver"
+    title: "Air Canada's chatbot gave a B.C. man the wrong information. Now, the airline has to pay for the mistake"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.ctvnews.ca/business/air-canada-chatbot-decision-a-reminder-of-company-liability-experts-1.6770729
+    publisher: "CTV News"
+    title: "Air Canada chatbot decision a reminder of company liability: experts"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/
+    publisher: "Global News"
+    title: "Air Canada must pay B.C. man hundreds for chatbot error"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- NIST --------------------------------------------------------------
+  - url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+    publisher: "National Institute of Standards and Technology (NIST), U.S. Department of Commerce"
+    title: "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (July 2024)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.nist.gov/itl/ai-risk-management-framework
+    publisher: "NIST"
+    title: "AI Risk Management Framework (program page; gives the profile's 2024-07-26 release)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf
+    publisher: "NIST"
+    title: "NIST AI 600-1 initial public draft (April 2024)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Sensitive information --------------------------------------------
+  - url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+    publisher: "National Cyber Security Centre (NCSC, part of GCHQ), United Kingdom - blog"
+    title: "ChatGPT and large language models: what's the risk? (March 2023; by 'David C' and 'Paul J')"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.ncsc.gov.uk/pdfs/blog-post/chatgpt-and-large-language-models-whats-the-risk.pdf
+    publisher: "NCSC"
+    title: "Same blog post, PDF copy"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyber.gc.ca/en/guidance/generative-artificial-intelligence-ai-itsap00041
+    publisher: "Canadian Centre for Cyber Security (Communications Security Establishment Canada)"
+    title: "Generative artificial intelligence (AI) - ITSAP.00.041"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cyber.gc.ca/sites/default/files/itsap-00-041-generative-ai-v4.pdf
+    publisher: "Canadian Centre for Cyber Security"
+    title: "ITSAP.00.041 Generative AI (PDF, July 2023)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/01/ai-companies-uphold-your-privacy-confidentiality-commitments
+    publisher: "U.S. Federal Trade Commission (Technology Blog)"
+    title: "AI Companies: Uphold Your Privacy and Confidentiality Commitments (January 2024)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Aimed at companies, not consumers; listed only to record that it is not the consumer advice the slide wants."
+  # --- Vendor tools ------------------------------------------------------
+  - url: https://support.microsoft.com/en-us/support/get-help/running-troubleshooters-in-get-help
+    publisher: "Microsoft Support"
+    title: "Running troubleshooters in Get Help"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://support.microsoft.com/en-us/windows/windows-update-troubleshooter-19bc41ca-ad72-ae67-af3c-89ce169755dd
+    publisher: "Microsoft Support"
+    title: "Windows Update Troubleshooter"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://prod.support.services.microsoft.com/en-us/windows/windows-troubleshooters-1c8cf7ce-0388-4ed3-985d-a305432ae702
+    publisher: "Microsoft Support"
+    title: "Windows troubleshooters"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- BLS ---------------------------------------------------------------
+  - url: https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm
+    publisher: "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook"
+    title: "Computer Support Specialists (2025-35 projections; May 2025 pay)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "The repo's bls-computer-it-occupations.yml (accessed 2026-10-22) has the same pay and growth."
+
+# ---------------------------------------------------------------------------
+# NOTES: conflicts, uncertainty, things not to say
+# ---------------------------------------------------------------------------
+notes:
+  - topic: "Nothing in this file was read as a full page"
+    text: "curl and WebFetch failed for every host; only WebSearch worked, and its per-turn budget ran out during item 5. Every quote is the search tool's rendering of the page and could be reworded. Numbers (5,172 / 15% / 30%; 5,179 / 14% / 34%; C$650.88 / 36.14 / 125; -3%, 48,700, -24,300, $62,890) were consistent across every search that returned them."
+  - topic: "Two versions of the Brynjolfsson-Li-Raymond study"
+    text: "Working paper (NBER w31161, April 2023): 5,179 agents, 14% average, 34% for novice and low-skilled, 'minimal impact' on experienced and highly skilled. Published (QJE, May 2025): 5,172 agents, 15% average, 30% for less skilled and less experienced, 'small gains in speed and small declines in quality' for the most experienced. NBER's Digest says 35%. Cite one version and use its numbers."
+  - topic: "Air Canada's chatbot is not established to be generative AI"
+    text: "The tribunal's reasoning (as excerpted) is about a chatbot on the website, whatever its technology. The lesson for the slide - a company owns what its chatbot tells customers - does not depend on it being generative AI."
+  - topic: "BLS and AI"
+    text: "BLS ties the user-support decline to automation ('automated tools, such as chatbots, for troubleshooting'), not to 'AI' by name on this page, and not to cloud or remote support. Network support's slow growth is put down to outsourcing and to work shifting to network architects."
+  - topic: "Passwords and the FTC"
+    text: "No government source seen names passwords for this advice, and no FTC consumer page was found. Attribute the advice to the UK NCSC ('sensitive information') and, if wanted, Canada's Cyber Centre (PII, sensitive corporate data)."
+  - topic: "Vendor AI examples not verified"
+    text: "Microsoft Get Help troubleshooters are confirmed but are scripted diagnostics, not AI. Copilot troubleshooting, the Windows 11 Settings agent and PC makers' AI assistants were not checked."
+  - topic: "Arithmetic in this file (researcher's own)"
+    text: "1,630.36 - 979.48 = 650.88; 650.88 + 36.14 + 125 = 812.02; 750,600 + 152,500 = 903,100; 724,400 + 154,400 = 878,800; -26,200 + 1,900 = -24,300; 24,300 / 903,100 = 2.7%; 26,200 / 750,600 = 3.5%; 1,900 / 152,500 = 1.2%."

@@ -407,7 +407,7 @@ The law also lets buyers purchase a device without a charger in the box, and req
 
 :::: {.columns}
 ::: {.column width="55%"}
-**Lecture 6: Setting Up Peripherals, and Fixing Them When They Break.** The printer worked yesterday. Where do you start?
+**Lecture 6: It Worked Yesterday.** Setting up peripherals, and fixing them when they break. The printer worked yesterday: where do you start?
 :::
 
 ::: {.column width="45%"}
