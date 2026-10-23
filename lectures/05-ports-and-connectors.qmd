@@ -1,0 +1,442 @@
+---
+title: "Making Connections"
+subtitle: "Computing Concepts · Lecture 5"
+date: last-modified
+lecture-id: ports-and-connectors
+tech-plus: ["2.5"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s08-br-laptop-connections.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
+---
+
+## Bell ringer {.prompt}
+
+[What's the most annoying cable or charger you own? What would you change about it?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** inside the box, the **motherboard** connects every part, **RAM** forgets without power, and **storage** remembers.
+:::
+
+[Quick check]{.kicker}
+
+[Which keeps your files when the power is off: RAM or an SSD? And where does a graphics card plug in?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The SSD:** it's non-volatile
+- **A PCIe x16 slot** on the motherboard
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Distinguish** a port, a connector, and the standard it carries. [Tech+ 2.5]{.objective}
+2. **Compare** USB-A, USB-B, USB-C, Thunderbolt, and Lightning. [Tech+ 2.5]{.objective}
+3. **Compare** wireless peripherals that use Bluetooth, RF, and IR. [Tech+ 2.5]{.objective}
+4. **Identify** VGA, DVI, HDMI, DisplayPort, and USB-C video, and choose a connection for a job. [Tech+ 2.5]{.objective}
+5. **Explain** the difference between mirroring and casting. [Tech+ 2.5]{.objective}
+
+## Think about it
+
+One USB-C port on a laptop can charge it, run a monitor, and connect a drive, sometimes all through a single cable.
+
+How can one small socket do three different jobs? Write down a guess; we'll answer it in a few slides.
+
+# Part 1: USB and Its Relatives
+
+## A port, a connector, and a standard are different things
+
+:::: {.columns}
+::: {.column width="58%"}
+- A **port** is the socket on a device. A **connector** is the shape of the plug that fits it.
+- A **standard** is the set of rules for what travels through: how fast data moves, how much power flows, whether video works.
+- Ports can share a shape but follow different standards. USB-C is a connector; USB4 and Thunderbolt are standards that use it [@usbif_typec].
+:::
+
+::: {.column width="42%"}
+![Many connectors: USB-C (the tall one), Lightning, USB-B, micro-USB, and USB-A.](../images/photos/P16-usb-plugs.webp){fig-alt="A bunch of cable plugs stands upright against a blurred blue background. A tall USB-C plug with a teal metal sleeve rises from the center; below it is a fan of shorter plugs, left to right: a silver USB-C plug, a thin orange Lightning plug, a squarish USB-B plug with a gold tip and two beveled corners, a second USB-C plug, a slim silver plug seen edge-on, an orange micro-USB plug, and a white USB-A plug at the far right."}
+:::
+::::
+
+## USB connects almost everything
+
+![The ports as you'd see them on a device, roughly to scale.](../images/diagrams/connectors-usb.webp){fig-alt="Front views of five ports, labeled: USB-A, a wide rectangle with a pale tongue, the classic rectangle; USB-B, a squarish port with its two top corners beveled, for printers and older drives; micro-USB, a small tapered slot, on older phones; USB-C, a small oval with rounded ends, small and reversible; and Lightning, a thin rounded slot, Apple, 2012 to 2023." width="1100px" fig-align="center"}
+
+- **USB** (Universal Serial Bus) connects keyboards, drives, phones, printers, and chargers.
+- **USB-A** is the classic rectangle and **USB-B** is common on printers; **USB-C** is small, and **reversible**: it fits either way up [@usbif_typec].
+
+::: {.more}
+USB 1.0 arrived in 1996, meant to replace the separate serial and parallel ports that computers then used for keyboards, mice, printers, and modems [@ethw_usb]. One standard for all of them is why "universal" is in the name.
+:::
+
+## USB-C is a shape, not a speed
+
+![One USB-C port, three jobs, if the laptop and cable support them.](../images/diagrams/usb-c-jobs.webp){fig-alt="A laptop connected by a cable to a USB-C port, which branches three ways: a cyan line to a monitor, labeled Video, DisplayPort over USB-C; a gold line to a charger, labeled Power, USB Power Delivery; and a green line to a drive, labeled Data, USB or Thunderbolt." width="900px" fig-align="center"}
+
+- One USB-C port can take **power** (USB Power Delivery, up to 240 watts), send **video**, and move **data** [@usbif_pd]. The shape stays the same; the standards behind it do the work.
+
+## USB speeds keep climbing
+
+| Name on the box | Also called | Top speed |
+|:--|:--|--:|
+| USB 2.0 | | 480 Mbps |
+| USB 5Gbps | USB 3.2 Gen 1 | 5 Gbps |
+| USB 10Gbps | USB 3.2 Gen 2 | 10 Gbps |
+| USB 20Gbps | USB 3.2 Gen 2x2 | 20 Gbps |
+| USB 40Gbps | USB4 | 40 Gbps |
+| USB 80Gbps | USB4 Version 2.0 | 80 Gbps |
+
+[Speeds and names from the USB Implementers Forum [@usbif_performance; @usbif_usb4v2].]{.source-line}
+
+- A USB-C port might run at any of these speeds. Check the label, and remember Lecture 3: these are bits per second.
+
+::: {.more}
+The cable matters as much as the port. A USB-C cable that charges a phone perfectly well may carry data only at USB 2.0 speed, so newer cables are labeled with their speed and power, such as "USB 40Gbps" or "240W" [@usbif_performance].
+:::
+
+## Thunderbolt is the fastest lane through USB-C
+
+![The back of an iMac: the two ports under the bolt icon are Thunderbolt 3, in the USB-C shape.](../images/photos/P19-thunderbolt-port.webp){fig-alt="Close-up of a row of ports in a silver aluminum panel. Left to right: a headphone jack, a long SD card slot, four tall USB-A ports under a USB trident symbol, two narrow rounded USB-C-shaped ports with a lightning-bolt icon above them, and a wider Ethernet port under an Ethernet symbol." fig-align="center"}
+
+- **Thunderbolt** is Intel's high-speed standard. Since Thunderbolt 3 (2015), it has used the USB-C connector, so the icon is how you tell.
+- Thunderbolt 3 and 4 run at 40 Gbps; Thunderbolt 5 (2023) at 80 Gbps, with a boost to 120 Gbps for displays [@intel_tb5].
+- One cable carries data, video, and power, and devices can be chained one after another.
+
+## Lightning was Apple's own connector
+
+:::: {.columns}
+::: {.column width="45%"}
+![Lightning (left): a thin blade, contacts outside. USB-C (right): a rounded shell, contacts inside.](../images/photos/P18-lightning-usb-c.webp){fig-alt="Close-up of two cable plugs side by side against a blue background. On the left, an orange-sleeved Lightning plug: a thin, flat metal blade with a row of metal contact stripes on its face. On the right, a silver-sleeved USB-C plug: a wider, hollow metal shell with rounded ends."}
+:::
+
+::: {.column width="55%"}
+- Apple introduced **Lightning** with the iPhone 5 in 2012 [@apple2012iphone5]: small and reversible, but made only for Apple's devices.
+- In 2023, the iPhone 15 switched to USB-C [@apple2023iphone15].
+- A connector one company controls is **proprietary**; a shared standard like USB-C works across brands.
+:::
+::::
+
+## Check your understanding {.check}
+
+Two laptops both have USB-C ports, but only one can run a monitor through its port. Why?
+
+A.  The monitor's cable is plugged into the other laptop upside down
+B.  Only one laptop's port supports video over USB-C
+C.  USB-C ports carry no video, so the first laptop has a hidden HDMI port
+D.  The other laptop has less RAM
+
+::: {.answer}
+**B.** Same connector, different standards: one port supports video (such as DisplayPort over USB-C) and the other doesn't. USB-C is reversible, so upside down doesn't matter (A), USB-C can carry video (C), and RAM has nothing to do with ports (D).
+:::
+
+## Wireless peripherals: Bluetooth, RF, and IR
+
+| | Connects by | Needs line of sight? | Where you'll see it |
+|:--|:--|:--:|:--|
+| **Bluetooth** | radio, pairing directly with the device | no | headphones, keyboards, game controllers |
+| **RF** (radio frequency) | radio, through its own small USB receiver | no | many wireless mice and keyboards |
+| **IR** (infrared) | invisible light | yes | TV remotes |
+
+- Bluetooth and many RF devices both use the 2.4 GHz radio band [@bluetooth_overview; @logitech_unifying]. An RF mouse comes matched to its receiver; a Bluetooth device pairs with the computer's built-in radio.
+
+## Discuss {.prompt}
+
+[Wired or wireless keyboard and mouse? What do you gain, and what do you give up?]{.prompt-question}
+
+# Part 2: Displays
+
+## Four display connectors, oldest to newest
+
+![Display ports, roughly to scale; screws hold VGA and DVI plugs in place.](../images/diagrams/connectors-display.webp){fig-alt="Front views of four display ports, labeled: VGA, a blue trapezoid with three rows of five pin holes between two screw posts, analog; DVI, a wide white trapezoid with a grid of 24 pin holes and a flat slot, between two screw posts, digital (some also analog); HDMI, a slot whose bottom corners are cut, digital video and sound; DisplayPort, a slot with one cut corner, digital." width="1100px" fig-align="center"}
+
+| Connector | First appeared | Signal | Where you'll see it |
+|:--|:--:|:--|:--|
+| VGA | 1987 | analog | older projectors and monitors |
+| DVI | 1999 | digital (some versions also analog) | older monitors |
+| HDMI | 2002 | digital video and sound | TVs, game consoles, laptops |
+| DisplayPort | 2006 | digital | computer monitors and graphics cards |
+
+[Dates from IBM, the DVI working group, HDMI's licensing body, and the companies that launched DisplayPort [@ibm_ps2; @ddwg_dvi; @hdmi_spec; @dp2006].]{.source-line}
+
+::: {.more}
+HDMI and DisplayPort keep getting faster. HDMI 2.1 carries up to 48 Gbps, and HDMI 2.2 (2025) up to 96 Gbps [@hdmi22]; DisplayPort 2.1 carries up to 80 Gbps [@vesa_dp21]. Older cables may not keep up with the newest versions.
+:::
+
+## VGA is analog; the others are digital
+
+:::: {.columns}
+::: {.column width="55%"}
+![Lecture 2's wave: smooth (analog) and stepped (digital).](../images/diagrams/analog-digital-16x3.webp){fig-alt="Two graphs side by side. On the left, labeled Analog, a smooth cyan wave rises and falls. On the right, labeled Digital, the same wave appears faintly behind a gold staircase of steps, each on one of eight levels labeled 000 to 111."}
+:::
+
+::: {.column width="45%"}
+- **VGA** (Video Graphics Array) sends each color as a changing voltage: analog.
+- **DVI**, **HDMI**, and **DisplayPort** send bits: digital.
+- An analog picture can soften over long cables and through adapters; a digital one stays sharp or drops out.
+:::
+::::
+
+## USB-C can carry video too
+
+![](../images/diagrams/usb-c-jobs-video.webp){fig-alt="The USB-C diagram with the video branch lit: a cyan line from the laptop's USB-C port to a monitor, labeled Video, DisplayPort over USB-C; the power and data branches are dimmed." width="800px" fig-align="center"}
+
+- **DisplayPort Alt Mode** sends a DisplayPort signal through a USB-C cable, so one cable can run a monitor and, with USB Power Delivery, charge the laptop too.
+- Not every USB-C port supports video: check the device's specs, or look for a DisplayPort or Thunderbolt icon by the port.
+
+## How to choose a display connection
+
+1. **List the ports** on both devices.
+2. **Look for a digital match:** HDMI to HDMI, DisplayPort to DisplayPort, or USB-C with video to either one.
+3. **No match? Use an adapter** or adapter cable. Going from digital to VGA needs an active converter, and the picture may soften.
+4. **Then set the display:** duplicate or extend (later in this part).
+
+## Worked examples: connecting a display
+
+**Example 1:** a laptop (USB-C with video, HDMI) to a monitor (DisplayPort, HDMI)
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| List the ports | laptop: USB-C, HDMI · monitor: DisplayPort, HDMI |
+| Digital match? | yes: both have HDMI |
+| Choose | an **HDMI cable**, or a USB-C to DisplayPort cable |
+:::
+
+. . .
+
+**Example 2:** a laptop (USB-C only) to an old projector (VGA only)
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| List the ports | laptop: USB-C · projector: VGA |
+| Digital match? | no |
+| Choose | a **USB-C to VGA adapter**, and expect a slightly softer picture |
+:::
+
+## Your turn {.check}
+
+A desktop's graphics card has DisplayPort and HDMI ports. The TV has only HDMI. What do you use, and why not DisplayPort?
+
+::: {.answer}
+| Step | Work |
+|:-----|:-----|
+| List the ports | graphics card: DisplayPort, HDMI · TV: HDMI |
+| Digital match? | yes: HDMI on both |
+| Choose | an **HDMI cable**; DisplayPort won't work because the TV has no DisplayPort port |
+:::
+
+## Check your understanding {.check}
+
+:::: {.columns}
+::: {.column width="50%"}
+![The back of a graphics card.](../images/photos/P17-display-ports.webp){fig-alt="Close-up of the metal rear bracket of a graphics card, seen at an angle on a wooden surface, with part of its black cooling fan above. A wide port with a grid of pin holes and two silver thumbscrew posts sits at the upper right. Along the bottom is a row of four smaller ports: the first, third, and fourth each have one cut corner; the second has two."}
+:::
+
+::: {.column width="50%"}
+Three ports along the bottom of this graphics card have **one** cut corner. Which connector are they?
+
+A.  HDMI
+B.  DisplayPort
+C.  VGA
+D.  DVI
+:::
+::::
+
+::: {.answer}
+**B.** DisplayPort has one cut corner. The port with two, second from left, is HDMI (A); the wide one at the top is DVI (D); this card has no VGA (C).
+:::
+
+## Mirroring copies your screen; casting hands off the stream
+
+![Mirroring sends the phone's screen; casting sends only an instruction.](../images/diagrams/mirror-cast.webp){fig-alt="Two panels. Mirroring: a cyan arrow runs from a phone to a TV, labeled the phone's screen, frame by frame; the phone stays busy sending. Casting: a dashed gold arrow from a phone to a TV is labeled play this, while a cyan arrow brings the video down to the TV from a router labeled the internet; the phone is now just a remote." width="950px" fig-align="center"}
+
+- **Mirroring** shows exactly what's on your screen on the TV [@apple_airplay]. **Casting** tells the TV or streaming device what to play; it fetches the video itself, and your phone becomes a remote [@google_cast].
+
+::: {.more}
+Companies use these words differently. Apple's AirPlay can either stream a video or mirror your screen; Google calls the first kind casting. Windows' "Cast to device" and Miracast, though, mirror or extend your screen, which is mirroring by this lecture's definition. Ask what's being sent: the screen, or just the instruction.
+:::
+
+## Two monitors: duplicate or extend
+
+- **Duplicate** shows the same picture on both screens: good for presenting.
+- **Extend** spreads one wide desktop across both screens: good for working with several windows.
+- On Windows, press the Windows key + P to choose [@microsoft_monitors].
+
+## Check your understanding {.check}
+
+You start a movie on your phone and send it to the TV. Then you lock your phone, and the movie keeps playing on the TV. Was that mirroring or casting?
+
+A.  Mirroring
+B.  Casting
+C.  Extending the display
+D.  An RF connection
+
+::: {.answer}
+**B.** When you cast, the TV fetches the video itself, so your phone can do other things or lock. If you'd been mirroring, the TV would show your locked screen (A). Extending is for a second monitor (C), and RF is a kind of wireless peripheral link (D).
+:::
+
+## One charger for everything? {.perspective}
+
+:::: {.columns}
+::: {.column width="40%"}
+![Second-hand chargers for sale in Hong Kong, 2013.](../images/photos/P20-chargers.webp){fig-alt="A heap of black plug-in power chargers fills the frame, with a few white ones mixed in. Each has a plug body, many with two or three metal pins, and a thin cord coiled and held with yellow rubber bands or white cable ties."}
+:::
+
+::: {.column width="60%"}
+- An EU law requires **USB-C** ports on phones, tablets, cameras, headphones, and more from December 2024, and on laptops from April 2026 [@eu2022charger].
+- The EU's estimates: about 11,000 tonnes of chargers thrown away or unused each year, and €250 million a year saved by buyers [@ec2021charger].
+- Apple: one mandated connector "stifles innovation" [@bbc2023iphone]. The iPhone 15 switched to USB-C in 2023.
+:::
+::::
+
+::: {.more}
+The law also lets buyers purchase a device without a charger in the box, and requires a label showing what charging power the device needs [@eu2022charger]. Apple never said it switched because of the law, but its marketing chief said in 2022, "Obviously, we'll have to comply; we have no choice" [@verge2022usbc]. USB-C itself wasn't written by the EU: it was written by the companies behind USB, Apple among them, and the law made that existing standard mandatory [@usbif_typec_spec; @usbif_about].
+:::
+
+## Discuss {.prompt}
+
+[Who should decide which plug your phone uses: the company that makes it, an industry group, or the government?]{.prompt-question}
+
+## Career spotlight: AV installers and repairers {.career}
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/scenes/s08-bl-av-installer.webp){fig-alt="A pixel-art audiovisual installer in a gray work shirt and tool belt holds a wall-mount bracket and a cordless drill, beside a flat-screen display leaning on a step ladder and a coil of cable."}
+:::
+
+::: {.column width="66%"}
+- **What they do:** audiovisual (AV) installers "install, repair, or adjust" TVs, sound systems, and video systems "in homes or other venues" [@onet_av].
+- **How people start:** vocational training, on-the-job experience, or an associate's degree.
+- **Pay and outlook:** median pay of $52,600 (2025); growth faster than average for 2025–35.
+- **Why here:** mounting the screen is easy; the ports, cables, and casting are the job.
+:::
+::::
+
+## Ports at a glance
+
+| Connector | Carries | Where you'll see it |
+|:--|:--|:--|
+| USB-A | data and power | computers, chargers, flash drives |
+| USB-C | data, power, and video, if supported | phones, laptops, monitors |
+| Thunderbolt | fast data, video, and power, through USB-C | laptops, docks, fast drives |
+| Lightning | data and power | older iPhones |
+| VGA | analog video | older projectors and monitors |
+| DVI | digital video | older monitors |
+| HDMI | digital video and sound | TVs, game consoles, laptops |
+| DisplayPort | digital video | computer monitors |
+| eSATA | data, to external drives | older computers [@sataio_esata] |
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 6: Setting Up Peripherals, and Fixing Them When They Break.** The printer worked yesterday. Where do you start?
+:::
+
+::: {.column width="45%"}
+![](../images/scenes/s03-br-printer-bug.webp){fig-alt="A pixel-art battle scene: a bug creature climbs out of a printer on the left, facing a technician on the right."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Port
+: The socket on a device that a cable plugs into.
+
+Connector
+: The shape of a plug and the port it fits.
+
+Standard
+: The rules for what travels through a connection: speed, power, and signals.
+
+Adapter
+: A plug or short cable that connects one kind of port to another.
+
+Proprietary
+: Controlled by one company, like Apple's Lightning connector.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+USB (USB-A, USB-B, USB-C)
+: Universal Serial Bus: the most common connection for devices, in several connector shapes; USB-C is small and reversible.
+
+USB Power Delivery
+: The standard for charging through USB-C, up to 240 watts.
+
+Thunderbolt
+: Intel's high-speed standard for data, video, and power, using the USB-C connector.
+
+Lightning
+: Apple's own connector for iPhones and other devices, from 2012 until the switch to USB-C.
+
+eSATA
+: External SATA: a port for connecting external drives, found on some older computers.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+VGA
+: Video Graphics Array: an older analog video connector with 15 pins in three rows.
+
+DVI
+: Digital Visual Interface: a video connector that's digital, with some versions also carrying analog.
+
+HDMI
+: High-Definition Multimedia Interface: a digital connector for video and sound, common on TVs.
+
+DisplayPort
+: A digital video connector with one cut corner, common on computer monitors; it can also travel over USB-C.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Bluetooth
+: A short-distance radio connection that pairs devices directly.
+
+RF (radio frequency)
+: Radio signals; an RF mouse or keyboard talks to its own small USB receiver.
+
+IR (infrared)
+: Invisible light, used by TV remotes; it needs a clear line of sight.
+
+Mirroring and casting
+: Showing your screen on another display; sending a video for the other device to play by itself.
+
+Duplicate and extend
+: Two-monitor modes: the same picture on both, or one wide desktop across both.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+<!-- Photo credits: the attribution lines from images/photos/P16-P20 *.yml -->
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`.
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- Cable plugs (USB-C, USB-B, micro-USB, USB-A and Lightning), photographed 5 October 2022 by Bogdan Hoyaux for the European Commission Audiovisual Service, © European Union, 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (resized).
+- 'IMac 5k Ports' (ports on the rear of a 2019 iMac 5K), photographed 6 December 2020 by Fletcher, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (resized).
+- Lightning and USB-C plugs, detail of a photo of cable plugs taken 5 October 2022 by Bogdan Hoyaux for the European Commission Audiovisual Service, © European Union, 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (cropped).
+- Rear bracket of a graphics card (DVI, HDMI and DisplayPort outputs), photographed 29 January 2015 by MiNe, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons (resized).
+- 'Second hand market power chargers 01' (Apliu Street, Sham Shui Po, Hong Kong), photographed 25 November 2013 by Eulongtampoona, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons (cropped and resized).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

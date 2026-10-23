@@ -1,0 +1,836 @@
+# Research facts for the lecture ethics segment:
+#   "One charger for everything? The EU's common-charger law and who should set technical standards"
+# Audience: late high school / early college students in the U.S.
+# Prepared and sources accessed: 2026-10-23 ("today" for this file).
+#
+# Conventions (same as right-to-repair.yml)
+#   - status: confirmed          = read on the cited page or document during this research.
+#   - status: partly confirmed   = some parts read directly; other parts only in secondary reporting, or the primary document could not be opened (said which).
+#   - status: unconfirmed        = could not be verified from a reliable source I could open; do NOT put it on a slide as fact.
+#   - Every claim carries source URL(s); the sources section lists publisher, type, date (if shown) and access date.
+#   - Source types: primary_eu_legal_text, primary_eu_institution, primary_company, primary_standards_body, journalism, expert_commentary, government_report_secondary.
+#   - Quotes are exact (EU and Apple pages as read on 2026-10-23). Quotation marks inside quotes are single quotes. The euro sign is written as in the source.
+#   - The EU figures (tonnes, euros) are the Commission's ESTIMATES made before or at adoption. I found no measured after-the-fact results (see outcomes.measured_results).
+#   - No email addresses are recorded (several source pages contain them; they were left out).
+#   - EUR-Lex (eur-lex.europa.eu) returned an empty bot-challenge page to automated fetching. The directive text was read from the EU Publications Office
+#     (publications.europa.eu), which serves the same Official Journal text. The canonical citation is still the EUR-Lex/ELI one given in law.canonical_eli.
+
+topic: "One charger for everything? The EU's common-charger law and who should set technical standards"
+accessed: 2026-10-23
+
+# ---------------------------------------------------------------------------
+# 1. THE LAW
+# ---------------------------------------------------------------------------
+law:
+  status: confirmed
+  short_name: "EU Common Charger Directive"
+  official_title: "Directive (EU) 2022/2380 of the European Parliament and of the Council of 23 November 2022 amending Directive 2014/53/EU on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment"
+  citation: "OJ L 315, 7.12.2022, pp. 30-43"
+  canonical_eli: "http://data.europa.eu/eli/dir/2022/2380/oj"
+  amends: "Directive 2014/53/EU (the Radio Equipment Directive, 'RED')"
+  legal_basis: "Article 114 of the Treaty on the Functioning of the European Union (internal-market harmonisation); ordinary legislative procedure 2021/0291(COD)"
+  what_kind_of_law: "A directive: it sets the rules and member states write them into their own national law. The directive itself says: 'Member States shall adopt and publish, by 28 December 2023, the laws, regulations and administrative provisions necessary to comply with this Directive.'"
+  sources:
+    - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+    - "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+
+  timeline:
+    - date: 2021-09-23
+      event: "European Commission proposes the revision of the Radio Equipment Directive (COM(2021) 547)."
+      status: confirmed
+      sources:
+        - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+      note: "The Parliament's Legislative Observatory lists 'Legislative proposal published' as 17/09/2021; the Commission's press release and the EPRS briefing both give 23 September 2021. This file uses 23 September."
+    - date: 2022-06-07
+      event: "Parliament and Council negotiators reach a provisional agreement (second trilogue)."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - date: 2022-10-04
+      event: "European Parliament approves the text in plenary: 602 votes in favour, 13 against, 8 abstentions."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+        - "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+    - date: 2022-10-24
+      event: "Council of the EU adopts the act (this is the formal 'adoption' by the EU's member-state governments)."
+      status: confirmed
+      sources:
+        - "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      note: "The directive text says 'decision of the Council of 24 October 2022'. The Council's own press release page returned HTTP 403 to automated fetching, so it was not read."
+    - date: 2022-11-23
+      event: "Act signed at Strasbourg ('Done at Strasbourg, 23 November 2022'); this is the date in the directive's official title."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+    - date: 2022-12-07
+      event: "Published in the Official Journal of the European Union, OJ L 315, 7.12.2022, p. 30."
+      status: confirmed
+      sources:
+        - "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - date: 2022-12-27
+      event: "Entered into force."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      note: "Derived, not stated as a date: the directive says it 'shall enter into force on the twentieth day following that of its publication' (7 Dec 2022 + 20 days = 27 Dec 2022). The directive's own Article 44 amendment refers to a period 'from 27 December 2022', which matches."
+    - date: 2023-12-28
+      event: "Deadline for member states to adopt and publish national laws implementing the directive."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+    - date: 2024-12-28
+      event: "Rules apply to all covered device types except laptops (Annex Ia, Part I, points 1.1 to 1.12)."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+    - date: 2026-04-28
+      event: "Rules also apply to laptops (Annex Ia, Part I, point 1.13)."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+    - date: 2026-12-28
+      event: "Deadline (not yet reached on 2026-10-23) for the Commission's report on the effect of selling devices without a charger or cable, which 'shall be accompanied, if appropriate, by a legislative proposal ... to introduce mandatory unbundling'."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+      note: "Whether this report has been published is unconfirmed; I found no sign of it as of 2026-10-23."
+
+  requirements:
+    - id: usb_c_port
+      plain_language: "Covered devices that can be charged with a wire must have a USB Type-C socket (receptacle), and must be chargeable with USB-C cables."
+      exact_text: "be equipped with the USB Type-C receptacle, as described in the standard EN IEC 62680-1-3:2021 ... and that receptacle shall remain accessible and operational at all times"
+      where: "Annex Ia, Part I, point 2.1 (cables: point 2.2)"
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      note: "The legal text requires a USB-C receptacle. In my reading it does not itself say other ports are forbidden. At the 2021 proposal stage Commissioner Breton said, as reported by AP: device makers 'could still put two different ports on their phones if they want' (AP's paraphrase). This is a reading of the text, not a legal opinion."
+    - id: usb_power_delivery
+      plain_language: "Devices that charge faster than a basic level (above 5 volts, 3 amps or 15 watts) must support the USB Power Delivery (USB PD) fast-charging protocol, and any extra proprietary fast-charging system must still allow full USB PD to work with any charger."
+      exact_text: "In so far as they are capable of being recharged by means of wired charging at voltages higher than 5 Volts, currents higher than 3 Amperes or powers higher than 15 Watts, the categories or classes of radio equipment ... shall: ... incorporate the USB Power Delivery, as described in the standard EN IEC 62680-1-2:2021"
+      where: "Annex Ia, Part I, point 3"
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      note: "Low-power devices (15 W or less) are not required to use USB PD. The Commission's 2026 report says the same: 'under the CCRs USB PD is not required below 15 W' (CCR = common charger requirements)."
+    - id: charger_not_in_box_option
+      plain_language: "If a seller offers a covered device together with a charger, it must also offer the device without a charger. The law makes 'no charger' an OPTION for buyers; it does not ban chargers in the box."
+      exact_text: "Where an economic operator offers to consumers and other end-users the possibility to acquire the radio equipment referred to in Article 3(4) together with a charging device, the economic operator shall also offer the consumers and other end-users the possibility of acquiring that radio equipment without any charging device."
+      where: "new Article 3a(1)"
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      note: "Mandatory 'no charger' (and cables) is NOT required. The directive tells the Commission to report by 28 December 2026 and, 'if appropriate', propose it."
+    - id: pictogram_charger_included
+      plain_language: "Packaging and online listings must show a standard pictogram saying whether a charger is included; online it must be close to the price."
+      exact_text: "Economic operators shall ensure that the information on whether or not a charging device is included with the radio equipment ... is displayed in a graphic form using a user-friendly and easily accessible pictogram"
+      where: "new Article 3a(2); pictogram in Annex Ia, Part III"
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+    - id: charging_label
+      plain_language: "Devices must carry a label (and instructions) with the charging information: the minimum and maximum charger power in watts, and 'USB PD' if the device supports USB Power Delivery."
+      exact_text: "the power delivered by the charger must be between min [xx] Watts required by the radio equipment, and max [yy] Watts in order to achieve the maximum charging speed"
+      where: "Annex Ia, Part II (text) and Part IV (label); Article 10(8)"
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+    - id: enforcement
+      plain_language: "National market-surveillance authorities enforce the rules; a missing or wrongly drawn label or pictogram counts as 'formal non-compliance'."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - id: built_in_updating
+      plain_language: "The Commission can change the list of devices and the technical specifications later (by 'delegated acts') and must assess regularly whether more device types should be added; its first report was due 'by 28 December 2025 and every 5 years thereafter'."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+
+  covered_devices:
+    status: confirmed
+    source_of_list: "Annex Ia, Part I, point 1 of the directive"
+    from_2024_12_28:
+      - "handheld mobile phones"
+      - "tablets"
+      - "digital cameras"
+      - "headphones"
+      - "headsets"
+      - "handheld videogame consoles"
+      - "portable speakers"
+      - "e-readers"
+      - "keyboards"
+      - "mice"
+      - "portable navigation systems"
+      - "earbuds"
+    from_2026_04_28:
+      - "laptops"
+    conditions_and_limits:
+      - "Only devices 'capable of being recharged by means of wired charging' are covered; per the recitals only radio equipment with a removable or embedded rechargeable battery."
+      - "Digital cameras designed exclusively for the audiovisual sector or the security and surveillance sector are not required to follow the rule (recital)."
+      - "Earbuds are considered together with their charging case or box (recital)."
+      - "Laptops means 'any computer that is portable, including laptops, notebooks, ultraportables, hybrids or convertibles and netbooks' (recital)."
+      - "Parliament's press release describes the covered devices as those 'operating with a power delivery of up to 100 Watts'. That 100 W cap is not in the numbered operative text I read; the recitals only say USB-C with USB PD is 'capable of providing up to 100 Watts'."
+      - "Parliament's press release says the rules 'would not apply to products placed on the market before the date of application' (written before final adoption)."
+    sources:
+      - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      - "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+      - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+    not_covered_as_of_directive_text:
+      items:
+        - "Smartwatches, fitness trackers, smart glasses, wristbands, AR/VR headsets, drones for personal use and video-game controllers are not on the list. The Commission's report COM(2026) 329 of 30 June 2026 identified seven of these (smartwatches, fitness trackers, smart glasses, wristbands, AR/VR headsets, personal drones, video-game controllers) as candidates for adding. Whether the Commission has since adopted a delegated act adding them is unconfirmed."
+        - "Wireless charging: no mandatory requirement. The Commission page says it 'seems premature to set out mandatory requirements'."
+        - "The wall charger itself ('external power supply') is not regulated by this directive; see related_measures."
+      sources:
+        - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+        - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+
+  related_measures:
+    status: confirmed
+    items:
+      - "Commission Delegated Regulation (EU) 2023/1717 updated the references to technical specifications for wired charging (as described by the Commission)."
+      - "Commission Regulation (EU) 2025/2052 of 13 October 2025 (ecodesign for external power supplies and USB Type-C cables) applies from 14 December 2028; it requires chargers for radio equipment to be 'common chargers' with at least one USB Type-C port, and a new EU common charger logo."
+    sources:
+      - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+      - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+
+# ---------------------------------------------------------------------------
+# 2. THE EU'S REASONS
+# ---------------------------------------------------------------------------
+eu_reasons:
+  status: confirmed
+  stated_aims_in_directive: "The recitals say: 'This Directive is aimed at reducing the e-waste generated by the sale of radio equipment, and at reducing the extraction of raw materials and the CO2 emissions generated by the production, transportation and disposal of chargers, thereby promoting a circular economy.' They also name consumer convenience and avoiding fragmentation of the market for charging devices."
+  stated_aims_sources:
+    - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+
+  background:
+    - claim: "Years of voluntary industry agreements cut the number of mobile-phone charger types but did not finish the job."
+      exact_quote: "Years of working with industry on a voluntary approach already brought down the number of mobile phone chargers from 30 to 3 within the last decade, but could not deliver a complete solution."
+      speaker: "European Commission press release, 23 September 2021"
+      status: confirmed
+      sources:
+        - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+    - claim: "Commission survey figures used to justify the proposal (2020 data)."
+      exact_quote: "In 2020, approximately 420 million mobile phones and other portable electronic devices were sold in the EU. On average, consumers own around three mobile phone chargers, of which they use two on a regular basis. Despite this, 38% of consumers report having experienced problems at least once that they could not charge their mobile phone because available chargers were incompatible."
+      speaker: "European Commission press release, 23 September 2021"
+      status: confirmed
+      sources:
+        - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+
+  e_waste:
+    plain_language: "The Commission's estimate is that discarded and unused chargers add up to about 11,000 tonnes of e-waste a year in the EU, and that selling devices without a new charger would cut e-waste by roughly 1,000 tonnes a year (980 tonnes in the Commission's current wording)."
+    figures:
+      - figure: "11,000 tonnes of e-waste per year (discarded and unused chargers)"
+        exact_quote: "In addition, disposed of and unused chargers are estimated to pile up to 11,000 tonnes of e-waste every year."
+        publisher: "European Commission (press release, 23 September 2021)"
+        date: 2021-09-23
+        status: confirmed
+        sources:
+          - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+      - figure: "about 11 000 tonnes of e-waste annually"
+        exact_quote: "Discarded and unused chargers account for about 11 000 tonnes of e-waste annually."
+        publisher: "European Commission, 'EU common charger rules: Power all your devices with a single charger'"
+        date: 2024-12-28
+        status: confirmed
+        sources:
+          - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+      - figure: "about 11 000 tonnes of e-waste annually in the EU"
+        exact_quote: "Disposed of and unused chargers account for about 11 000 tonnes of e-waste annually in the EU."
+        publisher: "European Parliament press release after the final vote"
+        date: 2022-10-04
+        status: confirmed
+        sources:
+          - "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+          - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      - figure: "reduction of e-waste: 'almost a thousand tonnes' yearly (2021) / 980 tonnes yearly (current Commission page)"
+        exact_quote: "Reducing production and disposal of new chargers is estimated to reduce the amount of electronic waste by almost a thousand tonnes' yearly."
+        publisher: "European Commission (press release, 23 September 2021); the stray apostrophe after 'tonnes' is on the page itself"
+        date: 2021-09-23
+        status: confirmed
+        sources:
+          - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+      - figure: "980 tonnes yearly"
+        exact_quote: "Reducing production and disposal of new chargers is estimated to reduce the amount of electronic waste by 980 tonnes yearly."
+        publisher: "European Commission, 'One common charging solution for all' (undated page; page metadata shows last modified 2026-09-22)"
+        date: null
+        status: confirmed
+        sources:
+          - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+    where_the_11000_comes_from:
+      plain_language: "The Parliament's research service says the 11,000-tonne figure comes from a December 2019 study done for the Commission and refers to 2018, and to EXCESS MOBILE PHONE chargers: 'in 2018, these excess mobile phone chargers were responsible for 11 000 tonnes of e-waste and 600 kilotonnes of CO2 emissions equivalent.' The Commission's later press wording is broader ('disposed of and unused chargers')."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+
+  consumer_savings:
+    plain_language: "The Commission's estimate is that the package of measures (clearer information plus the option to buy without a charger) helps consumers avoid about 250 million euros a year in unnecessary charger purchases. Different pages say 'save', 'up to', 'approximately' or 'at least' 250 million."
+    figures:
+      - figure: "EUR 250 million a year"
+        exact_quote: "Combined with the other measures, this would help consumers limit the number of new chargers purchased and help them save €250 million a year on unnecessary charger purchases."
+        publisher: "European Commission (press release, 23 September 2021)"
+        date: 2021-09-23
+        status: confirmed
+        sources:
+          - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+      - figure: "up to 250 million euro a year"
+        exact_quote: "These new obligations will lead to more re-use of chargers and will help consumers save up to 250 million euro a year on unnecessary charger purchases."
+        publisher: "European Parliament press release after the final vote"
+        date: 2022-10-04
+        status: confirmed
+        sources:
+          - "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+      - figure: "approximately EUR 250 million a year"
+        exact_quote: "You can now buy new electronic devices without a charger. This will help consumers save approximately €250 million a year on unnecessary charger purchases."
+        publisher: "European Commission (28 December 2024)"
+        date: 2024-12-28
+        status: confirmed
+        sources:
+          - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+      - figure: "at least EUR 250 million a year"
+        exact_quote: "Combined with the other measures, this helps consumers to limit the number of new chargers purchased and save at least €250 million a year on unnecessary charger purchases."
+        publisher: "European Commission, 'One common charging solution for all' (current page)"
+        date: null
+        status: confirmed
+        sources:
+          - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+    related_spending_figure:
+      exact_quote: "The situation is not only inconvenient but also costly for consumers, who spend approximately €2.4 billion annually on standalone chargers that do not come with electronic devices."
+      publisher: "European Commission (press release, 23 September 2021)"
+      status: confirmed
+      sources:
+        - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+
+  caveats:
+    - "All of these are ESTIMATES from before or around adoption, not measured results."
+    - "The 11,000 tonnes is the total attributed to unused/discarded chargers; the expected REDUCTION from the law is roughly 1,000 tonnes a year (less than a tenth of 11,000 tonnes). Do not say the law will eliminate 11,000 tonnes."
+    - "The 250 million euros is attributed to the combined measures; the wording varies by page ('save', 'up to', 'approximately', 'at least'). Quote the Commission's wording or say 'about'."
+    - "Conflicting figure: a European Parliament briefing of 13 January 2020 said 'According to estimates, old chargers generate more than 51 000 tonnes of electronic waste per year.' (https://www.europarl.europa.eu/news/en/agenda/briefing/2020-01-13/13/call-to-introduce-common-charger-for-all-mobile-phones). Parliament and Commission materials from 2021 onward use 11,000 tonnes. I did not find an explanation of the difference (probably different scope or method); do not use 51,000."
+    - "Currency: AP reported the Commission's 250 million euros as '250 million euros ($293 million)' and NPR wrote 'more than a quarter billion dollars'. Use the euro figure to avoid conversion errors."
+  conflict_sources:
+    - "https://www.europarl.europa.eu/news/en/agenda/briefing/2020-01-13/13/call-to-introduce-common-charger-for-all-mobile-phones"
+    - "https://wjla.com/news/nation-world/one-to-charge-them-all-eu-demands-single-plug-for-phones"
+    - "https://www.npr.org/2023/08/24/1195579634/apple-might-equip-the-upcoming-iphone-15-with-a-usb-c-charging-port"
+
+# ---------------------------------------------------------------------------
+# 3. THE OTHER SIDE
+# ---------------------------------------------------------------------------
+objections:
+  status: confirmed
+  framing_for_slides: "Present these as arguments made by the people named, not as established facts. Several are predictions (about innovation, waste or prices) that cannot be checked yet; the EU's replies are in eu_and_supporters_response."
+
+  apple:
+    - date: 2020-01-23
+      context: "Apple's statement on the EU's renewed push for a common charger, published in full by Engadget (Engadget does not say to whom the statement was addressed)."
+      claims:
+        - "Innovation: 'We believe regulation that forces conformity across the type of connector built into all smartphones stifles innovation rather than encouraging it, and would harm consumers in Europe and the economy as a whole.'"
+        - "Short-term waste: 'Legislation would have a direct negative impact by disrupting the hundreds of millions of active devices and accessories used by our European customers and even more Apple customers worldwide, creating an unprecedented volume of electronic waste and greatly inconveniencing users.'"
+        - "Not needed: 'We do not believe there is a case for regulation given the industry is already moving to the use of USB Type-C through a connector or cable assembly.'"
+        - "Closing request: 'We hope the Commission will continue to seek a solution that does not restrict the industry's ability to innovate and bring exciting new technology to customers.'"
+      status: confirmed
+      sources:
+        - "https://www.engadget.com/2020/01/23/apple-rejects-eu-call-for-common-phone-charger/"
+    - date: 2021-09-23
+      context: "Apple's statement when the Commission proposed the law, reported by AP. AP also says Apple 'shared the European Commission's commitment to protecting the environment but questioned whether the proposals would help consumers'. The BBC later quoted the same sentence from an Apple representative."
+      exact_quote: "We remain concerned that strict regulation mandating just one type of connector stifles innovation rather than encouraging it, which in turn will harm consumers in Europe and around the world."
+      status: confirmed
+      sources:
+        - "https://wjla.com/news/nation-world/one-to-charge-them-all-eu-demands-single-plug-for-phones"
+        - "https://www.bbc.co.uk/news/technology-66708571"
+    - date: 2023-02
+      context: "Summary of Apple's position in the Commission's consultation, written by the European Parliament's research service (EPRS)."
+      summary: "EPRS: Apple warned that prescribing the connector type would 'freeze innovation', and be 'bad' for the environment and 'unnecessarily disruptive' to consumers, and said a billion of its devices and accessories with a Lightning connector would need external adaptors or be rendered obsolete, 'generating a huge volume of electronic waste' (EPRS's wording)."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - date: 2022-10-26
+      context: "Greg Joswiak, Apple's senior vice president of worldwide marketing, at the Wall Street Journal's Tech Live conference, as reported by The Verge."
+      summary: "The Verge reports Joswiak criticising the rule 'for e-waste implications and inconveniencing customers', suggesting detachable-cable charging bricks 'have mostly solved the issue of standardization', and claiming that switching from Lightning to USB-C would cause lots of e-waste (these are The Verge's descriptions, not Joswiak's verbatim words). The one verbatim quote in the article is 'Obviously, we'll have to comply; we have no choice.'"
+      status: confirmed
+      sources:
+        - "https://www.theverge.com/2022/10/26/23423977/iphone-usb-c-eu-law-joswiak-confirms-compliance-lightning"
+    - date: 2020-01-23
+      context: "Apple-commissioned economics study (Copenhagen Economics), as described by Engadget."
+      summary: "Engadget says Apple 'commissioned a study from Copenhagen Economics claiming that a common charger move would cost €1.5 billion ... more than negating the €13 million ... in potential environmental benefits'. This is a claim in Apple's lobbying, from a study Apple paid for. I did not open the study (the Copenhagen Economics URL I tried returned HTTP 404) and found no independent check of these numbers."
+      status: partly confirmed
+      sources:
+        - "https://www.engadget.com/2020/01/23/apple-rejects-eu-call-for-common-phone-charger/"
+
+  industry_and_expert_criticism:
+    - who: "DigitalEurope (technology industry association), per the Parliament's research service"
+      claim: "Favoured a voluntary approach. It said mandating a limit on charging solutions on the device side 'would neither be suitable nor necessary to achieve interoperability, waste reduction and greater consumer convenience', and that a regulatory option 'would risk stifling innovation' (the second phrase is EPRS's wording)."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - who: "The App Association / ACT (represents more than 5,000 small app and connected-device companies), per EPRS"
+      claim: "Said prescribing the technology at the charging port 'would disrupt the ability to design these IoT devices in the most efficient way', could hurt small-business innovators, and risked 'locking in certain charging technology that is already being surpassed by more efficient and innovative solutions'."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - who: "Mobile & Wireless Forum (industry association), per EPRS"
+      claim: "Said the voluntary approach had produced positive results and favoured a gradual move from USB Micro-B to USB-C; it worried that a mandated universal charger plus unbundling could increase 'unsafe, substandard and counterfeit chargers' (EPRS's paraphrase)."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - who: "Federico Innocenti (University of Verona) and Martin Peitz (University of Mannheim), economists, ProMarket, 23 June 2022"
+      claim: "Argued the mandate 'may also have a negative long-run effect on innovation': a firm with a better charging technology 'would not be able to bring it on the market unless its technology is compatible with the standard', and, because of a possible 'Brussels effect' (companies applying EU rules worldwide), experimentation elsewhere might shrink. They suggested exemptions and 'experimentation clauses' instead. They also said a common charger 'seems an unambiguous improvement' at first glance and that the issue 'is more complex'."
+      disclosure: "The authors state their work 'is not funded by any interested party'; Peitz is a research fellow of CERRE, a think tank that 'receives some of its funding from tech companies'."
+      status: confirmed
+      sources:
+        - "https://www.promarket.org/2022/06/23/should-the-european-union-require-tech-firms-to-adopt-a-common-charger/"
+    - who: "Zach Meyers, Centre for European Reform (think tank), Euronews, 7 June 2022"
+      claim: "'the biggest concern is that (the common charger) will limit innovation.' But he added: 'it is not clear that the rules will dramatically stifle innovation' because 'many manufacturers had already adopted the USB standard, which is evolving, and companies are putting more investment into wireless charging.'"
+      status: confirmed
+      sources:
+        - "https://www.euronews.com/2022/06/07/eu-officials-say-common-charger-will-help-consumers-and-environment"
+
+  other_practical_criticisms:
+    - claim: "Consumers did not like the 'no charger in the box' idea in the Commission's own research."
+      detail: "The Parliament's research service reports the Commission's 2021 consumer survey: 61% said it was very important to find the external power supply in the box (another 21% quite important) and 71% said it was very important to find the cable. The Commission's June 2021 study on unbundling found it 'would have significant environmental benefits, but would at the same time imply significant financial cost and loss of convenience for consumers' and could push more people to buy stand-alone chargers, 'which are more likely to be counterfeit and unsafe' (EPRS's paraphrase)."
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    - claim: "A USB-C port does not guarantee that every charger works."
+      detail: "The Commission's June 2026 report says that even for products already using USB-C, 'there may still be interoperability issues with a common charger' because some products do not fully follow the USB specifications, and that its study 'found that over 60% of device owners still experienced difficulties charging them with a charger other than the included one on at least one occasion'."
+      status: confirmed
+      sources:
+        - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+    - claim: "USB-C does not suit every product."
+      detail: "The same report says USB-C receptacles are 'not currently suitable for use in wet environments' (electric toothbrushes) and that the common-charger rules are 'not suitable' for electric toothbrushes and remote-controlled toys on safety and regulatory grounds."
+      status: confirmed
+      sources:
+        - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+    - claim: "Extending the rule has small benefits and, for wearables, a net environmental cost."
+      detail: "The Commission's own June 2026 report says extending the rules to the new categories would have limited impact ('less than 1.5 %' of the relevant market totals) and that 'for all categories but wearables the impact on the environment is positive' (wearables are already sold without chargers, so adapting them 'would result in additional GHG emission, material use and e-waste')."
+      status: confirmed
+      sources:
+        - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+
+  eu_and_supporters_response:
+    - who: "Thierry Breton, then EU internal-market commissioner, to journalists on 23 September 2021 (AP)"
+      quote: "If Apple wants to continue to have their own plug, they will have the ability to do it. It's not against innovation, it's just to make the lives of our fellow citizens a little bit more easy"
+      status: confirmed
+      sources:
+        - "https://wjla.com/news/nation-world/one-to-charge-them-all-eu-demands-single-plug-for-phones"
+    - who: "Alex Agius Saliba, Parliament's rapporteur (S&D, Malta), after the final vote"
+      quote: "This future-proof law allows for the development of innovative charging solutions in the future"
+      status: confirmed
+      sources:
+        - "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+    - who: "The directive's own flexibility"
+      detail: "The Commission can change the list of devices and the referenced technical specifications by delegated act, and can use standards 'developed at European or international level'; it may set other technical specifications only in exceptional cases. The USB PD specification itself was raised from 100 W to 240 W in 2022 (Commission report). Critics reply (Innocenti and Peitz) that moving to a new standard may be harder than agreeing on the current one."
+      status: confirmed
+      sources:
+        - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+        - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+        - "https://www.promarket.org/2022/06/23/should-the-european-union-require-tech-firms-to-adopt-a-common-charger/"
+
+# ---------------------------------------------------------------------------
+# 4. WHAT HAPPENED
+# ---------------------------------------------------------------------------
+outcomes:
+  apple_iphone_15:
+    status: confirmed
+    announced: 2023-09-12
+    facts:
+      - "Apple announced the iPhone 15 and iPhone 15 Plus on September 12, 2023 (U.S. newsroom page); pre-orders began Friday, September 15, with availability beginning Friday, September 22."
+      - "Apple's wording: 'Both models use a USB-C connector, a universally accepted standard for charging and transferring data, allowing the same cable to charge iPhone, Mac, iPad, and the updated AirPods Pro (2nd generation).'"
+      - "The USB-C sentence on the U.S. page has no regional qualifier (it does not say the change is for Europe only)."
+      - "Before this, iPhones used Apple's own Lightning connector (BBC, 4 September 2023: 'The firm's phones currently use its proprietary Lightning adaptor')."
+    sources:
+      - "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/"
+      - "https://www.bbc.co.uk/news/technology-66708571"
+
+  did_apple_link_it_to_the_law:
+    status: partly confirmed
+    confirmed:
+      - "Apple's own September 2023 announcement does not mention the EU, a law or regulation (I searched the full text of the page for 'European', 'regulat' and 'law' and found none)."
+      - "In October 2022 Apple's senior vice president of worldwide marketing, Greg Joswiak, said of the EU rule: 'Obviously, we'll have to comply; we have no choice.' He answered 'the Europeans are the ones dictating timing for European customers' when asked when USB-C would come to the iPhone (The Verge, quoting him at the WSJ Tech Live event). He did not say at that event whether USB-C iPhones would be sold outside the EU (The Verge)."
+      - "Reporting before the launch tied the change to the law. The BBC's headline was 'New iPhone, new charger: Apple bends to EU rules' and its text says 'A European Union law requires phone manufacturers to adopt a common charging connection by December 2024' and that Apple 'had argued against the EU rule'. That is the BBC's framing, not an Apple statement."
+    not_found_or_unconfirmed:
+      - "I found no Apple statement in or after the September 2023 launch saying the iPhone 15 switched to USB-C BECAUSE of the EU law. Do not say 'Apple said it switched because of the law'. Safe wording: 'Apple said in 2022 it would have to comply with the EU rule, and the iPhone 15 launched with USB-C in 2023.'"
+      - "The launch-event line attributed to Apple's Kaiann Drance ('USB-C has become a universally accepted standard. So we're bringing USB-C to iPhone 15.') appeared only in secondary summaries I could not open; its exact wording is unconfirmed. Apple's newsroom wording above is confirmed."
+      - "A reported letter from Commissioner Breton warning Apple that non-compliant devices would not be allowed on the EU market (via Die Zeit/dpa) was seen only in aggregator summaries. Unconfirmed."
+    sources:
+      - "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/"
+      - "https://www.theverge.com/2022/10/26/23423977/iphone-usb-c-eu-law-joswiak-confirms-compliance-lightning"
+      - "https://www.bbc.co.uk/news/technology-66708571"
+
+  apple_chargers_out_of_the_box_before_the_law:
+    status: confirmed
+    fact: "On October 13, 2020 Apple announced it was 'removing the power adapter and EarPods from iPhone packaging, further reducing carbon emissions and avoiding the mining and use of precious materials' (iPhone 12 announcement). So leaving the charger out of the box was already an Apple practice before the EU law required sellers to offer that option."
+    sources:
+      - "https://www.apple.com/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/"
+
+  older_iphones_in_the_eu:
+    status: partly confirmed
+    fact: "9to5Mac (technology trade press, 27 December 2024) reported that Apple stopped selling the Lightning iPhone 14 and iPhone SE (3rd generation) through its online stores in most EU countries ahead of the 28 December 2024 date. Single trade-press source; Apple's own statement on this was not found."
+    sources:
+      - "https://9to5mac.com/2024/12/27/iphone-14-iphone-se-eu/"
+
+  rules_in_effect:
+    status: confirmed
+    fact: "The European Commission says the rules have applied to the listed devices since 28 December 2024 and to laptops since 28 April 2026; its December 2024 page states 'all new devices sold in the EU must now support USB-C charging'."
+    sources:
+      - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+      - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+
+  commission_2026_assessment:
+    status: confirmed
+    facts:
+      - "On 30 June 2026 the Commission sent Parliament and Council a report, COM(2026) 329, on wired charging. It found that switching to USB-C is under way in several product categories and cited a support study in which '84% of Europeans expressed a positive view of the Common Charger Directive' (a Commission-commissioned study; self-reported attitudes, not a measurement of waste)."
+      - "It identified seven new product categories that could be added (smartwatches, fitness trackers, smart glasses, wristbands, AR/VR headsets, personal drones, video-game controllers) and said the impacts of adding them would be limited."
+    sources:
+      - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+      - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+
+  measured_results:
+    status: unconfirmed
+    statement: "I did not find any independent or official measurement, as of 2026-10-23, of how many tonnes of charger e-waste were actually avoided, or how many euros consumers actually saved, because of the law. The 11,000-tonne, 1,000-tonne and 250-million-euro figures are all pre-adoption estimates."
+
+# ---------------------------------------------------------------------------
+# 5. WHO SETS STANDARDS OTHERWISE
+# ---------------------------------------------------------------------------
+standards_bodies:
+  usb_implementers_forum:
+    status: confirmed
+    what_it_is: "The USB Implementers Forum (USB-IF) describes itself as a 'non-profit corporation founded by the group of companies that developed the Universal Serial Bus specification', formed 'to provide a support organization and forum for the advancement and adoption of Universal Serial Bus technology'. It was established in 1995 and 'has more than 1,000 member companies'. Membership costs US$5,000 a year."
+    what_it_does: "It runs the USB compliance-testing program and licenses the certified USB logos (so that products 'have passed compliance testing'); it supports working groups and developer events."
+    governance_snapshot: "As listed on usb.org on the access date, the USB-IF Board of Directors is made up of Intel, Microsoft, Renesas Electronics, STMicroelectronics and Texas Instruments."
+    sources:
+      - "https://www.usb.org/about"
+      - "https://www.usb.org/members"
+      - "https://www.usb.org/sites/default/files/2022-09/USB%20PG%20USB4%20Version%202.0%2080Gbps%20Announcement_FINAL.pdf"
+  how_usb_specifications_are_normally_set:
+    status: confirmed
+    plain_language: "The technical specifications are written by a small group of companies, the USB Promoter Group (Apple, HP, Intel, Microsoft, Renesas, STMicroelectronics, Texas Instruments in its September 2022 press release). The Promoter Group says it 'continues to develop the USB family of specifications' and 'develops specification addendums (USB Power Delivery, USB Type-C, and others)'. The USB-IF, which companies can join by paying a membership fee, supports adoption and runs compliance testing. Companies that build products use the published specifications under 'Adopters Agreements'."
+    apple_connection: "The USB Type-C Cable and Connector Specification, Release 2.0 (August 2019) carries a copyright line for 2014-2019 naming the 'USB 3.0 Promoter Group: Apple Inc., HP Inc., Intel Corporation, Microsoft Corporation, Renesas, STMicroelectronics, and Texas Instruments'. So Apple is among the companies that develop USB-C and USB Power Delivery; the standard the EU made mandatory was not written by the EU."
+    keeps_evolving: "USB Power Delivery was extended from 100 W to up to 240 W (USB-IF page; Commission report dates the revision to 2022); the usb.org document library lists USB Type-C Release 2.5 (March 2026 package) and USB PD Revision 3.2 on the access date."
+    sources:
+      - "https://www.usb.org/sites/default/files/2022-09/USB%20PG%20USB4%20Version%202.0%2080Gbps%20Announcement_FINAL.pdf"
+      - "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf"
+      - "https://www.usb.org/usb-charger-pd"
+      - "https://www.usb.org/documents"
+      - "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+  how_the_eu_law_uses_those_standards:
+    status: confirmed
+    plain_language: "The directive does not write a new technical standard. It points to existing international standards: EN IEC 62680-1-3:2021 (USB Type-C) and EN IEC 62680-1-2:2021 (USB Power Delivery). The recitals say 'The USB Type-C technology, which is in global use, was adopted at international standardisation level and has been transposed into the European system by the European Committee for Electrotechnical Standardization (Cenelec) under European Standard EN IEC 62680-1-3:2021'. For future updates, specifications 'based on relevant available European or international standards' are treated as meeting the law's objectives, and the Commission may set its own technical specifications only where such standards do not exist or it finds they do not meet those objectives in an optimal manner."
+    sources:
+      - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+  earlier_voluntary_route:
+    status: confirmed
+    plain_language: "From 2009 the Commission facilitated a voluntary industry agreement (a memorandum of understanding) that 'resulted in the adoption of the first Memorandum of Understanding (MoU) and led to reducing the number of existing charging solutions for mobile phones on the market from 30 to 3'. A later industry proposal in March 2018 'was not considered satisfactory'. The Commission concluded 'The voluntary approach did not meet consumer, European Parliament or Commission expectations, so we put forward a legislative approach.'"
+    sources:
+      - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+      - "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+  neutral_tradeoffs_for_discussion:
+    note: "These are summaries of arguments made by the sources in this file, not conclusions. They are phrased so students can weigh them."
+    for_letting_industry_groups_set_standards:
+      - "Engineers who know the technology write the specification, and it can change quickly (USB PD went from 100 W to 240 W). Critics of the law (Apple, DigitalEurope, ACT, Innocenti and Peitz) say a legal mandate can slow new designs."
+      - "Industry self-regulation worked part of the way: the Commission says voluntary agreements cut charger types from 30 to 3."
+    for_governments_requiring_a_standard:
+      - "Voluntary agreements did not finish the job (the Commission says it 'could not deliver a complete solution'), and one company can choose not to follow an industry standard. A legal requirement applies to everyone and lets consumers rely on it."
+      - "The EU chose an existing industry standard rather than inventing its own, and kept a way to update it, which supporters say limits the lock-in risk."
+    open_questions:
+      - "Does a legal mandate for one connector reduce incentives to invent a better one? Critics say yes; the EU and some analysts (Meyers) say it is unclear."
+      - "Should rules like this stop at the device-maker's border? The USB standard is set by a private group; the law is set by a public body. Who is accountable to the public in each case?"
+    sources:
+      - "https://www.promarket.org/2022/06/23/should-the-european-union-require-tech-firms-to-adopt-a-common-charger/"
+      - "https://www.euronews.com/2022/06/07/eu-officials-say-common-charger-will-help-consumers-and-environment"
+      - "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+      - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+
+# ---------------------------------------------------------------------------
+# 6. OTHER COUNTRIES
+# ---------------------------------------------------------------------------
+other_countries:
+  summary: "India: a government push and a national USB-C standard are confirmed, but I could NOT confirm that a binding mandate is in force. Chile: reported as adopted in May 2026 (phones from October 2026). Switzerland: reported as adopting the EU approach. Do not put 'India has the same law' on a slide."
+  india:
+    status: unconfirmed
+    confirmed_facts:
+      - "17 August 2022: India's Department of Consumer Affairs held a meeting with industry about a common charger. Business Standard reported that Consumer Affairs Secretary Rohit Kumar Singh said India 'can initially think of exploring shifting to two types of chargers, including a C-Type port' (the article's wording, not a verbatim quote of Singh) and that the government would set up expert groups; the article said this came 'days after' the EU's decision."
+      - "26 December 2022: Business Standard, quoting Singh to PTI: 'In the last meeting, a broad consensus had emerged among stakeholders on the adoption of USB Type C as a charging port for, smartphones, tablets, laptops etc. The BIS has notified standards for Type C charger.' (BIS = Bureau of Indian Standards.) The ministry was 'mulling mandating' two types of common ports, and Singh said 'We have to align with the European Union (EU) timeline i.e. 2024'."
+    unconfirmed_claims:
+      - "A binding requirement with specific dates. Digitimes (25 June 2024), citing a Mint report that relied on unnamed sources, said all new smartphones and tablets sold in India 'must' have USB-C from June 2025 and notebooks by the end of 2026, with basic phones and wearables exempt. Search results showed other websites giving March 2025 (I did not open them). I found no BIS order, gazette notice or official statement confirming a mandate or its dates."
+      - "Digitimes also relayed a December 2023 report that Apple had asked India to exempt its existing iPhones (unverified)."
+    sources:
+      - "https://www.business-standard.com/article/current-affairs/govt-to-set-up-expert-groups-to-explore-adoption-of-common-chargers-122081700906_1.html"
+      - "https://www.business-standard.com/article/technology/bis-comes-out-with-quality-standards-for-usb-type-c-charging-port-122122600781_1.html"
+      - "https://www.digitimes.com/news/a20240624VL201/india-mobile-devices-pc-ce-usb-c.html"
+    conflict_note: "Some outlets headlined December 2022 as 'India makes USB-C mandatory' (for example Gizmochina), while the original wire report said the ministry was 'mulling' it. The more careful wording is used here."
+  chile:
+    status: partly confirmed
+    facts:
+      - "Chilean media reported that a regulation naming USB Type-C as the common charging port for 11 types of electronic devices was published in the Diario Oficial on Wednesday 13 May 2026, under Law 21.695, with the Economy ministry issuing the rules."
+      - "Phases: new mobile phones sold in Chile from October 2026; the other covered devices (laptops, tablets, digital cameras, headphones, portable consoles, speakers, e-readers, keyboards, mice, portable navigation) from October 2028. The undersecretary of the Economy Ministry said the rule does not affect devices consumers already own."
+      - "The ministry's reasoning, as quoted, points to international (IEC) standards and household savings and less e-waste."
+    caveat: "Based on two Chilean news outlets quoting the ministry; I did not open the decree text in the Diario Oficial. Press accounts say the rule follows the EU system, but I did not verify details such as labels or the no-charger option."
+    sources:
+      - "https://cooperativa.cl/noticias/pais/publican-reglamento-que-establece-el-usb-tipo-c-como-cargador-universal/2026-05-14/110205.html"
+      - "https://www.cnnchile.com/bits/chile-adopta-el-cargador-universal-tipo-c-que-dice-el-reglamento-y-cuando-entra-en-vigencia/"
+  switzerland:
+    status: partly confirmed
+    facts:
+      - "swissinfo (23 November 2023) reported that the Swiss government approved a revision of its telecommunications-equipment ordinance introducing USB-C as a uniform standard 'from the beginning of 2024', covering phones, laptops, tablets and other devices, with labelling and an obligation to offer devices without a charger."
+    conflict: "A search-result summary of the Swiss telecom regulator's page gave 28 December 2024 (phones) and 28 April 2026 (laptops) instead; I could not open the Swiss government pages (HTTP 403), so the start date is unconfirmed."
+    sources:
+      - "https://swissinfo.ch/eng/business/switzerland-to-introduce-uniform-standard-for-phone-and-laptop-chargers/49002256"
+  not_researched_or_unconfirmed:
+    - "United States, United Kingdom, Brazil, Taiwan, Japan, South Korea and others: not confirmed from sources I could read; do not claim anything about them."
+
+# ---------------------------------------------------------------------------
+# 7. SAFE CLAIMS (3-4 plain-language sentences a slide could say)
+# ---------------------------------------------------------------------------
+safe_claims:
+  - sentence: "Under an EU law adopted in 2022, new phones, tablets, cameras, headphones, game consoles and several other portable devices sold in the EU have had to use a USB-C charging port since 28 December 2024, and new laptops since 28 April 2026."
+    rests_on:
+      - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+      - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+  - sentence: "The EU said it wanted to cut electronic waste and save people money: the European Commission estimated that unused and thrown-away chargers add up to about 11,000 tonnes of e-waste a year and that its measures could save consumers about 250 million euros a year, though these are estimates, not measured results."
+    rests_on:
+      - "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+      - "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+  - sentence: "Apple argued that forcing one connector would stifle innovation and create electronic waste from existing Lightning accessories, while supporters said one standard is simpler for consumers and the environment; Apple's marketing chief said in 2022 the company would 'have to comply', and the iPhone 15, announced on September 12, 2023, uses USB-C."
+    rests_on:
+      - "https://www.engadget.com/2020/01/23/apple-rejects-eu-call-for-common-phone-charger/"
+      - "https://www.theverge.com/2022/10/26/23423977/iphone-usb-c-eu-law-joswiak-confirms-compliance-lightning"
+      - "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/"
+  - sentence: "USB-C itself was developed by an industry group of companies, including Apple, so the EU law made an existing industry standard mandatory rather than writing a new one."
+    rests_on:
+      - "https://www.usb.org/sites/default/files/2022-09/USB%20PG%20USB4%20Version%202.0%2080Gbps%20Announcement_FINAL.pdf"
+      - "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+
+# ---------------------------------------------------------------------------
+# 8. SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  - url: "https://publications.europa.eu/resource/cellar/f1fdccdd-75d1-11ed-9887-01aa75ed71a1"
+    publisher: "European Parliament and Council of the EU; Official Journal text served by the EU Publications Office"
+    type: primary_eu_legal_text
+    title: "Directive (EU) 2022/2380 (English text, XHTML)"
+    date: 2022-12-07
+    date_note: "Date of publication in the Official Journal (OJ L 315). The act is dated 23 November 2022. The URL serves the document only when requested with an XHTML or PDF content type; canonical citation is http://data.europa.eu/eli/dir/2022/2380/oj, which EUR-Lex would not serve to automated fetching."
+    accessed: 2026-10-23
+  - url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2021/0291(COD)"
+    publisher: "European Parliament, Legislative Observatory"
+    type: primary_eu_institution
+    title: "Procedure file 2021/0291(COD), Radio Equipment Directive: common charger for electronic devices"
+    date: null
+    date_note: "Live page; not dated."
+    accessed: 2026-10-23
+  - url: "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+    publisher: "European Parliament"
+    type: primary_eu_institution
+    title: "Long-awaited common charger for mobile devices will be a reality in 2024 (press release)"
+    date: 2022-10-04
+    accessed: 2026-10-23
+  - url: "https://www.europarl.europa.eu/RegData/etudes/BRIE/2021/698819/EPRS_BRI(2021)698819_EN.pdf"
+    publisher: "European Parliamentary Research Service (EPRS)"
+    type: primary_eu_institution
+    title: "A common charger for electronic devices: Revision of the Radio Equipment Directive (EU Legislation in Progress, fifth edition, PE 698.819)"
+    date: "2023-02"
+    date_note: "February 2023, as printed on the cover. A research-service briefing, not an official Parliament position."
+    accessed: 2026-10-23
+  - url: "https://www.europarl.europa.eu/news/en/agenda/briefing/2020-01-13/13/call-to-introduce-common-charger-for-all-mobile-phones"
+    publisher: "European Parliament"
+    type: primary_eu_institution
+    title: "Call to introduce common charger for all mobile phones (briefing)"
+    date: 2020-01-13
+    accessed: 2026-10-23
+  - url: "https://single-market-economy.ec.europa.eu/news/pullin-plug-consumer-frustration-and-e-waste-commission-proposes-common-charger-electronic-2021-09-23_en"
+    publisher: "European Commission, DG GROW (copy of the Commission press release of 23 September 2021)"
+    type: primary_eu_institution
+    title: "Pulling the plug on consumer frustration and e-waste: Commission proposes a common charger for electronic devices"
+    date: 2021-09-23
+    accessed: 2026-10-23
+  - url: "https://commission.europa.eu/news-and-media/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en"
+    publisher: "European Commission"
+    type: primary_eu_institution
+    title: "EU common charger rules: Power all your devices with a single charger"
+    date: 2024-12-28
+    accessed: 2026-10-23
+  - url: "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en"
+    publisher: "European Commission, DG GROW"
+    type: primary_eu_institution
+    title: "One common charging solution for all"
+    date: null
+    date_note: "No date displayed; page metadata shows last modified 2026-09-22 and the text mentions events up to 30 June 2026."
+    accessed: 2026-10-23
+  - url: "https://data.consilium.europa.eu/doc/document/ST-11347-2026-INIT/en/pdf"
+    publisher: "Council of the EU (Council copy of the Commission report COM(2026) 329 final)"
+    type: primary_eu_institution
+    title: "Report from the Commission on market developments, market fragmentation and technological progress of wired charging for radio equipment"
+    date: 2026-06-30
+    accessed: 2026-10-23
+  - url: "https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/"
+    publisher: "Apple Newsroom (U.S.)"
+    type: primary_company
+    title: "Apple debuts iPhone 15 and iPhone 15 Plus"
+    date: 2023-09-12
+    accessed: 2026-10-23
+  - url: "https://www.apple.com/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/"
+    publisher: "Apple Newsroom (U.S.)"
+    type: primary_company
+    title: "Apple announces iPhone 12 and iPhone 12 mini: A new era for iPhone with 5G"
+    date: 2020-10-13
+    accessed: 2026-10-23
+  - url: "https://www.engadget.com/2020/01/23/apple-rejects-eu-call-for-common-phone-charger/"
+    publisher: "Engadget (publishes Apple's full statement)"
+    type: journalism
+    title: "Apple says EU push for universal phone charger would 'stifle innovation'"
+    date: 2020-01-23
+    accessed: 2026-10-23
+  - url: "https://wjla.com/news/nation-world/one-to-charge-them-all-eu-demands-single-plug-for-phones"
+    publisher: "Associated Press (Kelvin Chan), syndicated copy on WJLA"
+    type: journalism
+    title: "One to charge them all: EU demands common charger for phones"
+    date: 2021-09-23
+    accessed: 2026-10-23
+  - url: "https://www.theverge.com/2022/10/26/23423977/iphone-usb-c-eu-law-joswiak-confirms-compliance-lightning"
+    publisher: "The Verge"
+    type: journalism
+    title: "Apple confirms the iPhone is getting USB-C"
+    date: 2022-10-26
+    date_note: "Article later updated (page says 'Last published Dec 9, 2023')."
+    accessed: 2026-10-23
+  - url: "https://www.bbc.co.uk/news/technology-66708571"
+    publisher: "BBC News"
+    type: journalism
+    title: "New iPhone, new charger: Apple bends to EU rules"
+    date: 2023-09-04
+    date_note: "From page metadata (datePublished 2023-09-04)."
+    accessed: 2026-10-23
+  - url: "https://www.npr.org/2023/08/24/1195579634/apple-might-equip-the-upcoming-iphone-15-with-a-usb-c-charging-port"
+    publisher: "NPR"
+    type: journalism
+    title: "Apple might equip the upcoming iPhone 15 with a USB-C charging port"
+    date: 2023-08-24
+    accessed: 2026-10-23
+  - url: "https://9to5mac.com/2024/12/27/iphone-14-iphone-se-eu/"
+    publisher: "9to5Mac (technology trade press; not on the preferred-source list)"
+    type: journalism
+    title: "iPhone 14 and iPhone SE no longer available in most EU countries"
+    date: 2024-12-27
+    accessed: 2026-10-23
+  - url: "https://www.euronews.com/2022/06/07/eu-officials-say-common-charger-will-help-consumers-and-environment"
+    publisher: "Euronews"
+    type: journalism
+    title: "EU officials say common charger will help consumers and environment"
+    date: 2022-06-07
+    date_note: "Date from the URL."
+    accessed: 2026-10-23
+  - url: "https://www.promarket.org/2022/06/23/should-the-european-union-require-tech-firms-to-adopt-a-common-charger/"
+    publisher: "ProMarket (Stigler Center, University of Chicago Booth School of Business)"
+    type: expert_commentary
+    title: "Should the European Union Require Tech Firms to Adopt a Common Charger? (Federico Innocenti and Martin Peitz)"
+    date: 2022-06-23
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/about"
+    publisher: "USB Implementers Forum (USB-IF)"
+    type: primary_standards_body
+    title: "About USB-IF"
+    date: null
+    date_note: "No date displayed."
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/members"
+    publisher: "USB Implementers Forum (USB-IF)"
+    type: primary_standards_body
+    title: "USB-IF membership"
+    date: null
+    date_note: "No date displayed."
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/usb-charger-pd"
+    publisher: "USB Implementers Forum (USB-IF)"
+    type: primary_standards_body
+    title: "USB Charger (USB Power Delivery)"
+    date: null
+    date_note: "No date displayed."
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/documents"
+    publisher: "USB Implementers Forum (USB-IF)"
+    type: primary_standards_body
+    title: "USB document library"
+    date: null
+    date_note: "Live listing; no date displayed."
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/sites/default/files/2022-09/USB%20PG%20USB4%20Version%202.0%2080Gbps%20Announcement_FINAL.pdf"
+    publisher: "USB Promoter Group / USB-IF"
+    type: primary_standards_body
+    title: "USB Promoter Group Announces USB4 Version 2.0 (press release; includes 'About the USB Promoter Group' and 'About the USB-IF')"
+    date: 2022-09-01
+    accessed: 2026-10-23
+  - url: "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf"
+    publisher: "USB 3.0 Promoter Group (Apple, HP, Intel, Microsoft, Renesas, STMicroelectronics, Texas Instruments)"
+    type: primary_standards_body
+    title: "USB Type-C Cable and Connector Specification, Release 2.0"
+    date: "2019-08"
+    date_note: "August 2019, as printed on the document."
+    accessed: 2026-10-23
+  - url: "https://www.business-standard.com/article/current-affairs/govt-to-set-up-expert-groups-to-explore-adoption-of-common-chargers-122081700906_1.html"
+    publisher: "Business Standard (India)"
+    type: journalism
+    title: "Govt to set up expert groups to explore adoption of common chargers"
+    date: 2022-08-17
+    accessed: 2026-10-23
+  - url: "https://www.business-standard.com/article/technology/bis-comes-out-with-quality-standards-for-usb-type-c-charging-port-122122600781_1.html"
+    publisher: "Business Standard (India), reporting PTI interview"
+    type: journalism
+    title: "BIS comes out with quality standards for USB Type-C charging port"
+    date: 2022-12-26
+    accessed: 2026-10-23
+  - url: "https://www.digitimes.com/news/a20240624VL201/india-mobile-devices-pc-ce-usb-c.html"
+    publisher: "Digitimes (relaying a Mint report based on unnamed sources)"
+    type: journalism
+    title: "India reportedly to require common charging ports for smartphones in mid-2025"
+    date: 2024-06-25
+    date_note: "From page metadata."
+    accessed: 2026-10-23
+  - url: "https://cooperativa.cl/noticias/pais/publican-reglamento-que-establece-el-usb-tipo-c-como-cargador-universal/2026-05-14/110205.html"
+    publisher: "Cooperativa (Chile)"
+    type: journalism
+    title: "Publican reglamento que establece el USB tipo C como cargador universal en Chile"
+    date: 2026-05-14
+    date_note: "Date from the URL. Article in Spanish."
+    accessed: 2026-10-23
+  - url: "https://www.cnnchile.com/bits/chile-adopta-el-cargador-universal-tipo-c-que-dice-el-reglamento-y-cuando-entra-en-vigencia/"
+    publisher: "CNN Chile"
+    type: journalism
+    title: "Chile adopta el cargador universal tipo C: que dice el reglamento y cuando entra en vigencia"
+    date: 2026-05-13
+    date_note: "From page metadata. Article in Spanish."
+    accessed: 2026-10-23
+  - url: "https://swissinfo.ch/eng/business/switzerland-to-introduce-uniform-standard-for-phone-and-laptop-chargers/49002256"
+    publisher: "swissinfo.ch (Swiss Broadcasting Corporation)"
+    type: journalism
+    title: "Switzerland to introduce uniform standard for phone and laptop chargers"
+    date: 2023-11-23
+    date_note: "Read through the fetch tool's summary of the page, not as raw text."
+    accessed: 2026-10-23
+
+# ---------------------------------------------------------------------------
+# 9. NOTES (uncertain, conflicting or easy to get wrong)
+# ---------------------------------------------------------------------------
+notes:
+  - "EUR-Lex blocked automated fetching (empty challenge page). The directive text was read from publications.europa.eu and cross-checked against the Parliament's Legislative Observatory, the EPRS briefing and the Commission's 2026 report, which agree on the dates and device list."
+  - "Dates people mix up: proposal 23 Sep 2021; provisional deal 7 Jun 2022; Parliament vote 4 Oct 2022; Council adoption 24 Oct 2022; signed 23 Nov 2022 (the date in the directive's title); published 7 Dec 2022; in force 27 Dec 2022 (derived); applies 28 Dec 2024 (laptops 28 Apr 2026). Some outlets say the law was 'passed' in June or October 2022; both are steps, not the end."
+  - "The Parliament's Legislative Observatory gives 17/09/2021 for the Commission proposal; every other source says 23 September 2021."
+  - "The 100 W limit appears in Parliament's press release but not in the numbered operative requirements I read. It is safest to leave it off slides."
+  - "USB PD is required only above 15 W (or 5 V / 3 A); do not say every covered device must support fast charging."
+  - "The 11,000 tonnes is a baseline (and, per EPRS, a 2018 figure for excess mobile-phone chargers). The expected cut is about 1,000 tonnes (980 on the Commission's current page). A Parliament briefing of January 2020 gave 'more than 51 000 tonnes'; unexplained conflict, do not use."
+  - "The 250 million euros wording varies between 'save', 'up to', 'approximately' and 'at least'; the Commission attributes it to the combined measures. All figures are estimates; I found no measured results (outcomes.measured_results)."
+  - "Apple linkage: the only direct Apple acknowledgement I could confirm is Joswiak's October 2022 'we'll have to comply; we have no choice' (via The Verge). I could not confirm any Apple statement tying the iPhone 15 itself to the law. Apple's newsroom calls USB-C 'a universally accepted standard'."
+  - "Apple's 'more waste' objection is an argument about the short term (existing Lightning cables and accessories). The Verge's writer disagreed with it in an aside; I left that opinion out. The Commission's June 2026 report separately notes that for wearables the changes would add some e-waste."
+  - "Apple-commissioned study numbers (EUR 1.5 billion cost vs EUR 13 million benefit) are Apple's claims as reported by Engadget; the study itself was not opened."
+  - "The first Article 3(4) report on extending the rules was due 'for the first time by 28 December 2025' per the directive text; the report I found, COM(2026) 329, is dated 30 June 2026. I did not look for an earlier interim document, so whether it was late is unconfirmed."
+  - "As of 2026-10-23 the Commission's report on unbundling of chargers and cables (due 28 December 2026) was not found, and no delegated act extending the rules to new device types was found. Both unconfirmed."
+  - "India: government consultations and a BIS Type-C standard are confirmed (Business Standard, 2022). A binding mandate with dates (June 2025 / end of 2026) comes from Digitimes relaying a Mint report with unnamed sources; no official notice found. Treat as unconfirmed."
+  - "Switzerland: start date conflicts between sources (beginning of 2024 per swissinfo vs 28 December 2024 per a search summary of the regulator's page that I could not open)."
+  - "Several fetch attempts were refused or blocked (Council press release HTTP 403; admin.ch 403; Reuters refused by the fetch tool; Copenhagen Economics paper 404; PhoneArena requires JavaScript; DD News and GSMArena unreachable). Nothing from those pages is used. AP was read through a syndicated copy on a local-station site."
+  - "Search-summary tools suggested a few extra claims (for example a Parliament statement of '11,000-13,000 tonnes', a Taiwan rule, Brazil and UK plans, a Breton warning letter to Apple). None were verified and none are used, except as flagged unconfirmed above."
+  - "No email addresses are recorded. Requests used an ordinary browser-style User-Agent string with no email address."

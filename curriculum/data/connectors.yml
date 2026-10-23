@@ -1,0 +1,1355 @@
+# Connectors, ports, cables, displays and wireless peripherals - facts for the lecture
+#   "Making Connections: Ports, Cables, and Displays"
+# Prepared 2026-10-23. Audience: late high school / early college.
+#
+# How to read this file
+#   - Every factual item carries source_urls (full records are in the `sources` list at the bottom,
+#     matched by url). Figures are quoted exactly as the source prints them; nothing is rounded.
+#   - status: confirmed   = read in the cited source text (raw page HTML or PDF text, unless the source's
+#                           `read_via` says otherwise)
+#   - status: secondary   = taken from a reliable source that is neither the standards body nor the maker
+#                           (here: the IEEE-hosted Engineering and Technology History Wiki)
+#   - status: computed    = arithmetic or inference done by the researcher (Claude); the formula is shown
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is copied from the source. Normalizations only: curly quotes,
+#     en/em dashes and non-breaking spaces converted to ASCII, extra whitespace collapsed, trademark
+#     symbols (the R-in-circle, TM) dropped, inner double quotes written as single quotes, line breaks
+#     joined. Where a page was read only through the WebFetch tool's summary (see read_via on the source),
+#     the quote could in principle be paraphrased; those items say so.
+#   - Wikipedia was not used as evidence anywhere in this file.
+
+meta:
+  topic: Computer connectors and interfaces - USB, Thunderbolt, Lightning, display connectors, eSATA, wireless peripherals, mirroring vs. casting
+  prepared_on: "2026-10-23"
+  accessed_default: "2026-10-23"
+  audience: late high school / early college
+  headline_findings:
+    - "USB-C is a connector shape, not a speed. USB-IF: 'USB Type-C is a type of connector.' and 'USB Type-C is not USB 3.2 or USB4'. Speed depends on the standard behind it (from USB 2.0 at 480 Mbps up to USB4 Version 2.0 at 80 Gbps)."
+    - "USB-IF's recommended consumer names: USB 5Gbps, USB 10Gbps, USB 20Gbps, USB 40Gbps, USB 80Gbps (Jan 2024 guidelines). USB4 published 2019-09-03 (40Gbps); USB4 Version 2.0 published 2022-10-18 (80Gbps, optional 120Gbps one direction)."
+    - "USB Power Delivery 3.1 (announced 2021): up to 240W over a full-featured USB Type-C cable; earlier PD was limited to 100W."
+    - "Thunderbolt 3 (2015) and 4 (2020): 40 Gbps on a USB-C connector; Thunderbolt 5 (announced 2023-09-12): 80 Gbps bidirectional, Bandwidth Boost up to 120 Gbps (one direction) for display traffic."
+    - "Apple: Lightning arrived with iPhone 5 (2012-09-12); the iPhone 15 family (2023-09-12) uses USB-C."
+    - "HDMI: first spec December 2002; current spec on hdmi.org is HDMI 2.2 (released 2025-06-25), 96Gbps. DisplayPort: current version on displayport.org is 2.1b; DP 2.1 UHBR20 over four lanes = 80 Gbps link, 77.37 Gbps max payload."
+    - "VGA and DVI-A are analog; DVI-D, HDMI and DisplayPort are digital; DVI-I carries both."
+    - "Bluetooth SIG states range as 'anywhere from more than a kilometer down to less than a meter' - there is no single typical range. Logitech states 10 meters (33 feet) for its Unifying 2.4 GHz receiver."
+    - "Google, Apple and Microsoft do not use 'mirror' and 'cast' identically (see notes): Google's Cast-enabled apps play on the receiver itself; Microsoft's 'cast' in Windows is a Miracast screen projection."
+    - "Not confirmed from a reliable source: that eSATA has been 'largely replaced' by USB/Thunderbolt; that USB-A/B/micro-B are not reversible; the DE-15 name for the VGA connector."
+  how_the_web_was_read:
+    - "Pages and PDFs on usb.org, thunderbolttechnology.net, download.intel.com, hdmi.org, vesa.org, displayport.org, sata-io.org, bluetooth.com, apple.com, support.apple.com, support.google.com, support.microsoft.com, logitech.com, support.logi.com, lenovo.com, seagate.com, ibm.com, ethw.org were downloaded and read as raw HTML or PDF text."
+    - "www.intel.com, newsroom.intel.com, www.dell.com and www.britannica.com refused a plain scripted request (HTTP 403). The Intel Thunderbolt overview page and two Dell pages were therefore seen ONLY through the WebFetch tool's summary (read_via: webfetch_summary). Britannica could not be read at all and is not used."
+    - "No email address was used in any user agent or request."
+
+# ---------------------------------------------------------------------------
+# 1. USB
+# ---------------------------------------------------------------------------
+usb:
+  history:
+    first_specification:
+      claim: "USB Specification Revision 1.0 was released on January 15, 1996 by seven companies; it supported 1.5 Mbits/sec and 12 Mbits/sec."
+      status: secondary
+      source_urls:
+        - https://ethw.org/Milestones:Universal_Serial_Bus
+      quotes:
+        - speaker: "IEEE Engineering and Technology History Wiki, milestone 'Universal Serial Bus (USB), 1996' - timeline"
+          text: "Jan. 15, 1996 : Revision 1.0 of the USB Specification as created by seven key industry players (Compaq, Digital Equipment Corporation (DEC), the IBM PC Co., Intel, Microsoft, NEC and Northern Telecom (Nortel)) was made public. It supported speeds of 1.5 Mbits/sec and 12 Mbits/sec."
+        - speaker: "same page, milestone text"
+          text: "An industry consortium published the first Universal Serial Bus (USB) specification in January 1996."
+    what_it_replaced:
+      claim: "Before USB, new hardware was usually attached through the serial port, the parallel port, or an expansion board inside the PC; USB was proposed as one universal, hot-swappable interface to replace the serial and parallel interfaces."
+      status: secondary
+      source_urls:
+        - https://ethw.org/Milestones:Universal_Serial_Bus
+      quotes:
+        - text: "The means by which new hardware could be added to PCs was usually by using one or more of the following: the serial port, the parallel port (which sometimes adhered to the IEEE 488 standard), and an expansion board that was installed in an open slot in the computer's internal motherboard."
+        - text: "Intel's Ajay Bhatt was an early advocate of replacing the existing serial and parallel interfaces with a single, universal interface that supported hot swapping."
+        - speaker: "ETHW describing the first USB specification's stated motivation (ease of use)"
+          text: "the serial/parallel ports discussed above, keyboard/mouse/joystick interfaces, and new interfaces created to accommodate new device types"
+      caveat: "The ETHW page does not say USB 'replaced' these ports as a finished fact; it describes the intent. Adoption was gradual (the same page says Windows support began in 1997 and USB reached a turning point with the June 1998 release of Windows 98 and the August 1998 iMac)."
+
+  connectors:
+    type_c:
+      claim: "USB Type-C (also written USB-C) is a connector and cable specification. Its plug can be inserted in either orientation (reversible); USB-IF also calls it smaller, thinner and more robust than the legacy Standard and Micro USB connectors."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf
+        - https://www.usb.org/usb-type-cr-cable-and-connector-specification
+        - https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+        - https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+      quotes:
+        - speaker: "USB-IF, USB Type-C and USB 2.0 Type-C Language Usage Guidelines (2023-03-20), Product Key Messages"
+          text: "USB Type-C is a type of connector."
+        - speaker: "same document"
+          text: "Reversible plug orientation and cable direction"
+        - speaker: "same document"
+          text: "It doesn't matter which end of the cable or which side of the connector you plug in"
+        - speaker: "USB-IF USB Type-C page, Key Messages"
+          text: "Features reversible plug orientation and cable direction"
+        - speaker: "USB Type-C Cable and Connector Specification Release 2.0 (Aug 2019), section 2.3.2"
+          text: "The USB Type-C plug can be inserted into a receptacle in either one of two orientations,"
+        - speaker: "same specification, section 2.1"
+          text: "The USB Type-C receptacle, plug and cable provide a smaller, thinner and more robust alternative to legacy USB interconnect (Standard and Micro USB cables and connectors)."
+        - speaker: "Intel (Thunderbolt marketing director Jason Ziller, 2016 blog), independent confirmation of reversibility"
+          text: "Symmetrical and flip-able, or reversible. Both sides (top and bottom) can be inserted in the port in either direction, meaning that you no longer have to make sure a cable is inserted 'right-side' up."
+    type_a:
+      names: "Standard-A (Type-A)"
+      claim: "Standard-A is the legacy USB connector found on the host side: USB-IF's Type-C specification describes Type-C-to-Standard-A cables as 'Type-C to Legacy Host' cables."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+      quotes:
+        - text: "USB 3.2 Type-C to Legacy Host cable with a USB Full-Featured Type-C plug at one end and a USB 3.1 Standard-A plug at the other end - this cable supports use of a USB Type-C-based device with a legacy USB host"
+    type_b:
+      names: "Standard-B (Type-B)"
+      claim: "Standard-B is the legacy USB connector found on the device/hub side: the Type-C specification describes Type-C-to-Standard-B cables as 'Type-C to Legacy Device' cables."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+      quotes:
+        - text: "USB 3.2 Type-C to Legacy Device cable with a USB Full-Featured Type-C plug at one end and a USB 3.1 Standard-B plug at the other end - this cable supports use of legacy USB 3.1 hubs and devices with a USB Type-C-based host"
+    micro_b:
+      names: "Micro-B (part of the Micro USB family)"
+      claim: "Micro-B is a legacy small USB plug (Micro USB family). The Type-C specification defines Type-C-to-Micro-B cables and adapters for legacy devices and chargers, and says that for very thin devices such as smart phones the existing Standard-A and Micro-AB receptacles are 'deemed too large, difficult to use, or inadequately robust'."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+      quotes:
+        - text: "USB 2.0 Type-C to Legacy Micro Device cable with a USB 2.0 Type-C plug at one end and a USB 2.0 Micro-B plug at the other end - this cable supports use of legacy USB 2.0 hubs and devices with a USB Type-C-based host"
+        - text: "This solution targets use in very thin platforms, ranging from ultra-thin notebook PCs down to smart phones where existing Standard-A and Micro-AB receptacles are deemed too large, difficult to use, or inadequately robust."
+    legacy_connectors_not_reversible:
+      claim: "Standard-A, Standard-B and Micro-B plugs go in only one way (are not reversible)."
+      status: unconfirmed
+      note: "True of the connectors' design as commonly understood, but none of the USB-IF, Intel or Apple pages read states it in so many words (USB-IF only says Type-C 'Enhances ease of use for connecting USB devices with a focus on minimizing user confusion for plug and cable orientation'). Do not cite a source for it."
+    usb_3_2_is_not_a_connector:
+      claim: "USB-IF stresses that the version/speed name is separate from the connector."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf
+      quotes:
+        - text: "USB 3.2 only defines the transfer rate of a product."
+        - text: "USB 3.2 is not USB Type-C, USB Standard-A, Micro-USB, or any other USB cable or connector."
+
+  data_rates:
+    naming_overview:
+      claim: "USB-IF's current consumer-facing names are 'USB 5Gbps', 'USB 10Gbps', 'USB 20Gbps', 'USB 40Gbps' and 'USB 80Gbps'; version names such as USB 3.2 and USB4 Version 2.0 are for technical documents, not product packaging."
+      status: confirmed
+      source_urls:
+        - https://usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf
+      quotes:
+        - speaker: "USB-IF, USB Data Performance Language Usage Guidelines (Jan 2024)"
+          text: "The USB4 and USB 3.2 specifications together identify five transfer rates - 80Gbps, 40Gbps, 20Gbps, 10Gbps, and 5Gbps."
+        - text: "Marketing name: USB 5Gbps"
+        - text: "Product capability: product signals at 5Gbps"
+        - text: "USB4 Version 2.0, USB4 Version 1.0, USB 3.2, SuperSpeed Plus, Enhanced SuperSpeed and SuperSpeed+ are defined in the USB specifications however these terms are not intended to be used in product names, messaging, packaging or any other consumer-facing content."
+    usb_2_0:
+      value: "480 Mbps"
+      claim: "USB 2.0 (USB-IF 'hi-speed') signals at 480 Mb/s; USB-IF also lists 'Supports up to 480Mbps data operation' for USB 2.0 Type-C."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/faq
+        - https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf
+      quotes:
+        - speaker: "USB-IF FAQ (Signals)"
+          text: "Yes. The new hi-speed data transfer rate is 480 Mb/s."
+        - speaker: "USB-IF Type-C guidelines, USB 2.0 Type-C Technology Key Messages"
+          text: "Supports up to 480Mbps data operation"
+      caveat: "USB-IF's five consumer names (5 to 80 Gbps) do not include a name for USB 2.0; the pages read give only the 480 Mbps figure."
+    usb_5gbps:
+      value: "5 Gbps"
+      claim: "'USB 5Gbps' = USB 3.2 Gen 1 (USB-IF's older consumer name was 'SuperSpeed USB')."
+      status: confirmed
+      source_urls:
+        - https://usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf
+        - https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf
+      quotes:
+        - speaker: "USB-IF USB 3.2 Specification Language Usage Guidelines (undated)"
+          text: "USB 3.2 identifies three transfer rates, USB 3.2 Gen 1 at 5Gbps, USB 3.2 Gen 2 at 10Gbps and USB 3.2 Gen 2x2 at 20Gbps."
+        - text: "The USB 3.2 specification absorbed all prior 3.x specifications."
+    usb_10gbps:
+      value: "10 Gbps"
+      claim: "'USB 10Gbps' = USB 3.2 Gen 2 (older consumer name 'SuperSpeed USB 10Gbps')."
+      status: confirmed
+      source_urls:
+        - https://usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf
+        - https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf
+      quotes:
+        - speaker: "USB-IF USB 3.2 guidelines, entry for 'USB 3.2 Gen 2'"
+          text: "Product capability: product signals at 10Gbps"
+        - speaker: "same entry"
+          text: "Marketing name: SuperSpeed USB 10Gbps"
+    usb_20gbps:
+      value: "20 Gbps"
+      claim: "'USB 20Gbps' = USB 3.2 Gen 2x2 (two lanes of 10Gbps). The name is shared with a USB4 20Gbps mode."
+      status: confirmed
+      source_urls:
+        - https://usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf
+        - https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf
+        - https://www.usb.org/sites/default/files/usb4_language_product_and_packaging_guidelines_final__0.pdf
+      quotes:
+        - speaker: "USB-IF USB 3.2 guidelines"
+          text: "The USB 3.2 specification defines multi-lane operation for new USB 3.2 hosts and devices, allowing for up to two lanes of 10Gbps operation to realize a 20Gbps data transfer rate."
+        - speaker: "USB-IF USB4 Specification Language Usage Guidelines"
+          text: "USB4 identifies two transfer rates, USB4 20Gbps at 20Gbps and USB4 40Gbps at 40Gbps."
+    usb4_version_1:
+      value: "40 Gbps"
+      claim: "USB4 was published by USB-IF on September 3, 2019, with up to 40Gbps operation over 40Gbps certified cables; it is based on Intel's Thunderbolt protocol specification and doubles the maximum aggregate bandwidth of USB."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/2019-09/USB-IF_USB4%20spec%20announcement_FINAL.pdf
+        - https://www.usb.org/usb4
+      quotes:
+        - speaker: "USB-IF press release, September 3, 2019"
+          text: "Two-lane operation using existing USB Type-C cables and up to 40Gbps operation over 40Gbps certified cables"
+        - text: "The USB4 architecture is based on the Thunderbolt protocol specification recently contributed by Intel Corporation to the USB Promoter Group. It doubles the maximum aggregate bandwidth of USB and enables multiple simultaneous data and display protocols."
+    usb4_version_2:
+      value: "80 Gbps"
+      claim: "USB4 Version 2.0 (published by USB-IF October 18, 2022) enables USB 80Gbps over the USB Type-C cable and connector, using PAM3 signal encoding; optionally 120Gbps in one direction while keeping 40Gbps in the other."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL.pdf
+        - https://www.usb.org/usb4
+      quotes:
+        - speaker: "USB-IF press release, October 18, 2022"
+          text: "today announced the publication of the USB4 Version 2.0 specification, a major update to enable USB 80Gbps performance over the USB Type-C cable and connector."
+        - text: "Up to 80Gbps operation, utilizing a new physical layer architecture based on PAM3 signal encoding, over existing 40Gbps USB Type-C passive cables and newly defined 80Gbps USB Type-C active cables."
+        - text: "the USB Type-C signal interface can be configured asymmetrically to deliver up to 120Gbps in one direction while retaining 40Gbps in the other direction."
+        - speaker: "USB-IF USB4 page"
+          text: "Two-lane operation using existing USB Type-C cables and up to 80 Gbps operation over 80 Gbps certified cables"
+      caveat: "The press release says 80Gbps works 'over existing 40Gbps USB Type-C passive cables and newly defined 80Gbps USB Type-C active cables', while the USB4 page says 'up to 80 Gbps operation over 80 Gbps certified cables'. Cable requirements for 80 Gbps are therefore worded differently on the two USB-IF pages; do not promise that any 40 Gbps cable gives 80 Gbps."
+
+  usb_c_connector_vs_speed:
+    claim: "USB-C only names the connector. Whether a USB-C port or cable supports USB Power Delivery, USB 3.2 or USB4 speeds depends on what the device manufacturer implements; a plain USB 2.0 Type-C cable only carries USB 2.0."
+    status: confirmed
+    source_urls:
+      - https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf
+    quotes:
+      - text: "The USB Type-C cable and connector specification is a supplement to the USB 3.2 and USB4 specifications, however USB Type-C is not USB 3.2 or USB4. These terms are not interchangeable."
+      - text: "USB Type-C is not USB Power Delivery"
+      - text: "Device manufacturers can choose to support USB Power Delivery, USB4, and/or USB 3.2 performance, but it is not required for USB Type-C products"
+      - text: "Performance and power capabilities for USB Type-C products will vary. It is essential that device manufacturers clearly advertise in all materials what USB protocols are supported by a product."
+      - text: "A USB 3.2 or USB4 host/device if used with a USB 2.0 product and/or a USB 2.0 Type-C cable, will perform at the slower USB 2.0 speed."
+      - text: "the host (e.g. the computer) and the device (e.g., external hard drive) must all offer USB 3.2 or USB4 capabilities and a full featured USB Type-C to USB Type-C cable must be used."
+    lecture_use: "Good example for a slide: same-looking port, three different speeds."
+
+  power_delivery:
+    maximum_power:
+      value: "240 W"
+      claim: "USB Power Delivery Revision 3.1 (announced 2021) enables up to 240W over a full-featured USB Type-C cable and connector; before that update USB PD was limited to 100W (20V, cables rated 5A)."
+      status: confirmed
+      source_urls:
+        - https://www.usb.org/usb-charger-pd
+      quotes:
+        - speaker: "USB-IF, USB Charger (USB Power Delivery) page"
+          text: "Announced in 2021, the USB PD Revision 3.1 specification is a major update to enable delivering up to 240W of power over full featured USB Type-C cable and connector."
+        - text: "Prior to this update, USB PD was limited to 100W using a solution based on 20V using USB Type-C cables rated at 5A."
+        - text: "New 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W power levels, respectively."
+    voltage_current_arithmetic:
+      status: computed
+      formula: "28 V x 5 A = 140 W; 36 V x 5 A = 180 W; 48 V x 5 A = 240 W; 20 V x 5 A = 100 W"
+      note: "Researcher's arithmetic. The USB-IF page prints the voltages and the 5A cable rating only for the 100 W case; it does not state 5 A for the 140/180/240 W levels, so the 5 A is an assumption that happens to reproduce USB-IF's wattages."
+    extended_power_range_term:
+      claim: "Intel's Thunderbolt 5 brief uses the term 'Extended Power Range (EPR)' for charging up to 240 watts under USB Power Delivery 3.1."
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      quote: "Thunderbolt 5 supports (but does not require) Extended Power Range (EPR) support, delivering up to 240 watts of power. USB Power Delivery 3.1 enables quick charging of even the most demanding notebooks."
+      note: "The term 'Extended Power Range' does not appear on the USB-IF Power Delivery page that was read; it is quoted here from Intel's Thunderbolt 5 brief, which ties it to USB Power Delivery 3.1."
+
+# ---------------------------------------------------------------------------
+# 2. THUNDERBOLT (Intel)
+# ---------------------------------------------------------------------------
+thunderbolt:
+  relation_to_usb_c:
+    claim: "USB-C is the connector; Thunderbolt is a superset of capabilities that runs on USB-C connectors and cables, adding a 40, 80 or 120 Gbps Thunderbolt connection plus DisplayPort. Not every USB-C port is a Thunderbolt port."
+    status: confirmed
+    source_urls:
+      - https://www.thunderbolttechnology.net/tech/faq
+      - https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+      - https://www.thunderbolttechnology.net/sites/default/files/IDFSF15_HSTS004_100a_1.pdf
+    quotes:
+      - speaker: "Thunderbolt Technology Community FAQ (Intel-run site)"
+        text: "Thunderbolt is a superset solution which adds a 40Gbps, 80 Gbps, or 120 Gbps Thunderbolt connection and DisplayPort from a single USB-C port."
+      - speaker: "Intel IDF 2015 slides on Thunderbolt 3 and USB-C (slide title)"
+        text: "Not all USB-C Computer Ports Will be Equal"
+      - speaker: "Intel, 'The Difference between USB-C and Thunderbolt 3' (2016-09-27)"
+        text: "USB Type-C, or USB-C, is a specification for connectors and cables."
+      - text: "Thunderbolt 3 defines a superset of capabilities that runs on USB-C connectors and cables. In brief, Thunderbolt 3 brings Thunderbolt to USB-C."
+  what_it_carries:
+    claim: "Thunderbolt carries PCI Express data, DisplayPort video and USB over one USB-C connector. Thunderbolt 3 had four lanes of PCI Express Gen 3 and eight lanes of DisplayPort 1.2."
+    status: confirmed
+    source_urls:
+      - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      - https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+    quotes:
+      - speaker: "Intel Thunderbolt 5 Technology Brief (2023-09-12)"
+        text: "It works through a USB-C connector by utilizing USB 2, USB 3, USB4, DisplayPort, and PCIe protocols to provide best-in-class capabilities for connecting monitors, docks, storage, eGFX, and other accessories."
+      - speaker: "Intel 2016 blog on Thunderbolt 3"
+        text: "Thunderbolt 3 is bi-directional with four lanes of PCI Express Gen 3 and eight lanes of DisplayPort 1.2."
+  thunderbolt_3:
+    introduced: "2015"
+    introduced_status: confirmed
+    introduced_note: "Intel's 'A decade of Thunderbolt innovation' timeline slide in the Thunderbolt 4 press deck lists 2015 with 'onto a USB-C connector (40Gb/s)'; PDF text extraction interleaves the timeline columns, so no verbatim quote is given. Intel's 'Thunderbolt Update' deck ends its timeline with '2015 - What's Next?' and then introduces Thunderbolt 3 (code name Alpine Ridge). Treat 2015 as Intel-timeline-based, not as a quoted launch date."
+    introduced_source_urls:
+      - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+      - https://www.thunderbolttechnology.net/sites/default/files/tbt3presentation.pdf
+    speed:
+      value: "40 Gbps"
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+      quote: "At 40 Gbps, Thunderbolt 3 is the fastest connection available. By comparison, native USB 3.1 operates at 10 Gbps."
+    connector:
+      claim: "Thunderbolt 3 is the first Thunderbolt generation on the USB-C connector ('Thunderbolt 3 brings Thunderbolt to USB-C'); later generations keep it."
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      quotes:
+        - speaker: "Intel 2016 blog"
+          text: "In brief, Thunderbolt 3 brings Thunderbolt to USB-C."
+        - speaker: "Intel Thunderbolt 5 brief"
+          text: "It works through a USB-C connector"
+      earlier_generations:
+        claim: "Thunderbolt before version 3 did not use the USB-C connector: Apple says Thunderbolt and Thunderbolt 2 ports 'have the same shape' as Mini DisplayPort. Intel's timeline slide lists 10Gb/s (2010) and 20Gb/s (2013) steps before the 40Gb/s USB-C step."
+        status: confirmed
+        source_urls:
+          - https://support.apple.com/en-us/109523
+        quotes:
+          - speaker: "Apple Support, 'Identify the ports on your Mac'"
+            text: "Thunderbolt and Thunderbolt 2 are not the same as Mini DisplayPort. They have the same shape, but use different symbols on the cable and port."
+        note: "Only this Apple statement and Intel's slide cover pre-Thunderbolt-3 connectors; this file does not otherwise describe Thunderbolt 1 or 2."
+    daisy_chain:
+      claim: "Intel's 2015 Thunderbolt 3 slides say a chain of up to six Thunderbolt devices is possible."
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/sites/default/files/IDFSF15_HSTS004_100a_1.pdf
+        - https://www.thunderbolttechnology.net/sites/default/files/tbt3presentation.pdf
+      quotes:
+        - speaker: "Intel IDF 2015 slides, 'Thunderbolt 3 Technology and USB-C', Thunderbolt Daisy-Chain slide"
+          text: "Daisy-chain up to six Thunderbolt devices"
+        - speaker: "Intel 'Thunderbolt Update' slides, Device Configurations slide"
+          text: "Daisy-chain up to six devices with Thunderbolt"
+      conflict: "See notes: Intel's current Thunderbolt overview page says 'five Thunderbolt accessories'."
+  thunderbolt_4:
+    introduced: "2020"
+    introduced_status: confirmed
+    introduced_source_urls:
+      - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+    introduced_note: "Intel's Thunderbolt 5 brief says 'Released in 2020, Thunderbolt 4'; the Thunderbolt 4 announcement deck is dated July 8, 2020 and says the first Thunderbolt 4 computers and accessories were expected later that year."
+    speed:
+      value: "40 Gbps"
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/tech
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+        - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+      quotes:
+        - speaker: "Thunderbolt Technology Community, Technology page"
+          text: "Thunderbolt 4 always delivers 40 Gbps speeds and data, video and power over a single connection, while Thunderbolt 5 promises speeds of 80/120 Gbps."
+        - speaker: "Intel Thunderbolt 5 brief"
+          text: "Released in 2020, Thunderbolt 4 established itself as the leading USB-C connection in the industry by offering 40 Gbps throughput and other powerful features."
+        - speaker: "Intel Thunderbolt 4 press deck (2020-07-08)"
+          text: "Same industry leading 40Gb/s performance and more"
+    usb4_relation:
+      claim: "Thunderbolt 4 products must also comply with USB4 (Intel certifies USB4 testing); USB4 itself is based on Intel's Thunderbolt protocol."
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+        - https://www.usb.org/usb4
+      quotes:
+        - speaker: "Intel Thunderbolt 4 press deck"
+          text: "Thunderbolt 4 certification includes USB4 testing"
+        - speaker: "USB-IF USB4 page"
+          text: "Based on the Thunderbolt protocol specification contributed by the Intel Corporation, USB4 doubles the maximum aggregate bandwidth of USB and enables multiple simultaneous data and display protocols."
+    daisy_chain:
+      claim: "Intel's Thunderbolt 4 deck has a slide headed 'Daisy Chain Accessory Architecture' (a diagram of a notebook chained through accessories such as an audio interface, video capture, desktop storage and monitors) but gives no device count in the text read."
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+      quote: "Daisy Chain Accessory Architecture"
+      note: "No numeric chain limit for Thunderbolt 4 was read on an Intel page; see the five-versus-six conflict in notes."
+  thunderbolt_5:
+    announced: "2023-09-12"
+    announced_status: confirmed
+    announced_source_urls:
+      - https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-introduces-thunderbolt-5-connectivity-standard.pdf
+    availability:
+      claim: "Intel's 2023 release said Thunderbolt 5 products were 'expected to be available starting in 2024'. Apple's current Mac port guide lists Mac models with Thunderbolt 5 ports, so products have shipped."
+      status: confirmed
+      source_urls:
+        - https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-introduces-thunderbolt-5-connectivity-standard.pdf
+        - https://support.apple.com/en-us/109523
+      quotes:
+        - speaker: "Intel newsroom release, 2023-09-12"
+          text: "Computers and accessories based on Intel's Thunderbolt 5 controller, code-named Barlow Ridge, are expected to be available starting in 2024."
+        - speaker: "Apple Support, 'Identify the ports on your Mac'"
+          text: "You can connect external displays and other devices that connect using a Thunderbolt 5 cable, Thunderbolt 4 cable, Thunderbolt 3 cable, or USB-C cable."
+    speed_base:
+      value: "80 Gbps bidirectional"
+      status: confirmed
+      source_urls:
+        - https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-introduces-thunderbolt-5-connectivity-standard.pdf
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      quotes:
+        - speaker: "Intel newsroom release, 2023-09-12"
+          text: "Thunderbolt 5 will deliver 80 gigabits per second (Gbps) of bi-directional bandwidth, and with Bandwidth Boost it will provide up to 120 Gbps for the best display experience."
+        - speaker: "Intel Thunderbolt 5 brief"
+          text: "While Thunderbolt 5 delivers 80 Gbps of bidirectional bandwidth for data, a completely new capability called Thunderbolt Bandwidth Boost provides the user with added flexibility."
+    speed_boost:
+      value: "120 Gbps (transmit only), with 40 Gbps receive"
+      status: confirmed
+      source_urls:
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      quotes:
+        - text: "Bandwidth Boost is activated to redistribute the bandwidth to better match demand, dedicating 120 Gbps for transmit traffic while providing 40 Gbps for receive"
+        - text: "Bandwidth Boost is based on the asymmetry mode in the USB4 v2 spec."
+      caveat: "120 Gbps is a one-direction figure for video-heavy traffic, not a symmetric 120 Gbps link."
+    connector_and_standards:
+      claim: "Thunderbolt 5 uses the USB-C connector and is built on USB4 v2, DisplayPort 2.1 and PCI Express Gen 4."
+      status: confirmed
+      source_urls:
+        - https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-introduces-thunderbolt-5-connectivity-standard.pdf
+        - https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+      quotes:
+        - text: "Built on industry standards including USB4 V2, DisplayPort 2.1 and PCI Express Gen 4; fully compatible with previous versions."
+        - speaker: "Intel Thunderbolt 5 brief"
+          text: "It works through a USB-C connector"
+    overview_page_claims:
+      read_via: webfetch_summary
+      claim: "Intel's Thunderbolt overview page (read only through the WebFetch tool's summary) is reported to say: 80 Gbps bidirectional for Thunderbolt 5, Bandwidth Boost up to 120 Gbps, 40 Gbps as the Thunderbolt 4 minimum, and a daisy chain of up to five accessories."
+      status: confirmed
+      source_urls:
+        - https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html
+      quotes:
+        - text: "Thunderbolt 5 technology delivers up to 80 Gbps bidirectional bandwidth-2x vs. the previous generation"
+        - text: "Thunderbolt 5 technology uses its Bandwidth Boost capability to deliver up to 120 Gbps"
+        - text: "Data and video signals can flow from the computer down the chain into five Thunderbolt accessories."
+      note: "Quotes reproduced from the WebFetch tool's summary of the page (the page itself returned HTTP 403 to a scripted request); the tool said one sentence was only partly quoted ('...for up to five devices on one connection.')."
+  daisy_chaining_general:
+    claim: "Daisy-chaining = connecting one Thunderbolt device through another so that a single port on the computer serves several devices."
+    status: computed
+    note: "Researcher's plain-language definition; Intel's own description is the quoted sentence 'Data and video signals can flow from the computer down the chain into five Thunderbolt accessories.' (see overview_page_claims)."
+
+# ---------------------------------------------------------------------------
+# 3. LIGHTNING (Apple)
+# ---------------------------------------------------------------------------
+lightning:
+  introduction:
+    claim: "Apple introduced the Lightning connector with the iPhone 5, announced September 12, 2012. Apple described it as smaller, smarter and more durable than the previous (30-pin) connector, all-digital and reversible."
+    status: confirmed
+    source_urls:
+      - https://www.apple.com/newsroom/2012/09/12Apple-Introduces-iPhone-5/
+    quotes:
+      - speaker: "Apple Newsroom, 'Apple Introduces iPhone 5', September 12, 2012"
+        text: "iPhone 5 features the new Lightning connector that is smaller, smarter and more durable than the previous connector. The all-digital Lightning connector features an adaptive interface that uses only the signals that each accessory requires, and it's reversible so you can instantly connect to your accessories."
+      - text: "The Lightning-to-30-pin Adapter is also available to connect iPhone 5 to legacy 30-pin accessories."
+  switch_to_usb_c:
+    claim: "Apple's iPhone 15 and iPhone 15 Plus release (September 12, 2023) says both models use a USB-C connector and calls it 'the new USB-C connector'; Apple's iPhone 15 Pro release (same day) says both Pro models use the USB-C connector too."
+    status: confirmed
+    source_urls:
+      - https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/
+      - https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/
+    quotes:
+      - speaker: "Apple Newsroom, iPhone 15 and iPhone 15 Plus, September 12, 2023"
+        text: "Both models use a USB-C connector, a universally accepted standard for charging and transferring data, allowing the same cable to charge iPhone, Mac, iPad, and the updated AirPods Pro (2nd generation)."
+      - text: "iPhone 15 users can charge the updated AirPods Pro (2nd generation) or Apple Watch right from their iPhone with the new USB-C connector."
+    caveat: "Neither Apple release read uses the word 'Lightning' or says 'replaces Lightning'; that the iPhone 15 moved from Lightning to USB-C is the researcher's reading of Apple's 'new USB-C connector' wording set against the 2012 release."
+  usb_c_does_not_mean_one_speed:
+    claim: "Apple's iPhone 15 Pro release ties a speed to the Pro models only: 'USB 3 for data transfer speeds up to 10 gigabits per second', enabled by a new USB controller that brings 'USB 3 speeds on iPhone for the first time'. Apple's iPhone 15 / 15 Plus release states no data rate."
+    status: confirmed
+    source_urls:
+      - https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/
+      - https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/
+    quotes:
+      - speaker: "Apple Newsroom, iPhone 15 Pro and iPhone 15 Pro Max, September 12, 2023"
+        text: "iPhone 15 Pro and iPhone 15 Pro Max support USB 3 for data transfer speeds up to 10 gigabits per second, up to 20x faster than before."
+      - text: "a new USB controller enables USB 3 speeds on iPhone for the first time"
+    unconfirmed_part: "The data rate of the non-Pro iPhone 15 over its USB-C port is not stated in the Apple releases read. Do not say 'USB 2.0 480 Mbps' for it without a source."
+
+# ---------------------------------------------------------------------------
+# 4. DISPLAY CONNECTORS
+# ---------------------------------------------------------------------------
+display:
+  analog_or_digital:
+    - connector: VGA
+      signal: analog
+      status: confirmed
+      source_urls:
+        - https://www.lenovo.com/us/en/glossary/vga-monitor-cable/
+      quote: "A VGA monitor cable transmits video signals in an analog format from the graphics card in your computer to the display monitor."
+    - connector: DVI-A
+      signal: analog
+      status: confirmed
+      read_via: webfetch_summary
+      source_urls:
+        - https://www.dell.com/support/manuals/en-us/g-series-15-5511-laptop/dell-g15-5511-me-and-my-dell/digital-visual-interface?guid=guid-7e9c8ef3-8c0a-4e24-926d-9c87ea71c111&lang=en-us
+      quote: "DVI-A transmits analog video-signals to an analog display such as a CRT monitor or an analog LCD monitor."
+    - connector: DVI-D
+      signal: digital
+      status: confirmed
+      read_via: webfetch_summary
+      source_urls:
+        - https://www.dell.com/support/manuals/en-us/g-series-15-5511-laptop/dell-g15-5511-me-and-my-dell/digital-visual-interface?guid=guid-7e9c8ef3-8c0a-4e24-926d-9c87ea71c111&lang=en-us
+      quote: "DVI-D transmits digital video-signals between the video card and the digital display."
+    - connector: DVI-I
+      signal: "both analog and digital (integrated)"
+      status: confirmed
+      read_via: webfetch_summary
+      source_urls:
+        - https://www.dell.com/support/manuals/en-us/g-series-15-5511-laptop/dell-g15-5511-me-and-my-dell/digital-visual-interface?guid=guid-7e9c8ef3-8c0a-4e24-926d-9c87ea71c111&lang=en-us
+      quote: "DVI-I is an integrated connector that can transmit a digital or an analog signal."
+    - connector: HDMI
+      signal: digital
+      status: confirmed
+      source_urls:
+        - https://www.hdmi.org/spec/index
+      quote: "HDMI technology continues as the leading digital video, audio and data interface that connects ultra high-definition displays to a wide range of consumer electronics, PC, mobile, automotive and commercial AV devices."
+    - connector: DisplayPort
+      signal: digital
+      status: confirmed
+      source_urls:
+        - https://www.displayport.org/
+        - https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+      quotes:
+        - speaker: "VESA, DisplayPort 2.1 release (2022-10-17), About VESA"
+          text: "DisplayPort utilizes a state-of-the-art digital protocol and provides an expandable foundation to enable astonishing digital display experiences."
+        - speaker: "displayport.org (VESA)"
+          text: "DisplayPort delivers more high-performance features than any other digital interface."
+  vga:
+    full_name: "Video Graphics Array"
+    maker_and_year:
+      claim: "VGA was introduced by IBM with the Personal System/2 (PS/2), released in 1987."
+      status: confirmed
+      source_urls:
+        - https://www.ibm.com/history/ps-2
+      quotes:
+        - speaker: "IBM history page 'The PS/2'"
+          text: "IBM's Personal System/2, released in 1987, aspired to reverse the slide."
+        - text: "their new video display controller, the video graphics array (VGA), improved on previous displays"
+      caveat: "IBM's page gives the VGA resolution as '640x460-pixel', an apparent typo for 640x480; do not repeat that figure from IBM's page. The page does not say VGA was introduced on a particular day."
+    signal:
+      value: analog
+      status: confirmed
+      source_urls:
+        - https://www.lenovo.com/us/en/glossary/vga-monitor-cable/
+      quote: "It stands for 'Video Graphics Array' and relies on analog signals, making it one of the earlier standards for connecting computers and screens."
+    connector:
+      claim: "The VGA cable uses a 15-pin D-sub connector: 15 pins in three rows of five in a trapezoid-shaped housing (Lenovo describes the matching monitor port as blue and trapezoid-shaped)."
+      status: confirmed
+      source_urls:
+        - https://www.lenovo.com/us/en/glossary/vga-monitor-cable/
+      quotes:
+        - speaker: "Lenovo glossary (a maker's explainer)"
+          text: "With its 15-pin D-sub connector, a VGA cable effectively translates graphical data from your computer's GPU into visual output on your screen."
+        - text: "A VGA cable features 15 pins arranged in three rows of five, housed within a trapezoid-shaped connector."
+      de_15_name:
+        claim: "The connector's formal name is DE-15 (also HD-15 / HD15 / 'D-SUB')."
+        status: unconfirmed
+        note: "'D-sub' and 'HD15' appear on maker pages (Lenovo says '15-pin D-sub'; Plugable's knowledge base says 'VGA connections, also known as D-SUB connections'), but no standards body or maker page read uses 'DE-15'. The IBM page does not mention the connector. Say '15-pin D-sub' in the lecture."
+  dvi:
+    full_name: "Digital Visual Interface"
+    year:
+      claim: "DVI Revision 1.0 is dated 02 April 1999 ('Initial Specification Release'), published by the Digital Display Working Group (promoters: Intel, Silicon Image, Compaq, Fujitsu, Hewlett-Packard, IBM, NEC)."
+      status: confirmed
+      source_urls:
+        - https://glenwing.github.io/docs/DVI-1.0.pdf
+      quotes:
+        - text: "Revision 1.0 02 April 1999"
+        - text: "02 Apr 99 - 1.0 Initial Specification Release"
+        - text: "The Digital Display Working Group Promoters ('DDWG Promoters') are Intel Corporation, Silicon Image, Inc., Compaq Computer Corporation, Fujitsu Limited, Hewlett-Packard Company, International Business Machines Corporation, and NEC Corporation"
+      read_note: "Read from a copy of the DDWG specification hosted by a third party (glenwing.github.io); the original ddwg.org host was not reachable (an Internet Archive copy returned HTTP 429). The DDWG's own data sheet, hosted by TTI for Molex, carries the same ddwg.org branding."
+      secondary_source_urls:
+        - https://www.tti.com/content/dam/ttiinc/manufacturers/molex/doc/molex-digital-display-working-group-dvi-specification.pdf
+    digital_interface:
+      claim: "DVI was defined as a high-speed digital connection between a computer and its display, designed to coexist with VGA; the specification defines one digital-only connector and one combined digital-and-analog connector with identical mechanical characteristics."
+      status: confirmed
+      source_urls:
+        - https://glenwing.github.io/docs/DVI-1.0.pdf
+        - https://www.tti.com/content/dam/ttiinc/manufacturers/molex/doc/molex-digital-display-working-group-dvi-specification.pdf
+      quotes:
+        - speaker: "DVI 1.0 specification"
+          text: "This is accomplished by specifying two connectors with identical mechanical characteristics: one that is digital only and one that is digital and analog."
+        - text: "The digital only DVI connector is designed to coexist with the standard VGA connector."
+        - speaker: "DDWG data sheet (Molex/TTI copy)"
+          text: "The Digital Visual Interface (DVI) specification provides a high-speed digital connection for visual data types that are display technology independent."
+    connector_types:
+      claim: "The common names are DVI-D (digital only), DVI-A (analog only) and DVI-I (integrated: carries either digital or analog)."
+      status: confirmed
+      read_via: webfetch_summary
+      source_urls:
+        - https://www.dell.com/support/manuals/en-us/g-series-15-5511-laptop/dell-g15-5511-me-and-my-dell/digital-visual-interface?guid=guid-7e9c8ef3-8c0a-4e24-926d-9c87ea71c111&lang=en-us
+      quotes:
+        - text: "DVI-D transmits digital video-signals between the video card and the digital display."
+        - text: "DVI-A transmits analog video-signals to an analog display such as a CRT monitor or an analog LCD monitor."
+        - text: "DVI-I is an integrated connector that can transmit a digital or an analog signal."
+      note: "The names DVI-D / DVI-A / DVI-I are not used in the DVI 1.0 specification text (it says 'digital only' and 'digital and analog'); they come from maker documentation. The Dell manual page was seen only through the WebFetch tool's summary. Pin counts and dual-link/single-link resolution limits were not confirmed and are omitted."
+  hdmi:
+    full_name: "High-Definition Multimedia Interface"
+    first_version:
+      claim: "The first HDMI specification was released in December 2002."
+      status: confirmed
+      source_urls:
+        - https://www.hdmi.org/spec/index
+      quote: "Almost 14 billion devices enabled with HDMI technology have shipped since the first HDMI specification was released in December 2002."
+    video_and_audio:
+      claim: "HDMI is a digital interface that carries video, audio and data."
+      status: confirmed
+      source_urls:
+        - https://www.hdmi.org/spec/index
+      quote: "HDMI technology continues as the leading digital video, audio and data interface that connects ultra high-definition displays to a wide range of consumer electronics, PC, mobile, automotive and commercial AV devices."
+    current_version:
+      value: "HDMI 2.2"
+      claim: "HDMI 2.2 is the current specification on hdmi.org; it was released by the HDMI Forum on June 25, 2025 (announced January 6, 2025)."
+      status: confirmed
+      source_urls:
+        - https://www.hdmi.org/spec/hdmi2
+        - https://hdmi.org/download/pressfileid/153
+        - https://www.hdmi.org/press
+      quotes:
+        - speaker: "hdmi.org, HDMI 2.2 Specification page"
+          text: "The HDMI 2.2 Specification is the most recent update of the HDMI Specification"
+        - speaker: "HDMI Forum press release, June 25, 2025 (posted on hdmi.org)"
+          text: "HDMI Forum, Inc. today announced the release of Version 2.2 of the HDMI Specification."
+    max_bandwidth:
+      value: "96 Gbps (HDMI 2.2)"
+      status: confirmed
+      source_urls:
+        - https://hdmi.org/download/pressfileid/153
+        - https://www.hdmi.org/spec2sub/res-bandwidth
+        - https://www.hdmi.org/spec/hdmi2
+      quotes:
+        - speaker: "HDMI Forum press release, June 25, 2025"
+          text: "Higher 96Gbps bandwidth and next-gen HDMI Fixed Rate Link technology provide optimal audio and video for a wide range of device applications."
+        - text: "The new Ultra96 HDMI Cable supports up to 96Gbps and all HDMI 2.2 applications."
+      previous_generation:
+        value: "48 Gbps (HDMI 2.1, Ultra High Speed HDMI Cable)"
+        status: confirmed
+        source_urls:
+          - https://hdmi.org/download/pressfileid/153
+          - https://www.hdmi.org/spec/hdmi2
+        quotes:
+          - text: "The current Ultra High Speed HDMI Cable is applicable for system configurations supporting up to 48Gbps maximum bandwidth."
+          - speaker: "hdmi.org HDMI 2.2 page"
+            text: "The Ultra High Speed HDMI Cable was introduced in the HDMI 2.1 Specification and entered the market in 2020."
+      note: "HDMI 2.2's 96 Gbps needs the Ultra96 cable; hdmi.org says the Ultra96 feature name signals a product maximum of 64Gbps, 80Gbps or 96Gbps ('Ultra96 is a feature name that manufacturers are encouraged to use to indicate a product supports a maximum of 64Gbps, 80Gbps or 96Gbps bandwidth in compliance with the HDMI 2.2 Specification'). Whether any given HDMI 2.2 TV or console actually runs 96 Gbps depends on the product."
+    organization_note: "hdmi.org is the site of HDMI Licensing Administrator, Inc. (HDMI LA), which licenses the spec; the HDMI 2.2 specification itself was developed and released by the HDMI Forum, Inc. (see notes)."
+  displayport:
+    maker: "VESA (Video Electronics Standards Association)"
+    first_version:
+      claim: "DisplayPort 1.0 was described as 'newly released' when Dell, HP and Lenovo announced support for it on May 3, 2006."
+      status: confirmed
+      source_urls:
+        - https://news.lenovo.com/pressroom/press-releases/top-pc-companies-support-new-vesa-displayport-standard/
+      quote: "Dell, HP and Lenovo today jointly announced their support for the newly released DisplayPort 1.0 digital display interface standard developed by the Video Electronics Standards Association (VESA)."
+      caveat: "Source is a Lenovo/Dell/HP joint release dated May 3, 2006, not a VESA page (no VESA page for the 1.0 release was found). The exact VESA approval date is not stated in it."
+    current_version:
+      value: "DisplayPort 2.1b"
+      claim: "As of the VESA site fetched 2026-10-23, DisplayPort 2.1b (announced January 2025) is the current version; it supersedes DisplayPort 2.1a. DisplayPort 2.1 was released by VESA on October 17, 2022."
+      status: confirmed
+      source_urls:
+        - https://www.displayport.org/faq/
+        - https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+      quotes:
+        - speaker: "displayport.org FAQ (VESA)"
+          text: "DisplayPort 2.1b was announced in January, 2025. It supersedes DisplayPort 2.1a."
+        - speaker: "VESA release, October 17, 2022"
+          text: "The Video Electronics Standards Association (VESA) announced today that it has released DisplayPort 2.1, the latest version of the DisplayPort specification, which is backward compatible with and supersedes the previous version of DisplayPort (DisplayPort 2.0)."
+    max_bandwidth:
+      link_rate:
+        value: "80 Gbps (four lanes at UHBR20, 20 Gbps per lane)"
+        status: confirmed
+        source_urls:
+          - https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+          - https://www.displayport.org/
+        quotes:
+          - speaker: "VESA release, October 17, 2022"
+            text: "VESA certified DP40 cables support up to the UHBR10 link rate (10 Gbps), with four lanes, providing a maximum throughput of 40 Gbps, while VESA certified DP80 cables support up to the UHBR20 link rate (20 Gbps), with four lanes, providing a maximum throughput of 80 Gbps."
+          - speaker: "displayport.org home page"
+            text: "With support for UHBR20, DisplayPort 2.1 offers whopping throughput of 80 Gbps over four lanes."
+      max_payload:
+        value: "77.37 Gbps"
+        status: confirmed
+        source_urls:
+          - https://www.displayport.org/faq/
+        quote: "Maximum link rate to up to 20 Gbps/lane and features more efficient 128b/132b channel coding, delivering a maximum payload of 77.37 Gbps"
+        note: "80 Gbps is the raw link rate (4 x 20 Gbps); 77.37 Gbps is VESA's stated maximum payload after coding overhead. Both are VESA's words; say which one you mean."
+      arithmetic:
+        status: computed
+        formula: "4 lanes x 20 Gbps per lane = 80 Gbps (matches VESA's figure); 4 x 10 Gbps = 40 Gbps for DP40/UHBR10"
+    connector:
+      claim: "The full-size DisplayPort plug is rectangular with one angled (cut) corner and a small latch on one side."
+      status: confirmed
+      read_via: webfetch_summary
+      source_urls:
+        - https://www.dell.com/support/kbdoc/en-us/000143545/video-cables-and-their-capabilities
+        - https://www.displayport.org/
+      quotes:
+        - speaker: "Dell support article 'Understanding Video Cables: Which One Do You Need' (seen only through the WebFetch tool's summary; dell.com returned HTTP 403 to a scripted request)"
+          text: "A rectangular connector with one angled corner and a small latch on one side."
+        - speaker: "displayport.org (VESA) - connector options, includes the latch"
+          text: "connector options including the locking standard DisplayPort connector, Mini-DP connector, and USB Type-C connector"
+      caveat: "No VESA page read describes the angled corner; the corner detail rests on the Dell article via the WebFetch summary. The VESA page confirms a 'locking' standard connector, Mini DisplayPort and USB-C options."
+    purpose_and_audio:
+      claim: "VESA describes DisplayPort as the industry replacement for DVI, LVDS and VGA; it supports multi-channel audio and can drive HDMI, DVI and VGA displays through adapters."
+      status: confirmed
+      source_urls:
+        - https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+        - https://www.displayport.org/faq/
+        - https://www.displayport.org/
+      quotes:
+        - text: "The association's standards include DisplayPort, the industry replacement for DVI, LVDS and VGA."
+        - text: "Yes, DisplayPort supports multi-channel audio and many advanced audio features."
+        - text: "Inexpensive DisplayPort adapters are readily available for VGA, DVI, and HDMI displays."
+  dp_alt_mode:
+    full_name: "DisplayPort Alt Mode for USB Type-C (also called 'DisplayPort over USB-C')"
+    what_it_is:
+      claim: "DisplayPort Alt Mode carries DisplayPort video/audio over the USB Type-C connector and cable; it is a VESA standard developed in collaboration with the USB Promoters group."
+      status: confirmed
+      source_urls:
+        - https://www.displayport.org/faq/
+        - https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+      quotes:
+        - speaker: "VESA DisplayPort FAQ"
+          text: "DisplayPort over USB-C enables the USB Type-C connector and cable to support the DisplayPort interface for audio/video (AV) transport capability."
+        - text: "Yes, it is published by VESA and called the DisplayPort Alt Mode for USB Type-C Standard. The development of this Standard was done in collaboration with the USB Promoters group, and VESA continues to collaborate with USB for the refinement of the specification and for compliance test development."
+        - speaker: "VESA release, 2022-10-17"
+          text: "via DisplayPort Alt Mode (DisplayPort over the USB Type-C connector)"
+    how_it_works:
+      claim: "Alternate Modes repurpose the USB-C connector's pins and wires; support is negotiated using the USB Power Delivery protocol. DisplayPort, USB data and USB Power Delivery can travel together in one full-featured USB-C cable."
+      status: confirmed
+      source_urls:
+        - https://www.displayport.org/faq/
+      quotes:
+        - text: "The USB Type-C Standard includes provision for Alternate Modes, which involves repurposing of the connector pins and cable wires for other interface types."
+        - text: "DisplayPort, USB data, and USB Power Delivery can all be carried simultaneously through the same USB Type-C connector and cable. This is supported by a standard full-featured USB Type-C cable."
+    not_every_usb_c_port:
+      claim: "A USB-C port only does video if its maker built in DisplayPort Alt Mode; VESA says such ports normally carry a DisplayPort (DP) logo, and a display plugged into a USB-C port without it shows no image (without harming the device)."
+      status: confirmed
+      source_urls:
+        - https://www.displayport.org/faq/
+      quotes:
+        - text: "USB Type-C connectors that support the DisplayPort over USB-C will normally include the DisplayPort (DP) logo near the connector."
+        - text: "No video data will be received by the display, so there will be no image on the screen. Doing this will not harm your device."
+
+# ---------------------------------------------------------------------------
+# 5. eSATA
+# ---------------------------------------------------------------------------
+esata:
+  what_it_is:
+    claim: "eSATA ('external SATA') extends the internal SATA drive interface outside the PC with shielded cables up to 2 meters; it is hot pluggable."
+    status: confirmed
+    source_urls:
+      - https://sata-io.org/developers/sata-ecosystem/esata
+      - https://sata-io.org/sites/default/files/images/SATA-IO-English-Brochure-May-2009.pdf
+    quotes:
+      - speaker: "SATA-IO eSATA page"
+        text: "Called external SATA or eSATA, customers can now utilize shielded cable lengths up to 2 meters outside the PC to take advantage of the benefits the SATA interface brings to storage."
+      - text: "eSATA provides more performance than existing solutions and is hot pluggable."
+      - speaker: "SATA-IO brochure, May 2009"
+        text: "eSATA - External 2 meter SATA connection using shielded cables and connectors"
+  when_it_appeared:
+    value: "mid-2004"
+    claim: "SATA-IO says the external cables, connectors and signal requirements were released as standards in mid-2004."
+    status: confirmed
+    source_urls:
+      - https://sata-io.org/developers/sata-ecosystem/esata
+    quote: "SATA is now out of the box as an external standard, with specifically defined cables, connectors, and signal requirements released as new standards in mid-2004."
+    context_quote: "Creative designers quickly realized the innovative interface could reliably be expanded outside the PC, bringing the same performance and features to external storage needs instead of relying on USB or 1394 interfaces."
+  largely_replaced_by_usb_and_thunderbolt:
+    claim: "eSATA has largely been replaced by USB and Thunderbolt for external drives."
+    status: unconfirmed
+    partial_support:
+      source_urls:
+        - https://www.seagate.com/support/kb/cabling-an-overview-205479en/
+      quote: "eSATA (external Serial ATA) is a high-performance interface most commonly found in Windows PCs, but is fairly rare."
+      note: "Seagate's support article (undated; it also lists discontinued FreeAgent drives) says eSATA is 'fairly rare'. That is consistent with the claim but is not the claim. No SATA-IO, USB-IF, Intel or Apple page read says eSATA was replaced. A web-search summary attributed a 'most eSATA ports being replaced with USB 3.0 on most new motherboards' sentence to a Dell support FAQ, but the Dell page could not be opened (HTTP 404 on fetch), so it is not used."
+    what_can_be_said:
+      status: confirmed
+      text: "Sourced facts only: eSATA arrived in 2004 as an alternative to USB and 1394 for external drives (SATA-IO), and Seagate's support article calls it 'fairly rare'. Statements about what most external drives use today are not sourced in this file."
+      source_urls:
+        - https://sata-io.org/developers/sata-ecosystem/esata
+        - https://www.seagate.com/support/kb/cabling-an-overview-205479en/
+      thunderbolt_comparison_note: "Intel's Thunderbolt 5 brief compares Thunderbolt against 'other PC I/O connection technologies including eSATA, USB, and IEEE 1394 Firewire' (footnote 1, marketing comparison, not a statement that eSATA was replaced)."
+
+# ---------------------------------------------------------------------------
+# 6. WIRELESS PERIPHERALS
+# ---------------------------------------------------------------------------
+wireless:
+  bluetooth:
+    standards_body: "Bluetooth Special Interest Group (SIG)"
+    organization:
+      claim: "The Bluetooth SIG is the international standards development organization responsible for Bluetooth technology."
+      status: confirmed
+      source_urls:
+        - https://www.bluetooth.com/about-us/who-we-are/
+      quote: "The Bluetooth Special Interest Group (SIG) is the international standards development organization responsible for Bluetooth technology."
+    radio:
+      claim: "Bluetooth is a low-power radio technology in the 2.4 GHz unlicensed ISM band. Bluetooth Classic uses 79 channels; Bluetooth LE uses 40 channels."
+      status: confirmed
+      source_urls:
+        - https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+        - https://www.bluetooth.com/learn-about-bluetooth/key-attributes/range/
+      quotes:
+        - speaker: "Bluetooth SIG, technology overview"
+          text: "The Bluetooth Classic radio, also referred to as Bluetooth Basic Rate/Enhanced Data Rate (BR/EDR), is a low power radio that streams data over 79 channels in the 2.4GHz unlicensed industrial, scientific, and medical (ISM) frequency band."
+        - text: "Transmitting data over 40 channels in the 2.4GHz unlicensed ISM frequency band, the Bluetooth LE radio provides developers a tremendous amount of flexibility"
+        - speaker: "Bluetooth SIG, range page"
+          text: "Bluetooth technology uses the 2.4 GHz ISM spectrum band (2400 to 2483.5 MHz), which enables a good balance between range and throughput."
+    range:
+      claim: "The Bluetooth SIG gives no single typical range: it says effective, reliable range runs from more than a kilometer down to less than a meter and depends on factors such as radio spectrum, PHY, receiver sensitivity, transmit power, antenna and path loss (walls, obstacles)."
+      status: confirmed
+      source_urls:
+        - https://www.bluetooth.com/learn-about-bluetooth/key-attributes/range/
+      quotes:
+        - speaker: "Bluetooth SIG, 'Understanding Bluetooth range'"
+          text: "The effective, reliable range between Bluetooth devices is anywhere from more than a kilometer down to less than a meter."
+        - text: "The longer answer to the question about the range of Bluetooth technology is it depends."
+        - text: "Obstacles between the transmitter and the receiver can deteriorate the signal."
+      not_stated: "No '10 meters' or 'short-range' figure or phrase appears on the Bluetooth SIG pages read; do not attribute either to the SIG."
+    short_range_wording:
+      claim: "Bluetooth is a 'short-range' radio technology."
+      status: unconfirmed
+      note: "The Bluetooth SIG range page says range varies from under a meter to over a kilometer, so 'short-range' is not SIG wording. Say 'low-power radio' (SIG wording) and give the SIG's range statement."
+    pairing:
+      claim: "Pairing is the first-time setup that lets two Bluetooth devices connect: one device is put into 'pairing mode', the other searches for devices, the user picks the device from a list, and the two carry out pairing."
+      status: confirmed
+      reconnect_without_repairing:
+        claim: "After pairing, the devices reconnect automatically later without repeating the steps."
+        status: unconfirmed
+        note: "The SIG earbud document uses the words 'paired' and 'bonded' (end conditions: 'Peripherals are paired, bonded, connected, and ready to use') but does not say in the text read that bonded devices reconnect automatically; neither does the Microsoft keyboard page. Do not attribute the reconnect claim to either source."
+      source_urls:
+        - https://www.bluetooth.com/wp-content/uploads/2025/04/DiscoveryPairingAndConnectionForEarbuds_INFO_v1.pdf
+        - https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-microsoft-bluetooth-keyboard
+      quotes:
+        - speaker: "Bluetooth SIG informational publication 'LE Audio - Discovery, Pairing, and Connection for Earbuds' (v1, 2025-04-08); about earbuds, not keyboards"
+          text: "First, an initial user action puts the Bluetooth Peripheral device in 'pairing mode'."
+        - text: "A subsequent user action puts the Bluetooth Central device in a mode to 'find new devices' or similar."
+        - text: "A user action selects a single, desired, Peripheral device from a list of nearby devices displayed on the Central device."
+        - text: "A pairing process is carried out by the Central device and that single Peripheral device."
+        - speaker: "Microsoft Support, Use Microsoft Bluetooth Keyboard (an example for a keyboard)"
+          text: "Press and hold the pair button on the bottom of the keyboard for 5 seconds, until the LED starts to flash."
+        - text: "Select the Start > Bluetooth & devices > Add a device > Bluetooth, then select Microsoft Bluetooth Keyboard from the list."
+      caveat: "The SIG document is an informational publication scoped to earbuds (it says it is not itself a Bluetooth specification); the steps are generic but the SIG did not write them for keyboards and mice. Its 'bonded' wording appears in the document's start/end conditions ('Peripherals are paired, bonded, connected, and ready to use')."
+  rf:
+    full_name: "RF wireless keyboards and mice with their own USB receiver (2.4 GHz band)"
+    maker: Logitech
+    claim: "Logitech's Unifying receiver is a small USB dongle that connects up to six compatible Logitech wireless keyboards and mice to one computer over a 2.4 GHz wireless link; Logitech calls Unifying its own proprietary technology (different from Bluetooth)."
+    status: confirmed
+    source_urls:
+      - https://www.logitech.com/en-us/discover/a/setup-unifying-receiver
+      - https://www.logitech.com/en-us/resource-center/what-is-unifying.html
+    quotes:
+      - speaker: "Logitech, 'How to Set Up the Logitech Unifying Receiver'"
+        text: "The Logitech Unifying Receiver is a small USB dongle that lets you connect up to six compatible Logitech wireless keyboards and mice to a single computer."
+      - text: "Reliable performance: Enjoy a strong 2.4 GHz wireless connection that minimizes lag or dropouts, even in busy environments (like typical office/home setups)."
+      - text: "It's Logitech's proprietary technology designed to simplify multi-device use, while keeping performance, convenience, and compatibility at the forefront."
+    range:
+      value: "10 meters (33 feet), as Logitech states for the Unifying receiver"
+      status: confirmed
+      source_urls:
+        - https://www.logitech.com/en-us/resource-center/what-is-unifying.html
+        - https://support.logi.com/hc/en-001/articles/360023359793-Connectivity-range-of-the-Unifying-receiver
+      quotes:
+        - text: "A remarkably reliable connection up to 10 meters (33 feet). Wireless range may vary depending on operating environment and computer setup."
+        - speaker: "Logitech Support"
+          text: "The connectivity range for your mouse is 10 meters (33 feet) from the Unifying receiver. Moving the mouse closer will improve connectivity."
+      caveat: "This is Logitech's figure for its own receiver, not a general figure for RF keyboards/mice or for Bluetooth."
+    other_logitech_receiver:
+      claim: "Logitech's newer Logi Bolt USB receiver is not the same as Unifying: Logitech says Logi Bolt combines Bluetooth Low Energy technology with additional security features and gives its own 10-meter figure."
+      status: confirmed
+      source_urls:
+        - https://www.logitech.com/en-us/business/work-setups/logi-bolt-wireless-technology.html
+      quotes:
+        - text: "Logi Bolt is a cutting-edge wireless protocol, engineered to meet rising enterprise security expectations. It combines Bluetooth Low Energy wireless technology Security Mode 1, Security Level 4"
+        - text: "Logi Bolt USB receivers provide a robust, drop-off-free connection up to 10 meters Wireless range may vary depending on operating environment and computer setup."
+      note: "So 'USB receiver' does not always mean 'non-Bluetooth': Unifying is Logitech's proprietary 2.4 GHz link, while Logi Bolt builds on Bluetooth LE. Bluetooth itself also uses the 2.4 GHz band (SIG), so the band alone does not tell the two apart."
+  ir:
+    full_name: "Infrared (IR) - line-of-sight light signals, e.g. remote controls"
+    claim: "Infrared (IR) remotes use light and need line of sight to the device; radio-frequency (RF) remotes use radio waves and do not."
+    status: confirmed
+    source_urls:
+      - https://support.logi.com/hc/en-us/articles/360023389293-Difference-between-IR-and-RF-remotes
+    quotes:
+      - speaker: "Logitech Support, 'Difference between IR and RF remotes'"
+        text: "Infrared remotes use light and require line of sight to operate the device. Radio Frequency remotes uses radio waves and does not require line of sight to operate the device."
+      - text: "Most home theater devices in the market today use IR remotes to control them."
+    range:
+      value: "not stated by the source"
+      status: unconfirmed
+      note: "The Logitech article gives no IR range; no range figure is stated for IR in this file."
+    tv_remote_example:
+      claim: "TV remotes are the usual IR example."
+      status: unconfirmed
+      note: "Logitech says home theater devices mostly use IR remotes, but the page read does not specifically say 'TV remotes'. The lecture example (TV remote) is the lecturer's; some TVs use RF or Bluetooth remotes."
+
+# ---------------------------------------------------------------------------
+# 7. MIRRORING VS. CASTING
+# ---------------------------------------------------------------------------
+mirroring_casting:
+  summary_for_lecture:
+    status: computed
+    text: "Researcher's synthesis of the vendor pages below, not a quote: MIRRORING shows exactly what is on your device's screen on another display, so the display depends on your device continuing to show it. CASTING in Google's app-based sense sends a video or audio stream so the receiving device (TV, speaker, Chromecast) plays it itself, while your phone or tablet is used to control playback. Apple's AirPlay 'stream a video' versus 'mirror exactly what's on your device's screen' split is similar, but Apple's pages do not spell out the mechanism. The words are not used the same way by every vendor, see the vendor entries and notes."
+  google:
+    cast_enabled_vs_tab:
+      claim: "Google contrasts a Cast-enabled site/app (the video plays directly on the Google streaming device; your computer or phone is not doing the playing) with casting a tab (the computer does the work and must stay on)."
+      status: confirmed
+      source_urls:
+        - https://support.google.com/chromecast/answer/3265953?hl=en
+      quotes:
+        - speaker: "Google Streaming Help, 'Google Cast-enabled site vs. casting a tab'"
+          text: "Cast-enabled sites play directly on Google streaming devices and put no load on your computer. Casting a tab requires a lot of your computer's power, which is why it's not supported on all computers."
+        - text: "Plays independently: When you play from a Cast-enabled site, you can shut down your computer or close the lid. With tab projection, you need to keep your computer on throughout the cast."
+        - text: "Casting a tab is still very useful for sites that aren't Cast-enabled. However, whenever the Cast button is available in the video player of a site, that should be your first choice."
+    app_casting_and_remote:
+      claim: "From a Cast-enabled app you tap the Cast button; Google says content then plays on the speaker or display and you can use your mobile device to control playback and volume. (In Google's car-display instructions: 'use the controls on your phone, tablet, or car'.)"
+      status: confirmed
+      source_urls:
+        - https://support.google.com/chromecast/answer/3006709?hl=en
+        - https://support.google.com/chromecast/answer/7181830?hl=en-GB
+      quotes:
+        - speaker: "Google Streaming Help, 'Cast media from Google Cast-enabled apps to your TV or display'"
+          text: "Casting to your TV is a way to enjoy your favorite apps, like TikTok or Prime Video, optimized for the big screen."
+        - text: "You can now cast videos, movies, and TV shows directly to your TV."
+        - speaker: "Google Help, 'Play media from Google Cast-enabled apps' (speaker or display)"
+          text: "On your mobile device, start the desired content. It will play on your connected speaker or display."
+        - text: "You can use your mobile device or tablet to control everything from playback to volume."
+        - speaker: "Google Streaming Help, car-display section"
+          text: "To start, stop, and control media, use the controls on your phone, tablet, or car."
+      caveat: "Google's TV page for Cast-enabled apps does not itself use the words 'phone acts as a remote'; the 'control from your device' sentences are on the speaker/display page and the car section. Google has a separate page, 'Use your phone as the remote for your Chromecast or Google TV Streamer', for the Google TV virtual remote."
+    screen_casting:
+      claim: "Google also uses 'cast' for sending your whole screen or a tab: from Chrome you can cast a tab or your entire computer screen; on a Pixel phone you can cast one app or the entire screen. Wired mirroring (Pixel 8 and later) uses a cable to a DisplayPort- or HDMI-capable display."
+      status: confirmed
+      source_urls:
+        - https://support.google.com/chromecast/answer/3228332?hl=en
+        - https://support.google.com/pixelphone/answer/2865484?hl=en-GB
+      quotes:
+        - speaker: "Google Streaming Help, 'Cast from Chrome to your TV'"
+          text: "You can show a Chrome tab or your screen from your PC to your TV with your Chromecast or Google TV Streamer (4K) device."
+        - text: "When you cast your screen, the audio might play on your computer. To play the audio on your TV instead, cast the tab."
+        - speaker: "Google Pixel Phone Help, 'Project your Pixel phone's screen'"
+          text: "Choose to cast a single app or your entire screen."
+        - text: "Mirror content: You can mirror your phone's entire screen to an external monitor or TV."
+  apple:
+    stream_vs_mirror:
+      claim: "Apple's AirPlay page separates streaming a video (pick a TV or Mac from the AirPlay button in an app) from mirroring (Control Center > Screen Mirroring), which shows exactly what is on the device's screen. Apple's iPhone guide says you use the playback controls on the iPhone while streaming."
+      status: confirmed
+      source_urls:
+        - https://support.apple.com/en-us/102661
+        - https://support.apple.com/guide/iphone/stream-video-and-audio-from-your-iphone-iphd668e80e6/ios
+        - https://support.apple.com/en-us/120421
+      quotes:
+        - speaker: "Apple Support, 'Use AirPlay to stream video or mirror the screen of your iPhone or iPad' (published May 15, 2026)"
+          text: "Use AirPlay to stream or share content from your Apple devices to your Apple TV, AirPlay-compatible smart TV, or Mac. Stream a video. Share your photos. Or mirror exactly what's on your device's screen."
+        - text: "Tap the Screen Mirroring button."
+        - speaker: "Apple Support, iPhone User Guide, 'Stream video and audio from your iPhone with AirPlay'"
+          text: "With AirPlay, you can stream video and audio from your iPhone to a nearby Mac or TV. You can also mirror what's on your iPhone screen."
+        - text: "Use the playback controls on your iPhone."
+        - speaker: "Apple Support, 'iPhone Mirroring: Use your iPhone from your Mac' (a different feature: controlling the iPhone from a Mac)"
+          text: "To simply view but not interact with your iPhone screen or its streamed video on an AirPlay-compatible device, you can use AirPlay instead."
+      unconfirmed_part: "Apple's pages read never state the mechanism (that the TV fetches and plays the stream itself while the iPhone merely controls it). Apple only says 'stream' vs 'mirror exactly what's on your device's screen' and 'use the playback controls on your iPhone'. Do not attribute the 'receiver plays it itself' wording to Apple; Google's page is the one that says it."
+  microsoft:
+    cast_means_miracast_projection:
+      claim: "In Windows, Microsoft uses 'cast' for projecting your PC screen wirelessly to a Miracast-capable TV, projector or display (Windows logo key + K); its page title calls this 'Screen mirroring and projecting'."
+      status: confirmed
+      source_urls:
+        - https://support.microsoft.com/en-us/windows/hardware/display-graphics/screen-mirroring-and-projecting-to-your-pc-or-wireless-display
+      quotes:
+        - speaker: "Microsoft Support, 'Screen mirroring and projecting to your PC or wireless display'"
+          text: "You can wirelessly connect your PC to a TV, projector, or other kind of external display that supports Miracast."
+        - text: "Windows allows multiple ways for you to wirelessly connect to an external display."
+      caveat: "Microsoft's 'cast' here is not the Google sense (the receiver plays a stream by itself); the page describes sending your PC's screen to the display. The page read does not define 'mirroring' vs 'casting' or say the PC acts as a remote."
+    duplicate_vs_extend:
+      claim: "Windows logo key + P chooses a display mode: PC screen only, Duplicate (same thing on all displays), Extend (desktop spread across screens, items can move between them), Second screen only."
+      status: confirmed
+      source_urls:
+        - https://support.microsoft.com/en-us/windows/hardware/display-graphics/screen-mirroring-and-projecting-to-your-pc-or-wireless-display
+        - https://support.microsoft.com/en-au/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows
+      quotes:
+        - speaker: "Microsoft Support, 'Screen mirroring and projecting...' and 'How to use multiple monitors in Windows' (Windows 11 table)"
+          text: "To change what shows on your displays, press Windows logo key + P."
+        - text: "See things on one display only. PC screen only"
+        - text: "See the same thing on all your displays. Duplicate"
+        - text: "See your desktop across multiple screens. When you have displays extended, you can move items between the two screens. Extend"
+        - text: "See everything on the second display only. Second screen only"
+      lecture_use: "Researcher's wording, not a quote: 'mirror or extend' with two monitors = Duplicate (the same picture on both) vs. Extend (one desktop spread across both screens, per Microsoft's 'See your desktop across multiple screens')."
+
+# ---------------------------------------------------------------------------
+# SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  # --- USB-IF -------------------------------------------------------------
+  - url: https://www.usb.org/usb-charger-pd
+    publisher: "USB Implementers Forum (USB-IF)"
+    title: "USB Charger (USB Power Delivery)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.usb.org/usb4
+    publisher: "USB-IF"
+    title: "USB4"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.usb.org/faq
+    publisher: "USB-IF"
+    title: "Frequently Asked Questions (Compliance Issues, Signals)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.usb.org/usb-type-cr-cable-and-connector-specification
+    publisher: "USB-IF"
+    title: "USB Type-C Cable and Connector Specification (page with Key Messages)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf
+    publisher: "USB-IF"
+    title: "USB Type-C and USB 2.0 Type-C Cable and Connector Language Usage Guidelines (2023-03-20)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024.pdf
+    publisher: "USB-IF"
+    title: "USB Data Performance Language Usage Guidelines (Jan 2024)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf
+    publisher: "USB-IF"
+    title: "USB 3.2 Specification Language Usage Guidelines (undated)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.usb.org/sites/default/files/usb4_language_product_and_packaging_guidelines_final__0.pdf
+    publisher: "USB-IF"
+    title: "USB4 Specification Language Usage Guidelines (undated)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.usb.org/sites/default/files/2019-09/USB-IF_USB4%20spec%20announcement_FINAL.pdf
+    publisher: "USB-IF"
+    title: "USB-IF Announces Publication of USB4 Specification (press release, 2019-09-03)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL.pdf
+    publisher: "USB-IF"
+    title: "USB-IF Announces Publication of New USB4 Specification to Enable USB 80Gbps Performance (press release, 2022-10-18)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+    publisher: "USB-IF"
+    title: "USB Type-C Cable and Connector Specification Release 2.0 (August 2019)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://ethw.org/Milestones:Universal_Serial_Bus
+    publisher: "IEEE History Center - Engineering and Technology History Wiki"
+    title: "Milestones: Universal Serial Bus (USB), 1996"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  # --- Intel / Thunderbolt ------------------------------------------------
+  - url: https://www.thunderbolttechnology.net/sites/default/files/Thunderbolt_5_TechBrief_2023_09_12.pdf
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt 5 Technology Brief"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://download.intel.com/newsroom/archive/2025/en-us-2023-09-12-intel-introduces-thunderbolt-5-connectivity-standard.pdf
+    publisher: "Intel Corporation (Intel Newsroom, archived PDF)"
+    title: "Intel Introduces Thunderbolt 5 Connectivity Standard (news release, 2023-09-12)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.thunderbolttechnology.net/tech
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt Technology"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.thunderbolttechnology.net/tech/faq
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Frequently Asked Questions (FAQs)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.thunderbolttechnology.net/blog/difference-between-usb-c-and-thunderbolt-3
+    publisher: "Intel Corporation (blog by Jason Ziller, Director of Thunderbolt Marketing)"
+    title: "The Difference between USB-C and Thunderbolt 3 (2016-09-27)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt 4 announcement press deck (2020-07-08)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.thunderbolttechnology.net/sites/default/files/IDFSF15_HSTS004_100a_1.pdf
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt 3 Technology and USB-C (IDF 2015 slides, HSTS004)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.thunderbolttechnology.net/sites/default/files/tbt3presentation.pdf
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt Update (Thunderbolt 3 presentation slides)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html
+    publisher: "Intel Corporation"
+    title: "Thunderbolt Technology: A Universe of Possibilities"
+    accessed: "2026-10-23"
+    read_via: webfetch_summary
+    read_note: "www.intel.com returned HTTP 403 to scripted requests; quotes come from the WebFetch tool's summary."
+  # --- Apple --------------------------------------------------------------
+  - url: https://www.apple.com/newsroom/2012/09/12Apple-Introduces-iPhone-5/
+    publisher: "Apple Inc. (Newsroom)"
+    title: "Apple Introduces iPhone 5 (2012-09-12)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.apple.com/newsroom/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/
+    publisher: "Apple Inc. (Newsroom)"
+    title: "Apple debuts iPhone 15 and iPhone 15 Plus (2023-09-12)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/
+    publisher: "Apple Inc. (Newsroom)"
+    title: "Apple unveils iPhone 15 Pro and iPhone 15 Pro Max (2023-09-12)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.apple.com/en-us/109523
+    publisher: "Apple Inc. (Support)"
+    title: "Identify the ports on your Mac"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.apple.com/en-us/102661
+    publisher: "Apple Inc. (Support)"
+    title: "Use AirPlay to stream video or mirror the screen of your iPhone or iPad (published May 15, 2026)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/iphone/stream-video-and-audio-from-your-iphone-iphd668e80e6/ios
+    publisher: "Apple Inc. (Support)"
+    title: "iPhone User Guide - Stream video and audio from your iPhone with AirPlay"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.apple.com/en-us/120421
+    publisher: "Apple Inc. (Support)"
+    title: "iPhone Mirroring: Use your iPhone from your Mac"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  # --- Display ------------------------------------------------------------
+  - url: https://www.ibm.com/history/ps-2
+    publisher: "IBM"
+    title: "The PS/2 (IBM history)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.lenovo.com/us/en/glossary/vga-monitor-cable/
+    publisher: "Lenovo"
+    title: "What Is a VGA Monitor Cable and How Does It Work?"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.dell.com/support/manuals/en-us/g-series-15-5511-laptop/dell-g15-5511-me-and-my-dell/digital-visual-interface?guid=guid-7e9c8ef3-8c0a-4e24-926d-9c87ea71c111&lang=en-us
+    publisher: "Dell Technologies"
+    title: "Me and My Dell (Inspiron/G-Series/XPS/Alienware) - Digital Visual Interface"
+    accessed: "2026-10-23"
+    read_via: webfetch_summary
+    read_note: "www.dell.com returned HTTP 403 to scripted requests; quotes come from the WebFetch tool's summary."
+  - url: https://www.dell.com/support/kbdoc/en-us/000143545/video-cables-and-their-capabilities
+    publisher: "Dell Technologies"
+    title: "Understanding Video Cables: Which One Do You Need"
+    accessed: "2026-10-23"
+    read_via: webfetch_summary
+    read_note: "www.dell.com returned HTTP 403 to scripted requests; quotes come from the WebFetch tool's summary."
+  - url: https://glenwing.github.io/docs/DVI-1.0.pdf
+    publisher: "Digital Display Working Group (specification), hosted by a third party (glenwing.github.io)"
+    title: "Digital Visual Interface DVI, Revision 1.0, 02 April 1999"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.tti.com/content/dam/ttiinc/manufacturers/molex/doc/molex-digital-display-working-group-dvi-specification.pdf
+    publisher: "Digital Display Working Group data sheet, hosted by TTI for Molex"
+    title: "Digital Display Working Group Delivers DVI"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.hdmi.org/spec/index
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI Specifications and Programs"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.hdmi.org/spec/hdmi2
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI 2.2 Specification Technology Overview"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.hdmi.org/spec2sub/res-bandwidth
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI Bandwidths and Resolutions"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://hdmi.org/download/pressfileid/153
+    publisher: "HDMI Forum, Inc. (posted by HDMI Licensing Administrator, Inc. on hdmi.org)"
+    title: "HDMI Forum Releases Version 2.2 of the HDMI Specification (press release, 2025-06-25)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.hdmi.org/press
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI press releases list (2025-06-25 release; 2025-01-06 announcement)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://vesa.org/featured-articles/vesa-releases-displayport-2-1-specification/
+    publisher: "VESA (Video Electronics Standards Association)"
+    title: "VESA Releases DisplayPort 2.1 Specification (2022-10-17)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.displayport.org/faq/
+    publisher: "VESA (displayport.org)"
+    title: "DisplayPort FAQs (General, DisplayPort 2.1b, DisplayPort Over USB-C)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.displayport.org/
+    publisher: "VESA (displayport.org)"
+    title: "DisplayPort home page"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://news.lenovo.com/pressroom/press-releases/top-pc-companies-support-new-vesa-displayport-standard/
+    publisher: "Lenovo (joint release with Dell and HP)"
+    title: "Top PC Companies Support New VESA DisplayPort Standard (2006-05-03)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  # --- eSATA --------------------------------------------------------------
+  - url: https://sata-io.org/developers/sata-ecosystem/esata
+    publisher: "SATA-IO (Serial ATA International Organization)"
+    title: "eSATA"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://sata-io.org/sites/default/files/images/SATA-IO-English-Brochure-May-2009.pdf
+    publisher: "SATA-IO"
+    title: "SATA-IO brochure (May 2009)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://www.seagate.com/support/kb/cabling-an-overview-205479en/
+    publisher: "Seagate Technology"
+    title: "Cabling - an overview (support article, undated)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  # --- Wireless -----------------------------------------------------------
+  - url: https://www.bluetooth.com/about-us/who-we-are/
+    publisher: "Bluetooth SIG"
+    title: "Who We Are"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+    publisher: "Bluetooth SIG"
+    title: "Bluetooth Technology Overview"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.bluetooth.com/learn-about-bluetooth/key-attributes/range/
+    publisher: "Bluetooth SIG"
+    title: "Understanding Bluetooth Range"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.bluetooth.com/wp-content/uploads/2025/04/DiscoveryPairingAndConnectionForEarbuds_INFO_v1.pdf
+    publisher: "Bluetooth SIG"
+    title: "Low Energy Audio - Discovery, Pairing, and Connection for Earbuds (Informational Publication v1, 2025-04-08)"
+    accessed: "2026-10-23"
+    read_via: pdf_text
+  - url: https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-microsoft-bluetooth-keyboard
+    publisher: "Microsoft"
+    title: "Use Microsoft Bluetooth Keyboard (Microsoft Support)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.logitech.com/en-us/discover/a/setup-unifying-receiver
+    publisher: "Logitech"
+    title: "How to Set Up the Logitech Unifying Receiver"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.logitech.com/en-us/resource-center/what-is-unifying.html
+    publisher: "Logitech"
+    title: "What is Unifying?"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.logi.com/hc/en-001/articles/360023359793-Connectivity-range-of-the-Unifying-receiver
+    publisher: "Logitech Support"
+    title: "Connectivity range of the Unifying receiver"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://www.logitech.com/en-us/business/work-setups/logi-bolt-wireless-technology.html
+    publisher: "Logitech"
+    title: "Logi Bolt Wireless Technology"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.logi.com/hc/en-us/articles/360023389293-Difference-between-IR-and-RF-remotes
+    publisher: "Logitech Support"
+    title: "Difference between IR and RF remotes"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  # --- Mirroring / casting ------------------------------------------------
+  - url: https://support.google.com/chromecast/answer/3265953?hl=en
+    publisher: "Google (Streaming Help)"
+    title: "Google Cast-enabled site vs. casting a tab"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.google.com/chromecast/answer/3006709?hl=en
+    publisher: "Google (Streaming Help)"
+    title: "Cast media from Google Cast-enabled apps to your TV or display"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.google.com/chromecast/answer/7181830?hl=en-GB
+    publisher: "Google (Streaming Help)"
+    title: "Play media from Google Cast-enabled apps (speaker or display)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.google.com/chromecast/answer/3228332?hl=en
+    publisher: "Google (Streaming Help)"
+    title: "Cast from Chrome to your TV"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.google.com/pixelphone/answer/2865484?hl=en-GB
+    publisher: "Google (Pixel Phone Help)"
+    title: "Project your Pixel phone's screen"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/display-graphics/screen-mirroring-and-projecting-to-your-pc-or-wireless-display
+    publisher: "Microsoft"
+    title: "Screen mirroring and projecting to your PC or wireless display (Microsoft Support)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-au/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows
+    publisher: "Microsoft"
+    title: "How to use multiple monitors in Windows (Microsoft Support)"
+    accessed: "2026-10-23"
+    read_via: raw_html
+
+# ---------------------------------------------------------------------------
+# NOTES: conflicts, uncertainty, things not to say
+# ---------------------------------------------------------------------------
+notes:
+  - topic: "Thunderbolt daisy-chain limit: five or six?"
+    text: "Intel's 2015 Thunderbolt 3 slides say 'Daisy-chain up to six Thunderbolt devices' and Intel's original (10 Gbps, undated) Thunderbolt technology brief at intel.com/content/dam/doc/technology-brief/thunderbolt-technology-brief.pdf says 'daisy-chain up to six devices' (that brief was read but is not cited as evidence in this file). Intel's current Thunderbolt overview page (read via the WebFetch summary) says signals flow 'into five Thunderbolt accessories'. The sources do not reconcile these. One reading (researcher's inference, NOT stated by Intel): six counts the computer plus five accessories (1 + 5 = 6). Safe lecture wording: 'a chain of several devices (Intel says up to five accessories on the current page)'. No numeric limit for Thunderbolt 4 was read on a Thunderbolt 4 page."
+  - topic: "Thunderbolt 5 '120 Gbps'"
+    text: "120 Gbps is the transmit (one-direction) rate when Bandwidth Boost is active, with 40 Gbps in the other direction. Thunderbolt 5's symmetric figure is 80 Gbps each way. Intel's own wording: '80 Gbps of bidirectional bandwidth' and '120 Gbps for transmit traffic while providing 40 Gbps for receive'."
+  - topic: "USB4 Version 2.0 cables"
+    text: "USB-IF's 2022 press release says 80Gbps operation runs 'over existing 40Gbps USB Type-C passive cables and newly defined 80Gbps USB Type-C active cables', while the USB-IF USB4 page says 'up to 80 Gbps operation over 80 Gbps certified cables'. Do not say 'any USB-C cable gives 80 Gbps'. USB-IF's Type-C guidelines say a full-featured USB Type-C cable is needed to get USB 3.2 or USB4 speeds."
+  - topic: "USB naming: '20Gbps' is two different things"
+    text: "USB-IF uses 'USB 20Gbps' for USB 3.2 Gen 2x2 (two lanes of 10Gbps) and also lists 'USB4 20Gbps' as a USB4 transfer rate. The January 2024 USB-IF guidelines list the five consumer names but do not map them to spec versions; the mapping 5/10/20 Gbps = USB 3.2 Gen 1 / Gen 2 / Gen 2x2 comes from USB-IF's undated USB 3.2 guidelines, which look earlier (they say the SuperSpeed USB 20Gbps logo program is 'currently under development') and which also give the older consumer names 'SuperSpeed USB', 'SuperSpeed USB 10Gbps', 'SuperSpeed USB 20Gbps'. USB-IF says its version names (USB 3.2, USB4 Version 2.0) are 'not intended' for consumer-facing content."
+  - topic: "USB 2.0 has no USB-IF consumer speed name in the guidelines read"
+    text: "The five consumer names run 5 to 80 Gbps. USB 2.0 appears with 'hi-speed' (480 Mb/s) in the USB-IF FAQ and 'up to 480Mbps' in the Type-C guidelines. Treat '480 Mbps' as the figure; there is no 'USB 480Mbps' marketing name in the sources read."
+  - topic: "USB-C data speed varies by device (use for the 'same port, different speed' point)"
+    text: "USB-IF: USB Type-C 'is not USB 3.2 or USB4' and is 'not USB Power Delivery'. Apple's own example: the iPhone 15 Pro models list USB 3 at up to 10 gigabits per second, while Apple's iPhone 15 release gives no data rate. Do not claim a speed for the non-Pro iPhone 15."
+  - topic: "PD 240 W requires the right cable"
+    text: "USB-IF: 240W is 'over full featured USB Type-C cable and connector'. The USB-IF PD page does not use the term 'Extended Power Range'; Intel's Thunderbolt 5 brief does (EPR, up to 240 watts, USB Power Delivery 3.1). The PD 3.1 'announced 2021' date is USB-IF's; the page does not give a more specific date."
+  - topic: "USB history wording"
+    text: "The 1996 date and the 'replaced serial and parallel ports' motivation come from the IEEE-hosted ETHW page (secondary source), not from USB-IF. ETHW describes the intent and the later turning point (Windows 98 in June 1998 and the August 1998 iMac); it does not say serial and parallel ports vanished. ETHW also lists FireWire, Apple Desktop Bus and others as contemporaries; this file does not make claims about those."
+  - topic: "hdmi.org vs the HDMI Forum"
+    text: "hdmi.org is the website of HDMI Licensing Administrator, Inc. (HDMI LA; the page header says so). The HDMI 2.2 specification and its press releases are from the HDMI Forum, Inc., and hdmi.org hosts them. The task brief described hdmi.org as the HDMI Licensing Administrator; that is right for the site. The HDMI Forum's own site is hdmiforum.org (not read)."
+  - topic: "'Current' HDMI and DisplayPort versions"
+    text: "As of the pages fetched 2026-10-23: hdmi.org calls HDMI 2.2 'the most recent update of the HDMI Specification' (released 2025-06-25; announced 2025-01-06). displayport.org calls DisplayPort 2.1b (announced January 2025) the current version. Check again before the lecture date if the slides say 'latest'. HDMI 2.2's 96 Gbps needs the new Ultra96 cable; the older Ultra High Speed cable is 'applicable for system configurations supporting up to 48Gbps maximum bandwidth'."
+  - topic: "DisplayPort 80 vs 77.37 Gbps"
+    text: "VESA's 2022 release: UHBR20, four lanes, 'maximum throughput of 80 Gbps' (link rate). VESA's FAQ for DP 2.1b: 'maximum payload of 77.37 Gbps'. Both are VESA statements about different quantities (raw link rate vs payload after 128b/132b coding). 4 x 20 = 80 is the researcher's arithmetic check."
+  - topic: "DisplayPort 1.0 year"
+    text: "2006 is confirmed only by the Dell/HP/Lenovo joint release dated May 3, 2006 ('newly released DisplayPort 1.0'). No VESA page for the 1.0 release was found; the VESA site pages read cover DisplayPort 2.1 onward."
+  - topic: "DisplayPort 'one cut corner'"
+    text: "Rests on Dell's article (seen via the WebFetch summary): 'a rectangular connector with one angled corner and a small latch on one side'. VESA pages read do not describe the corner. Apple notes that Thunderbolt and Thunderbolt 2 ports 'have the same shape' as Mini DisplayPort but 'use different symbols on the cable and port' (Apple Support, 'Identify the ports on your Mac')."
+  - topic: "VGA details"
+    text: "IBM 1987 (PS/2) is confirmed by IBM's history page, which also says VGA was part of the PS/2's built-in video, but IBM's page gives the resolution as '640x460' (typo). 'Analog' and '15-pin D-sub' come from Lenovo's explainer (a maker, not a standards body). 'DE-15' is not confirmed by any standards-body or maker page read."
+  - topic: "DVI naming and pins"
+    text: "DVI 1.0 is dated 02 April 1999 in the specification itself. The spec text read distinguishes a 'digital only' connector from a 'digital and analog' connector; the DVI-D / DVI-A / DVI-I labels come from Dell documentation read through a summary. Dell's other article (also via summary) lists DVI as digital, which is true of DVI-D but not of DVI-A or DVI-I; use the three-way split."
+  - topic: "eSATA replaced?"
+    text: "Unconfirmed. Seagate calls eSATA 'fairly rare'; SATA-IO describes it as an alternative to USB and 1394 for external storage and says it was standardized in mid-2004. A web-search summary reported that a Dell support FAQ says eSATA ports were being replaced on motherboards by USB 3.0; the Dell page could not be opened, so it is not used."
+  - topic: "Bluetooth range and 'short-range'"
+    text: "The Bluetooth SIG states a range of 'anywhere from more than a kilometer down to less than a meter' and 'it depends'. A single typical range (for example ~10 m) and the phrase 'short-range' are not in the SIG pages read and are therefore left out. The only specific distance in this file for a wireless peripheral is Logitech's 10 meters (33 feet), which is Logitech's own figure for its Unifying (and, separately, Logi Bolt) receiver and carries Logitech's caveat that range 'may vary depending on operating environment and computer setup'."
+  - topic: "RF keyboards: 2.4 GHz is shared with Bluetooth"
+    text: "Bluetooth and Logitech's proprietary Unifying receiver both operate in the 2.4 GHz band per the SIG and Logitech. What distinguishes them in the sources is protocol/ownership: Bluetooth is a Bluetooth SIG standard that needs a Bluetooth-capable computer (Microsoft's Bluetooth keyboard page requires a PC 'with support for Bluetooth 4.0 or later'); Unifying is Logitech's proprietary technology that needs its own USB receiver. Logi Bolt (Logitech) combines Bluetooth Low Energy with extra security and also uses a USB receiver."
+  - topic: "IR range and TV remotes"
+    text: "The Logitech article says IR remotes 'use light and require line of sight' and that most home theater devices use IR remotes; it gives no IR range, and it does not name TV remotes specifically. IR range is therefore not stated in this file."
+  - topic: "Mirroring vs casting - vendors use the words differently"
+    text: "Google: a Cast-enabled app or site makes the Google streaming device play the video itself (computer can be shut down); 'casting a tab' or 'cast screen' sends what is on your computer's (or phone's) screen, needs that device to keep running, and is the researcher's 'mirroring-style' case (Google's page says 'tab projection', not 'mirroring'). Apple: AirPlay can 'stream a video' (use the iPhone's playback controls) or 'mirror exactly what's on your device's screen'; Apple's pages do not spell out who fetches the video. Microsoft: 'cast' in Windows means projecting the PC screen to a Miracast display (Windows logo key + K), and Duplicate/Extend (Windows logo key + P) decide what the second display shows. A slide that says 'casting = stream played by the receiver; mirroring = copy of your screen' is accurate for Google and consistent with Apple's stream-vs-mirror split, but Microsoft's 'cast' falls on the mirroring side."
+  - topic: "Pages read only through a summary"
+    text: "The Intel Thunderbolt overview page and two Dell pages (DVI manual page, 'Understanding Video Cables') were read only through the WebFetch tool's summary because intel.com and dell.com returned HTTP 403 to scripted requests. Their quotes could be paraphrased. Every Intel Thunderbolt figure other than the daisy-chain 'five accessories' sentence is also supported by Intel documents read in full (Thunderbolt 5 brief, 2023 news release, Thunderbolt 4 and Thunderbolt 3 decks, Technology page, FAQ, 2016 blog)."
+  - topic: "Page dates and 'accessed'"
+    text: "All pages were accessed 2026-10-23. USB-IF's USB 3.2 and USB4 language guidelines carry no date (the USB 3.2 one says the SuperSpeed USB 20Gbps logo program was 'currently under development'). The Jan 2024 USB-IF guidelines and the 2023-03-20 Type-C guidelines are dated in the file name."
+  - topic: "Arithmetic in this file (researcher's own)"
+    text: "Power: 28/36/48 V x 5 A = 140/180/240 W (and 20 V x 5 A = 100 W). DisplayPort: 4 lanes x 20 Gbps = 80 Gbps (matches VESA); 4 x 10 = 40. Thunderbolt chain: 1 computer + 5 accessories = 6 (an inference, see first note). Nothing else is computed."

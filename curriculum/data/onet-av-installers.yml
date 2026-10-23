@@ -1,0 +1,73 @@
+# O*NET OnLine summary report for Audiovisual Equipment Installers and Repairers (O*NET-SOC 49-2097.00).
+# Wording is copied exactly from the O*NET page (page header shows "Updated 2026"; footer "Site updated October 6, 2026"); nothing is computed or estimated.
+# Wages, employment outlook and job openings ARE specific to this occupation: the O*NET page gives them under this
+# occupation's own title, with no "broader BLS group" label (see source_occupation below and note 1).
+# BLS Occupational Outlook Handbook: no OOH page matches this occupation (see bls_ooh below). No OOH figures are used for it.
+# All apostrophes on the O*NET page are plain straight apostrophes, so no escape sequences are needed here.
+source: https://www.onetonline.org/link/summary/49-2097.00
+accessed: 2026-10-23
+soc_code: 49-2097.00
+title: "Audiovisual Equipment Installers and Repairers"
+description: "Install, repair, or adjust audio or television receivers, stereo systems, camcorders, video systems, or other electronic entertainment equipment in homes or other venues. May perform routine maintenance."
+tasks:
+  - "Install, service, and repair electronic equipment or instruments such as televisions, radios, and videocassette recorders."
+  - "Position or mount speakers, and wire speakers to consoles."
+  - "Disassemble entertainment equipment and repair or replace loose, worn, or defective components and wiring, using hand tools and soldering irons."
+  - "Calibrate and test equipment, and locate circuit and component faults, using hand and power tools and measuring and testing instruments such as resistance meters and oscilloscopes."
+  - "Read and interpret electronic circuit diagrams, function block diagrams, specifications, engineering drawings, and service manuals."
+  - "Instruct customers on the safe and proper use of equipment."
+sample_job_titles:
+  - "A/V Installation Tech (Audio Visual Installation Technician)"
+  - "A/V Installer (Audio Visual Installer)"
+  - "Electronic Tech (Electronic Technician)"
+  - "Field Service Tech (Field Service Technician)"
+  - "Home Theater Installer"
+  - "Installer"
+  - "Satellite Installer"
+  - "TV Analyzer (Television Analyzer)"
+  - "TV Repairman (Television Repairman)"
+job_zone:
+  title: "Job Zone Three: Medium Preparation Needed"
+  education: "Most occupations in this zone require training in vocational schools, related on-the-job experience, or an associate's degree."
+  related_experience: "Previous work-related skill, knowledge, or experience is required for these occupations. For example, an electrician must have completed three or four years of apprenticeship or several years of vocational training, and often must have passed a licensing exam, in order to perform the job."
+  job_training: "Employees in these occupations usually need one or two years of training involving both on-the-job experience and informal training with experienced workers. A recognized apprenticeship program may be associated with these occupations."
+  svp_range: "(6.0 to < 7.0)"
+education: "Job Zone Three: Medium Preparation Needed. Education: \"Most occupations in this zone require training in vocational schools, related on-the-job experience, or an associate's degree.\" New hire education (page question: \"How much education does a new hire need to perform a job in this occupation?\" Respondents said): 38% High school diploma or equivalent required."
+wages:
+  median_annual: 52600
+  median_hourly: 25.29
+  year: 2025
+  scope: "national"
+  source_occupation: "Audiovisual Equipment Installers and Repairers (this occupation; no broader BLS group named on the page)"
+outlook:
+  statement: "Faster than average (5% to 6%)"
+  projected_openings: 2200
+  period: "2025-2035"
+  employment: 22400
+  employment_year: 2025
+  source_occupation: "Audiovisual Equipment Installers and Repairers (this occupation; no broader BLS group named on the page)"
+bright_outlook: true
+bls_ooh:
+  matching_page: false
+  summary: "The BLS Occupational Outlook Handbook has no page for Audiovisual Equipment Installers and Repairers (SOC 49-2097). It does not appear in the Installation, Maintenance, and Repair group list, and the closest page names other SOC codes (see below). Median pay, education and outlook for the OOH are therefore NOT recorded for this occupation."
+  group_page_checked: https://www.bls.gov/ooh/installation-maintenance-and-repair/home.htm
+  closest_pages_not_matching:
+    - title: "Electrical and Electronics Installers and Repairers"
+      url: https://www.bls.gov/ooh/installation-maintenance-and-repair/electrical-and-electronics-installers-and-repairers.htm
+      why_not_a_match: "Its employment projections table lists SOC 49-2092, 49-2093, 49-2094, 49-2095 and 49-2096 only (not 49-2097). The words 'audiovisual', 'audio-visual', 'home entertainment' and 'electronic entertainment' do not appear on the page."
+      page_last_modified: "September 14, 2026"
+      quick_facts_median_pay: "$74,490 per year / $35.81 per hour (2025 Median Pay)"
+      quick_facts_number_of_jobs_2025: "117,700"
+      quick_facts_job_outlook_2025_35: "2% (Slower than average)"
+      how_to_become_one_education: "Electrical and electronics installers and repairers typically need at least a high school education,"
+    - title: "Broadcast, Sound, and Video Technicians"
+      url: https://www.bls.gov/ooh/media-and-communication/broadcast-and-sound-engineering-technicians.htm
+      why_not_a_match: "Covers SOC 27-4011 Audio and video technicians (O*NET lists 27-4011.00 as a related occupation of 49-2097.00), 27-4012, 27-4014 and 27-4015. It is a different occupation. Its figures are in bls-broadcast-sound-video-technicians.yml."
+  projections_matrix_crosscheck:
+    url: https://data.bls.gov/projections/nationalMatrix?queryParams=49-2097&ioType=o
+    seen_through_summary_only: true
+    employment_2025: "22.4 thousand"
+    projected_employment_2035: "23.4 thousand"
+    employment_change_2025_2035: "1.1 thousand"
+    employment_percent_change_2025_2035: "4.8%"
+notes: "All O*NET figures come from the single O*NET summary page https://www.onetonline.org/link/summary/49-2097.00 (fetched directly with a plain command-line request using a generic Mozilla-style User-Agent that contains no email address; the HTML was converted to text and read, not summarized by another model). The Bright Outlook explanation text comes from O*NET's linked help page https://www.onetonline.org/help/bright/49-2097.00. (1) Scope of wages and outlook: the page labels the wage line 'Median wages (2025)' and shows '$25.29 hourly, $52,600 annual'; it also shows 'Employment (2025)' as '22,400 employees', 'Projected growth (2025-2035)' as 'Faster than average (5% to 6%)' and 'Projected job openings (2025-2035)' as '2,200'. Unlike the Digital Forensics Analysts page, there is NO 'Median wage data for ...' or 'Employment data for ...' line naming a broader BLS group, so these figures are for this exact occupation (SOC 49-2097, the same code as the O*NET-SOC 49-2097.00). That conclusion rests on the absence of a broader-group label; O*NET does not say 'exact occupation' in so many words. O*NET does not print the word 'national' on the wage line (the state and local wage lookups are separate controls beneath it), so scope is recorded as national. O*NET does not say which month or survey the 2025 wage is from; its source line reads 'Source: Bureau of Labor Statistics 2025 wage data and 2025-2035 employment projections.' O*NET's note on the figures says 'Projected growth represents the estimated change in total employment over the projections period (2025-2035). Projected job openings represent openings due to growth and replacement.' The page shows a growth band, not a single percent: the descriptor and percent are recorded together as 'Faster than average (5% to 6%)'. (2) Bright Outlook: the page shows the Bright Outlook flag. The help page says 'This occupation, Audiovisual Equipment Installers and Repairers, is expected to grow rapidly.' O*NET's three criteria are growth faster than average (employment increase of 5% or more) over 2025-2035, 75,000 or more job openings over 2025-2035, or New & Emerging occupation. This occupation has 2,200 projected openings, so the flag reflects the growth criterion, not the openings criterion. (3) Job Zone and education: O*NET's Job Zone Three text is recorded under job_zone. The page's only new-hire education statistic is '38% responded: High school diploma or equivalent required'; no other education levels are shown, so nothing is inferred about the rest. Job Zone Three is not a degree requirement: its education line allows vocational school training, related on-the-job experience, or an associate's degree. (4) Tasks: O*NET lists 11 tasks (the page's default view says '5 of All 11 displayed'; all 11 are in the page text). Six were chosen for beginners, in an order that goes from the basic install/repair job, through hands-on work, to testing, reading diagrams and customer help. Not included: 'Confer with customers to determine the nature of problems or to explain repairs.'; 'Make service calls to repair units in customers' homes, or return units to shops for major repairs.'; 'Tune or adjust equipment and instruments to obtain optimum visual or auditory reception, according to specifications, manuals, and drawings.'; 'Keep records of work orders and test and maintenance reports.'; 'Compute cost estimates for labor and materials.' The chosen tasks are copied exactly, including the VCR-era example 'videocassette recorders'. The description and some tasks are dated in their examples (radios, videocassette recorders, TV Repairman), which is how O*NET prints them. (5) Sample job titles: the nine titles are copied as printed, including the parenthetical expansions O*NET gives. Top industries on the page (2025): Retail Trade; Construction. Registered apprenticeship example titles on the page include 'Audio-Video Repairer' and 'Television & Radio Rep' (6 listed). (6) BLS Occupational Outlook Handbook: bls.gov refused the same kind of plain command-line request (HTTP 403, Access Denied; one attempt, not retried, no other headers or workarounds). All bls.gov pages were read through the WebFetch tool, which returns a summary written by a small model and limits quotations to about 125 characters. So everything under bls_ooh was seen only through a summary: the group list (15 occupations; none for audiovisual equipment), the Electrical and Electronics Installers and Repairers Quick Facts (the Typical Entry-Level Education row is only a link, 'See How to Become One', and the education sentence is cut at 125 characters), and the projections-matrix cross-check. The cross-check of 22.4 thousand (2025) and 4.8% change agrees with O*NET's 22,400 employees; the 4.8% is a BLS figure copied as shown and is not recomputed. O*NET's descriptor 'Faster than average (5% to 6%)' and BLS's '4.8%' are both recorded as shown; the lecture should quote O*NET's wording. The matrix summary did not give BLS wages, openings or education for 49-2097. (7) A direct BLS OEWS page for 49-2097 (https://www.bls.gov/oes/current/oes492097.htm) could not be read: the fetch returned only the table-index page, and a search-result snippet showed May 2023 data, which is not used. So the $25.29 and $52,600 wage figures are confirmed only by O*NET's page, not by a second BLS source. (8) The only OOH page close to this field of work is Broadcast, Sound, and Video Technicians, and its audio and video technicians row is SOC 27-4011, a different occupation from 49-2097; do not substitute its pay or outlook. Nothing requested other than the matching OOH page was missing."

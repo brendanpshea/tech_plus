@@ -3,7 +3,9 @@
 #   reading  (html)      lectures/NN-<id>.notes.html  the same slides, plus ::: {.more}
 #                                                     blocks, for online study and review
 # Start a lecture from lectures/_template.qmd. Render with:  quarto render
-# Citations use Quarto's default style, Chicago author-date.
+# Citations use Chicago author-date (18th edition), with one course variation: a source
+# with no date shows the year it was accessed instead of "n.d." Its reference entry
+# still says "Accessed <date>". See theme/chicago-author-date-access-year.csl.
 
 project:
   type: default
@@ -15,6 +17,7 @@ author: "Brendan Shea, PhD"
 license: "CC BY-NC"
 lang: en
 bibliography: refs.bib
+csl: theme/chicago-author-date-access-year.csl
 link-citations: true
 filters:
   - filters/codex.lua
