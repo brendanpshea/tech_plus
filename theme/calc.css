@@ -76,3 +76,6 @@
 .reveal .calc { font-size: 0.6em; }
 .reveal .calc p { line-height: 1.3; }
 .reveal .calc-steps table { font-size: 0.95em; margin-left: 0; }
+/* Opened steps can run past the bottom of a crowded slide: let that slide scroll,
+   as Quarto's {.scrollable} does. */
+.reveal .slide:has(.calc) { overflow-y: auto; }
