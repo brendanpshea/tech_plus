@@ -194,6 +194,170 @@
     };
   }
 
+  // Number systems (Lecture 2). Numbers are written as text, since hex has letters.
+  const BASES = { binary: 2, octal: 8, decimal: 10, hex: 16 };
+  const DIGITS = "0123456789ABCDEF";
+  const ALLOWED = { 2: "0 and 1", 8: "0 to 7", 10: "0 to 9", 16: "0 to 9 and A to F" };
+  const PREFIXES = { 2: /^0B/, 8: /^0O/, 16: /^(0X|#)/ };
+  const MAX_VALUE = 65535;   // 16 bits: enough for every example, short enough to show
+
+  // "2D" in base 16 -> { digits: "2D", value: 45 }, or { error } for a digit the base lacks.
+  function readNumber(text, base) {
+    let digits = String(text).trim().toUpperCase().replace(/[\s_]/g, "");
+    if (PREFIXES[base]) digits = digits.replace(PREFIXES[base], "");
+    if (!digits) return { error: "Enter a number." };
+    const name = Object.keys(BASES).find((k) => BASES[k] === base);
+    for (const ch of digits) {
+      const d = DIGITS.indexOf(ch);
+      if (d < 0 || d >= base) return { error: `${name[0].toUpperCase() + name.slice(1)} uses only the digits ${ALLOWED[base]}.` };
+    }
+    const value = parseInt(digits, base);
+    if (value > MAX_VALUE) return { error: "Keep it to 65,535 or less (16 bits)." };
+    return { digits: base === 10 ? digits.replace(/^0+(?=.)/, "") : digits, value };
+  }
+
+  // A digit's value as the lecture writes it: "C (12)" for a letter, "7" for a number.
+  const digitValue = (ch) => (DIGITS.indexOf(ch) > 9 ? `${ch} (${DIGITS.indexOf(ch)})` : ch);
+
+  // Any base to decimal. Binary: keep the place values under a 1 and add them.
+  // Hex and octal: each digit's value times its place value, then add.
+  function toDecimalSteps(digits, base) {
+    const places = [...digits].map((_, i) => base ** (digits.length - 1 - i));
+    const value = parseInt(digits, base);
+    if (base === 2) {
+      const kept = places.filter((_, i) => digits[i] === "1").map(grouped);
+      return [
+        ["Bits", [...digits].join(" ")],
+        ["Place values", places.map(grouped).join(" ")],
+        ["Keep where the bit is 1, and add", kept.length ? `${kept.join(" + ")} = ${grouped(value)}` : "no 1s, so 0"],
+      ];
+    }
+    const worth = [...digits].map((ch, i) => DIGITS.indexOf(ch) * places[i]);
+    return [
+      ["× place values", [...digits].map((ch, i) => `${digitValue(ch)} × ${grouped(places[i])} = ${grouped(worth[i])}`).join("; ")],
+      ["Add", `${worth.map(grouped).join(" + ")} = ${grouped(value)}`],
+    ];
+  }
+
+  // Decimal to binary, Lecture 2's way: from the largest place value that fits, write
+  // 1 and subtract if it fits, 0 if it doesn't, down to the 1s place.
+  function toBinarySteps(value) {
+    if (value === 0) return { bits: "0", steps: [["Place value 1", "0 left: doesn't fit, so 0"]] };
+    let place = 1;
+    while (place * 2 <= value) place *= 2;
+    const steps = [];
+    let left = value, bits = "";
+    for (; place >= 1; place /= 2) {
+      if (place <= left) {
+        steps.push([`Place value ${grouped(place)}`, `${grouped(left)} left: fits, so 1; ${grouped(left)} − ${grouped(place)} = ${grouped(left - place)}`]);
+        left -= place;
+        bits += "1";
+      } else {
+        steps.push([`Place value ${grouped(place)}`, `${grouped(left)} left: doesn't fit, so 0`]);
+        bits += "0";
+      }
+    }
+    steps.push(["Read the bits, top to bottom", bits]);
+    return { bits, steps };
+  }
+
+  // Binary to hex (groups of four) or octal (groups of three), as Lecture 2 does it.
+  function groupSteps(bits, size) {
+    const word = size === 4 ? "fours" : "threes";
+    const places = size === 4 ? "8 4 2 1" : "4 2 1";
+    const split = [];
+    for (let end = bits.length; end > 0; end -= size) split.unshift(bits.slice(Math.max(0, end - size), end));
+    const padded = split.map((g) => g.padStart(size, "0"));
+    const steps = [[`Split the bits into ${word}, from the right`, split.join(" ")]];
+    if (split[0].length < size) steps.push([`Pad the leftmost group with 0s`, padded.join(" ")]);
+    const each = padded.map((g) => {
+      const v = parseInt(g, 2);
+      const kept = [...g].map((b, i) => (b === "1" ? 2 ** (size - 1 - i) : 0)).filter(Boolean);
+      const sum = kept.length > 1 ? `${kept.join(" + ")} = ` : "";
+      return `${g} = ${sum}${v}${v > 9 ? ` = ${DIGITS[v]}` : ""}`;
+    });
+    steps.push([`Convert each group with ${places}`, each.join("; ")]);
+    const digits = padded.map((g) => DIGITS[parseInt(g, 2)]).join("");
+    steps.push(["Write the digits in order", digits]);
+    return { digits, steps };
+  }
+
+  // Hex or octal to binary: each digit as four (or three) bits, then join them.
+  function ungroupSteps(digits, size) {
+    const groups = [...digits].map((ch) => DIGITS.indexOf(ch).toString(2).padStart(size, "0"));
+    const bits = groups.join("");
+    return {
+      bits,
+      steps: [
+        [`Write each ${size === 4 ? "hex" : "octal"} digit as ${size === 4 ? "four" : "three"} bits`,
+          [...digits].map((ch, i) => `${DIGITS.indexOf(ch) > 9 ? `${ch} = ${DIGITS.indexOf(ch)}` : ch} = ${groups[i]}`).join("; ")],
+        ["Join the groups in order", bits],
+      ],
+    };
+  }
+
+  // Convert between any two of binary, octal, decimal, and hex, with the steps the
+  // lecture teaches for that pair. Pairs it doesn't teach directly go through binary.
+  function base({ number, from = "binary", to = "decimal" }) {
+    const b = BASES[from], t = BASES[to];
+    const read = readNumber(number, b);
+    if (read.error) return { error: read.error };
+    const { digits, value } = read;
+    let answer = value.toString(t).toUpperCase();
+    let steps;
+    if (b === t) {
+      steps = [["Same system", "nothing to convert"]];
+    } else if (t === 10) {
+      steps = toDecimalSteps(digits, b);
+    } else {
+      // Get to binary first, unless we're already there.
+      let bits = digits;
+      steps = [];
+      if (b === 10) ({ bits, steps } = toBinarySteps(value));
+      else if (b !== 2) ({ bits, steps } = ungroupSteps(digits, b === 16 ? 4 : 3));
+      if (t === 2) {
+        answer = bits;   // hex 3E is 00111110: every digit's four bits
+      } else {
+        if (steps.length) bits = bits.replace(/^0+(?=.)/, "");
+        steps = steps.concat(groupSteps(bits, t === 16 ? 4 : 3).steps);
+      }
+    }
+    const named = (n, k) => `${k} ${n}`;
+    return {
+      value, answer, steps, verdict: null,
+      headline: `${named(digits, from[0].toUpperCase() + from.slice(1))} = ${named(answer, to)}`,
+      note: `All four: binary ${value.toString(2)} · octal ${value.toString(8)} · decimal ${value} · hex ${value.toString(16).toUpperCase()}`,
+    };
+  }
+
+  // One byte (or another number of bits) as switches: the value they make.
+  function byte({ bits }) {
+    const value = parseInt(bits, 2);
+    const hex = value.toString(16).toUpperCase().padStart(Math.ceil(bits.length / 4), "0");
+    const steps = toDecimalSteps(bits, 2);
+    if (bits.length % 4 === 0) {
+      const nibbles = bits.match(/.{4}/g);
+      steps.push(["In hex, a digit per four bits", `${nibbles.join(" ")} = ${nibbles.map((g) => DIGITS[parseInt(g, 2)]).join(" ")} = ${hex}`]);
+    }
+    const text = value >= 33 && value <= 126 ? `; as text, ${value} is "${String.fromCharCode(value)}"` : "";
+    return { value, steps, verdict: null, headline: `${bits} = ${grouped(value)}`, note: `Hex ${hex}${text}` };
+  }
+
+  // A web color: three bytes of red, green, and blue light, each written in hex.
+  function color({ code }) {
+    const hex = String(code).trim().toUpperCase().replace(/^#/, "");
+    if (!/^[0-9A-F]{6}$/.test(hex)) return { error: "Use # and six hex digits, like #4CD3E6." };
+    const pairs = hex.match(/../g);
+    const channels = pairs.map((p) => parseInt(p, 16));
+    const names = ["Red", "Green", "Blue"];
+    const steps = [["Split into three bytes", pairs.join(" ")]].concat(pairs.map((p, i) => [names[i],
+      `${p} = ${digitValue(p[0])} × 16 + ${digitValue(p[1])} = ${channels[i]}`]));
+    return {
+      channels, steps, verdict: null, swatch: `#${hex}`,
+      headline: `#${hex}: red ${channels[0]}, green ${channels[1]}, blue ${channels[2]}, out of 255`,
+    };
+  }
+
   // What each calculator asks for. A field with `units` gets a menu, read as key + "Unit".
   // `optional` fields may be left blank (the bandwidth link: leave it out to just measure).
   const KINDS = {
@@ -232,6 +396,25 @@
         { key: "data", label: "Data to store", units: BYTE_UNITS, unitValue: "GB", value: 100 },
         { key: "each", label: (o) => o.item ? `Each ${singular(o.item)}` : "Each disc or drive", units: BYTE_UNITS, unitValue: "GB", value: 4.7 },
       ],
+    },
+    base: {
+      title: "Number system converter",
+      compute: base,
+      fields: [
+        { key: "number", label: "Number", text: true, value: "101101" },
+        { key: "from", label: "Written in", choices: Object.keys(BASES), value: "binary" },
+        { key: "to", label: "Convert to", choices: Object.keys(BASES), value: "decimal" },
+      ],
+    },
+    byte: {
+      title: "Bit flipper",
+      compute: byte,
+      fields: [{ key: "bits", label: "Click a bit to flip it", bits: true, value: "01000001" }],
+    },
+    color: {
+      title: "Hex color mixer",
+      compute: color,
+      fields: [{ key: "code", label: "Color code", text: true, picker: true, wide: true, value: "#4CD3E6" }],
     },
     download: {
       title: "Download time calculator",
@@ -273,10 +456,49 @@
       const label = typeof field.label === "function" ? field.label(box.dataset) : field.label;
       labels[field.key] = label;
       let entry;
-      if (field.choices) {
+      if (field.bits) {
+        // A row of switches, each labeled with its place value. Clicking one flips it.
+        const start = String(preset || field.value);
+        const buttons = [...start].map((b, i) => {
+          const place = grouped(2 ** (start.length - 1 - i));
+          const button = element("button", { type: "button", class: "calc-bit", "aria-pressed": String(b === "1"),
+            "aria-label": `Bit worth ${place}` }, [
+            element("span", { class: "calc-bit-digit", text: b === "1" ? "1" : "0" }),
+            element("span", { class: "calc-bit-place", text: place }),
+          ]);
+          button.addEventListener("click", () => {
+            const on = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(on));
+            button.firstChild.textContent = on ? "1" : "0";
+            update();
+          });
+          return button;
+        });
+        inputs[field.key] = { get value() { return buttons.map((b) => b.firstChild.textContent).join(""); } };
+        return element("div", { class: "calc-field calc-wide", role: "group", "aria-label": label }, [
+          element("span", { class: "calc-label", text: label }),
+          element("span", { class: "calc-bits" }, buttons),
+        ]);
+      } else if (field.choices) {
         // A menu with no number: a unit to convert to.
         inputs[field.key] = menu(field.choices, preset || field.value, label);
         entry = [inputs[field.key]];
+      } else if (field.text) {
+        // Text, for numbers with letters in them (hex), checked by the calculator itself.
+        const text = element("input", { type: "text", spellcheck: "false", autocomplete: "off",
+          value: preset !== undefined ? preset : field.value });
+        inputs[field.key] = text;
+        entry = [text];
+        if (field.picker) {
+          // A color picker beside the code: picking a color writes its code.
+          const picker = element("input", { type: "color", "aria-label": `${label}: pick a color` });
+          picker.addEventListener("input", () => { text.value = picker.value.toUpperCase(); });
+          text.addEventListener("input", () => {
+            if (/^#?[0-9a-f]{6}$/i.test(text.value.trim())) picker.value = "#" + text.value.trim().replace(/^#/, "").toLowerCase();
+          });
+          if (/^#?[0-9a-f]{6}$/i.test(text.value)) picker.value = "#" + text.value.replace(/^#/, "").toLowerCase();
+          entry.push(picker);
+        }
       } else {
         inputs[field.key] = element("input", {
           type: "number", min: "0", step: "any", inputmode: "decimal",
@@ -291,7 +513,7 @@
           entry.push(element("span", { class: "calc-unit", text: field.unit }));
         }
       }
-      return element("label", { class: "calc-field" }, [
+      return element("label", { class: field.wide ? "calc-field calc-wide" : "calc-field" }, [
         element("span", { class: "calc-label", text: label }),
         element("span", { class: "calc-entry" }, entry),
       ]);
@@ -313,7 +535,7 @@
     function update() {
       const values = {};
       for (const field of kind.fields) {
-        if (field.choices) {
+        if (field.choices || field.text || field.bits) {
           values[field.key] = inputs[field.key].value;
           continue;
         }
@@ -331,7 +553,17 @@
         if (field.units) values[field.key + "Unit"] = inputs[field.key + "Unit"].value;
       }
       const result = kind.compute(values, box.dataset);
-      headline.textContent = result.headline;
+      if (result.error) {
+        headline.textContent = result.error;
+        verdict.hidden = true;
+        note.hidden = true;
+        steps.hidden = true;
+        return;
+      }
+      headline.replaceChildren(result.headline);
+      if (result.swatch) {
+        headline.prepend(element("span", { class: "calc-swatch", style: `background: ${result.swatch}`, "aria-hidden": "true" }), " ");
+      }
       note.hidden = !result.note;
       note.textContent = result.note || "";
       verdict.hidden = !result.verdict;
@@ -358,7 +590,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = { bandwidth, storage, fit, need, download, grouped, rounded, exact, approx, CLOSE_CALL };
+    module.exports = { bandwidth, storage, fit, need, download, base, byte, color, grouped, rounded, exact, approx, CLOSE_CALL };
   } else {
     const start = () => document.querySelectorAll("div.calc[data-kind]").forEach(build);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

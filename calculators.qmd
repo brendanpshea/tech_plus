@@ -1,0 +1,76 @@
+---
+title: "Calculators"
+subtitle: "Computing Concepts"
+date: last-modified
+format:
+  html:
+    output-ext: html
+    toc-title: "On this page"
+    toc-depth: 3
+---
+
+These calculators show their work in the same Step | Work tables the lectures use for worked examples. Use one to check an answer you've already worked out, or to explore: change one input, predict what will happen, then look. Each is also in its lecture, on a "Try it" slide.
+
+## Lecture 2: Counting Like a Computer
+
+### Bit flipper
+
+Click a bit to switch it on or off and watch the value change. Method: [how to convert binary to decimal](lectures/02-number-systems.notes.html#how-to-convert-binary-to-decimal).
+
+::: {.calc kind="byte"}
+:::
+
+### Number system converter
+
+Binary, octal, decimal, and hex, in any direction, for numbers up to 65,535. Methods: [decimal to binary](lectures/02-number-systems.notes.html#how-to-convert-decimal-to-binary), [hex to decimal](lectures/02-number-systems.notes.html#worked-examples-hex-to-decimal), and [binary to hex, and back](lectures/02-number-systems.notes.html#worked-examples-binary-to-hex-and-back).
+
+::: {.calc kind="base"}
+:::
+
+### Hex color mixer
+
+Type a web color code, or pick a color, and see its three bytes of red, green, and blue. Background: [hex is how people read raw data](lectures/02-number-systems.notes.html#hex-is-how-people-read-raw-data).
+
+::: {.calc kind="color"}
+:::
+
+## Lecture 3: How Big? How Fast?
+
+### Storage unit converter
+
+Bytes up to petabytes, 1,000 at a time. Method: [how to convert storage units](lectures/03-units-of-measure.notes.html#how-to-convert-storage-units).
+
+::: {.calc kind="storage"}
+:::
+
+### How many fit?
+
+How many files of one size fit in a space, such as photos on a phone. Example: [the worked examples](lectures/03-units-of-measure.notes.html#worked-examples-storage-units).
+
+::: {.calc kind="fit"}
+:::
+
+### Download time
+
+How long a file takes to download at a given speed, at best. Method: [how to work out a download time](lectures/03-units-of-measure.notes.html#how-to-work-out-a-download-time).
+
+::: {.calc kind="download"}
+:::
+
+## Lecture 4: Inside the Box
+
+### How many discs or drives?
+
+How many discs or drives a backup needs, rounding up. Method: [how to work out how many discs or drives you need](lectures/04-components-and-storage.notes.html#how-to-work-out-how-many-discs-or-drives-you-need).
+
+::: {.calc kind="need"}
+:::
+
+## Lecture 5: Making Connections
+
+### Display bandwidth
+
+The bits per second a picture needs, at least, and whether a link can carry it. Over two-thirds of a link's top speed is a close call. Method: [a picture is a lot of bits](lectures/05-ports-and-connectors.notes.html#a-picture-is-a-lot-of-bits).
+
+::: {.calc kind="bandwidth" link="18"}
+:::
