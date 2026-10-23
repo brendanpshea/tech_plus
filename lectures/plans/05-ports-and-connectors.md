@@ -131,32 +131,57 @@ long a file copy takes at a given USB speed, reusing Lecture 3), wireless periph
 types, and mirroring vs. casting scenarios. A scene walks through choosing a display
 cable before a paired question.
 
-## Status (2026-10-23): display section rebuilt around a calculator
+## As built
 
-The display section now teaches three checks (shape, signal, speed), with a
-bandwidth calculator (`::: {.calc kind="bandwidth"}`: `theme/calc.js` and
-`theme/calc.css`, wired in by `filters/codex.lua`; tests in `tests/calc.test.js`,
-run with `node --test tests/calc.test.js`). New slides:
-- "A picture is a lot of bits": the formula, a link-speed table, and a two-thirds close-call rule of thumb.
-- "Try it": the calculator, with predict-then-check prompts.
-- Worked examples, split in two: shape and signal (VGA projector, no sound); speed (console at 4K/120 Hz needs the HDMI 2.1 port).
-- "Your turn": a monitor listing with distractors, plus the calculator; the answer is on "Your turn: check your setup".
+`lectures/05-ports-and-connectors.qmd`, 43 slides. Changes from the plan:
 
-The deck is now 43 slides. "Your turn" problems give students a free calculator;
-the challenge is choosing the inputs (setup) and judging the result.
+- **The display section is rebuilt around a calculator** (slides 20–26). "How to
+  choose a display connection" teaches three checks in order: shape, signal, speed.
+  "A picture is a lot of bits" gives the formula (pixels × 24 × frames per second), a
+  link-speed table, and a rule of thumb: over two-thirds of a link is a close call.
+  "Try it" hands over the calculator. Two worked examples follow: shape and signal (a
+  USB-C laptop to a VGA projector, plus an audio cable, since VGA carries no sound)
+  and speed (a console at 4K and 120 Hz needs the TV's HDMI 2.1 port). "Your turn" is
+  a monitor listing with distractors plus the calculator, and its answer has its own
+  slide. These replace the plan's single method slide and its graphics-card-to-TV
+  problem. In "Your turn" the calculator is free: the challenge is choosing the inputs
+  and judging the result.
+- **The calculator:** `::: {.calc kind="bandwidth"}` (`theme/calc.js`,
+  `theme/calc.css`, wired in by `filters/codex.lua`; tests:
+  `node --test tests/calc.test.js`). Attributes preset the inputs, and
+  `steps="closed"` folds the steps. A slide that holds a calculator scrolls once its
+  steps are opened, because they run past the bottom of slides 24 and 25. A
+  `.listing` style sets off product listings.
+- **P17** (a graphics card's bracket) carries the "one cut corner" check (slide 27),
+  and D1 alone illustrates "Four display connectors."
+- **Wireless peripherals** is a table only; the D3 sprite row wasn't needed.
+- **Drawn but unused:** D2's `usb-c-jobs-power` and `usb-c-jobs-data` highlights,
+  left for Lecture 6 or the problem set.
+- **Reading-version extras** as planned, except HDMI ARC, which was left out.
+- **Display figures** come from `curriculum/data/display-bandwidth.yml`: VGA has no
+  sound (Elo); 1080p (ITU-R BT.709) and 4K (CTA); HDMI 1.4, 2.0, and 2.1 (hdmi.org
+  and the HDMI Forum); DisplayPort 1.4 (VESA); timing and encoding overhead (TI,
+  Lattice); Thunderbolt 4 and two 4K 60 Hz monitors (Intel).
+- Wording the research corrected: overhead makes the real need "up to about" one and
+  a half times the estimate (reduced-blanking monitors need less); the table's
+  source line says "hdmi.org," since the HDMI 2.0 and 2.1 figures come from the HDMI
+  Forum, not the licensing body; the "Your turn" answer cites Intel for two 4K 60 Hz
+  monitors on one Thunderbolt 4 port. With TV timing, two 4K screens need about 28.5
+  Gbps, 71% of 40, past the close-call line, so the 60% estimate alone wouldn't make
+  "yes" safe.
 
-**To do before teaching:**
-- Replace the `PENDING_*` citation keys with real refs.bib entries:
-  - `PENDING_vga_audio`: VGA carries no sound.
-  - `PENDING_cta_4k`: 4K = 3840 × 2160, 1080p = 1920 × 1080.
-  - `PENDING_hdmi`: HDMI 1.4 = 10.2 Gbps, 2.0 = 18 Gbps, 2.1 = 48 Gbps.
-  - `PENDING_dp14`: DisplayPort 1.4 = 32.4 Gbps.
-  - `PENDING_overhead`: blanking and 8b/10b encoding, about 1.5 times the estimate.
+**Check before teaching:**
+- No source in `display-bandwidth.yml` could be opened in the session that wrote it;
+  its quotes come from search-result summaries (`read_via: websearch_summary`). The
+  figures agree across searches and with the arithmetic, and no slide quotes these
+  sources word for word, but open each cited page once to confirm.
+- HDMI 1.4's 10.2 Gbps is an inference (hdmi.org gives 10.2 Gbps for HDMI 1.3 and
+  High Speed cables, and 1.4 kept that rate); see the file's note.
+- "Current" versions (HDMI 2.2, DisplayPort 2.1b) are as of 2026-10-23; see
+  `connectors.yml`.
 
-  A fact-check producing `curriculum/data/display-bandwidth.yml` was started but may
-  not have finished; rerun it if the file is missing. Also confirm Intel's wording for
-  Thunderbolt 4 and two 4K displays (`intel_tb4`), which the "Your turn" answer relies on.
-- Write the "As built" section, and a final screenshot pass of the whole deck.
-- Later: the same treatment for other "Your turn" problems (Lecture 3 download time with
-  unit menus; Lecture 2 bit flipper and hex colors), plus a Tools page that collects
-  the calculators.
+**Later:** the same calculator treatment for other lectures' problems (Lecture 3
+download time with unit menus; Lecture 2 bit flipper and hex colors), plus a Tools
+page that collects the calculators. In Lectures 4 and 5, the credits slide's last
+line ("These materials are licensed...") meets the menu button; that's a template
+fix.
