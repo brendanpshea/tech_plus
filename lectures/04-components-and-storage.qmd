@@ -302,6 +302,13 @@ A 60 GB game library needs backing up. How many **25 GB Blu-ray discs** would it
 | Flash drives | 60 ÷ 8 = 7.5, so round up to **8 drives** |
 :::
 
+## Try it: how many discs?
+
+It starts at Example 1: 100 GB on DVDs. **Predict, then check:** on 8.5 GB dual-layer DVDs? On 700 MB CDs?
+
+::: {.calc kind="need" data="100" data-unit="GB" each="4.7" each-unit="GB"}
+:::
+
 ## Check your understanding {.check}
 
 Which of these is **volatile**?

@@ -146,6 +146,22 @@ A 256 GB phone has **30 GB** free. About how many **6 MB** photos will fit?
 The phone's 256 GB total doesn't matter: only the free space counts.
 :::
 
+## Try it: storage units
+
+**Predict, then check:** 0.25 GB in KB? How many 3 MB songs fit on a 64 GB phone?
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.calc kind="storage" amount="2.5" amount-unit="GB" to="MB"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.calc kind="fit" space="32" space-unit="GB" each="4" each-unit="MB" item="songs"}
+:::
+:::
+::::
+
 ## Check your understanding {.check}
 
 Which of these is the **largest** amount of storage?
@@ -268,6 +284,13 @@ How long does a **1.2 GB** movie take to download on a **100 Mbps** connection?
 | Divide by the speed | 9,600 Mb ÷ 100 Mbps = 96 seconds |
 
 About **96 seconds**, a little over a minute and a half.
+:::
+
+## Try it: download time
+
+It starts at the opening question: 5 GB at 500 Mbps. **Predict, then check:** on a 50 Mbps plan? On 1 Gbps fiber?
+
+::: {.calc kind="download" size="5" size-unit="GB" speed="500" speed-unit="Mbps"}
 :::
 
 ## Check your understanding {.check}
