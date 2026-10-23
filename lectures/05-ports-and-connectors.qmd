@@ -191,7 +191,7 @@ HDMI and DisplayPort keep getting faster. HDMI 2.1 carries up to 48 Gbps, and HD
 Check three things, in order:
 
 1. **Shape:** list the ports on both devices and find a match: HDMI to HDMI, DisplayPort to DisplayPort, or USB-C with video to either one. No match? Use an adapter; from digital to VGA, it must be an active one.
-2. **Signal:** make sure the connection carries what you need. Not every USB-C port sends video, and VGA carries no sound [@PENDING_vga_audio].
+2. **Signal:** make sure the connection carries what you need. Not every USB-C port sends video, and VGA carries no sound [@elo_vga_audio].
 3. **Speed:** make sure the link is fast enough for the picture (next slide).
 
 Then set the display: duplicate or extend (later in this part).
@@ -200,7 +200,7 @@ Then set the display: duplicate or extend (later in this part).
 
 :::: {.columns}
 ::: {.column width="56%"}
-- **1080p** is 1920 × 1080 pixels; **4K** is 3840 × 2160 [@PENDING_cta_4k]. Each pixel takes **24 bits** of color, like Lecture 2's hex colors.
+- **1080p** is 1920 × 1080 pixels [@itu_bt709]; **4K** is 3840 × 2160 [@cta_4k]. Each pixel takes **24 bits** of color, like Lecture 2's hex colors.
 - Bits per second = pixels × 24 × frames per second (the refresh rate, in Hz). 1080p at 60 Hz: about **3 Gbps**.
 - That's a minimum. Over **two-thirds** of a link's top speed is a close call: check the specs.
 :::
@@ -214,12 +214,12 @@ Then set the display: duplicate or extend (later in this part).
 | DisplayPort 1.4 | 32.4 Gbps |
 | Thunderbolt 4 | 40 Gbps |
 
-[Top speeds from HDMI's licensing body, VESA, and Intel [@PENDING_hdmi; @PENDING_dp14; @intel_tb4].]{.source-line}
+[Top speeds from hdmi.org, VESA, and Intel [@hdmi_cables; @hdmi20; @hdmi21; @vesa_dp20; @intel_tb4].]{.source-line}
 :::
 ::::
 
 ::: {.more}
-Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI 2.0, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need about one and a half times this estimate [@PENDING_overhead]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
+Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI 2.0, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need up to about one and a half times this estimate [@ti_tmds; @lattice_dphy]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
 :::
 
 ## Try it: how much does a picture need?
@@ -294,7 +294,7 @@ The setup is the hard part: which numbers matter, and what to compare them with.
 |:----|:--------------------|
 | Setup | 3840 × 2160, 24 bits, 60 frames per second; the screen size, response time, and price don't matter |
 | 1 | at least 11.9 Gbps; HDMI 1.4 carries 10.2: **no**. Use a USB-C to DisplayPort cable from the Thunderbolt port |
-| 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes** |
+| 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes**. Intel says one Thunderbolt 4 port can run two 4K 60 Hz monitors through a dock [@intel_tb4_gaming] |
 :::
 
 ## Check your understanding {.check}

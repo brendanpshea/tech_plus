@@ -1,0 +1,621 @@
+# Display bandwidth facts for the lecture
+#   "Making Connections: Ports, Cables, and Displays" (Lecture 5), display section
+#   ("How to choose a display connection", "A picture is a lot of bits", worked examples, "Your turn")
+# Prepared 2026-10-23. Audience: late high school / early college.
+#
+# How to read this file
+#   - Same conventions as curriculum/data/connectors.yml. Every factual item carries source_urls (full
+#     records are in the `sources` list at the bottom, matched by url).
+#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes. In THIS
+#                           file almost every source has read_via: websearch_summary (see below), so
+#                           'confirmed' here means 'the official source's wording, as shown in search results'.
+#   - status: secondary   = taken from a reliable source that is not the body that wrote the standard
+#                           (here: chip and IP makers' documents - Lattice, Texas Instruments, Synopsys, NVIDIA)
+#   - status: computed    = arithmetic or inference done by the researcher (Claude); the formula is shown
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is the source's wording as it reached the researcher. Normalizations
+#     only: curly quotes, en/em dashes and non-breaking spaces converted to ASCII, extra whitespace
+#     collapsed, trademark symbols dropped, inner double quotes written as single quotes, line breaks joined.
+#   - read_via values: raw_html / pdf_text / webfetch_summary as in connectors.yml, plus
+#       websearch_summary = the page was NOT opened. The text was seen only inside the WebSearch tool's
+#                           result summary for a search restricted to (or naming) that page. Such quotes
+#                           COULD BE PARAPHRASED or slightly reworded by the tool. Re-open the page and
+#                           compare before putting any of these quotes on a slide verbatim.
+#   - Why: in this session plain curl got 'CONNECT tunnel failed, response 403' for every host tried
+#     (hdmi.org, thunderbolttechnology.net, vesa.org, cta.tech, itu.int, ti.com), and the WebFetch tool
+#     failed with 'getaddrinfo ENOTFOUND' for every host, including example.com. Only WebSearch worked.
+#   - Where a quote was already read in full text by the earlier connectors.yml research (same day), this
+#     file says so and gives that read_via.
+#   - Wikipedia was not used as evidence anywhere in this file (it appeared in some search results and
+#     was ignored).
+
+meta:
+  topic: Display bandwidth - VGA audio, 4K and 1080p pixel counts, HDMI and DisplayPort link rates, blanking and encoding overhead, Thunderbolt 4 and two 4K displays
+  prepared_on: "2026-10-23"
+  accessed_default: "2026-10-23"
+  audience: late high school / early college
+  lecture_keys:
+    PENDING_vga_audio: "elo_vga_audio (Elo Touch Solutions support article)"
+    PENDING_cta_4k: "cta_4k (CTA consumer definitions) + itu_bt709 (ITU-R BT.709) for 1920 x 1080"
+    PENDING_hdmi: "hdmi20 (HDMI 2.0 release, 18 Gbps, 4K@50/60) + hdmi21 (HDMI 2.1 release, 48G, 4K120) + hdmi_cables (High Speed = 10.2 Gbps); existing hdmi22 also states the 48Gbps Ultra High Speed cable"
+    PENDING_dp14: "vesa_dp20 (VESA DisplayPort 2.0 release, which states the v1.4a figures: 32.4 Gbps, 8.1 Gbps/lane, 25.92 Gbps payload)"
+    PENDING_overhead: "ti_tmds (TI: 8-bit to 10-bit TMDS) + lattice_dphy (4400 x 2250 / 594 MHz and 2200 x 1125 / 148.5 MHz timings); the 1.49x figure is computed"
+    intel_tb4: "keep intel_tb4 for 'two 4K displays or one 8K display'; add intel_tb4_gaming for '4K 60hz' through a dock"
+  headline_findings:
+    - "VGA: Elo (a monitor maker) says 'A standard 15-pin VGA cable does not have the capability of carrying sound.' Lenovo pages say the same."
+    - "4K UHD: CTA's definition is a MINIMUM - at least 8 million active pixels, at least 3840 horizontally and at least 2160 vertically. DCI cinema 4K is 4096 x 2160. ITU-R: HDTV is 1920 x 1080 (Rec. BT.709)."
+    - "HDMI 2.0: up to 18Gbps, 4K@50/60 (HDMI Forum, 2013). HDMI 2.1: 48G Ultra High Speed cable, 8K60 and 4K120 (HDMI Forum, 2017). HDMI 1.4: 4K formats only at 24/25/30 Hz."
+    - "HDMI 1.4 = 10.2 Gbps is NOT stated for 1.4 on any hdmi.org page seen. hdmi.org ties 10.2 Gbps to HDMI 1.3 (2006) and to the 'High Speed' cable; 1.4 kept that rate. 340 Mcsc x 10 bits x 3 channels = 10.2 Gbps (computed from Synopsys's 340 Mcsc for HDMI 1.4b)."
+    - "DisplayPort 1.4 (HBR3): VESA - 32.4 Gbps link, 8.1 Gbps per lane x 4, 25.92 Gbps payload after 8b/10b."
+    - "Overhead: CTA-style 4K60 timing is 4400 x 2250 total at 594 MHz (Lattice table). 594e6 / (3840 x 2160 x 60) = 1.19 (blanking); x 10/8 (TMDS) = 1.49. 4K60 8-bit over HDMI 2.0 = 17.82 Gbps vs 18 Gbps. With reduced blanking or HDMI 2.1's 16b/18b coding the factor is about 1.34, so 1.5x is a typical upper case, not a constant."
+    - "Thunderbolt 4: Intel's 2020 deck says 'Video: Support for two 4K displays or one 8K display' (no refresh rate). Intel's pages add 60 Hz: 'One Thunderbolt 4 port can connect up to two 4K 60hz DisplayPort or HDMI monitors through a compatible dock or an adapter.'"
+  how_the_web_was_read:
+    - "Only the WebSearch tool worked in this session (see header). Every source below except those carried over from connectors.yml has read_via: websearch_summary: the page was not opened, and quotes could be paraphrased."
+    - "Search-result titles (for example 'Ultra High Speed HDMI Cable - Bandwidth Up To 48Gbps') are the page titles as the search engine returned them and are the most reliable verbatim text here."
+    - "Some quotes were checked with a second, differently worded search and came back the same; those items say 'seen in two searches'. That raises confidence but is still not a read of the page."
+    - "No email address was used in any request."
+
+# ---------------------------------------------------------------------------
+# 1. VGA CARRIES NO SOUND  (lecture key PENDING_vga_audio)
+# ---------------------------------------------------------------------------
+vga_audio:
+  claim: "VGA carries video only, not sound. A laptop connected to a projector by VGA needs a separate audio connection (for example a 3.5 mm cable to the projector's audio in) for the sound."
+  status: confirmed
+  read_via: websearch_summary
+  source_urls:
+    - https://elosupport.elotouch.com/hc/en-us/articles/31650361382167-Which-Video-Cables-can-carry-Audio-or-Sound
+    - https://www.lenovo.com/us/en/glossary/desktop-computer-ports/
+    - https://www.lenovo.com/us/en/glossary/what-is-vga-monitor/
+  quotes:
+    - speaker: "Elo Touch Solutions (touchscreen monitor maker), support article 'Which Video Cables can carry Audio or Sound?' - seen in two searches"
+      text: "A standard 15-pin VGA cable does not have the capability of carrying sound."
+    - speaker: "Lenovo glossary, 'A Guide to Understanding Desktop Computer Ports' (about the VGA port)"
+      text: "it only carries a video signal, so you'll need a separate cable for audio if required."
+    - speaker: "Lenovo glossary, 'Understanding VGA Monitors: What Should You Know?'"
+      text: "A VGA monitor does not support audio playback directly through the VGA interface."
+  supporting_detail:
+    claim: "Elo's article names HDMI, DisplayPort and USB-C as the cables that carry audio with video, and suggests a 3.5 mm audio cable between computer and monitor for VGA setups (if the monitor has that input)."
+    status: confirmed
+    read_via: websearch_summary
+    note: "From the search tool's summary of the Elo article, not a quote."
+  other_makers_seen: "Belkin (HDMI-to-VGA adapter FAQ), HP Tech Takes and Plugable say the same thing in search summaries, but their exact wording could not be pinned down (an exact-phrase search for the Belkin wording found nothing), so they are not quoted."
+  lecture_use: "Matches the slide 'VGA carries no sound' and Worked example 1 (add an audio cable from the headphone jack to the projector's audio in)."
+
+# ---------------------------------------------------------------------------
+# 2. 4K AND 1080p PIXEL COUNTS  (lecture key PENDING_cta_4k)
+# ---------------------------------------------------------------------------
+resolutions:
+  uhd_4k:
+    value: "3840 x 2160 (minimum)"
+    claim: "CTA (Consumer Technology Association, formerly CEA) defines a 4K Ultra High-Definition display as having at least 8 million active pixels, at least 3840 horizontally and at least 2160 vertically, with a native aspect ratio of 16:9 or wider."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://cta.tech/media/jr3lgs4x/video-technology-consumer-definitions.pdf
+      - https://cdn.cta.tech/cta/media/media/membership/pdfs/video-technology-consumer-definitions.pdf
+    quotes:
+      - speaker: "CTA, 'Video Technology Consumer Definitions' (section '4K Ultra High-Definition TV') - seen in two searches"
+        text: "at least 8 million active pixels, with at least 3840 horizontally and at least 2160 vertically"
+      - speaker: "same document, input requirement"
+        text: "Has one or more HDMI inputs supporting at least 3840x2160 native content resolution at 24p, 30p, & 60p frames per second."
+    caveat: "CTA's figure is a floor ('at least'), not an exact size. For a monitor or TV sold as '4K UHD' the panel is in practice 3840 x 2160, which is what the lecture uses; say '4K (Ultra HD) is 3840 x 2160'."
+    pixel_count:
+      status: computed
+      formula: "3840 x 2160 = 8,294,400 pixels (about 8.3 million); 1920 x 1080 = 2,073,600 (about 2.1 million); ratio = 4 exactly"
+      note: "CTA's 4K glossary is reported (search summary) to say a 4K Ultra HD TV 'has 8.3 million pixels which is four times the pixel resolution and detail compared to conventional high-definition TV (HDTV)', which matches the arithmetic."
+      glossary_source_url: https://www.cta.tech/member-groups/video-division/4k-terminology-glossary/
+  hd_1080:
+    value: "1920 x 1080"
+    claim: "ITU-R Recommendation BT.709 (HDTV) specifies a common image format of 1920 pixels by 1080 lines; ITU-R's own UHDTV report restates HDTV as 1920 x 1080 and the first UHDTV level as 3840 x 2160."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-5-200204-S!!PDF-E.pdf
+      - https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2246-2-2012-PDF-E.pdf
+    quotes:
+      - speaker: "Recommendation ITU-R BT.709-5 (04/2002), 'Parameter values for the HDTV standards for production and international programme exchange'"
+        text: "a HDTV common image format of 1 920 pixels by 1 080 lines providing square pixel sampling"
+      - speaker: "Report ITU-R BT.2246-2 (11/2012), 'The present state of ultra-high definition television'"
+        text: "the resolution of HDTV is described in Recommendation ITU-R BT.709 as 1920 x 1080"
+    caveat: "The current edition is BT.709-6 (2015); only the -5 (2002) PDF surfaced in search, so the quote is from -5. The label '1080p' (the p = progressive) is common usage, not a term quoted from the ITU text seen."
+  dci_4k_wrinkle:
+    value: "4096 x 2160 (cinema 4K)"
+    claim: "Digital cinema uses a different '4K': the DCI Digital Cinema System Specification defines a 4K image container of 4096 x 2160 (and 2K of 2048 x 1080)."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://dcss.dcimovies.com/latest/dcss.html
+      - https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf
+    quote: "either 4096 x 2160 or 2048 x 1080"
+    note: "Quote fragment from the search summary of the DCSS projector requirement (the projector's pixel array must be equal to or greater than the container); the summary did not give a longer verbatim sentence. DCI = Digital Cinema Initiatives (the Hollywood studios' body)."
+  hdmi_names_both_4k_sizes:
+    claim: "hdmi.org's HDMI 1.4 feature description says '4K' covers two formats, 3840 x 2160 and 4096 x 2160, both supported by HDMI 1.4."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf
+    quote: "The term actually covers two formats, both supported in the HDMI 1.4 specification: 3840 pixels wide by 2160 pixels high, 4096 pixels wide by 2160 pixels high"
+  lecture_use: "'1080p is 1920 x 1080 pixels; 4K is 3840 x 2160' is accurate for TVs and monitors. If a student asks about '4096', that is cinema (DCI) 4K."
+
+# ---------------------------------------------------------------------------
+# 3. HDMI LINK RATES AND 4K REFRESH LIMITS  (lecture key PENDING_hdmi)
+# ---------------------------------------------------------------------------
+hdmi:
+  hdmi_1_4:
+    bandwidth:
+      value: "10.2 Gbps"
+      claim: "HDMI 1.4 tops out at 10.2 Gbps."
+      status: computed
+      formula: "340 million TMDS characters per second (Mcsc) x 10 bits per character x 3 data channels = 10.2 Gbps"
+      note: "No hdmi.org page seen states a bandwidth for HDMI 1.4 itself. What the sources say: (1) hdmi.org's timeline and the 2006 release put 10.2 Gbps (340 MHz) at HDMI 1.3; (2) hdmi.org rates the 'High Speed' HDMI cable at up to 10.2 Gbps; (3) Synopsys says HDMI 1.4b supports TMDS character rates up to 340 Mcsc; (4) the next increase came with HDMI 2.0 (18Gbps). Together these support '10.2 Gbps for HDMI 1.4', but as an inference."
+      source_urls:
+        - https://www.hdmi.org/resource/cables
+        - https://www.hdmi.org/blog/detail/151
+        - https://www.hdmi.org/press/bodydetails/68
+        - https://www.synopsys.com/blogs/chip-design/rise-popularity-hdmi-2-1.html
+      quotes:
+        - speaker: "hdmi.org, 'HDMI Cables - Different Cable Types'"
+          text: "High Speed HDMI Cables are designed and tested to support 4K, Deep Color, 3D and up to 10.2 Gbps"
+          read_via: websearch_summary
+        - speaker: "hdmi.org blog 'HDMI v1.0 20th Anniversary' timeline (search summary; layout of the timeline not seen)"
+          text: "2006 ... HDMI 1.3 ... 10.2Gbps = 4k 30fps"
+          read_via: websearch_summary
+          note: "The same timeline lists 2002 HDMI 1.0 at 4.95Gbps and 2009 HDMI 1.4 with no bandwidth figure."
+        - speaker: "HDMI Licensing press release on HDMI 1.3 (June 22, 2006), as summarized by the search tool"
+          text: "increases its single-link bandwidth from 165MHz (4.95 gigabits per second) to 340 MHz (10.2 Gbps)"
+          read_via: websearch_summary
+          note: "An exact-phrase search for this wording found nothing, so treat it as a paraphrase."
+        - speaker: "Synopsys (HDMI IP maker) blog 'HDMI 2.1: The Most Popular Display Interface' (search summary)"
+          text: "HDMI 1.4b supports TMDS character rates up to 340 Mcsc, and HDMI 2.0 extends that range to 600 Mcsc"
+          read_via: websearch_summary
+    four_k_refresh_limit:
+      claim: "HDMI 1.4 supports 3840 x 2160 only at 24, 25 and 30 Hz (and 4096 x 2160 at 24 Hz); 4K at 60 Hz is not an HDMI 1.4 format."
+      status: confirmed
+      read_via: websearch_summary
+      source_urls:
+        - https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf
+        - https://www.hdmi.org/spec/hdmi1_4b
+      quote: "The HDMI 1.4 specification supports multiple 4K formats: 3840 pixels wide by 2160 pixels high @ 24Hz | 25Hz | 30Hz"
+      note: "The HDMI 1.4b page is summarized as listing 4096x2160 at 24 Hz, 3840x2160 at 24, 25 and 30 Hz, and 1920x1080 at 120 Hz."
+  hdmi_2_0:
+    value: "18 Gbps"
+    claim: "HDMI 2.0 (HDMI Forum, announced September 4, 2013) raised bandwidth to up to 18Gbps to support 4K at 50/60 Hz; it did not define new cables or connectors."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.hdmi.org/press/bodydetails/24
+      - https://www.hdmi.org/blog/detail/151
+      - https://www.ti.com/lit/pdf/slla598
+    quotes:
+      - speaker: "HDMI Forum release 'HDMI Forum Releases Version 2.0 of the HDMI Specification' (2013-09-04, on hdmi.org) - seen in two searches"
+        text: "offers a significant increase in bandwidth (up to 18Gbps) to support new features such as 4K@50/60 (2160p)"
+      - text: "does not define new cables or new connectors"
+      - speaker: "Texas Instruments application note SLLA598, 'Migrating From HDMI2.0 to HDMI2.1' (October 2022)"
+        text: "It features maximum bandwidth up to 18 Gbps that can support resolutions up to 4K@60Hz."
+    cable_note: "hdmi.org: 'Premium HDMI Cables are a special certification for High Speed HDMI Cables that have been designed and certified for ultra-reliable performance for 4K/UltraHD at up to 18Gbps bandwidth' (hdmi.org/resource/cables, websearch_summary). The 2.0 release itself says existing High Speed cables carry the increased bandwidth."
+  hdmi_2_1:
+    value: "48 Gbps"
+    claim: "HDMI 2.1 (HDMI Forum, November 28, 2017) introduced the Ultra High Speed HDMI Cable for 48G bandwidth and supports 8K at 60 Hz and 4K at 120 Hz."
+    status: confirmed
+    source_urls:
+      - https://www.hdmi.org/download/pressfileid/60
+      - https://www.hdmi.org/spec2sub/ultrahdmicables
+      - https://www.hdmi.org/spec/hdmi2
+      - https://hdmi.org/download/pressfileid/153
+      - https://www.ti.com/lit/pdf/slla598
+    quotes:
+      - speaker: "HDMI Forum release, 2017-11-28 (headline, as returned by search)"
+        text: "A Huge Leap Forward Supports Resolutions Up to 10K and Dynamic HDR and Introduces New Ultra High Speed HDMI Cable"
+        read_via: websearch_summary
+      - speaker: "same release, as summarized by the search tool (could be reworded)"
+        text: "supports a range of higher video resolutions and refresh rates including 8K60 and 4K120, and resolutions up to 10K"
+        read_via: websearch_summary
+      - speaker: "hdmi.org page title (verbatim search-result title)"
+        text: "Ultra High Speed HDMI Cable - Bandwidth Up To 48Gbps"
+        read_via: websearch_summary
+      - speaker: "hdmi.org HDMI 2.2 overview page (first sentence was read as raw_html in connectors.yml; second sentence seen only in search summary)"
+        text: "The Ultra High Speed HDMI Cable was introduced in the HDMI 2.1 Specification and entered the market in 2020. It is applicable for system configurations supporting up to 48Gbps maximum bandwidth and 8K@60 and 4K@120 formats."
+        read_via: "raw_html (first sentence, connectors.yml) / websearch_summary (second sentence)"
+      - speaker: "HDMI Forum HDMI 2.2 release, 2025-06-25 (read as pdf_text in connectors.yml; refs.bib key hdmi22)"
+        text: "The current Ultra High Speed HDMI Cable is applicable for system configurations supporting up to 48Gbps maximum bandwidth."
+        read_via: pdf_text
+      - speaker: "TI SLLA598"
+        text: "HDMI2.1, introduced in 2017, pushed the maximum bandwidth from 18 Gbps to 48 Gbps, while maintain backward compatibility."
+        read_via: websearch_summary
+    caveat: "48 Gbps is the HDMI 2.1 maximum; a given TV's 'HDMI 2.1' port may run fewer or slower FRL lanes (TI's TMDS1204 redriver, for example, lists FRL rates of 3, 6, 8, 10 and 12 Gbps). HDMI's own format table shows some 4K120 formats needing a 24Gbps or 32Gbps link rather than 48. For the lecture, 48 Gbps as HDMI 2.1's top speed is right."
+  arithmetic:
+    status: computed
+    formula: "HDMI 1.4: 340 Mcsc x 10 x 3 = 10.2 Gbps; HDMI 2.0: 600 Mcsc x 10 x 3 = 18.0 Gbps; HDMI 2.1 FRL: 12 Gbps per lane x 4 lanes = 48 Gbps"
+    note: "Matches the hdmi.org figures. The 600 Mcsc for HDMI 2.0 and the 12 Gbps x 4 lanes for FRL come from Synopsys (search summary: 'a fixed-rate transfer with a maximum link bit rate of 12 Gbps on 4 lanes'). All three are raw link rates, including coding overhead."
+  who_publishes: "hdmi.org is run by HDMI Licensing Administrator, Inc.; the 2.0, 2.1 and 2.2 specifications and their releases are from the HDMI Forum, Inc. (see connectors.yml notes). The 1.3 and 1.4 specifications came from HDMI Licensing, LLC and the HDMI founders."
+
+# ---------------------------------------------------------------------------
+# 4. DISPLAYPORT 1.4  (lecture key PENDING_dp14)
+# ---------------------------------------------------------------------------
+displayport_1_4:
+  link_rate:
+    value: "32.4 Gbps (HBR3: 8.1 Gbps per lane x 4 lanes)"
+    claim: "DisplayPort 1.4's top link rate, HBR3, runs each of four lanes at 8.1 Gbps for a total of 32.4 Gbps."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://vesa.org/press/vesa-publishes-displayport-2-0-video-standard-enabling-support-for-beyond-8k-resolutions-higher-refresh-rates-for-4k-hdr-and-virtual-reality-applications/
+      - https://vesa.org/featured-articles/vesa-rolls-out-early-certification-program-for-video-source-and-display-products-using-hbr3-high-bandwidth-link-rate/
+    quotes:
+      - speaker: "VESA release 'VESA Publishes DisplayPort 2.0 Video Standard...' (2019-06-26)"
+        text: "The previous version of DisplayPort, v1.4a, provided a maximum link bandwidth of 32.4 Gbps, with each of the four lanes running at a link rate of 8.1 Gbps/lane. With 8b/10b channel coding, that equates to a maximum payload of 25.92 Gbps."
+      - speaker: "VESA release on early HBR3 certification (2017-01-04) - seen in two searches"
+        text: "a total bandwidth of 32.4 Gbps when using all four lanes in the DisplayPort or USB Type-C connector, at 8.1 Gbps per lane"
+    note: "The same 2017 VESA release is summarized as calling HBR3 the highest link rate of DisplayPort 1.4, published in March 2016. HBR3 first appeared in DisplayPort 1.3 (September 2014) and carried into 1.4/1.4a, so 32.4 Gbps is right for DP 1.3, 1.4 and 1.4a."
+  payload:
+    value: "25.92 Gbps"
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://vesa.org/press/vesa-publishes-displayport-2-0-video-standard-enabling-support-for-beyond-8k-resolutions-higher-refresh-rates-for-4k-hdr-and-virtual-reality-applications/
+    quote: "With 8b/10b channel coding, that equates to a maximum payload of 25.92 Gbps."
+    note: "An exact-phrase web search for this sentence returned no hit, though a search restricted to vesa.org returned it as part of the DP 2.0 release. Re-open the VESA page before quoting it word for word."
+  arithmetic:
+    status: computed
+    formula: "8.1 Gbps x 4 lanes = 32.4 Gbps; 32.4 x 8/10 = 25.92 Gbps"
+    note: "Matches both VESA figures exactly."
+  lecture_use: "The slide's 'DisplayPort 1.4 | 32.4 Gbps' is VESA's link rate (raw, before 8b/10b), which is consistent with the HDMI rows (also raw)."
+
+# ---------------------------------------------------------------------------
+# 5. BLANKING AND ENCODING OVERHEAD  (lecture key PENDING_overhead)
+# ---------------------------------------------------------------------------
+overhead:
+  lecture_text: "Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI 2.0, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need about one and a half times this estimate."
+  tmds_10_bits_per_8:
+    claim: "HDMI's TMDS signaling (used by HDMI 1.x and 2.0) encodes each 8-bit value into a 10-bit character, so the bit rate on each data channel is 10 times the character (pixel-clock) rate."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.ti.com/lit/an/slla263/slla263.pdf
+      - https://www.synopsys.com/blogs/chip-design/rise-popularity-hdmi-2-1.html
+    quotes:
+      - speaker: "Texas Instruments application brief SLLA263 (May 2007, TMDS341A and HDMI 1.3 deep color)"
+        text: "video data enters the transmitter inputs in an 8-bit parallel format and is then encoded into a 10-bit parallel format by an 8b/10b encoder"
+      - speaker: "same TI brief"
+        text: "a 10-bit packet is transmitted during one TMDS clock cycle, thus maintaining a ratio of signaling rate to TMDS clock of 10:1"
+      - speaker: "Synopsys blog on HDMI 2.1 (covers HDMI 2.0's TMDS above 340 Mcsc)"
+        text: "the bit rate is 10 times the TMDS character rate, and is therefore 40 times the TMDS clock rate"
+    note: "The HDMI specification itself was not read. The Synopsys sentence is about HDMI 2.0's high-rate TMDS mode (above 340 Mcsc), so 'HDMI 2.0 sends 10 bits for every 8 bits' is supported. TMDS's 8b/10b is HDMI's own code, not the same code table as the 8b/10b used by DisplayPort 1.x, but both send 10 bits per 8."
+  standard_timings:
+    claim: "The standard 4K 60 Hz timing used by TVs (CTA-861 style) has a total raster of 4400 x 2250 including blanking and a 594 MHz pixel clock; 1080p 60 Hz is 2200 x 1125 total at 148.5 MHz."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.latticesemi.com/~/media/LatticeSemi/Documents/UserManuals/MQ/UG110.pdf?document_id=51382
+      - https://www.latticesemi.com/view_document?document_id=52562
+    quotes:
+      - speaker: "Lattice Semiconductor, 'MIPI D-PHY Bandwidth Matrix Table User Guide' UG110 v1.0 (June 2015), table row as extracted by search (columns: format, active H, active V, total H, total V, frame rate, pixel clock MHz)"
+        text: "UHDTV 3840X2160p@60Hz 3840 2160 4400 2250 60 594"
+      - speaker: "same table"
+        text: "1920x1080p@60Hz 1920 1080 2200 1125 60 148.5"
+      - speaker: "Lattice technical note FPGA-TN-02090 (same table, later version)"
+        text: "3840x2160p @ 60 Hz 3840 2160 4400 2250 60 594"
+    cta_861_attribution:
+      status: unconfirmed
+      note: "That these totals are the CTA-861 timings (VIC 16 for 1080p60, VIC 97 for 2160p60) is the researcher's knowledge. CTA-861 is sold by CTA (CTA-861-G listed at $306 for non-members; current edition ANSI/CTA-861-J) and was not read. The Lattice snippets did not name CTA-861. Say 'the standard TV timing' rather than citing CTA-861 by number unless someone reads the standard."
+    arithmetic_check:
+      status: computed
+      formula: "4400 x 2250 x 60 = 594,000,000 = 594 MHz; 2200 x 1125 x 60 = 148,500,000 = 148.5 MHz"
+  ratio:
+    status: computed
+    formula:
+      - "4K60 simple estimate: 3840 x 2160 x 24 x 60 = 11,943,936,000 bps = 11.94 Gbps"
+      - "blanking factor: 594e6 / (3840 x 2160 x 60) = 594,000,000 / 497,664,000 = 1.1936"
+      - "with TMDS 10/8: 1.1936 x 10/8 = 1.4920"
+      - "1080p60 gives the same: 148.5e6 / (1920 x 1080 x 60) = 1.1936; x 1.25 = 1.4920"
+      - "4K60 8-bit over HDMI 2.0: 594 MHz x 3 channels x 10 bits = 17.82 Gbps; 17.82 / 18 = 99%"
+      - "1080p60 8-bit over HDMI: 148.5 MHz x 3 x 10 = 4.455 Gbps"
+    note: "So for the standard TV timing over an 8b/10b link, the real need is 1.49 times width x height x 24 x fps, and 4K60 at 8-bit color just fits in HDMI 2.0 (17.82 of 18 Gbps). This supports 'about one and a half times'."
+  reduced_blanking:
+    claim: "Many PC monitors and graphics drivers use VESA Coordinated Video Timings - Reduced Blanking (CVT-RB), which shortens the blanking periods and lowers the pixel clock, so the blanking factor is much smaller than in TV timing."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/Apply_Coordinated_Video_Timing_Reduced_Blanking_HDTV.htm
+      - http://www.vesa.org/wp-content/uploads/2014/07/InfoComm-DisplaySummit-rev-1b.pdf
+    quotes:
+      - speaker: "NVIDIA Control Panel Help"
+        text: "CVT reduced blank (Coordinated Video Timings-Reduced Blanking) improves on the CVT standard. CVT-RB offers reduced horizontal and vertical blanking periods and allows a lower pixel clock rate and higher frame rates."
+      - speaker: "VESA presentation '4k and beyond' (Syed Athar Hussain, VESA Vice Chair, 17 June 2014)"
+        text: "CVT specification can be used to define custom reduced blank timing allowing for reduced pixel rate and lower frame transmission overhead"
+    example:
+      status: unconfirmed
+      formula: "If 4K60 CVT-RB is about 533.25 MHz (4000 x 2222 total): 533.25e6 / 497.664e6 = 1.07; x 1.25 = 1.34"
+      note: "The 533.25 MHz / 4000 x 2222 figures were NOT found in a reliable source (only a user forum and Wikipedia, neither used). The VESA CVT standard was not read. Use only the qualitative point: reduced blanking needs much less extra than TV timing."
+  hdmi_2_1_frl_coding:
+    claim: "HDMI 2.1's Fixed Rate Link (FRL) mode uses 16b/18b coding (18 bits sent for every 16), not TMDS's 10-for-8."
+    status: secondary
+    read_via: websearch_summary
+    source_urls:
+      - https://www.synopsys.com/verification/verification-ip/display/hdmi.html
+      - https://www.cadence.com/en_US/home/tools/system-design-and-verification/verification-ip/simulation-vip/display/hdmi.html
+      - https://www.ti.com/lit/pdf/slla598
+    quotes:
+      - speaker: "Synopsys HDMI Verification IP page (search summary)"
+        text: "16b18b encoding/decoding with running disparity"
+      - speaker: "TI SLLA598"
+        text: "HDMI2.1 introduces a new electrical mode of operation called Fixed Rate Link (FRL). With FRL, the existing TMDS data lane 0 to 2 are re-defined as FRL data lane 0 to 2."
+    note: "No hdmi.org page seen states 16b/18b; it rests on two HDMI IP vendors (Synopsys, Cadence) as summarized by search. The HDMI 2.1 specification was not read."
+    arithmetic:
+      status: computed
+      formula: "coding factor 18/16 = 1.125 (vs 10/8 = 1.25); 4K60 TV timing over FRL: 1.1936 x 1.125 = 1.34; 48 Gbps x 16/18 = 42.7 Gbps of payload (before FRL packet overhead and FEC, not checked)"
+  summary_for_lecture:
+    status: computed
+    text: "For standard TV timing over an 8b/10b link (HDMI 1.4/2.0 TMDS, DisplayPort 1.4), the real need is about 1.5 times the simple estimate (1.49). With reduced blanking, or over HDMI 2.1's 16b/18b FRL, it is roughly 1.3 to 1.35 times. So 1.5x is a reasonable upper-end rule of thumb, not a constant."
+  not_checked:
+    - "How much overhead a DisplayPort stream has when tunneled through Thunderbolt/USB4 (relevant to the 'Your turn' Thunderbolt answer) was not checked."
+    - "Audio and other data carried in HDMI blanking periods are not counted separately; they ride in the blanking time already counted."
+    - "Deeper color (10-bit, 30 bits per pixel) raises the need by 30/24 = 1.25; the lecture's 24 bits per pixel is the 8-bit case."
+
+# ---------------------------------------------------------------------------
+# 6. THUNDERBOLT 4 AND TWO 4K DISPLAYS  (lecture key intel_tb4)
+# ---------------------------------------------------------------------------
+thunderbolt4_displays:
+  press_deck_wording:
+    claim: "Intel's Thunderbolt 4 announcement deck (July 8, 2020) lists the video requirement as support for two 4K displays or one 8K display. No refresh rate appears in that line."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+      - https://download.intel.com/newsroom/archive/2025/en-us-2020-07-08-introducing-thunderbolt-4-universal-cable-connectivity-for-everyone.pdf
+    quotes:
+      - speaker: "Intel, Thunderbolt 4 press deck 'Thunderbolt 4 July 8, 2020' and the same-day Intel newsroom release - seen in three searches, always with this wording"
+        text: "Video: Support for two 4K displays or one 8K display"
+      - speaker: "same deck/release, next line (search summary)"
+        text: "Data: PCIe at 32 Gb/s for storage speeds up to 3,000 MB/s"
+    note: "The deck was read as pdf_text in the earlier connectors.yml research, but that file did not quote the video line; this session could not re-open it. The deck presents these as Thunderbolt 4 minimum requirements (Intel's release speaks of 'increased minimum performance requirements', search summary)."
+  sixty_hz:
+    claim: "Intel's Thunderbolt 4 web pages say a Thunderbolt 4 connection supports up to two 4K displays at 60 Hz (or one 8K at 60 Hz), and that one Thunderbolt 4 port can run two 4K 60 Hz DisplayPort or HDMI monitors through a compatible dock or adapter."
+    status: confirmed
+    read_via: websearch_summary
+    source_urls:
+      - https://www.intel.com/content/www/us/en/gaming/resources/upgrade-gaming-accessories-thunderbolt-4.html
+      - https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/thunderbolt-4-vs-usb-c.html
+    quotes:
+      - speaker: "Intel, 'What Is Thunderbolt 4?' (gaming resources page, undated)"
+        text: "One Thunderbolt 4 port can connect up to two 4K 60hz DisplayPort or HDMI monitors through a compatible dock or an adapter. Thunderbolt designated monitors can be connected directly."
+      - speaker: "Intel, 'What Is Thunderbolt 4 and How Is It Different from USB-C?' (undated)"
+        text: "Up to two 4K 60 Hz displays or one 8K 60 Hz display on a single connection"
+    caveat: "Both are Intel marketing pages; whether a particular laptop drives two 4K screens also depends on its graphics hardware (an Intel Community forum thread says so; forum posts are not used as evidence). Intel's own 'compatible dock or an adapter' is the right condition for the lecture."
+  lecture_arithmetic:
+    status: computed
+    formula: "one 4K60 monitor: 3840 x 2160 x 24 x 60 = 11.94 Gbps; two: 23.89 Gbps; 23.89 / 40 = 59.7%"
+    note: "Matches the lecture's '23.9 Gbps, 60% of 40'. With standard TV timing (594 MHz each) the pixel data alone is 2 x 594e6 x 24 = 28.5 Gbps (71% of 40), above the lecture's two-thirds 'close call' line; with reduced blanking it would be lower. The 'yes' answer is safe because Intel states it directly (quote above), not because of the 60%."
+
+# ---------------------------------------------------------------------------
+# 7. LECTURE CHECK (slide by slide)
+# ---------------------------------------------------------------------------
+lecture_check:
+  - slide: "How to choose a display connection - 'VGA carries no sound'"
+    verdict: "Supported (Elo, Lenovo)."
+  - slide: "A picture is a lot of bits - '1080p is 1920 x 1080; 4K is 3840 x 2160'"
+    verdict: "Supported (ITU-R BT.709; CTA, whose 4K definition is a minimum). Optional footnote: cinema 4K is 4096 x 2160."
+  - slide: "'1080p at 60 Hz: about 3 Gbps'"
+    verdict: "Computed: 1920 x 1080 x 24 x 60 = 2.99 Gbps. Correct."
+  - slide: "Table row 'HDMI 1.4 | 10.2 Gbps'"
+    verdict: "Right number, weak sourcing: hdmi.org states 10.2 Gbps for HDMI 1.3 and for High Speed cables, not for 1.4 by name. Suggested footnote: 'HDMI 1.4 (High Speed cable): 10.2 Gbps, unchanged since HDMI 1.3'."
+  - slide: "Table rows 'HDMI 2.0 | 18 Gbps', 'HDMI 2.1 | 48 Gbps', 'DisplayPort 1.4 | 32.4 Gbps'"
+    verdict: "Supported (HDMI Forum releases on hdmi.org; VESA). All are raw link rates, so the table is internally consistent."
+  - slide: "Source line 'Top speeds from HDMI's licensing body, VESA, and Intel'"
+    verdict: "The HDMI 2.0/2.1 figures come from the HDMI Forum (published on hdmi.org, the licensing administrator's site). Safer: 'from hdmi.org, VESA, and Intel'."
+  - slide: "More box - 'HDMI 2.0 sends 10 bits for every 8 bits of picture'"
+    verdict: "Supported (TMDS; TI, Synopsys). Also true of HDMI 1.4 and DisplayPort 1.4; not of HDMI 2.1's FRL (18 for 16)."
+  - slide: "More box - 'can make the real need about one and a half times this estimate'"
+    verdict: "Supported as an upper-end figure: 1.49 for standard TV timing over 8b/10b (computed). About 1.3-1.35 with reduced blanking or over HDMI 2.1 FRL. Suggested wording: '...can make the real need up to about one and a half times this estimate.'"
+  - slide: "Worked example 2 - 4K at 120 Hz needs at least 23.9 Gbps: too much for HDMI 2.0, half of HDMI 2.1"
+    verdict: "Computed: 3840 x 2160 x 24 x 120 = 23.89 Gbps; 23.89 / 48 = 49.8%. hdmi.org confirms 4K120 is an HDMI 2.1 (48G cable) format and HDMI 2.0 tops out at 4K@50/60. Correct."
+  - slide: "Your turn Q1 - 4K60 needs at least 11.9 Gbps; HDMI 1.4 carries 10.2: no"
+    verdict: "Correct; also hdmi.org lists HDMI 1.4's 3840 x 2160 formats only up to 30 Hz, an independent confirmation."
+  - slide: "Your turn Q2 - two 4K60 monitors through a dock on Thunderbolt 4: yes"
+    verdict: "Correct, and Intel says so directly ('up to two 4K 60hz DisplayPort or HDMI monitors through a compatible dock or an adapter'). Suggest citing intel_tb4_gaming next to the 60% arithmetic."
+  - slide: "Your turn Q1 setup - the monitor's HDMI 2.0 input at 4K60"
+    verdict: "Computed: 11.94 / 18 = 66%, right on the two-thirds line; the real need is 17.82 of 18 Gbps (99%). It works (hdmi.org: HDMI 2.0 supports 4K@50/60) but has no headroom, which is a nice illustration of the 'close call' rule if wanted."
+
+# ---------------------------------------------------------------------------
+# SOURCES
+# ---------------------------------------------------------------------------
+sources:
+  # --- VGA audio ---------------------------------------------------------
+  - url: https://elosupport.elotouch.com/hc/en-us/articles/31650361382167-Which-Video-Cables-can-carry-Audio-or-Sound
+    publisher: "Elo Touch Solutions (touchscreen monitor maker), Elo Support"
+    title: "Which Video Cables can carry Audio or Sound?"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.lenovo.com/us/en/glossary/desktop-computer-ports/
+    publisher: "Lenovo"
+    title: "A Guide to Understanding Desktop Computer Ports"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.lenovo.com/us/en/glossary/what-is-vga-monitor/
+    publisher: "Lenovo"
+    title: "Understanding VGA Monitors: What Should You Know?"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Resolutions -------------------------------------------------------
+  - url: https://cta.tech/media/jr3lgs4x/video-technology-consumer-definitions.pdf
+    publisher: "Consumer Technology Association (CTA)"
+    title: "Video Technology Consumer Definitions (includes '4K Ultra High-Definition TV'), undated"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Same document also served at https://cdn.cta.tech/cta/media/media/membership/pdfs/video-technology-consumer-definitions.pdf"
+  - url: https://www.cta.tech/member-groups/video-division/4k-terminology-glossary/
+    publisher: "Consumer Technology Association (CTA)"
+    title: "4K Terminology Glossary"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-5-200204-S!!PDF-E.pdf
+    publisher: "International Telecommunication Union, Radiocommunication Sector (ITU-R)"
+    title: "Recommendation ITU-R BT.709-5 (04/2002): Parameter values for the HDTV standards for production and international programme exchange"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2246-2-2012-PDF-E.pdf
+    publisher: "ITU-R"
+    title: "Report ITU-R BT.2246-2 (11/2012): The present state of ultra-high definition television"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://dcss.dcimovies.com/latest/dcss.html
+    publisher: "Digital Cinema Initiatives, LLC (DCI)"
+    title: "Digital Cinema System Specification (latest)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf
+    publisher: "Digital Cinema Initiatives, LLC (DCI)"
+    title: "Digital Cinema System Specification Version 1.4.5"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- HDMI --------------------------------------------------------------
+  - url: https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf
+    publisher: "HDMI Licensing Administrator, Inc. (hdmi.org)"
+    title: "HDMI 1.4 feature descriptions archive (PDF; search engine showed the title as 'HDMI 2.1b Feature Descriptions Archive HDMI Ethernet Channel')"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/spec/hdmi1_4b
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI Specification 1.4b"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/resource/cables
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI Cables - Different Cable Types"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/blog/detail/151
+    publisher: "HDMI Licensing Administrator, Inc. (blog)"
+    title: "HDMI v1.0 20th Anniversary"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/press/bodydetails/68
+    publisher: "HDMI Licensing, LLC / HDMI Founders (posted on hdmi.org)"
+    title: "HDMI 1.3 specification release (press release, 2006-06-22)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/press/bodydetails/24
+    publisher: "HDMI Forum, Inc. (posted on hdmi.org)"
+    title: "HDMI Forum Releases Version 2.0 of the HDMI Specification (press release, 2013-09-04)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/download/pressfileid/60
+    publisher: "HDMI Forum, Inc. (posted on hdmi.org)"
+    title: "HDMI Forum Releases Version 2.1 of the HDMI Specification (press release, 2017-11-28)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/spec2sub/ultrahdmicables
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "Ultra High Speed HDMI Cable - Bandwidth Up To 48Gbps"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.hdmi.org/spec/hdmi2
+    publisher: "HDMI Licensing Administrator, Inc."
+    title: "HDMI 2.2 Specification Technology Overview"
+    accessed: "2026-10-23"
+    read_via: "raw_html in connectors.yml (first Ultra High Speed sentence); websearch_summary for the second sentence"
+  - url: https://hdmi.org/download/pressfileid/153
+    publisher: "HDMI Forum, Inc. (posted on hdmi.org)"
+    title: "HDMI Forum Releases Version 2.2 of the HDMI Specification (press release, 2025-06-25)"
+    accessed: "2026-10-23"
+    read_via: "pdf_text (in connectors.yml research, same day; not re-read here)"
+  - url: https://www.ti.com/lit/pdf/slla598
+    publisher: "Texas Instruments"
+    title: "Migrating From HDMI2.0 to HDMI2.1 (Application Note SLLA598, David Liu, October 2022)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.synopsys.com/blogs/chip-design/rise-popularity-hdmi-2-1.html
+    publisher: "Synopsys (HDMI IP maker), blog"
+    title: "HDMI 2.1: The Most Popular Display Interface"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.synopsys.com/verification/verification-ip/display/hdmi.html
+    publisher: "Synopsys"
+    title: "Verification IP for HDMI"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.cadence.com/en_US/home/tools/system-design-and-verification/verification-ip/simulation-vip/display/hdmi.html
+    publisher: "Cadence Design Systems"
+    title: "Simulation VIP for HDMI"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.ti.com/lit/an/slla263/slla263.pdf
+    publisher: "Texas Instruments"
+    title: "Application brief SLLA263 (May 2007): TMDS341A support of HDMI 1.3 deep color (TMDS 8b/10b encoding)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- DisplayPort -------------------------------------------------------
+  - url: https://vesa.org/press/vesa-publishes-displayport-2-0-video-standard-enabling-support-for-beyond-8k-resolutions-higher-refresh-rates-for-4k-hdr-and-virtual-reality-applications/
+    publisher: "VESA (Video Electronics Standards Association)"
+    title: "VESA Publishes DisplayPort 2.0 Video Standard Enabling Support for Beyond-8K Resolutions, Higher Refresh Rates for 4K/HDR and Virtual Reality Applications (2019-06-26)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://vesa.org/featured-articles/vesa-rolls-out-early-certification-program-for-video-source-and-display-products-using-hbr3-high-bandwidth-link-rate/
+    publisher: "VESA"
+    title: "VESA Rolls Out Early Certification Program for Video Source and Display Products Using HBR3 High-Bandwidth Link Rate (2017-01-04)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Timing / blanking -------------------------------------------------
+  - url: https://www.latticesemi.com/~/media/LatticeSemi/Documents/UserManuals/MQ/UG110.pdf?document_id=51382
+    publisher: "Lattice Semiconductor"
+    title: "MIPI D-PHY Bandwidth Matrix Table User Guide, UG110 Version 1.0 (June 2015); now FPGA-UG-02041"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+    read_note: "Table rows came through the search tool's text extraction, which it said was partly garbled; the rows quoted here were returned the same way in two searches and agree with the arithmetic (4400 x 2250 x 60 = 594 MHz)."
+  - url: https://www.latticesemi.com/view_document?document_id=52562
+    publisher: "Lattice Semiconductor"
+    title: "MIPI D-PHY Bandwidth Matrix and Implementation Technical Note, FPGA-TN-02090"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/Apply_Coordinated_Video_Timing_Reduced_Blanking_HDTV.htm
+    publisher: "NVIDIA (Control Panel Help)"
+    title: "To apply Coordinated Video Timing - Reduced Blanking (CVT-RB) settings to my display"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: http://www.vesa.org/wp-content/uploads/2014/07/InfoComm-DisplaySummit-rev-1b.pdf
+    publisher: "VESA (presentation by Syed Athar Hussain, VESA Vice Chair)"
+    title: "4k and beyond (InfoComm Display Summit, 17 June 2014)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  # --- Thunderbolt 4 -----------------------------------------------------
+  - url: https://www.thunderbolttechnology.net/sites/default/files/intel-thunderbolt4-announcement-press-deck.pdf
+    publisher: "Intel Corporation (Thunderbolt Technology Community site)"
+    title: "Thunderbolt 4 announcement press deck (2020-07-08)"
+    accessed: "2026-10-23"
+    read_via: "websearch_summary in this session (the deck was read as pdf_text for connectors.yml, which did not quote its video line)"
+  - url: https://download.intel.com/newsroom/archive/2025/en-us-2020-07-08-introducing-thunderbolt-4-universal-cable-connectivity-for-everyone.pdf
+    publisher: "Intel Corporation (Intel Newsroom, archived PDF)"
+    title: "Introducing Thunderbolt 4: Universal Cable Connectivity for Everyone (news release, 2020-07-08)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.intel.com/content/www/us/en/gaming/resources/upgrade-gaming-accessories-thunderbolt-4.html
+    publisher: "Intel Corporation"
+    title: "What Is Thunderbolt 4? (gaming resources, undated)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+  - url: https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/thunderbolt-4-vs-usb-c.html
+    publisher: "Intel Corporation"
+    title: "What Is Thunderbolt 4 and How Is It Different from USB-C? (undated)"
+    accessed: "2026-10-23"
+    read_via: websearch_summary
+
+# ---------------------------------------------------------------------------
+# NOTES: conflicts, uncertainty, things not to say
+# ---------------------------------------------------------------------------
+notes:
+  - topic: "Nothing in this file was read as a full page in this session"
+    text: "curl was blocked (HTTP 403 at the proxy) and WebFetch could not resolve any host. Every websearch_summary quote is the search tool's rendering of the page and could be reworded. Before the slides quote any sentence verbatim, open the page. Numbers (10.2, 18, 48, 32.4, 8.1, 25.92, 3840 x 2160, 1920 x 1080, 4400 x 2250, 594) were consistent across every search that returned them, and all agree with the arithmetic."
+  - topic: "HDMI 1.4 and 10.2 Gbps"
+    text: "hdmi.org attributes 10.2 Gbps (340 MHz) to HDMI 1.3 (2006) and to the 'High Speed' cable; its timeline lists HDMI 1.4 (2009) with no bandwidth. HDMI 1.4 did not raise the rate (the next increase was HDMI 2.0's 18Gbps). Synopsys gives HDMI 1.4b's TMDS limit as 340 Mcsc; 340 x 10 x 3 = 10.2 Gbps. So the slide's number is right, but it is an inference for '1.4' specifically."
+  - topic: "'4K' has two sizes"
+    text: "TVs and monitors: 3840 x 2160 (CTA 4K UHD, a minimum: 'at least 3840 horizontally and at least 2160 vertically'). Cinema: 4096 x 2160 (DCI). hdmi.org's HDMI 1.4 page lists both as 4K formats."
+  - topic: "The 1.5x overhead factor is not a constant"
+    text: "1.49 = TV-style blanking (1.19) x TMDS/8b10b coding (1.25). Reduced-blanking PC timings and HDMI 2.1's 16b/18b FRL coding each pull it down to about 1.34. The CTA-861 standard itself was not read (paywalled); the 4400 x 2250 / 594 MHz and 2200 x 1125 / 148.5 MHz timings come from Lattice's table. The CVT-RB 4K60 clock (about 533 MHz) was not found in a reliable source."
+  - topic: "Thunderbolt 4: '4K' vs '4K 60 Hz'"
+    text: "The 2020 deck says only 'two 4K displays or one 8K display' (no Hz). Intel's later web pages say 'two 4K 60 Hz displays or one 8K 60 Hz display' and 'up to two 4K 60hz DisplayPort or HDMI monitors through a compatible dock or an adapter'. Cite the web page (intel_tb4_gaming) for the 60 Hz claim, not the deck."
+  - topic: "Thunderbolt 4 arithmetic vs the two-thirds rule"
+    text: "The lecture's 23.9 Gbps (60% of 40) is the simple estimate. With standard TV blanking the pixel data alone is about 28.5 Gbps (71%), which would count as a 'close call' under the lecture's own rule. Intel's direct statement that a dock on one Thunderbolt 4 port runs two 4K 60 Hz monitors is what makes the 'yes' safe. How much overhead DisplayPort tunneled through Thunderbolt adds was not checked."
+  - topic: "Who publishes hdmi.org"
+    text: "hdmi.org is HDMI Licensing Administrator, Inc.'s site. The HDMI 2.0, 2.1 and 2.2 specifications and releases come from the HDMI Forum, Inc.; HDMI 1.3 came from the HDMI founders through HDMI Licensing, LLC. 'HDMI's licensing body' on the slide is loose; 'hdmi.org' is safer."
+  - topic: "Arithmetic in this file (researcher's own)"
+    text: "3840 x 2160 x 24 x 60 = 11.94 Gbps; x 2 = 23.89 Gbps (59.7% of 40); 3840 x 2160 x 24 x 120 = 23.89 Gbps (49.8% of 48); 1920 x 1080 x 24 x 60 = 2.99 Gbps; 4400 x 2250 x 60 = 594 MHz; 2200 x 1125 x 60 = 148.5 MHz; 594e6 / 497.664e6 = 1.1936; x 1.25 = 1.492; x 1.125 = 1.343; 594 MHz x 3 x 10 = 17.82 Gbps (99% of 18); 148.5 MHz x 3 x 10 = 4.455 Gbps; 340 Mcsc x 3 x 10 = 10.2 Gbps; 600 x 3 x 10 = 18 Gbps; 12 x 4 = 48 Gbps; 48 x 16/18 = 42.7 Gbps; 8.1 x 4 = 32.4; 32.4 x 0.8 = 25.92 Gbps; 2 x 594e6 x 24 = 28.5 Gbps (71% of 40)."
