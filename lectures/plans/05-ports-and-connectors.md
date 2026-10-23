@@ -180,8 +180,10 @@ cable before a paired question.
 - "Current" versions (HDMI 2.2, DisplayPort 2.1b) are as of 2026-10-23; see
   `connectors.yml`.
 
-**Later:** calculators for other lectures. Lectures 3 and 4 have them (storage units,
-how many fit, download time, how many discs); still to come are Lecture 2's bit
-flipper and hex colors, and a Tools page that collects the calculators. In Lectures 4 and 5, the credits slide's last
-line ("These materials are licensed...") meets the menu button; that's a template
-fix.
+**Since:** Lectures 2–4 have calculators too (bit flipper, number systems, hex
+colors; storage units, how many fit, download time; how many discs), and
+`calculators.qmd` collects them all on one page (`calculators.html`).
+
+**Template fix, later:** in Lectures 4 and 5, the credits slide's last line ("These
+materials are licensed...") meets the menu button, as do some figure captions in a
+column (Lecture 3's throughput slide, Lecture 4's RAM slide).

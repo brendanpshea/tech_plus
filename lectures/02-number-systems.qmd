@@ -285,6 +285,13 @@ Convert **100** to binary. Start with the largest place value that fits.
 ::::
 :::
 
+## Try it: flip the bits
+
+It starts at 01000001, the byte from earlier. **Predict, then check:** which bits make 200? What's the largest number one byte can hold?
+
+::: {.calc kind="byte" bits="01000001"}
+:::
+
 ## Can everything be captured in 0s and 1s? {.perspective}
 
 ![A wave, and the same wave stored as 16 samples, each rounded to one of 8 levels.](../images/diagrams/analog-digital-16x3.webp){fig-alt="Two graphs side by side. On the left, labeled Analog, a smooth cyan wave rises and falls. On the right, labeled Digital, the same wave appears faintly behind a gold staircase of 16 flat steps; each step sits on one of eight levels labeled 000 to 111, so the steps follow the wave only roughly." width="900px" fig-align="center"}
@@ -411,6 +418,13 @@ Why do people prefer hex to binary? It's short and it lines up with bytes: a byt
 To turn a decimal number into hex, go through binary: 200 = 11001000 = 1100 1000 = **C8**.
 :::
 
+## Try it: mix a color
+
+It starts at this course's cyan. **Predict, then check:** what color is #FF8000? #808080? What code makes white?
+
+::: {.calc kind="color" code="#4CD3E6"}
+:::
+
 ## Octal is base 8: three bits per digit
 
 ![Octal 755 is 111 101 101 in binary.](../images/diagrams/byte-111101101-bits-group3.webp){fig-alt="Nine lanterns on a beam in three groups of three. The first group, all lit, has the bits 1 1 1 and is bracketed as 7. The second and third groups, lit, dark, lit, have the bits 1 0 1 and are each bracketed as 5." height="270px" fig-align="center"}
@@ -473,6 +487,13 @@ D.  110
 
 ::: {.answer}
 **C.** 1 × 16 + 10 × 1 = 26. Choice A adds the digits (1 + 10), B counts only the sixteens place, and D writes the two digits' values side by side.
+:::
+
+## Try it: convert anything
+
+**Predict, then check:** 200 in hex? Octal 755 in binary? Hex FF in decimal?
+
+::: {.calc kind="base" number="101101" from="binary" to="decimal"}
 :::
 
 ## How to tell which number system you're looking at

@@ -1,7 +1,8 @@
 // Checks the course calculators' arithmetic (theme/calc.js). Run: node --test tests/calc.test.js
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { bandwidth, storage, fit, need, download, grouped, rounded, exact, approx } = require("../theme/calc.js");
+const { bandwidth, storage, fit, need, download, base, byte, color, grouped, rounded, exact, approx } =
+  require("../theme/calc.js");
 
 const FOUR_K = { width: 3840, height: 2160, bits: 24 };
 const FULL_HD = { width: 1920, height: 1080, bits: 24 };
@@ -127,4 +128,85 @@ test("long downloads are also given in minutes and hours; a faster unit matches 
   const quick = download({ size: 300, sizeUnit: "MB", speed: 1, speedUnit: "Gbps" });
   assert.equal(quick.steps[1][1], "2,400 Mb = 2.4 Gb");
   assert.equal(quick.headline, "About 2.4 seconds");
+});
+
+test("Lecture 2, binary to decimal: 10110 and 11001010", () => {
+  assert.deepEqual(base({ number: "10110", from: "binary", to: "decimal" }).steps, [
+    ["Bits", "1 0 1 1 0"],
+    ["Place values", "16 8 4 2 1"],
+    ["Keep where the bit is 1, and add", "16 + 4 + 2 = 22"],
+  ]);
+  assert.equal(base({ number: "11001010", from: "binary", to: "decimal" }).value, 202);
+  assert.equal(base({ number: "1101", from: "binary", to: "decimal" }).answer, "13");
+});
+
+test("Lecture 2, decimal to binary: 45 by the subtract table, and 100", () => {
+  const r = base({ number: "45", from: "decimal", to: "binary" });
+  assert.equal(r.answer, "101101");
+  assert.deepEqual(r.steps[0], ["Place value 32", "45 left: fits, so 1; 45 − 32 = 13"]);
+  assert.deepEqual(r.steps[1], ["Place value 16", "13 left: doesn't fit, so 0"]);
+  assert.deepEqual(r.steps.at(-1), ["Read the bits, top to bottom", "101101"]);
+  assert.equal(base({ number: "100", from: "decimal", to: "binary" }).answer, "1100100");
+});
+
+test("Lecture 2, hex to decimal: 7C, 1F4, and 1A", () => {
+  assert.deepEqual(base({ number: "7C", from: "hex", to: "decimal" }).steps, [
+    ["× place values", "7 × 16 = 112; C (12) × 1 = 12"],
+    ["Add", "112 + 12 = 124"],
+  ]);
+  assert.equal(base({ number: "1F4", from: "hex", to: "decimal" }).value, 500);
+  assert.equal(base({ number: "0x1a", from: "hex", to: "decimal" }).value, 26);
+});
+
+test("Lecture 2, binary and hex: 1011011 to hex, 3E to binary", () => {
+  assert.deepEqual(base({ number: "1011011", from: "binary", to: "hex" }).steps, [
+    ["Split the bits into fours, from the right", "101 1011"],
+    ["Pad the leftmost group with 0s", "0101 1011"],
+    ["Convert each group with 8 4 2 1", "0101 = 4 + 1 = 5; 1011 = 8 + 2 + 1 = 11 = B"],
+    ["Write the digits in order", "5B"],
+  ]);
+  const r = base({ number: "3E", from: "hex", to: "binary" });
+  assert.deepEqual(r.steps, [
+    ["Write each hex digit as four bits", "3 = 0011; E = 14 = 1110"],
+    ["Join the groups in order", "00111110"],
+  ]);
+  assert.equal(r.answer, "00111110");
+});
+
+test("Lecture 2, Your turn: 11010110 to hex, A7 to binary, octal 644 to binary", () => {
+  assert.equal(base({ number: "11010110", from: "binary", to: "hex" }).answer, "D6");
+  assert.equal(base({ number: "A7", from: "hex", to: "binary" }).answer, "10100111");
+  assert.equal(base({ number: "644", from: "octal", to: "binary" }).answer, "110100100");
+});
+
+test("pairs the lecture doesn't teach directly go through binary: 200 to hex, 1A to octal", () => {
+  const r = base({ number: "200", from: "decimal", to: "hex" });
+  assert.equal(r.answer, "C8");
+  assert.ok(r.steps.some(([, work]) => work === "11001000"));
+  assert.equal(base({ number: "1A", from: "hex", to: "octal" }).answer, "32");
+  assert.equal(base({ number: "45", from: "decimal", to: "decimal" }).answer, "45");
+});
+
+test("number systems reject digits the base doesn't have, and numbers over 16 bits", () => {
+  assert.match(base({ number: "102", from: "binary", to: "decimal" }).error, /0 and 1/);
+  assert.match(base({ number: "G1", from: "hex", to: "decimal" }).error, /A to F/);
+  assert.match(base({ number: "8", from: "octal", to: "decimal" }).error, /0 to 7/);
+  assert.match(base({ number: "70000", from: "decimal", to: "hex" }).error, /65,535/);
+});
+
+test("Lecture 2, the bit flipper: 01000001 is 65, hex 41, the letter A", () => {
+  const r = byte({ bits: "01000001" });
+  assert.equal(r.value, 65);
+  assert.equal(r.headline, "01000001 = 65");
+  assert.deepEqual(r.steps.at(-1), ["In hex, a digit per four bits", "0100 0001 = 4 1 = 41"]);
+  assert.match(r.note, /"A"/);
+  assert.equal(byte({ bits: "11111111" }).value, 255);
+});
+
+test("Lecture 2, hex colors: #4CD3E6 is red 76, green 211, blue 230", () => {
+  const r = color({ code: "#4cd3e6" });
+  assert.deepEqual(r.channels, [76, 211, 230]);
+  assert.deepEqual(r.steps[1], ["Red", "4C = 4 × 16 + C (12) = 76"]);
+  assert.equal(r.swatch, "#4CD3E6");
+  assert.ok(color({ code: "#FFF" }).error);
 });

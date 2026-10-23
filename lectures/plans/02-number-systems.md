@@ -109,7 +109,7 @@ conversion question. See `docs/problem-sets.md`.
 
 ## As built
 
-`lectures/02-number-systems.qmd`, 43 slides, over the usual 30–40 because conversions
+`lectures/02-number-systems.qmd`, 46 slides (43 before the calculators below), over the usual 30–40 because conversions
 confuse students and each got a full method, worked example, and practice (requested
 after the first draft). Changes from the plan above:
 
@@ -134,6 +134,14 @@ after the first draft). Changes from the plan above:
 - **Glossary** in three slides of five terms.
 - `.more` cites Brusentsov and Ramil Alvarez (2011) for Setun, so that reference
   appears in the reading version only.
+- **Calculators** (added 2026-10-23): "Try it: flip the bits" (a bit flipper, after
+  the decimal-to-binary "Your turn"), "Try it: mix a color" (a hex color mixer, after
+  "Hex is how people read raw data"), and "Try it: convert anything" (a converter
+  among binary, octal, decimal, and hex, after the hex 1A check). Each follows the
+  practice it supports, since the conversions are the skill. Their steps are the
+  lecture's methods: place values, the subtract table, nibbles, and going through
+  binary for pairs the lecture doesn't teach directly (`theme/calc.js`, kinds `byte`,
+  `color`, and `base`; `tests/calc.test.js`).
 
 For the problem set, the worked examples set the method students have seen: the
 table method for decimal to binary (repeated division is in `.more` only), place

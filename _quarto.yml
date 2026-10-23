@@ -2,6 +2,7 @@
 #   slides   (revealjs)  lectures/NN-<id>.html        for class; carry themselves
 #   reading  (html)      lectures/NN-<id>.notes.html  the same slides, plus ::: {.more}
 #                                                     blocks, for online study and review
+#   calculators.qmd -> calculators.html: every course calculator on one page (reading only)
 # Start a lecture from lectures/_template.qmd. Render with:  quarto render
 # Citations use Chicago author-date (18th edition), with one course variation: a source
 # with no date shows the year it was accessed instead of "n.d." Its reference entry
@@ -12,6 +13,7 @@ project:
   output-dir: _site
   render:
     - lectures/*.qmd
+    - calculators.qmd
 
 author: "Brendan Shea, PhD"
 license: "CC BY-NC"
