@@ -50,13 +50,13 @@ How can one small socket do three different jobs? Write down a guess; we'll answ
 ## A port, a connector, and a standard are different things
 
 :::: {.columns}
-::: {.column width="58%"}
-- A **port** is the socket on a device. A **connector** is the shape of the plug that fits it.
-- A **standard** is the set of rules for what travels through: how fast data moves, how much power flows, whether video works.
-- Ports can share a shape but follow different standards. USB-C is a connector; USB4 and Thunderbolt are standards that use it [@usbif_typec].
+::: {.column width="62%"}
+- A **port** is the socket on a device; a **connector** is the shape of the plug that fits it.
+- A **standard** is the rules for what travels through: how fast data moves, how much power flows, whether video works.
+- Ports can share a shape but follow different standards: USB-C is a connector; USB4 and Thunderbolt are standards that use it [@usbif_typec].
 :::
 
-::: {.column width="42%"}
+::: {.column width="38%"}
 ![Many connectors: USB-C (the tall one), Lightning, USB-B, micro-USB, and USB-A.](../images/photos/P16-usb-plugs.webp){fig-alt="A bunch of cable plugs stands upright against a blurred blue background. A tall USB-C plug with a teal metal sleeve rises from the center; below it is a fan of shorter plugs, left to right: a silver USB-C plug, a thin orange Lightning plug, a squarish USB-B plug with a gold tip and two beveled corners, a second USB-C plug, a slim silver plug seen edge-on, an orange micro-USB plug, and a white USB-A plug at the far right."}
 :::
 ::::
@@ -224,7 +224,7 @@ Why only a minimum? Between frames, a link also sends timing signals, and most l
 
 ## Try it: how much does a picture need?
 
-It starts at 1080p, 60 frames per second, on HDMI 1.4. **Predict, then check:** double the frame rate to 120. Does it still fit? Now try 4K at 60.
+**Predict, then check:** does it fit at 120 frames per second? 4K at 60?
 
 ::: {.calc kind="bandwidth" link="10.2"}
 :::
@@ -235,7 +235,7 @@ It starts at 1080p, 60 frames per second, on HDMI 1.4. **Predict, then check:** 
 
 ::: {.steps}
 | Check | Work |
-|:------|:-----|
+|:----|:--------------------|
 | Shape | USB-C and VGA don't match: use a **USB-C to VGA adapter** |
 | Signal | VGA carries no sound, so the clip would play silently: add an **audio cable** from the headphone jack to the projector's audio in |
 | Speed | VGA is analog, so there's no Gbps rating to check |
@@ -249,7 +249,7 @@ It starts at 1080p, 60 frames per second, on HDMI 1.4. **Predict, then check:** 
 ::: {.column width="55%"}
 ::: {.steps}
 | Check | Work |
-|:------|:-----|
+|:----|:----------------|
 | Shape | HDMI on both |
 | Signal | HDMI carries video and sound |
 | Speed | at least 23.9 Gbps: too much for HDMI 2.0 (18), half of HDMI 2.1 (48) |
@@ -261,7 +261,7 @@ It starts at 1080p, 60 frames per second, on HDMI 1.4. **Predict, then check:** 
 ::: {.calc kind="bandwidth" width="3840" height="2160" fps="120" link="18" steps="closed"}
 :::
 
-Change the link to 48 to check the HDMI 2.1 port.
+Now try HDMI 2.1: a link of 48.
 :::
 ::::
 
@@ -291,7 +291,7 @@ The setup is the hard part: which numbers matter, and what to compare them with.
 
 ::: {.answer}
 | Step | Work |
-|:-----|:-----|
+|:----|:--------------------|
 | Setup | 3840 × 2160, 24 bits, 60 frames per second; the screen size, response time, and price don't matter |
 | 1 | at least 11.9 Gbps; HDMI 1.4 carries 10.2: **no**. Use a USB-C to DisplayPort cable from the Thunderbolt port |
 | 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes** |
