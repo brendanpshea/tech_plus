@@ -1,0 +1,78 @@
+/* Course calculators (theme/calc.js), in both formats. Colors come from the --calc-*
+   variables each theme sets: slides.scss (dark) and reading.scss (light). */
+
+.calc {
+  margin: 0.6em 0;
+  padding: 0.5em 0.8em 0.6em;
+  background: var(--calc-bg);
+  border-left: 6px solid var(--calc-accent);
+  color: var(--calc-ink);
+}
+
+.calc-title {
+  margin: 0 0 0.3em;
+  color: var(--calc-accent);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Inputs in a grid, two or three across, each with its label above. */
+.calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr));
+  gap: 0.35em 1em;
+  margin: 0;
+}
+.calc-field { display: flex; flex-direction: column; gap: 0.1em; margin: 0; }
+.calc-label { font-size: 0.8em; font-weight: 700; }
+.calc-entry { display: flex; align-items: baseline; gap: 0.35em; }
+.calc-unit { color: var(--calc-muted); font-size: 0.8em; }
+
+.calc input,
+.calc select {
+  font: inherit;
+  color: var(--calc-ink);
+  background: var(--calc-input-bg);
+  border: 2px solid var(--calc-line);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+.calc input {
+  width: 5.5em;
+  font-family: "Atkinson Hyperlegible Mono", Consolas, monospace;
+}
+.calc :is(input, select):focus-visible {
+  outline: 3px solid var(--calc-accent);
+  outline-offset: 1px;
+}
+
+.calc-output { margin-top: 0.5em; }
+.calc-headline { margin: 0; font-size: 1.15em; font-weight: 700; }
+.calc-verdict { margin: 0.15em 0 0; }
+.calc-verdict[hidden] { display: none; }
+.calc-icon {
+  display: inline-block;
+  width: 1.3em;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: 700;
+  color: var(--calc-bg);
+}
+.calc-fits .calc-icon { background: var(--calc-ok); }
+.calc-close .calc-icon { background: var(--calc-close); }
+.calc-no .calc-icon { background: var(--calc-no); }
+
+.calc-steps { margin-top: 0.35em; }
+.calc-steps summary { cursor: pointer; color: var(--calc-accent); font-size: 0.85em; }
+.calc-steps table { margin: 0.2em 0 0; border-collapse: collapse; }
+.calc-steps :is(th, td) { padding: 0.1em 1em 0.1em 0; text-align: left; }
+.calc-steps td:not(:first-child) {
+  font-family: "Atkinson Hyperlegible Mono", Consolas, monospace;
+}
+
+/* On a slide: sized to sit beside a question, steps in the slides' table style. */
+.reveal .calc { font-size: 0.6em; }
+.reveal .calc p { line-height: 1.3; }
+.reveal .calc-steps table { font-size: 0.95em; margin-left: 0; }

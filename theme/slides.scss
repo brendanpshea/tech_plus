@@ -162,6 +162,29 @@ $selection-bg: $codex-cyan;
   font-size: 0.6em;
 }
 
+// A product listing or spec sheet that a problem works from: ::: {.listing}
+.reveal .listing {
+  margin: 0 0 0.5em;
+  padding: 0.3em 0.8em;
+  border: 2px solid $codex-slate-text;
+  border-radius: 6px;
+  font-size: 0.75em;
+  p { margin: 0.25em 0; }
+}
+
+// Calculators (theme/calc.js; their layout is in theme/calc.css).
+.reveal {
+  --calc-bg: #{$codex-indigo-raised};
+  --calc-input-bg: #{$codex-indigo};
+  --calc-ink: #{$codex-parchment};
+  --calc-muted: #{$codex-slate-text};
+  --calc-line: #{$codex-slate-text};
+  --calc-accent: #{$codex-cyan};
+  --calc-ok: #{$codex-moss};
+  --calc-close: #{$codex-gold};
+  --calc-no: #{$codex-ember-text};
+}
+
 // A table's source line: [Rated speeds from ... [@key]]{.source-line}
 .reveal .source-line {
   display: block;

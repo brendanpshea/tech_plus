@@ -188,45 +188,113 @@ HDMI and DisplayPort keep getting faster. HDMI 2.1 carries up to 48 Gbps, and HD
 
 ## How to choose a display connection
 
-1. **List the ports** on both devices.
-2. **Look for a digital match:** HDMI to HDMI, DisplayPort to DisplayPort, or USB-C with video to either one.
-3. **No match? Use an adapter** or adapter cable. Going from digital to VGA needs an active converter, and the picture may soften.
-4. **Then set the display:** duplicate or extend (later in this part).
+Check three things, in order:
 
-## Worked examples: connecting a display
+1. **Shape:** list the ports on both devices and find a match: HDMI to HDMI, DisplayPort to DisplayPort, or USB-C with video to either one. No match? Use an adapter; from digital to VGA, it must be an active one.
+2. **Signal:** make sure the connection carries what you need. Not every USB-C port sends video, and VGA carries no sound [@PENDING_vga_audio].
+3. **Speed:** make sure the link is fast enough for the picture (next slide).
 
-**Example 1:** a laptop (USB-C with video, HDMI) to a monitor (DisplayPort, HDMI)
+Then set the display: duplicate or extend (later in this part).
 
-::: {.steps}
-| Step | Work |
-|:-----|:-----|
-| List the ports | laptop: USB-C, HDMI · monitor: DisplayPort, HDMI |
-| Digital match? | yes: both have HDMI |
-| Choose | an **HDMI cable**, or a USB-C to DisplayPort cable |
+## A picture is a lot of bits
+
+:::: {.columns}
+::: {.column width="56%"}
+- **1080p** is 1920 × 1080 pixels; **4K** is 3840 × 2160 [@PENDING_cta_4k]. Each pixel takes **24 bits** of color, like Lecture 2's hex colors.
+- Bits per second = pixels × 24 × frames per second (the refresh rate, in Hz). 1080p at 60 Hz: about **3 Gbps**.
+- That's a minimum. Over **two-thirds** of a link's top speed is a close call: check the specs.
 :::
 
-. . .
+::: {.column width="44%"}
+| Link | Top speed |
+|:--|--:|
+| HDMI 1.4 | 10.2 Gbps |
+| HDMI 2.0 | 18 Gbps |
+| HDMI 2.1 | 48 Gbps |
+| DisplayPort 1.4 | 32.4 Gbps |
+| Thunderbolt 4 | 40 Gbps |
 
-**Example 2:** a laptop (USB-C only) to an old projector (VGA only)
+[Top speeds from HDMI's licensing body, VESA, and Intel [@PENDING_hdmi; @PENDING_dp14; @intel_tb4].]{.source-line}
+:::
+::::
+
+::: {.more}
+Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI 2.0, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need about one and a half times this estimate [@PENDING_overhead]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
+:::
+
+## Try it: how much does a picture need?
+
+It starts at 1080p, 60 frames per second, on HDMI 1.4. **Predict, then check:** double the frame rate to 120. Does it still fit? Now try 4K at 60.
+
+::: {.calc kind="bandwidth" link="10.2"}
+:::
+
+## Worked example: shape and signal
+
+**Example 1:** a slideshow with a video clip, from a laptop (USB-C with video, a headphone jack) to a classroom projector (VGA in, audio in)
 
 ::: {.steps}
-| Step | Work |
-|:-----|:-----|
-| List the ports | laptop: USB-C · projector: VGA |
-| Digital match? | no |
-| Choose | a **USB-C to VGA adapter**, and expect a slightly softer picture |
+| Check | Work |
+|:------|:-----|
+| Shape | USB-C and VGA don't match: use a **USB-C to VGA adapter** |
+| Signal | VGA carries no sound, so the clip would play silently: add an **audio cable** from the headphone jack to the projector's audio in |
+| Speed | VGA is analog, so there's no Gbps rating to check |
 :::
+
+## Worked example: speed
+
+**Example 2:** a game console sending 4K at 120 frames per second, to a TV with three HDMI 2.0 ports and one HDMI 2.1 port
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.steps}
+| Check | Work |
+|:------|:-----|
+| Shape | HDMI on both |
+| Signal | HDMI carries video and sound |
+| Speed | at least 23.9 Gbps: too much for HDMI 2.0 (18), half of HDMI 2.1 (48) |
+| Choose | the TV's **HDMI 2.1 port** |
+:::
+:::
+
+::: {.column width="45%"}
+::: {.calc kind="bandwidth" width="3840" height="2160" fps="120" link="18" steps="closed"}
+:::
+
+Change the link to 48 to check the HDMI 2.1 port.
+:::
+::::
 
 ## Your turn {.check}
 
-A desktop's graphics card has DisplayPort and HDMI ports. The TV has only HDMI. What do you use, and why not DisplayPort?
+:::: {.columns}
+::: {.column width="46%"}
+::: {.listing}
+**Monitor:** 27-inch 4K UHD (3840 × 2160), 60 Hz, 5 ms response, HDMI 2.0 and DisplayPort 1.4 inputs, $329
+
+**Laptop:** one HDMI 1.4 port, one Thunderbolt 4 port
+:::
+
+1. Will the HDMI cable in the box give the full 60 Hz?
+2. A second, identical monitor joins, both through a dock on the Thunderbolt port. Is that fast enough?
+:::
+
+::: {.column width="54%"}
+::: {.calc kind="bandwidth" steps="closed"}
+:::
+:::
+::::
+
+## Your turn: check your setup {.check}
+
+The setup is the hard part: which numbers matter, and what to compare them with.
 
 ::: {.answer}
 | Step | Work |
 |:-----|:-----|
-| List the ports | graphics card: DisplayPort, HDMI · TV: HDMI |
-| Digital match? | yes: HDMI on both |
-| Choose | an **HDMI cable**; DisplayPort won't work because the TV has no DisplayPort port |
+| Setup | 3840 × 2160, 24 bits, 60 frames per second; the screen size, response time, and price don't matter |
+| 1 | at least 11.9 Gbps; HDMI 1.4 carries 10.2: **no**. Use a USB-C to DisplayPort cable from the Thunderbolt port |
+| 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes** |
 :::
 
 ## Check your understanding {.check}

@@ -97,6 +97,28 @@ details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green;
 // Answer choices (see slides.scss).
 .upper-alpha > ol { list-style-type: upper-alpha; }
 
+// A product listing or spec sheet that a problem works from (see slides.scss).
+.listing {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid #B9B3A2;
+  border-radius: 6px;
+  p { margin: 0.25rem 0; }
+}
+
+// Calculators (theme/calc.js; their layout is in theme/calc.css).
+:root {
+  --calc-bg: #{$codex-paper};
+  --calc-input-bg: #FFFFFF;
+  --calc-ink: #{$body-color};
+  --calc-muted: #5A5670;
+  --calc-line: #B9B3A2;
+  --calc-accent: #{$codex-teal};
+  --calc-ok: #{$codex-green};
+  --calc-close: #{$codex-amber};
+  --calc-no: #{$codex-red};
+}
+
 // A table's source line (see slides.scss).
 .source-line {
   display: block;

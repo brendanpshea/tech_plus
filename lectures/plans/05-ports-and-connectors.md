@@ -130,3 +130,33 @@ display connection, speed comparisons across USB versions (`dynamic_numeric`: ho
 long a file copy takes at a given USB speed, reusing Lecture 3), wireless peripheral
 types, and mirroring vs. casting scenarios. A scene walks through choosing a display
 cable before a paired question.
+
+## Status (2026-10-23): display section rebuilt around a calculator
+
+The display section now teaches three checks (shape, signal, speed), with a
+bandwidth calculator (`::: {.calc kind="bandwidth"}`: `theme/calc.js` and
+`theme/calc.css`, wired in by `filters/codex.lua`; tests in `tests/calc.test.js`,
+run with `node --test tests/calc.test.js`). New slides:
+- "A picture is a lot of bits": the formula, a link-speed table, and a two-thirds close-call rule of thumb.
+- "Try it": the calculator, with predict-then-check prompts.
+- Worked examples, split in two: shape and signal (VGA projector, no sound); speed (console at 4K/120 Hz needs the HDMI 2.1 port).
+- "Your turn": a monitor listing with distractors, plus the calculator; the answer is on "Your turn: check your setup".
+
+The deck is now 43 slides. "Your turn" problems give students a free calculator;
+the challenge is choosing the inputs (setup) and judging the result.
+
+**To do before teaching:**
+- Replace the `PENDING_*` citation keys with real refs.bib entries:
+  - `PENDING_vga_audio`: VGA carries no sound.
+  - `PENDING_cta_4k`: 4K = 3840 × 2160, 1080p = 1920 × 1080.
+  - `PENDING_hdmi`: HDMI 1.4 = 10.2 Gbps, 2.0 = 18 Gbps, 2.1 = 48 Gbps.
+  - `PENDING_dp14`: DisplayPort 1.4 = 32.4 Gbps.
+  - `PENDING_overhead`: blanking and 8b/10b encoding, about 1.5 times the estimate.
+
+  A fact-check producing `curriculum/data/display-bandwidth.yml` was started but may
+  not have finished; rerun it if the file is missing. Also confirm Intel's wording for
+  Thunderbolt 4 and two 4K displays (`intel_tb4`), which the "Your turn" answer relies on.
+- Write the "As built" section, and a final screenshot pass of the whole deck.
+- Later: the same treatment for other "Your turn" problems (Lecture 3 download time with
+  unit menus; Lecture 2 bit flipper and hex colors), plus a Tools page that collects
+  the calculators.

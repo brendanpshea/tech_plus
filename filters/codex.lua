@@ -5,6 +5,8 @@
 --   ::: {.more}      slides: left out.            reading: shown, for depth and detail.
 --   ::: {.steps}     a worked example as a table, one row per step.
 --                    slides: the header shows, then each row on click.  reading: all shown.
+--   ::: {.calc kind="bandwidth"}   a calculator (theme/calc.js), the same in both formats;
+--                    its other attributes preset the inputs, e.g. width="3840".
 --   ::: {.notes}     not used: slides carry themselves. Warns, so the text isn't lost.
 --   . . .            slides: a pause.             reading: removed (it would print as dots).
 --   A. B. C. lists   wrapped in .upper-alpha so the letters stay capitals (browsers
@@ -58,6 +60,24 @@ function Div(div)
         return tbl
       end,
     }
+  end
+
+  if div.classes:includes("calc") then
+    -- Paths are relative to this filter. Quarto adds the files only to pages that use them.
+    quarto.doc.add_html_dependency({
+      name = "course-calc",
+      version = "1.0.0",
+      scripts = { { path = "../theme/calc.js", afterBody = true } },
+      stylesheets = { "../theme/calc.css" },
+    })
+    local data = {}
+    for key, value in pairs(div.attributes) do
+      local escaped = value:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;")
+      table.insert(data, string.format(' data-%s="%s"', key, escaped))
+    end
+    table.sort(data)
+    return pandoc.RawBlock("html", '<div class="calc"' .. table.concat(data) ..
+      '><noscript>This calculator needs JavaScript.</noscript></div>')
   end
 
   if div.classes:includes("more") and is_slides() then
