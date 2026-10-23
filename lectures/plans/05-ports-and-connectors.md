@@ -180,8 +180,8 @@ cable before a paired question.
 - "Current" versions (HDMI 2.2, DisplayPort 2.1b) are as of 2026-10-23; see
   `connectors.yml`.
 
-**Later:** the same calculator treatment for other lectures' problems (Lecture 3
-download time with unit menus; Lecture 2 bit flipper and hex colors), plus a Tools
-page that collects the calculators. In Lectures 4 and 5, the credits slide's last
+**Later:** calculators for other lectures. Lectures 3 and 4 have them (storage units,
+how many fit, download time, how many discs); still to come are Lecture 2's bit
+flipper and hex colors, and a Tools page that collects the calculators. In Lectures 4 and 5, the credits slide's last
 line ("These materials are licensed...") meets the menu button; that's a template
 fix.

@@ -143,7 +143,7 @@ question.
 
 ## As built
 
-`lectures/04-components-and-storage.qmd`, 42 slides, code-drawn diagrams only (no
+`lectures/04-components-and-storage.qmd`, 43 slides, code-drawn diagrams only (no
 s09 sheet). Changes from the plan:
 
 - **Motherboard map** (`motherboard_map.py`) has a `--highlight` option; the PCIe
@@ -158,6 +158,9 @@ s09 sheet). Changes from the plan:
   Samsung 870 EVO 560 MB/s, Samsung 9100 PRO 14,800 MB/s), cited beneath the table.
 - **Right to repair** became "Who gets to fix your device?" to fit; the FTC finding
   and the eight state laws are on the slide, company programs and the EU in `.more`.
+- **Calculator** (added 2026-10-23): "Try it: how many discs?" follows the backup
+  "Your turn," starting from Example 1 (100 GB on DVDs), with prompts for dual-layer
+  DVDs and CDs. Its steps match the worked examples (`theme/calc.js`, kind `need`).
 - Wording the research corrected: DDR generations "are notched differently" (no
   citation needed); "several" laws exclude consoles, not "most"; the hardware
   engineer's education is "typically a bachelor's degree."

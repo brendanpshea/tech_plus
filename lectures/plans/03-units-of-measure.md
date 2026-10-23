@@ -132,7 +132,7 @@ Windows. A scene converts a download time step by step before a paired question.
 
 ## As built
 
-`lectures/03-units-of-measure.qmd`, 41 slides, decimal units as the rule (1 KB =
+`lectures/03-units-of-measure.qmd`, 43 slides, decimal units as the rule (1 KB =
 1,000 bytes) with the binary reading taught on slides 13–14. Changes from the plan:
 
 - **Slide 29 became "In 1997, a teraflop filled a room."** The research found no
@@ -151,6 +151,12 @@ Windows. A scene converts a download time step by step before a paired question.
   the Computer History Museum.
 - **Career** figures are on the slide; the per-specialty growth moved to the reading
   version for space.
+- **Calculators** (added 2026-10-23, after Lecture 5 introduced them): "Try it:
+  storage units" (a unit converter and "how many fit") follows the storage "Your
+  turn," and "Try it: download time" follows the download "Your turn," starting from
+  the opening question's 5 GB at 500 Mbps. Each comes after its answer, since here
+  the arithmetic is the skill being practiced. Their steps match the worked examples
+  (`theme/calc.js`, kinds `storage`, `fit`, and `download`; `tests/calc.test.js`).
 
 **Check before teaching:** a July 2026 Windows 11 update reportedly changed how File
 Explorer shows file sizes. Confirm on a current Windows 11 machine that a 1 TB drive
