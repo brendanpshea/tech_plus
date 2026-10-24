@@ -3,7 +3,7 @@
 #   slide 18 (Discuss: why restarting helps), the CompTIA six-step slides (objective 1.4), slide 26
 #   "Troubleshooting is the scientific method" (philosophy: hypothesis and test, confirmation bias,
 #   Feynman), and the reading-version .more block on restarting.
-# Prepared 2026-10-23. Audience: late high school / early college.
+# Prepared 2026-10-23. Sources opened and quotes checked 2026-10-24. Audience: late high school / early college.
 #
 # How to read this file
 #   - Same conventions as curriculum/data/display-bandwidth.yml and connectors.yml. Every factual item
@@ -13,42 +13,53 @@
 #   - status: computed    = a mapping or inference made by the researcher (Claude); the reasoning is shown
 #   - status: unconfirmed = could not be verified from a reliable source in this session; do NOT state in
 #                           lecture as fact
-#   - read_via values: as in display-bandwidth.yml, plus
-#       repo_file          = copied from a file in this repository (here curriculum/objectives.yml, the
-#                            repo's transcription of CompTIA's FC0-U71 v1.2 objectives PDF)
-#       not_read           = the source was NOT seen at all in this session, not even in a search summary.
-#                            Its URL, citation and any wording given are the researcher's recollection,
-#                            recorded only so the next session knows exactly what to check.
-#       websearch_summary  = (none in this file) the page was seen only inside a WebSearch result summary
-#   - Why so much is unconfirmed: in this session plain curl and the WebFetch tool both failed for every
-#     host, and only the WebSearch tool worked. Its per-turn budget (shared with the other research agents
-#     working on this lecture) was used up while researching first-bug.yml, before any search for this file
-#     could run. So items 2-5 below have NO web evidence yet. Nothing in them may go on a slide until a
-#     later session has read the sources.
-#   - No Wikipedia anywhere. No email address was used in any request.
+#   - Text in `quote` / `quotes` fields is copied from the source. Normalizations only: curly quotes, en/em
+#     dashes and non-breaking spaces converted to ASCII, extra whitespace collapsed, trademark symbols
+#     dropped, inner double quotes written as single quotes, line breaks joined. Where a normalization hides
+#     something that matters (Feynman's em dash), an `original_punctuation` field says so.
+#   - read_via values: as in display-bandwidth.yml and connectors.yml (raw_html, pdf_text), plus
+#       repo_file          = copied from a file in this repository (curriculum/objectives.yml, the repo's
+#                            transcription of CompTIA's FC0-U71 objectives PDF)
+#       raw_json           = the page is a JavaScript app whose HTML holds no entry text; the text was read from
+#                            the JSON feed the page itself requests (used once, for the APA Dictionary)
+#       not_read           = the source was NOT seen at all. Its URL, citation and any wording given are the
+#                            researcher's recollection. (Still used for the two 'restart' items below.)
+#       websearch_summary  = (none in this file now) the page was seen only inside a WebSearch result summary
+#   - History: on 2026-10-23 plain curl and the WebFetch tool both failed for every host and the WebSearch
+#     budget ran out before any search for items 2-5 could run, so those items were recollection (not_read).
+#     On 2026-10-24 curl worked, and the Caltech, SEP, APA and CompTIA sources below were opened and read.
+#     Items 2-4 are now confirmed or corrected from the pages. Item 5 (restarting) is still unresearched.
+#   - No Wikipedia anywhere. No email address was used in any request or user agent. Downloads are in
+#     build/downloads/l06-verify/.
 
 meta:
   topic: CompTIA Tech+ six-step troubleshooting method (objective 1.4), Feynman's 'you must not fool yourself', the scientific method (hypothesis and test; falsification), confirmation bias, and why restarting fixes many problems
   prepared_on: "2026-10-23"
-  accessed_default: "2026-10-23"
+  verified_on: "2026-10-24"
+  accessed_default: "2026-10-24"
   audience: late high school / early college
   suggested_bib_keys:
-    comptia2024techplus: "already in refs.bib - the six steps (confirmed from objectives.yml)"
-    feynman1974cargo: "Feynman, 'Cargo Cult Science', Engineering and Science (Caltech), June 1974 - NOT YET VERIFIED"
-    sep_scimethod: "Stanford Encyclopedia of Philosophy, 'Scientific Method' - NOT YET VERIFIED"
-    sep_popper: "Stanford Encyclopedia of Philosophy, 'Karl Popper' - NOT YET VERIFIED"
-    apa_confirmation_bias: "APA Dictionary of Psychology, 'confirmation bias' - NOT YET VERIFIED"
+    comptia2024techplus: "already in refs.bib - the six steps (confirmed from objectives.yml and from CompTIA's PDF; see the version-label note in comptia_method)"
+    feynman1974: "Feynman, 'Cargo Cult Science', Engineering and Science 37(7), June 1974, pp. 10-13 - VERIFIED (Caltech copy)"
+    sep_method: "Stanford Encyclopedia of Philosophy, 'Scientific Method' (Hepburn and Andersen) - VERIFIED; cite the archived Fall 2026 Edition URL"
+    apa_bias: "APA Dictionary of Psychology, 'confirmation bias' - VERIFIED (entry updated 04/19/2018)"
+    sep_popper: "Stanford Encyclopedia of Philosophy, 'Karl Popper' (Thornton) - VERIFIED, optional (not on a slide)"
     restart: "no source found yet (none searched)"
   lecture_keys_in_draft:
-    TODO_sep_method: "sep_scimethod (unverified)"
-    TODO_apa_bias: "apa_confirmation_bias (unverified)"
-    TODO_feynman: "feynman1974cargo (unverified)"
+    PENDING_sep_method: "sep_method (now verified)"
+    PENDING_apa_bias: "apa_bias (now verified)"
+    PENDING_feynman: "feynman1974 (now verified; the slide must use an em dash, not a comma)"
   headline_findings:
-    - "CompTIA's six steps (FC0-U71 objective 1.4, as transcribed in objectives.yml): 1 Identify the problem. 2 Establish a theory of probable cause (question the obvious), with 'Research knowledge base/internet, if applicable.' 3 Test the theory to determine the cause. 4 Establish a plan of action to resolve the problem and implement the solution. 5 Verify full system functionality and, if applicable, implement preventive measures. 6 Document findings/lessons learned, actions, and outcomes."
-    - "The Tech+ objectives as transcribed do NOT include 'if the theory is not confirmed, establish a new theory or escalate'. That branch is in CompTIA A+'s version of the method (researcher's recollection, not checked). The Lecture 6 draft cites comptia2024techplus for 'Not confirmed: form a new theory, or escalate'; that citation does not cover 'escalate' unless the PDF has it."
-    - "Feynman, SEP, APA, restarting: NOT verified in this session (no searches left). Candidate sources and the wording to check are recorded below as unconfirmed."
+    - "CompTIA's six steps (FC0-U71 objective 1.4), confirmed in CompTIA's own PDF text and in objectives.yml: 1 Identify the problem. 2 Establish a theory of probable cause (question the obvious), with 'Research knowledge base/internet, if applicable.' 3 Test the theory to determine the cause. 4 Establish a plan of action to resolve the problem and implement the solution. 5 Verify full system functionality and, if applicable, implement preventive measures. 6 Document findings/lessons learned, actions, and outcomes."
+    - "The Tech+ objectives do NOT include 'if the theory is not confirmed, establish a new theory or escalate' (searched the PDF text for 'escalate' and 'new theory': no match). The Lecture 6 diagram caption cites comptia2024techplus for 'a failed test sends you back around the loop'; the loop, the escalate branch and the step 1 sub-bullets are not CompTIA Tech+ text."
+    - "Feynman: the sentence is 'The first principle is that you must not fool yourself-and you are the easiest person to fool.' (an em dash, no spaces, in the Caltech HTML text and in the printed page scan). Engineering and Science, Volume 37, Number 7, June 1974, pages 10-13; Caltech calls it 'Caltech's 1974 commencement address'. The lecture draft's comma is a change; use the dash."
+    - "SEP 'Scientific Method' (Hepburn and Andersen; first published 2015-11-13, substantive revision 2026-08-08): science's activities include 'the formation and testing of hypotheses and theories'; in the hypothetico-deductive account a hypothesis is 'tested experimentally' by 'conducting an experiment and observing whether or not the test implications occurred'. SEP lists 'hypotheses and theories' side by side; it does not say a theory IS a hypothesis, so that equation stays the lecture's analogy."
+    - "APA Dictionary of Psychology: confirmation bias = 'the tendency to gather evidence that confirms preexisting expectations, typically by emphasizing or pursuing supporting evidence while dismissing or failing to seek contradictory evidence.' The slide's 'looking only for evidence that fits' drops 'typically' and 'tendency'."
+    - "Restarting: still no source searched (item 5)."
   how_the_web_was_read:
-    - "Item 1 comes from the repository (read_via: repo_file). Items 2-5 have read_via: not_read: no page and no search summary was seen."
+    - "Item 1 comes from the repository (repo_file) and from CompTIA's objectives PDF read as pdf_text on 2026-10-24."
+    - "Caltech: the HTML page (https://calteches.library.caltech.edu/51/2/CargoCult.htm) read as raw HTML; the issue record page (https://calteches.library.caltech.edu/51/) read as raw HTML; the essay PDF is a scan with no text layer, so it was rendered to images and read by eye for the printed page numbers (10-13) and to compare the sentence."
+    - "SEP read as raw HTML (live URL and the archived Fall 2026 URL: the quotes occur in both). APA: JavaScript app; the entry was read as JSON from the feed the page calls (https://4hb3d9itb2.execute-api.us-east-1.amazonaws.com/prod/getdopdefinitions?q=confirmation-bias)."
     - "No email address was used in any request."
 
 # ---------------------------------------------------------------------------
@@ -57,9 +68,10 @@ meta:
 comptia_method:
   claim: "CompTIA Tech+ (FC0-U71) objective 1.4, 'Explain the troubleshooting methodology', lists six steps in this order."
   status: confirmed
-  read_via: repo_file
+  read_via: pdf_text
   source_file: curriculum/objectives.yml
-  source_urls: []
+  source_urls:
+    - https://lecbyo.files.cmp.optimizely.com/download/1e77e02ebef111efbcf946d2fe8fe33a
   bib_key: comptia2024techplus
   objective: "1.4 Explain the troubleshooting methodology."
   steps:
@@ -84,81 +96,115 @@ comptia_method:
     - n: 6
       slug: document
       text: "Document findings/lessons learned, actions, and outcomes."
-  note: "Copied word for word from curriculum/objectives.yml (domain 1.0, objective 1.4), which its header says was 'transcribed from CompTIA-Tech-FC0-U71-Exam-Objectives.pdf', v1.2. No `quirks` are recorded for 1.4. The PDF itself is not in the repo and was not re-read. The objectives number nothing; the numbering 1-6 is the order of the list."
+  note: "Re-read 2026-10-24 in a CompTIA PDF ('CompTIA Tech+ Certification Exam Objectives, EXAM NUMBER: FC0-U71 V6'; text extracted with pdftotext). Objective 1.4 matches objectives.yml word for word (the bullets wrap across lines in the PDF; pdftotext shows the same words). The PDF has the same six domains and weights as objectives.yml (13, 24, 18, 13, 13, 19). VERSION LABEL: this PDF's own header says 'Exam Objectives Document Version 4.0' and 'Copyright 2023 CompTIA, Inc.' (file created 2025-09-23, found by web search on CompTIA's Optimizely file host, not through a comptia.org link); refs.bib says 'Version 1.2' and year 2024 for the same exam. The objectives text is identical, so the steps stand, but the bib edition and year should be checked against whichever copy the repo transcribed. The PDF is not in the repo; the downloaded copy is build/downloads/l06-verify/comptia_1e77e02ebef111efbcf946d2fe8fe33a.pdf."
   not_in_the_tech_plus_list:
-    status: unconfirmed
+    status: confirmed
+    read_via: pdf_text
     items:
-      - "'If the theory is confirmed, determine the next steps ...; if the theory is not confirmed, establish a new theory or escalate.' The researcher recalls this from CompTIA A+ Core 2's troubleshooting objective, not from Tech+. Not in objectives.yml."
-      - "'Gather information from the user', 'identify user changes', 'perform backups before making changes', 'inquire regarding environmental or infrastructure changes' under step 1: also A+ wording as the researcher recalls it; not in objectives.yml."
-    lecture_impact: "The Lecture 6 draft's diagram and bullets add 'ask, reproduce it, find what changed' to step 1 and 'Not confirmed: form a new theory, or escalate' to step 3, citing comptia2024techplus. Either (a) re-read the FC0-U71 PDF to see whether it has these (objectives.yml may have dropped them), or (b) present them as good practice rather than as CompTIA's Tech+ wording, or (c) cite CompTIA A+ for them once that is checked."
+      - "'If the theory is confirmed, determine the next steps ...; if the theory is not confirmed, establish a new theory or escalate.' Searched the PDF text for 'escalate' and 'new theory': no match anywhere. It is CompTIA A+ wording (the researcher's recollection; not checked), not Tech+."
+      - "'Gather information from the user', 'identify user changes', 'perform backups before making changes', 'inquire regarding environmental or infrastructure changes' under step 1: not in the PDF. Also A+ wording as the researcher recalls it."
+    lecture_impact: "The Lecture 6 diagram caption ('CompTIA's six steps [@comptia2024techplus]; a failed test sends you back around the loop.') and the step 1 and step 3 bullets add 'ask, reproduce it, find what changed' (step 1), a loop from step 3 back to step 2, and 'Not confirmed: ... or escalate'. The cited objectives support the six steps, 'Research knowledge base/internet, if applicable' (slide: Research it) and 'Document findings/lessons learned, actions, and outcomes' (slide: Document). They do not support the loop, 'escalate', 'reproduce it' or 'ask what changed'. Either present those as good practice rather than as CompTIA Tech+ wording (move the citation to the six step names only), or cite CompTIA A+ for them after checking it."
 
 # ---------------------------------------------------------------------------
-# 2. FEYNMAN: 'YOU MUST NOT FOOL YOURSELF'  (lecture key TODO_feynman)
+# 2. FEYNMAN: 'YOU MUST NOT FOOL YOURSELF'  (lecture key PENDING_feynman -> feynman1974)
 # ---------------------------------------------------------------------------
 feynman:
-  claim: "Richard Feynman said 'The first principle is that you must not fool yourself--and you are the easiest person to fool' in 'Cargo Cult Science', his 1974 commencement address at Caltech, printed in Caltech's Engineering and Science."
-  status: unconfirmed
-  read_via: not_read
+  claim: "Richard Feynman wrote 'The first principle is that you must not fool yourself-and you are the easiest person to fool' in 'Cargo Cult Science', printed in Caltech's Engineering and Science, Volume 37, Number 7, June 1974, pages 10-13, from his 1974 Caltech commencement address."
+  status: confirmed
+  read_via: raw_html
   source_urls:
-    - http://calteches.library.caltech.edu/51/2/CargoCult.htm
-  candidate_citation: "Feynman, Richard P. 'Cargo Cult Science.' Engineering and Science 37, no. 7 (June 1974): 10-13. California Institute of Technology. (Adapted from the 1974 Caltech commencement address; later reprinted in 'Surely You're Joking, Mr. Feynman!', 1985.)"
-  candidate_wording:
-    status: unconfirmed
-    text: "The first principle is that you must not fool yourself--and you are the easiest person to fool."
-    note: "Researcher's recollection. In the printed versions the researcher recalls, the clause is joined by a dash, not a comma; the lecture draft has 'you must not fool yourself, and you are the easiest person to fool'. If the source has a dash, write it with a dash (or with a comma and say 'adapted'). The volume, issue, pages and the calteches URL are also recollection; none was seen in this session."
-  to_check:
-    - "Open the Caltech Engineering and Science archive copy (calteches.library.caltech.edu, item 51) and copy the sentence exactly."
-    - "Confirm the date (June 1974 issue; the address itself was the 1974 commencement) and the page range."
+    - https://calteches.library.caltech.edu/51/2/CargoCult.htm
+    - https://calteches.library.caltech.edu/51/
+    - https://calteches.library.caltech.edu/51/2/CargoCult.pdf
+  quotes:
+    - speaker: "Caltech Library (Caltech Magazine archive), HTML text of 'Cargo Cult Science' by Richard P. Feynman"
+      text: "The first principle is that you must not fool yourself-and you are the easiest person to fool. So you have to be very careful about that."
+    - speaker: "same page, standfirst under the title"
+      text: "Some remarks on science, pseudoscience, and learning how to not fool yourself. Caltech's 1974 commencement address."
+    - speaker: "Caltech Library record for the issue (https://calteches.library.caltech.edu/51/), heading"
+      text: "Engineering and Science, Volume 37:7, June 1974"
+    - speaker: "same record"
+      text: "Published in: Engineering and Science, Volume 37, Number 7, 1974"
+  original_punctuation: "In the Caltech HTML (character U+2014) and in the printed page scan (page 12, running head 'JUNE 1974') the clause is joined by an EM DASH with no spaces: 'fool yourself—and you are the easiest person to fool.' The data-file normalization writes it as '-'. The lecture slide has a comma ('fool yourself, and you are'); that is not the printed punctuation. Use the em dash, or close the quote before 'and' and say 'adapted'."
+  citation: "Feynman, Richard P. 'Cargo Cult Science.' Engineering and Science 37, no. 7 (June 1974): 10-13. California Institute of Technology."
+  verified_details:
+    - "Issue: Engineering and Science, Volume 37, Number 7, June 1974 (Caltech record 'Engineering and Science, Volume 37:7, June 1974'; persistent URL https://resolver.caltech.edu/CaltechES:37.7.0)."
+    - "Pages: the scan runs 4 pages, printed as 10, 11, 12, 13 ('JUNE 1974' on pages 10 and 12; 'ENGINEERING AND SCIENCE' on page 13). The sentence is on page 12."
+    - "The HTML page itself prints no volume, issue or page numbers; they come from the issue record and the scan."
+    - "The 1974 date: the standfirst calls it 'Caltech's 1974 commencement address'."
+  not_verified: "That the essay was reprinted in 'Surely You're Joking, Mr. Feynman!' (1985), which the 2026-10-23 recollection said, was not checked; leave it out."
   lecture_wording_check:
     planned: "Feynman: 'The first principle is that you must not fool yourself' (if the research confirms the quote)"
-    verdict: "NOT YET CONFIRMED. The plan's own condition is not met; keep the quote off the slide (or keep the TODO) until the Caltech text has been read."
+    slide: "As Richard Feynman put it: \"The first principle is that you must not fool yourself, and you are the easiest person to fool\" [@PENDING_feynman]."
+    verdict: "CONFIRMED, with one correction: replace the comma with an em dash. Recommended slide text: As Richard Feynman put it: \"The first principle is that you must not fool yourself—and you are the easiest person to fool.\""
 
 # ---------------------------------------------------------------------------
-# 3. THE SCIENTIFIC METHOD: HYPOTHESIS AND TEST; FALSIFICATION  (lecture key TODO_sep_method)
+# 3. THE SCIENTIFIC METHOD: HYPOTHESIS AND TEST; FALSIFICATION  (lecture key PENDING_sep_method -> sep_method)
 # ---------------------------------------------------------------------------
 scientific_method:
   hypothesis_and_test:
-    claim: "A reliable reference describes scientific method as (in part) forming hypotheses and testing them against observation or experiment."
-    status: unconfirmed
-    read_via: not_read
+    claim: "The Stanford Encyclopedia of Philosophy describes scientific method as including the formation and testing of hypotheses and theories, and describes testing a hypothesis by experiment."
+    status: confirmed
+    read_via: raw_html
     source_urls:
       - https://plato.stanford.edu/entries/scientific-method/
-    candidate_citation: "Hepburn, Brian, and Hanne Andersen. 'Scientific Method.' In The Stanford Encyclopedia of Philosophy, edited by Edward N. Zalta (first published 2015, revised since)."
-    quote: null
-    note: "Authors, date and URL are the researcher's recollection; no wording was seen. The SEP entry is a survey that stresses there is no single agreed 'scientific method' and discusses the hypothetico-deductive account among others, so look for a sentence on hypothesis testing rather than a one-line definition. If SEP gives no quotable sentence, the Oxford English Dictionary or a university science-education page may be easier; not searched."
+      - https://plato.stanford.edu/archives/fall2026/entries/scientific-method/
+    quotes:
+      - speaker: "SEP, 'Scientific Method', opening paragraph"
+        text: "Among the activities often identified as characteristic of science are systematic observation and experimentation, inductive and deductive reasoning, the construction of models, and the formation and testing of hypotheses and theories."
+      - speaker: "SEP, section 2 (Whewell and the hypothetico-deductive account)"
+        text: "On the hypothetico-deductive account, scientists work to come up with hypotheses from which true observational consequences can be deduced"
+      - speaker: "SEP, section 3.2 'H-D as a logic of confirmation' (describing Hempel's account of Semmelweis)"
+        text: "Others needed to be tested experimentally by deducing which observable events should follow if the hypothesis were true (what Hempel called the test implications of the hypothesis), then conducting an experiment and observing whether or not the test implications occurred. If the experiment showed the test implication to be false, the hypothesis could be rejected. If the experiment showed the test implications to be true, however, this did not prove the hypothesis true."
+      - speaker: "SEP, section on exploratory experimentation (a caution)"
+        text: "Theory driven experiments are not always directed at testing hypothesis, but may also be directed at various kinds of fact-gathering, such as determining numerical parameters."
+    entry_details:
+      authors: "Brian Hepburn and Hanne Andersen"
+      first_published: "2015-11-13 (page: 'First published Fri Nov 13, 2015')"
+      latest_revision: "2026-08-08 (page: 'substantive revision Sat Aug 8, 2026')"
+      cite_as: "SEP recommends citing the archived edition: https://plato.stanford.edu/archives/fall2026/entries/scientific-method/ (Fall 2026 Edition; editors Edward N. Zalta and Uri Nodelman). The quotes above were checked on both the live URL and the archive URL."
+    note: "What SEP supports: hypotheses are formed and tested; a hypothesis is tested 'experimentally' by deducing what should follow, running an experiment, and checking; passing the experiment does not prove the hypothesis (useful for 'verify full system functionality' and for 'not confirmed: new theory'). What SEP does NOT say: that a 'theory' is a hypothesis. Its opening sentence lists 'hypotheses and theories' as two things, and section 3.2 speaks of 'a sentence of a theory which expresses some hypothesis' (a hypothesis is something a theory's sentence expresses, not the theory itself). It also does not say every test is an experiment. SEP opens by stressing that there is no single agreed method ('Others have questioned whether there is anything like a fixed toolkit of methods')."
   falsification:
-    claim: "Karl Popper held that a scientific theory must be falsifiable, i.e. testable in a way that could show it false, and that tests should try to refute a theory rather than confirm it."
-    status: unconfirmed
-    read_via: not_read
+    claim: "Karl Popper held that falsifiability is the criterion that marks off science, and that falsification, which rests on a deductive inference, is what matters, not the degree of confirmation."
+    status: confirmed
+    read_via: raw_html
     source_urls:
+      - https://plato.stanford.edu/entries/scientific-method/
       - https://plato.stanford.edu/entries/popper/
-    candidate_citation: "Thornton, Stephen. 'Karl Popper.' In The Stanford Encyclopedia of Philosophy, edited by Edward N. Zalta (first published 1997, revised since)."
-    quote: null
-    note: "Author and URL are the researcher's recollection; no wording was seen. Optional for the lecture (the plan doesn't require Popper); useful for the .more block: 'a good test is one that could prove your theory wrong'."
+    quotes:
+      - speaker: "SEP, 'Scientific Method', section 3.3 'Popper and falsificationism'"
+        text: "For Popper, however, the important point was not the degree of confirmation that successful prediction offered to a hypothesis. The crucial thing was the logical asymmetry between confirmation, based on inductive inference, and falsification, which can be based on a deductive inference."
+      - speaker: "SEP, 'Karl Popper' (Stephen Thornton; first published 1997-11-13, substantive revision 2026-07-31), section 4"
+        text: "The logic of his theory is utterly simple: a universal statement is falsified by a single genuine counter-instance."
+      - speaker: "same entry, section 4"
+        text: "Thus, while advocating falsifiability as the criterion of demarcation for science, Popper explicitly allows for the fact that in practice a single conflicting or counter-instance is never sufficient methodologically for falsification"
+    note: "Optional for the lecture (the plan doesn't require Popper); useful for the .more block: 'a good test is one that could prove your theory wrong'. The SEP Popper entry is by Stephen Thornton (the 2026-10-23 recollection was right)."
   mapping_to_troubleshooting:
     status: computed
     text: "Step 2 'Establish a theory of probable cause' = forming a hypothesis; step 3 'Test the theory to determine the cause' = an experiment; changing one thing at a time = controlling variables so a result can be traced to its cause; step 6 'Document' = recording method and results."
     note: "The researcher's mapping, using CompTIA's wording (item 1). That troubleshooting 'is' the scientific method is an analogy for the lecture to make, not a claim from any source seen. 'One change at a time' is not in the Tech+ objectives; no source checked for it."
   lecture_wording_check:
     planned: "A theory is a hypothesis, a test is an experiment, and one change at a time keeps the result clear."
-    verdict: "Reasonable as the lecture's own analogy (computed mapping above). The citation [@TODO_sep_method] is not yet backed by a read source."
+    slide: "A theory of probable cause is a **hypothesis**; a test is an **experiment** [@PENDING_sep_method]."
+    verdict: "PARTLY SUPPORTED. SEP supports 'hypotheses are formed and tested, and tested by experiment'; it does not equate 'theory' with 'hypothesis'. Recommended slide wording: 'A theory of probable cause works like a **hypothesis**; a test works like an **experiment** [@sep_method].' (or cite SEP for the method and say 'works like' for the analogy). The slide's second bullet, 'Change one thing at a time, or you won't know which change worked', carries no citation and is the lecture's own reasoning."
 
 # ---------------------------------------------------------------------------
-# 4. CONFIRMATION BIAS  (lecture key TODO_apa_bias)
+# 4. CONFIRMATION BIAS  (lecture key PENDING_apa_bias -> apa_bias)
 # ---------------------------------------------------------------------------
 confirmation_bias:
-  claim: "The APA Dictionary of Psychology defines confirmation bias as the tendency to look for, favor, or interpret evidence in ways that confirm what one already expects, and to neglect or dismiss evidence against it."
-  status: unconfirmed
-  read_via: not_read
+  claim: "The APA Dictionary of Psychology defines confirmation bias as the tendency to gather evidence that confirms preexisting expectations, typically by emphasizing or pursuing supporting evidence while dismissing or failing to seek contradictory evidence."
+  status: confirmed
+  read_via: raw_json
   source_urls:
     - https://dictionary.apa.org/confirmation-bias
-  candidate_wording:
-    status: unconfirmed
-    text: "the tendency to gather evidence that confirms preexisting expectations, typically by emphasizing or pursuing supporting evidence while dismissing or failing to seek contradictory evidence"
-    note: "Researcher's recollection of the APA entry; not seen in this session. Check the live entry before quoting."
+  quotes:
+    - speaker: "APA Dictionary of Psychology, 'confirmation bias' (entry id 00005312; the page shows 'Updated on 04/19/2018')"
+      text: "the tendency to gather evidence that confirms preexisting expectations, typically by emphasizing or pursuing supporting evidence while dismissing or failing to seek contradictory evidence."
+  note: "The page is an Angular app; its HTML contains no entry text. The definition was read from the JSON the page itself requests, https://4hb3d9itb2.execute-api.us-east-1.amazonaws.com/prod/getdopdefinitions?q=confirmation-bias, whose 'definition' field is the sentence above and whose 'correctedDate' ('04/19/2018') the page prints as 'Updated on'. The 2026-10-23 recollection of the wording was exactly right. The page's own bundle labels the dictionary 'APA Dictionary of Psychology' (American Psychological Association)."
   lecture_wording_check:
     planned: "Confirmation bias is the habit of looking only for evidence that fits what you already believe"
-    verdict: "Consistent with the recalled APA wording, but NOT YET CONFIRMED. Fine as a plain-language gloss once the APA entry is read; cite it as a paraphrase."
+    slide: "**Confirmation bias** is the habit of looking only for evidence that fits what you already believe [@PENDING_apa_bias]."
+    verdict: "CLOSE BUT OVERSTATED. APA says 'tendency', and 'typically by emphasizing or pursuing supporting evidence while dismissing or failing to seek contradictory evidence'; the slide's 'only' is stronger than APA's 'typically'. Recommended slide wording: '**Confirmation bias** is the tendency to look for evidence that fits what you already expect, and to dismiss or not seek evidence against it [@apa_bias].' (APA's own words are on the record above if a quotation is wanted.)"
 
 # ---------------------------------------------------------------------------
 # 5. WHY 'RESTART IT' WORKS, AND WHAT IT DOESN'T TELL YOU  (slide 18 Discuss; .more block)
@@ -169,7 +215,7 @@ restart:
     status: unconfirmed
     read_via: not_read
     source_urls: []
-    note: "No source searched (budget exhausted). Look for: Microsoft Support (Windows troubleshooting pages that say to restart, and why), Apple Support, a device maker (Dell, HP, Lenovo), or a university IT help page that explains WHY a restart helps (memory cleared, stuck process ended, pending updates applied)."
+    note: "Still not researched in either session (not among the 2026-10-24 tasks). Look for: Microsoft Support (Windows troubleshooting pages that say to restart, and why), Apple Support, a device maker (Dell, HP, Lenovo), or a university IT help page that explains WHY a restart helps (memory cleared, stuck process ended, pending updates applied)."
   not_a_diagnosis:
     claim: "A restart can make a symptom go away without telling you its cause, so a problem that keeps coming back still needs troubleshooting."
     status: unconfirmed
@@ -185,40 +231,75 @@ restart:
 # ---------------------------------------------------------------------------
 sources:
   - file: curriculum/objectives.yml
-    publisher: "CompTIA (repository transcription of the FC0-U71 v1.2 exam objectives PDF)"
-    title: "CompTIA Tech+ Certification Exam Objectives, Exam Number FC0-U71, Version 1.2 (refs.bib: comptia2024techplus)"
+    publisher: "CompTIA (repository transcription of the FC0-U71 exam objectives PDF)"
+    title: "CompTIA Tech+ Certification Exam Objectives, Exam Number FC0-U71 (refs.bib: comptia2024techplus, 'Version 1.2', 2024)"
     accessed: "2026-10-23"
     read_via: repo_file
-  - url: http://calteches.library.caltech.edu/51/2/CargoCult.htm
-    publisher: "California Institute of Technology, Engineering and Science (Caltech Library archive) - recollection"
-    title: "Cargo Cult Science (Richard P. Feynman), Engineering and Science, June 1974"
-    accessed: null
-    read_via: not_read
+  - url: https://lecbyo.files.cmp.optimizely.com/download/1e77e02ebef111efbcf946d2fe8fe33a
+    publisher: "CompTIA (file host: lecbyo.files.cmp.optimizely.com)"
+    title: "CompTIA Tech+ Certification Exam Objectives, EXAM NUMBER: FC0-U71 V6 (page header: 'Exam Objectives Document Version 4.0', Copyright 2023 CompTIA, Inc.)"
+    date_shown: "2023 (copyright line); file created 2025-09-23"
+    accessed: "2026-10-24"
+    read_via: pdf_text
+    read_note: "Found by web search, not through a comptia.org link. Same domain weights and the same 1.4 wording as objectives.yml, but a different version label from refs.bib."
+  - url: https://calteches.library.caltech.edu/51/2/CargoCult.htm
+    publisher: "California Institute of Technology, Caltech Library (Caltech Magazine archive, formerly Engineering & Science)"
+    title: "Cargo Cult Science (Richard P. Feynman)"
+    date_shown: "1974 (standfirst: 'Caltech's 1974 commencement address'); issue date from the record page"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "The original 2026-10-23 recollection used http://calteches.library.caltech.edu/51/2/CargoCult.htm; the site redirects to https."
+  - url: https://calteches.library.caltech.edu/51/
+    publisher: "California Institute of Technology, Caltech Library (Caltech Magazine archive)"
+    title: "Engineering and Science, Volume 37:7, June 1974 (issue record)"
+    date_shown: "June 1974"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://calteches.library.caltech.edu/51/2/CargoCult.pdf
+    publisher: "California Institute of Technology, Caltech Library (Caltech Magazine archive)"
+    title: "Cargo Cult Science (page scan, 4 pages, printed pp. 10-13)"
+    date_shown: "June 1974 (printed in the running head)"
+    accessed: "2026-10-24"
+    read_via: pdf_text
+    read_note: "The PDF is an image scan with no text layer (pdftotext returns nothing). Pages were rendered to PNG and read by eye: page numbers 10-13, 'JUNE 1974', the sentence on page 12 with an em dash. The quoted text itself is from the HTML page."
   - url: https://plato.stanford.edu/entries/scientific-method/
     publisher: "Stanford Encyclopedia of Philosophy (Metaphysics Research Lab, Stanford University)"
-    title: "Scientific Method (Brian Hepburn and Hanne Andersen) - recollection"
-    accessed: null
-    read_via: not_read
+    title: "Scientific Method (Brian Hepburn and Hanne Andersen)"
+    date_shown: "First published Fri Nov 13, 2015; substantive revision Sat Aug 8, 2026"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://plato.stanford.edu/archives/fall2026/entries/scientific-method/
+    publisher: "Stanford Encyclopedia of Philosophy (Metaphysics Research Lab, Stanford University)"
+    title: "Scientific Method (Fall 2026 Edition; Hepburn and Andersen; editors Zalta and Nodelman)"
+    date_shown: "Fall 2026 Edition"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "SEP's recommended citation form (a fixed archive edition). The two quoted passages were checked here too."
   - url: https://plato.stanford.edu/entries/popper/
-    publisher: "Stanford Encyclopedia of Philosophy"
-    title: "Karl Popper (Stephen Thornton) - recollection"
-    accessed: null
-    read_via: not_read
+    publisher: "Stanford Encyclopedia of Philosophy (Metaphysics Research Lab, Stanford University)"
+    title: "Karl Popper (Stephen Thornton)"
+    date_shown: "First published Thu Nov 13, 1997; substantive revision Fri Jul 31, 2026"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://dictionary.apa.org/confirmation-bias
     publisher: "American Psychological Association, APA Dictionary of Psychology"
-    title: "confirmation bias - recollection"
-    accessed: null
-    read_via: not_read
+    title: "confirmation bias"
+    date_shown: "Updated on 04/19/2018"
+    accessed: "2026-10-24"
+    read_via: raw_json
+    read_note: "JavaScript app; entry text read from the page's own JSON feed (see item 4)."
 
 # ---------------------------------------------------------------------------
 # NOTES: conflicts, uncertainty, things not to say
 # ---------------------------------------------------------------------------
 notes:
-  - topic: "Most of this file is a to-do list"
-    text: "Only the CompTIA steps are confirmed (from the repo). The WebSearch budget ran out before any search for items 2-5. Every URL, citation and wording in items 2-5 is the researcher's recollection, marked not_read and unconfirmed. A follow-up session with search (or page access) should read: the Caltech 'Cargo Cult Science' text, SEP 'Scientific Method', SEP 'Karl Popper', APA 'confirmation bias', and one Microsoft/maker/university page on restarting."
-  - topic: "'Escalate' is not in the Tech+ objectives as transcribed"
-    text: "objectives.yml's 1.4 has six steps and one sub-item (research). The lecture draft's 'Not confirmed: form a new theory, or escalate' and step 1's 'ask, reproduce it, find what changed' are A+-style additions (researcher's recollection of A+ wording). Re-read the FC0-U71 PDF, or present them as practice rather than as CompTIA's Tech+ text."
+  - topic: "What is still open"
+    text: "Only item 5 (why restarting helps; a restart is not a diagnosis) has no source. Items 1-4 are read from the pages."
+  - topic: "'Escalate' and the loop are not in the Tech+ objectives"
+    text: "Objective 1.4 has six steps and one sub-item (research). The lecture's 'Not confirmed: form a new theory, or escalate', the arc from step 3 back to step 2 and step 1's 'ask, reproduce it, find what changed' are A+-style additions (researcher's recollection of A+ wording). Present them as practice rather than as CompTIA Tech+ text, or move the citation so it covers only the six steps."
   - topic: "Feynman's punctuation"
-    text: "The printed sentence (as recalled) has a dash before 'and you are the easiest person to fool'; the lecture draft uses a comma. Check before quoting."
+    text: "Printed and online: an em dash with no spaces ('fool yourself-and you are the easiest person to fool' once the normalization turns the dash into a hyphen). The slide's comma is wrong; the 2026-10-23 recollection (a dash) was right."
   - topic: "Troubleshooting 'is' the scientific method"
-    text: "This is the lecture's analogy (computed mapping in scientific_method.mapping_to_troubleshooting), not a claim from CompTIA or SEP. Say 'works like' or 'is a small version of'."
+    text: "This is the lecture's analogy (computed mapping in scientific_method.mapping_to_troubleshooting), not a claim from CompTIA or SEP. Say 'works like' or 'is a small version of'. SEP also stresses that there is no single agreed 'scientific method'."
+  - topic: "CompTIA version label"
+    text: "The CompTIA-hosted PDF found says 'Document Version 4.0, Copyright 2023' for FC0-U71 V6; refs.bib says 'Version 1.2', 2024. Same objectives text. Reconcile the bib's edition and year with the document the repo actually transcribed."

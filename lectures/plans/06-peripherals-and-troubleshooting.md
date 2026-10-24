@@ -215,20 +215,27 @@ Changes from the plan:
   projected decline to "automated tools, such as chatbots," which the career slide uses.
 - **Art:** the moth-logbook scene (s01) was flagged "Redo" for faint scribble lines on
   its pages; at slide size they read as ruled lines, so it's used as is.
-- **Photos:** none; this session's network policy blocked Wikimedia Commons. P22 (the
-  logbook page, NHHC NH 96566-KN) can join slide 20 when it's allowed.
+- **Photos:** P22, the logbook page (NHHC NH 96566-KN, U.S. Navy, public domain), replaced
+  the pixel-art logbook on slide 20 (2026-10-24); "The logbook is now at the Smithsonian"
+  moved into its caption to make room.
 
-**To verify before teaching** (web search ran out mid-research; each is marked
-`PENDING_*` on the slides, and listed in its research file as unconfirmed):
-- `PENDING_setup_steps`: the other steps on slide 12: camera privacy permission,
-  choosing the sound output, printer default and test page (Microsoft Support).
-- `PENDING_exfat`: exFAT read/write on Windows and macOS; ejecting before unplugging.
-- `PENDING_projector`, `PENDING_tv_input`: projector input source and keystone; TV input.
-- `PENDING_sep_method`, `PENDING_apa_bias`, `PENDING_feynman`: the scientific method
-  (SEP), confirmation bias (APA), and Feynman's "Cargo Cult Science" (Caltech, 1974).
-- Not on a slide yet: a keyboard's own controller chip (D1b's caption is off until
-  sourced), and "keyboards and mice are HID" in Microsoft's own words.
-
-Every source in this lecture's research files was seen only through search-result
-summaries (`read_via: websearch_summary`), so open each cited page once before
-teaching, as with Lecture 5's display figures.
+**Verified (2026-10-24).** Every cited page was opened and quoted exactly in its research
+file (read_via raw_html or pdf_text). The exceptions, each still marked in its file: Intel and
+bls.gov, which refused scripted requests (WebFetch summaries only); Eaton, read from Internet
+Archive copies; and the Smithsonian, read through its Open Access API. The `PENDING_*` keys are
+gone. Changes the checks forced:
+- Projector: "choose its input source so a picture appears, then focus it and fix the keystone"
+  (Epson and BenQ order focus and keystone differently).
+- Scientific method: a theory "works like" a hypothesis (SEP doesn't equate them). Confirmation
+  bias follows APA's definition (not "only"). Feynman's line has its em dash, cited to
+  *Engineering and Science* 37(7), June 1974.
+- D2's caption: the details in each box and the loop back are the course's own; CompTIA's 1.4
+  lists only the six step names.
+- UPS: "minutes" of battery (Eaton says 10 to 15; the SX650U, 2 to 9); shutdown over USB needs
+  software; VA and watts cite Eaton's FAQ (APC FA157485 is gone, and Eaton's "VA Versus Watts"
+  couldn't be opened).
+- AI and career: BLS ties "automated tools, such as chatbots" to fewer user support specialists
+  (not "chatbots take many first questions"); "no passwords" is the course's own example, not
+  NCSC's; the Air Canada note no longer says the ruling "doesn't bind other courts."
+- New sources: Microsoft's HID and USB video class pages (slide 7), and a TI note on keyboard
+  controller chips (`keyboard_controller`, in refs.bib for D1b's caption, not yet on a slide).

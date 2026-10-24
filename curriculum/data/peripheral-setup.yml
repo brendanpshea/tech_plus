@@ -1,76 +1,80 @@
 # Peripheral setup facts for the lecture
 #   "Setting Up Peripherals, and Fixing Them When They Break" (Lecture 6)
 #   (plug and play and drivers; how a USB device talks to the computer; per-device setup steps)
-# Prepared 2026-10-23. Audience: late high school / early college.
+# Prepared 2026-10-23. Pages re-opened and quotes re-checked 2026-10-24. Audience: late high school / early college.
 #
 # How to read this file
 #   - Same conventions as curriculum/data/display-bandwidth.yml and connectors.yml. Every factual item
 #     carries source_urls (full records are in the `sources` list at the bottom, matched by url).
-#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes. In THIS
-#                           file every source has read_via: websearch_summary (see below), so 'confirmed'
-#                           here means 'the official source's wording, as shown in search results'.
+#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes
 #   - status: secondary   = taken from a reliable source that is not the body that owns the topic (here: an
-#                           archived Microsoft employee blog, the Mopria Alliance, Intel for a general driver
-#                           warning)
+#                           archived Microsoft employee blog, a chip maker's USB keyboard reference design,
+#                           the Mopria Alliance, Intel for a general driver warning)
 #   - status: computed    = arithmetic or inference done by the researcher (Claude); the reasoning is shown
-#   - status: unconfirmed = could not be verified from a reliable source in this session; do NOT state in
-#                           lecture as fact until someone checks it
-#   - Text in `quote` / `quotes` fields is the source's wording as it reached the researcher. Normalizations
-#     only: curly quotes, en/em dashes and non-breaking spaces converted to ASCII, extra whitespace
-#     collapsed, trademark symbols dropped, inner double quotes written as single quotes, line breaks joined.
-#     Strings that contain a backslash (USB\VID_...) are written as single-quoted YAML so the backslash is
-#     literal.
-#   - read_via values: as in connectors.yml, plus
-#       websearch_summary = the page was NOT opened. The text was seen only inside the WebSearch tool's
-#                           result summary for a search restricted to (or naming) that page. Such quotes
-#                           COULD BE PARAPHRASED or slightly reworded by the tool. Re-open the page and
-#                           compare before putting any of these quotes on a slide verbatim.
-#   - Why: the task brief reported that plain curl and the WebFetch tool fail for every host in this
-#     session (the researcher did not re-test them). Only WebSearch was used.
-#   - WebSearch budget: after about 52 searches the tool refused further calls ('this turn's web search
-#     budget is used up (limit: 200 WebSearch calls per turn, shared by every agent in it)'). Items 10-14
-#     (except the parts noted), 16 and 17 were therefore NOT searched at all and are marked unconfirmed.
-#     They need a follow-up session.
-#   - 'seen in two searches' = the same wording came back from a second, differently worded search (or an
-#     exact-phrase search returned that page). That raises confidence but is still not a read of the page.
+#   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
+#   - Text in `quote` / `quotes` fields is copied from the source. Normalizations only: curly quotes, en/em
+#     dashes and non-breaking spaces converted to ASCII, extra whitespace collapsed, trademark symbols
+#     dropped, inner double quotes written as single quotes, line breaks joined. Strings that contain a
+#     backslash (USB\VID_...) are written as single-quoted YAML so the backslash is literal.
+#   - read_via values: as in connectors.yml (raw_html, pdf_text, webfetch_summary), plus
+#       raw_json          = the page is a JavaScript app whose HTML holds no entry text; the text was read from
+#                           the JSON feed the page itself requests (used once, for the APA Dictionary)
+#       websearch_summary = the page was NOT opened; the text was seen only inside a WebSearch result summary
+#                           and COULD BE PARAPHRASED. Used now only for the Intel article, which refused a
+#                           scripted request (HTTP 403).
+#   - History: the 2026-10-23 session could only use WebSearch (plain curl and WebFetch were reported to fail),
+#     so every source was websearch_summary. On 2026-10-24 curl worked for every host except www.intel.com. Every
+#     source below was opened as raw HTML or PDF text (the Caltech scan was also read as page images) and every
+#     quote was re-checked word for word against the page. Several summary-era quotes did not survive: they
+#     are replaced by the page's real wording and the change is noted in the item.
+#   - Page dates: Microsoft Learn pages print 'Last updated on <date>'; that is recorded as date_shown.
+#     Microsoft Support and Apple Support pages print no date (Microsoft's HTML metadata carries one, which is
+#     noted but is not a date the reader sees), so date_shown is null.
 #   - Microsoft Q&A (learn.microsoft.com/answers) threads are community posts, not Microsoft documentation;
 #     they are mentioned only where they are the sole lead, and never as evidence.
 #   - Wikipedia was not used as evidence anywhere in this file.
-#   - No email address was used in any request.
+#   - No email address was used in any request or user agent. Downloads are in build/downloads/l06-verify/.
 
 meta:
   topic: Peripheral setup - plug and play, drivers, USB class drivers, USB descriptors and hardware IDs (VID/PID), Device Manager, printer/scanner/graphics drivers, per-device setup steps
   prepared_on: "2026-10-23"
-  accessed_default: "2026-10-23"
+  verified_on: "2026-10-24"
+  accessed_default: "2026-10-24"
   audience: late high school / early college
   lecture_keys:
-    plug_and_play: "ms_pnp (Kernel-Mode PnP Manager page: definition and thumb-drive example) + ms_driver_rules (Windows Update is searched when no driver is on the PC)"
-    driver: "ms_driver (Microsoft Learn, 'What is a Driver?')"
+    plug_and_play: "ms_pnp (Kernel-Mode PnP Manager page: definition and thumb-drive example) + ms_driver_rules (PnP looks for a driver already on the computer; otherwise Windows Update is searched)"
+    driver: "ms_driver (Microsoft Learn, 'What is a driver?')"
     where_drivers_come_from: "ms_update_drivers (Microsoft Support: Windows Update first; manufacturer's site; 'Avoid downloading drivers from any websites other than the manufacturer's official site.') + ms_auto_drivers; optional intel_thirdparty_drivers"
-    class_drivers: "ms_usb_classes (USB device class drivers included in Windows)"
-    printers_graphics: "ms_printer_eos (third-party printer driver end of servicing; IPP inbox class driver) + ms_printer_drivers + ms_basic_display"
+    class_drivers: "ms_usb_classes (USB device class drivers included in Windows); device examples: keyboards and mice = ms_hid (Microsoft Learn 'Develop Windows device drivers for HID'), webcams = ms_uvc (USB Video Class driver overview)"
+    printers_graphics: "ms_printer_eos (third-party printer driver end of servicing; IPP inbox class driver) + ms_add_printer ('Windows supports most printers out of the box') + ms_basic_display"
     device_manager: "ms_device_manager (Microsoft Learn, 'Using Device Manager')"
-    usb_enumeration: "ms_usb_descriptors + ms_usb_device_descriptors + usbif_vid"
-    usb_ids: "ms_usb_ids (Standard USB identifiers) + ms_hardware_ids (Hardware ID: exact match to a driver package)"
-    logitech_example: "logitech_c310_specs for VID_046D; PID C52B for the Unifying receiver is UNCONFIRMED (no Logitech or Microsoft doc found). Existing logitech_unifying fits only for what the receiver is, not for its ID."
+    usb_enumeration: "ms_usb_descriptors + ms_usb_device_descriptors + usbif_vid (see the correction in item 7: the 'assigns and maintains all vendor IDs' sentence is on usb.org/developers, not on the 'Getting a Vendor ID' page)"
+    usb_ids: "ms_usb_ids (Standard USB identifiers) + ms_hardware_ids ('A hardware ID is a vendor-defined identification string that Windows uses to match a device to a driver package.')"
+    logitech_example: "VID 046D = Logitech: Logitech's own spec page (support.logi.com C310) and the USB-IF vendor list (Logitech Inc. = 1133). PID C52B for the Unifying receiver is still UNCONFIRMED. logitech_unifying fits only for what the receiver is, not for its ID."
     scanner: "ms_scanner (Install and use a scanner in Windows)"
-    not_researched: "items 10 (keyboard controller, HID polling), 11 (camera privacy), 12 (sound output), 13 (exFAT/NTFS/eject), 14 (add printer/default/test page), 16 (projector), 17 (smart TV input): no search was possible"
+    setup_steps: "proposed keys: ms_camera_perm, ms_sound_output, ms_default_printer, ms_test_page (Windows); apple_camera, apple_sound_output, apple_printers (Mac). Items 11, 12, 14."
+    shared_drive: "proposed keys: exfat (Apple, Format a disk for Windows computers), exfat_ms (Microsoft exFAT licensing page), eject_ms (Microsoft, Safely remove hardware), eject_apple (Apple, Connect and use other storage devices). Item 13."
+    projector: "projector_keystone (Epson PowerLite User's Guide, 6/2025); projector_benq (BenQ GP520 manual, 2026). Item 16."
+    tv_input: "tv_input (Samsung Australia, 'Connect External Devices and Switch Sources on a Samsung TV'); tv_input_lg optional (LG, set-top box page). Item 17."
+    keyboard: "ms_hid (keyboards, mice = HID), ms_win32_keyboard (scan codes), keyboard_controller (TI app note SLAA514: microcontroller scans the key matrix). Items 8a, 8b."
   headline_findings:
-    - "Plug and Play (Microsoft Learn): 'a combination of hardware technology and software techniques that enables a PC to recognize when a device is added to the system'; example: 'when a USB thumb drive is plugged in, Windows can detect the thumb drive and add it to the file system automatically.' Driver install: if no compatible driver is on the PC, 'Windows searches Windows Update immediately for the highest-ranking Automatic driver.'"
-    - "Driver (Microsoft Learn): 'A driver is a software component that lets the operating system and a device communicate' (exact-phrase search hit the Microsoft page)."
+    - "Plug and Play (Microsoft Learn): 'a combination of hardware technology and software techniques that enables a PC to recognize when a device is added to the system'; example: 'when a USB thumb drive is plugged in, Windows can detect the thumb drive and add it to the file system automatically.' Driver install: 'Plug and Play (PnP) looks for a compatible driver already available on the computer. If one exists, Windows installs it on the device.' and, if there is none, 'Windows searches Windows Update immediately for the highest-ranking Automatic driver.'"
+    - "Driver (Microsoft Learn): 'A driver is a software component that lets the operating system and a device communicate.' (the sentence ends there)."
     - "Where drivers come from (Microsoft Support): 'Driver updates for most hardware devices in Windows are automatically downloaded and installed through Windows Update.' Otherwise the manufacturer's site, and Microsoft warns: 'Avoid downloading drivers from any websites other than the manufacturer's official site.'"
-    - "Class drivers (Microsoft Learn): 'If a device that belongs to a supported device class is connected to a system, Windows automatically loads the class driver.' Table: Audio 01h Usbaudio.sys; HID 03h Hidclass.sys + Hidusb.sys; Mass Storage 08h Usbstor.sys; Video 0Eh Usbvideo.sys."
-    - "PRINTERS - the planned wording is out of date. Microsoft's end-of-servicing plan: no new third-party printer drivers on Windows Update for Windows 11 from 2026-01-15; from 2026-07-01 Windows' driver ranking 'always prefer[s] Windows IPP inbox class driver' (Mopria-certified printers); maker's extras come as Print Support Apps from the Microsoft Store."
+    - "Class drivers (Microsoft Learn): 'If a device that belongs to a supported device class is connected to a system, Windows automatically loads the class driver'. Table: Audio 01h Usbaudio.sys; HID 03h Hidclass.sys + Hidusb.sys; Mass Storage 08h Usbstor.sys; Video 0Eh Usbvideo.sys. That page names the classes but not everyday devices; Microsoft's HID page names 'keyboards, mice, game controllers' and its UVC page names 'a webcam or a digital camcorder'."
+    - "PRINTERS - the planned wording is out of date. Microsoft says 'Windows supports most printers out of the box so in most cases, special printer drivers or software doesn't need to be installed.' Its end-of-servicing plan: no new third-party printer drivers on Windows Update for Windows 11 from 2026-01-15; from 2026-07-01 the ranking 'always prefer[s] Windows IPP inbox class driver'. Whether the July 2026 step actually shipped is not stated on the page (it is a plan page, last updated 2025-05-09)."
     - "Graphics: Windows falls back to the generic 'Microsoft basic display adapter' when the manufacturer's driver 'isn't available or installed', and Microsoft recommends installing the maker's driver."
-    - "USB descriptors (Microsoft Learn): the host gets descriptors with GET_DESCRIPTOR control requests; 'the idVendor and idProduct fields specify vendor and product identifiers, respectively. Windows uses those field values to construct a hardware ID for the device.' USB-IF assigns vendor IDs."
-    - "Hardware ID format (Microsoft Learn): 'USB\\VID_v(4)&PID_d(4)&REV_r(4)', four-digit hex codes; 'Hardware IDs are the identifiers that provide the exact match between a device and a driver package.'"
-    - "Logitech VID 046D: Logitech's own webcam/mouse spec pages list 'VID_046D&PID_...'. Unifying receiver PID C52B: seen only in Microsoft Q&A user posts and Linux lsusb output - UNCONFIRMED."
-    - "Scanner (Microsoft Support): USB scanners usually install when plugged in; the Windows Scan app can be installed from the Microsoft Store if missing; for wireless setup Microsoft points to the maker's instructions or website."
+    - "USB descriptors (Microsoft Learn): 'A USB device provides information about itself in data structures called USB descriptors.'; the idVendor and idProduct fields 'specify vendor and product identifiers, respectively. Windows uses those field values to construct a hardware ID for the device.' USB-IF assigns vendor IDs (usb.org/developers)."
+    - "Class codes (USB-IF): 'There are two places on a device where class code information can be placed. One place is in the Device Descriptor, and the other is in Interface Descriptors.' HID, Mass Storage, Audio and Video class codes 'can only be used in Interface Descriptors'."
+    - "Hardware ID format (Microsoft Learn): 'USB\\VID_v(4)&PID_d(4)&REV_r(4)', four-digit hex codes; 'A hardware ID is a vendor-defined identification string that Windows uses to match a device to a driver package.'"
+    - "Vendor IDs: Microsoft's example 'USB\\VID_045E&PID_078E' is in the UsbDevice Class docs; Microsoft's USB Device Descriptors page shows 'idVendor: 0x045E (Microsoft Corporation)'; the USB-IF vendor list gives Microsoft Corporation 1118 (= 0x045E) and Logitech Inc. 1133 (= 0x046D)."
+    - "Scanner (Microsoft Support): 'Plug the USB cable from the scanner into an available USB port on the Windows device and then turn on the scanner. Windows proceeds to install the scanner.'; the Windows Scan app can be installed from the Microsoft Store if missing; for wireless setup Microsoft points to the maker's instructions or website."
+    - "Item 8a: Microsoft Learn: 'HID is a device class definition for generic USB drivers to support HID devices such as keyboards, mice, game controllers, and so on.' Item 8b: TI application note SLAA514 describes a USB keyboard whose microcontroller scans a key matrix and sends HID keyboard reports; Microsoft's Win32 docs say the keyboard hardware generates a scan code per key."
+    - "Items 11-17 (camera privacy, sound output, exFAT and eject, default printer and test page, projector, TV input) are now sourced; see each item. Two corrections to slide wording: the Mac side of 'eject before unplugging' has no Apple sentence saying 'before unplugging' (Windows does), and projector steps have no fixed order between focus and keystone."
   how_the_web_was_read:
-    - "Only the WebSearch tool was used (see header). Every source below has read_via: websearch_summary: the page was not opened, and quotes could be paraphrased."
-    - "Search-result titles (for example 'USB Device Class Drivers Included in Windows - Windows drivers') are page titles as the search engine returned them and are the most reliable verbatim text here."
-    - "Where an exact-phrase search (the sentence in quotation marks) returned the Microsoft page, the quote is marked 'exact-phrase hit'. That is the strongest evidence available in this session."
-    - "The search budget ran out before items 10-14, 16 and 17 could be searched."
+    - "2026-10-24: every source was fetched with curl (generic browser-like User-Agent, no email address) and read as raw HTML or PDF text, except www.intel.com (HTTP 403) and the APA Dictionary (a JavaScript app; its entry was read as JSON from the feed the page calls)."
+    - "The Caltech 'Cargo Cult Science' PDF is a page scan with no text layer; it was rendered to images and read by eye for the printed page numbers and the exact sentence. The quote itself is from the Caltech HTML text."
+    - "Quotes were checked with a script that strips the page to text, applies the normalizations above and looks for the quote verbatim (case-sensitive). Where it failed, the page was read and the quote replaced."
     - "No email address was used in any request."
 
 # ---------------------------------------------------------------------------
@@ -81,33 +85,37 @@ plug_and_play:
   definition:
     claim: "Microsoft defines Plug and Play (PnP) as hardware plus software techniques that let a PC recognize when a device is added, so the system configuration can change with little or no input from the user; Microsoft's example is a USB thumb drive that Windows detects and adds to the file system automatically."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-plug-and-play-manager
     quotes:
-      - speaker: "Microsoft Learn, 'Windows Kernel-Mode Plug and Play Manager' (exact-phrase hit on 'combination of hardware technology and software techniques'; the search returned only this page)"
+      - speaker: "Microsoft Learn, 'Windows Kernel-Mode Plug and Play Manager'"
         text: "a combination of hardware technology and software techniques that enables a PC to recognize when a device is added to the system"
-      - speaker: "same page - seen in two searches"
+      - speaker: "same page"
         text: "the system configuration can change with little or no input from the user. For example, when a USB thumb drive is plugged in, Windows can detect the thumb drive and add it to the file system automatically."
-      - speaker: "same page (one search)"
+      - speaker: "same page"
         text: "the hardware must follow certain requirements and so must the driver."
-    note: "This is a Windows driver-developer page, but it is Microsoft's current definition. Older Microsoft pages say the same thing: Windows Embedded CE 6.0 docs - 'Plug and Play enables a computer to recognize hardware configuration changes automatically and configure attached devices with little or no user intervention.' (one search); Windows Server 2003 technical reference - 'Plug and Play technology provides a combination of hardware and software support that enables applications and the system to recognize and adapt to changes in hardware configuration.' (one search)."
+    note: "This is a Windows driver-developer page, but it is Microsoft's current definition. An older Microsoft page (Windows XP TechNet, 'Plug and Play') says: 'You can simply plug in a Plug and Play device and Windows does the rest by installing any necessary drivers, updating the system, and allocating resources. After you install a Plug and Play device, the driver is configured and loaded dynamically, typically without requiring user input.' (read 2026-10-24; page last updated 2009-09-11)."
   driver_found_automatically:
     claim: "When a Plug and Play device is connected, Windows first uses a compatible driver already on the PC; if there is none, it immediately searches Windows Update for the best-ranked automatic driver."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/understanding-windows-update-automatic-and-optional-rules-for-driver-distribution
-    quote: "if there's no compatible driver on the computer, Windows searches Windows Update immediately for the highest-ranking Automatic driver"
-    note: "Seen in two searches. Same page: before Windows 10 version 2004 Windows also fell back to 'Manual' drivers; from 2004 on, those are offered only on the Optional updates page. This page is written for hardware makers publishing drivers."
+    quotes:
+      - speaker: "Microsoft Learn, 'Understanding Windows Update rules for driver distribution', section 'User plugs in a device'"
+        text: "Plug and Play (PnP) looks for a compatible driver already available on the computer. If one exists, Windows installs it on the device."
+      - speaker: "same section"
+        text: "If there's no compatible driver on the computer, Windows searches Windows Update immediately for the highest-ranking Automatic driver."
+    note: "Summary-era quote corrected: the page has a capital 'If' and ends with a full stop. Same page: in Windows 10 version 1909 and earlier Windows also fell back to 'Manual' drivers; 'Starting in Windows 10, version 2004, Windows doesn't search for a Manual driver when an Automatic driver isn't available.' This page is written for hardware makers publishing drivers. It supports the slide's 'from the computer or from Windows Update'."
   not_guaranteed:
     claim: "Automatic setup depends on a suitable driver being available; without one, Windows cannot configure and start the device by itself."
-    status: secondary
-    read_via: websearch_summary
+    status: unconfirmed
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb490837(v=technet.10)
-    quote: "If no Plug and Play-capable driver is available for a given device, the operating system cannot automatically configure and start the device."
-    note: "Appeared in a search summary whose sources were Windows XP-era TechNet pages; the summary did not make clear which page held the sentence. Old documentation; use only as background."
+    quote: null
+    note: "The sentence the 2026-10-23 summary attributed to this Windows XP page ('If no Plug and Play-capable driver is available ... the operating system cannot automatically configure and start the device.') is NOT on the page when opened. Do not use it. The idea is only implied by the Windows Update rules page (a device with no compatible driver on the computer triggers a Windows Update search). Not on a slide."
   verdict: "Supported. Safer wording: 'Plug and play: Windows notices a new device and, if it can find a matching driver (already on the PC or from Windows Update), loads it with little or no input from you.' Microsoft's own definition stresses recognizing the device; the driver part comes from the Windows Update rules page."
 
 # ---------------------------------------------------------------------------
@@ -116,15 +124,15 @@ plug_and_play:
 driver_definition:
   claim: "A driver is software that lets the operating system and a device communicate."
   status: confirmed
-  read_via: websearch_summary
+  read_via: raw_html
   source_urls:
     - https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-
   quotes:
-    - speaker: "Microsoft Learn, 'What is a Driver?' (exact-phrase hit: the quoted words returned this page in several locales)"
-      text: "A driver is a software component that lets the operating system and a device communicate"
-    - speaker: "same page, as summarized (one search)"
+    - speaker: "Microsoft Learn, 'What is a driver?'"
+      text: "A driver is a software component that lets the operating system and a device communicate."
+    - speaker: "same page, 'Expanding the definition'"
       text: "a driver is any software component that observes or participates in the communication between the operating system and a device"
-  note: "The search only confirmed the sentence up to 'communicate'; it most likely continues 'with each other' (the summary said 'talk to each other'), so check before quoting the full sentence. The same page (summary, not a quote) says the driver is usually written by the device's manufacturer, and that when a device follows a published hardware standard Microsoft can write the driver - a natural lead-in to class drivers (item 4)."
+  note: "The sentence ends at 'communicate.' (the earlier guess 'with each other' was wrong). Same page: 'The driver, usually developed by the device's manufacturer, knows how to communicate with the device hardware'; and 'If a device follows a published hardware standard, Microsoft can write the driver, so the device designer doesn't have to provide one.' (a natural lead-in to class drivers, item 4)."
 
 # ---------------------------------------------------------------------------
 # 3. WHERE WINDOWS GETS DRIVERS  (lecture item 3)
@@ -133,39 +141,41 @@ driver_sources:
   windows_update_first:
     claim: "Windows gets most drivers automatically through Windows Update; Microsoft calls Windows Update the best way to get driver updates."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6
       - https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers
     quotes:
-      - speaker: "Microsoft Support, 'Update drivers through Device Manager in Windows' - seen in two searches"
+      - speaker: "Microsoft Support, 'Update drivers through Device Manager in Windows'"
         text: "Driver updates for most hardware devices in Windows are automatically downloaded and installed through Windows Update."
-      - speaker: "Microsoft Support, 'Automatically get recommended and updated hardware drivers' (exact-phrase hit; also at support.microsoft.com/help/15046)"
+      - speaker: "same article"
+        text: "Windows Update updates drivers for various hardware including network adapters, printers, scanners, and video cards."
+      - speaker: "Microsoft Support, 'Automatically get recommended and updated hardware drivers' (also at support.microsoft.com/help/15046)"
         text: "Windows can automatically download recommended drivers for the hardware and devices connected to a system by using Windows Update."
-      - speaker: "same article (one search)"
+      - speaker: "same article"
         text: "Optional drivers aren't installed automatically."
-    note: "Optional driver updates are picked by hand under Settings > Windows Update > Advanced options > Optional updates (summary). The article also notes Windows 10 lost free Windows Update support on October 14, 2025."
+    note: "'Best way' is not Microsoft's wording on these two pages; the slide says 'Windows Update brings most drivers', which matches 'Driver updates for most hardware devices in Windows are automatically downloaded and installed through Windows Update.' Optional driver updates are picked by hand under Settings > Windows Update > Advanced options > Optional updates. The article also notes Windows 10 lost free Windows Update support on October 14, 2025."
   manufacturer_site:
     claim: "If Windows Update does not have the driver, get it from the device manufacturer's website, matching the Windows version and architecture (32/64-bit), then install it (often by running the installer, or via Device Manager > Update driver > Browse my computer for drivers)."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6
     quote: "Download the drivers for the desired device from the device manufacturer's site. Make sure to download the correct drivers that match the version and architecture of Windows."
-    note: "One search only, and an unrestricted exact-phrase search for the first sentence did not return the Microsoft page (only copies on unrelated sites), so this wording may be reworded. The step names 'Update driver' and 'Browse my computer for drivers' came back the same in two searches."
+    note: "Wording matches the page exactly (the summary-era worry about rewording is closed)."
   third_party_warning:
     claim: "Microsoft warns against getting drivers from third-party download sites."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6
       - https://www.intel.com/content/www/us/en/support/articles/000095799/graphics.html
     quotes:
-      - speaker: "Microsoft Support, 'Update drivers through Device Manager in Windows' - returned in three searches; an exact-phrase search restricted to support.microsoft.com returned only this page"
+      - speaker: "Microsoft Support, 'Update drivers through Device Manager in Windows' (read as raw HTML)"
         text: "Avoid downloading drivers from any websites other than the manufacturer's official site."
-      - speaker: "Intel Support, 'Driver Updates for Intel Arc from Third-Party Websites' (first sentence seen in two searches; second in one)"
+      - speaker: "Intel Support, 'Driver Updates for Intel Arc from Third-Party Websites' (NOT re-opened: www.intel.com returned HTTP 403; websearch_summary, may be reworded)"
         text: "Intel only recommends downloading and installing drivers from Intel's official Intel Driver & Support Assistant. Any software obtained from a third-party entity or site can contain malicious code that could put personal data or the computer at risk."
-    note: "An unrestricted exact-phrase search for the Microsoft sentence did NOT return the Microsoft page (it returned unrelated sites), so re-open the page before quoting. The Intel article is about Intel Arc graphics drivers specifically, but its warning is general. Microsoft Q&A threads (community, not used as evidence) also tell users to avoid 'driver updater' utilities."
+    note: "The Microsoft sentence is confirmed verbatim. The Intel article is about Intel Arc graphics drivers specifically, but its warning is general; its quote is still a search summary. Microsoft Q&A threads (community, not used as evidence) also tell users to avoid 'driver updater' utilities."
   verdict: "Supported, including an official warning. Safer slide wording: 'Windows Update first; if not there, the maker's own website - never a driver download site.'"
 
 # ---------------------------------------------------------------------------
@@ -175,54 +185,72 @@ class_drivers:
   general:
     claim: "Windows includes ('in-box') drivers for standard USB device classes. When a device of a supported class is connected, Windows loads the class driver automatically and the device works with no other driver. Microsoft tells hardware makers not to write drivers for these classes."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes
     quotes:
-      - speaker: "Microsoft Learn, 'USB device class drivers included in Windows' (one search)"
+      - speaker: "Microsoft Learn, 'USB device class drivers included in Windows'"
         text: "Microsoft provides in-box drivers for several of those device classes, called USB device class drivers."
-      - speaker: "same page (exact-phrase hit)"
+      - speaker: "same page"
         text: "If a device that belongs to a supported device class is connected to a system, Windows automatically loads the class driver"
-      - speaker: "same page, continuation as summarized (one search)"
+      - speaker: "same page, continuation"
         text: "and the device functions with no other driver required."
-      - speaker: "same page (one search)"
+      - speaker: "same page"
         text: "Hardware vendors shouldn't write drivers for the supported device classes."
-      - speaker: "same page (one search)"
+      - speaker: "same page"
         text: "Windows class drivers might not support all of the features that are described in a class specification."
-    note: "The page says that in that last case the vendor may add a supplementary driver - this supports 'the maker's software adds extra features'. The class drivers live in \\Windows\\System32\\DriverStore\\FileRepository and are updated through Windows Update (summary)."
+    note: "All quotes verified verbatim. The page says that in that last case the vendor may add a supplementary driver - this supports 'the maker's software adds extra features'. Slide check: 'One driver built into the OS works with every brand in the class' is a fair paraphrase of 'Windows automatically loads the class driver, and the device functions with no other driver required', but the last quote means 'every feature' is not guaranteed; consider 'works with any brand of device in the class'."
   table:
     claim: "The page's table maps USB class codes to Windows drivers: Audio (01h) - Usbaudio.sys; HID (03h) - Hidclass.sys with Hidusb.sys; Mass Storage (08h) - Usbstor.sys; Video (0Eh) - Usbvideo.sys."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes
     quotes:
-      - speaker: "same page, Audio row (one search)"
+      - speaker: "same page, Audio row"
         text: "Microsoft provides support for the USB audio device class with the Usbaudio.sys driver."
-      - speaker: "same page, HID row (one search)"
+      - speaker: "same page, HID row"
         text: "Microsoft provides the HID class driver (Hidclass.sys) and the miniclass driver (Hidusb.sys) to operate devices that comply with the USB HID Standard."
-      - speaker: "same page, Mass Storage row (one search)"
+      - speaker: "same page, Mass Storage row"
         text: "Microsoft provides the Usbstor.sys port driver to manage USB mass storage devices with Microsoft's native storage class drivers."
-      - speaker: "same page, Video row (one search)"
+      - speaker: "same page, Video row"
         text: "Microsoft provides USB video class support with the Usbvideo.sys driver."
-    class_codes_note: "The codes Audio 01h, HID 03h, Mass Storage 08h, Video 0Eh came back the same in three searches. Microsoft's USB FAQ adds that Windows 8 and later may load Uaspstor.sys for UAS-capable drives."
+    class_codes_note: "The class cells read 'Audio (01h)', 'Mass Storage (08h)', 'Video (0Eh)' and 'Human Interface Device) (03h)' (the page has a stray bracket in the HID cell). Microsoft's USB FAQ adds that Windows 8 and later may load Uaspstor.sys for UAS-capable drives (summary-era note, not re-checked)."
   uvc:
-    claim: "Microsoft's USB Video Class (UVC) driver gives driver support for UVC-compliant video devices; a device built to the USB-IF video class specification needs no maker's driver."
+    claim: "Microsoft's USB Video Class (UVC) driver gives driver support for UVC-compliant video devices, and Microsoft names webcams as the example; a device built to the USB-IF video class specification needs no maker's driver."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/usb-video-class-driver-overview
-    quote: "Microsoft-provided AVStream minidriver that provides driver support for USB Video Class devices"
-    note: "One search. The summary also said that a device using UVC does not need its own driver, but that wording was the search tool's, not a quote."
+    quotes:
+      - speaker: "Microsoft Learn, 'USB Video Class driver overview'"
+        text: "If you're providing a driver for a webcam or a digital camcorder, consider using the system-supplied USB Video Class (UVC) driver, Usbvideo.sys."
+      - speaker: "same page"
+        text: "The USB Video Class (UVC) driver is a Microsoft-provided AVStream minidriver that provides driver support for USB Video Class devices."
+      - speaker: "same page"
+        text: "When your device uses UVC, you don't need to supply your own driver. Instead, the device works automatically with the system-supplied driver."
+    note: "This is the page that ties 'webcam' to 'video class'. The slide's class-driver bullet cites only ms_usb_classes, which names the video class but not webcams; add ms_uvc."
   device_examples:
     claim: "Everyday examples: keyboards and mice are HID devices; flash drives and external drives are mass storage; webcams are UVC video devices; USB headsets are audio-class devices."
-    status: unconfirmed
+    status: secondary
+    read_via: raw_html
     source_urls:
-      - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes
-      - https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-plug-and-play-manager
-    quote: null
-    note: "Standard and low-risk, but no search result in this session paired the device names with the classes in Microsoft's or USB-IF's words. Partial support only: Microsoft's PnP page uses a USB thumb drive as its example (item 1), and Microsoft's USB device descriptors page shows a sample descriptor for a USB webcam. A follow-up search (e.g., Microsoft Learn 'Introduction to HID' for keyboards and mice) should close this."
-  verdict: "Supported. Microsoft's list is exactly the page wanted. Use the four rows above; keep the device examples, but get a quote for 'keyboards and mice are HID' before printing it as a citation."
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-clients
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/usb-video-class-driver-overview
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-class-system-driver--usbaudio-sys-
+    quotes:
+      - speaker: "Item 8a. Microsoft Learn, 'Develop Windows device drivers for Human Interface Devices (HID)' (page last updated 2024-10-22)"
+        text: "HID is a device class definition for generic USB drivers to support HID devices such as keyboards, mice, game controllers, and so on."
+      - speaker: "Microsoft Learn, 'HID clients overview' (last updated 2024-09-20)"
+        text: "Keyboards and mice represent the first set of HID clients that were standardized in the HID Usage tables and implemented in Windows operating systems."
+      - speaker: "Microsoft Learn, 'Developing keyboard and mouse HID client drivers' (last updated 2025-04-16)"
+        text: "Vendor drivers aren't required for the following devices: Devices that comply with the HID Standard. Keyboard, mouse, or game port devices operated by the system-supplied non-HIDClass drivers."
+      - speaker: "Microsoft Learn, 'USB Audio Class System Driver (Usbaudio.sys)' (last updated 2021-12-15)"
+        text: "In Windows 98 Usbaudio.sys introduced support for USB devices such as speakers and microphones."
+    note: "Keyboards and mice = HID: confirmed in Microsoft's words (item 8a). Webcams = UVC: confirmed (see uvc). Headsets = audio class: Microsoft names speakers and microphones; 'headset' is the researcher's inference (speaker + microphone). Flash and external drives = mass storage: Microsoft's PnP page uses a USB thumb drive as its example and the class page names 'USB mass storage devices', but no Microsoft page opened pairs the two phrases; the pairing is standard knowledge, not quoted. Status secondary because the pairings come from several pages and two are inferred. The USB-IF 'Defined Class Codes' page (usb.org/defined-class-codes) gives the class-code definitions but lists no everyday devices."
+  verdict: "Supported. Microsoft's list is exactly the page wanted. Keep the device examples; the HID page now gives the quote for 'keyboards and mice are HID', and the UVC page ties webcams to the video class."
 
 # ---------------------------------------------------------------------------
 # 5. PRINTERS, SCANNERS, GRAPHICS CARDS  (lecture item 5)
@@ -230,78 +258,94 @@ class_drivers:
 maker_drivers:
   planned_wording: "Printers and scanners often need the maker's driver or app for all their features; graphics cards use the maker's driver."
   printers_traditional:
-    claim: "Microsoft's older printer guidance says most printers need the latest printer driver to work well, and recommends Windows Update first, then the manufacturer's website."
+    claim: "Microsoft recommends installing the latest printer driver, and says Windows Update is the recommended method, then the manufacturer's website."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/hardware/printer/download-and-install-the-latest-printer-drivers
-      - https://support.microsoft.com/en-my/help/4492989/windows-10-how-to-install-the-latest-driver-for-your-printer
     quotes:
-      - speaker: "Microsoft Support, 'How to install the latest driver for your printer' (Windows 10 article, about 7.5 years old; one search)"
-        text: "most printers require that you install the latest printer driver so that the printer will work well"
-      - speaker: "Microsoft Support, 'Download and install the latest printer drivers' (one search)"
-        text: "the recommended method to download, install, and update printer drivers is using Windows Update"
-      - speaker: "same article (one search)"
+      - speaker: "Microsoft Support, 'Download and install the latest printer drivers'"
+        text: "Microsoft recommends downloading and installing the latest printer driver for a printer. The recommended method to download, install, and update printer drivers is using Windows Update."
+      - speaker: "same article"
+        text: "Installing the latest printer driver can help fix printing issues, improve performance, and add new features."
+      - speaker: "same article"
         text: "the exact steps might vary from manufacturer to manufacturer"
+    note: "Summary-era quotes corrected. 'most printers require that you install the latest printer driver so that the printer will work well' came from the old Windows 10 article (support.microsoft.com/help/4492989), which now redirects to this page and no longer has that sentence. 'the recommended method to download, install, and update printer drivers is using Windows Update' is now 'The recommended method to download, install, and update printer drivers is using Windows Update.' (capital T)."
   printers_now:
-    claim: "Microsoft is ending third-party printer drivers. Its plan (announced September 2023, timeline updated May 2025): from January 15, 2026, no new printer drivers are published to Windows Update for Windows 11 and Windows Server 2025; from July 1, 2026, Windows' driver ranking always prefers the Windows IPP inbox class driver; after July 1, 2027, third-party printer driver updates end except for security fixes. The inbox Microsoft IPP Class Driver works with any Mopria-certified printer. Makers can add features through Print Support Apps, installed automatically from the Microsoft Store, and can still ship their own installation packages."
+    claim: "Windows ships a built-in driver for most printers. Microsoft's end-of-servicing plan (announced September 2023, timeline updated May 2025): from January 15, 2026, no new third-party printer drivers are published to Windows Update for Windows 11 and Windows Server 2025; from July 1, 2026, the driver ranking always prefers the Windows IPP inbox class driver; from July 1, 2027, third-party printer driver updates end except for security fixes. The Microsoft IPP Class Driver covers Mopria-compliant printers over network and USB; makers can add features through Print Support Apps and can still ship their own installation packages."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/print/end-of-servicing-plan-for-third-party-printer-drivers-on-windows
+      - https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows
       - https://learn.microsoft.com/en-us/windows/modern-print/windows-ready-print
+      - https://mopria.org/scan-with-windows
     quotes:
-      - speaker: "Microsoft Learn, 'End of Servicing Plan for Third-Party Printer Drivers on Windows' - seen in two searches"
-        text: "printer driver ranking order modified to always prefer Windows IPP inbox class driver"
-      - speaker: "same page - seen in two searches"
-        text: "universal, inbox driver that can communicate via IPP with any Mopria certified printer"
-      - speaker: "same page (one search)"
-        text: "September 2023: Announced legacy third-party printer driver for Windows end of servicing plan."
-      - speaker: "same page (one search)"
-        text: "users can install printer drivers by using an installation package provided by the print device manufacturer"
-      - speaker: "same page, as summarized (one search)"
-        text: "removes the need for print device manufacturers to provide their own installers, drivers, utilities"
-      - speaker: "Microsoft Learn, 'Windows Ready Print and Windows Protected Print Mode' or the end-of-servicing FAQ (summary did not say which; one search)"
-        text: "allow printer OEMs and IHVs to extend our existing IPP support for their specific needs"
+      - speaker: "Microsoft Support, 'Add or install a printer in Windows' (Summary)"
+        text: "When a printer or all-in-one device is connected directly to a Windows device, the printer normally installs automatically, and printing can be started right away. Windows supports most printers out of the box so in most cases, special printer drivers or software doesn't need to be installed."
+      - speaker: "Microsoft Learn, 'End of servicing plan for third-party printer drivers on Windows', Overview"
+        text: "With the release of Windows 10 21H2, Windows offers inbox support for Mopria compliant printer devices over network and USB interfaces via the Microsoft IPP Class Driver. This removes the need for print device manufacturers to provide their own installers, drivers, utilities, and so on."
+      - speaker: "same page, same Overview"
+        text: "Device experience customization is now available via the Print Support Apps that are distributed and automatically installed via the Windows Store."
+      - speaker: "same page, Timeline Plan"
+        text: "September 2023 Announced legacy third-party printer driver for Windows end of servicing plan."
+      - speaker: "same page, Timeline Plan"
+        text: "July 1, 2026 Printer driver ranking order modified to always prefer Windows IPP inbox class driver."
+      - speaker: "same page, Timeline Plan"
+        text: "July 1, 2027 Except for security-related fixes, third-party printer driver updates will no longer be allowed."
+      - speaker: "same page, Timeline Plan"
+        text: "Existing third-party printer drivers can be installed from Windows Update or users can install printer drivers by using an installation package provided by the print device manufacturer."
+      - speaker: "Microsoft Learn, 'Windows Ready Print and Windows protected print mode' (last updated 2026-06-18)"
+        text: "Windows Ready Print is designed to work with Mopria certified printers, and many existing printers are already compatible with Windows Ready Print."
     caveats:
-      - "The July 1, 2026 date is a published plan; no search result confirmed that the ranking change actually shipped. Microsoft says the dates may change."
-      - "Printers that are not Mopria-certified still depend on the maker's driver; Windows Protected Print Mode (optional) blocks third-party drivers entirely."
-      - "Mopria's own page says Windows 11 (June 2022 update or later) can also scan with Mopria-certified scanners and multifunction printers, but a driver is not installed automatically if Windows Update is unavailable (mopria.org/scan-with-windows, search summary; status secondary)."
+      - "The July 1, 2026 date is a published plan (page last updated 2025-05-09); the page cannot show that the ranking change actually shipped. The nearby text is a plan, not a release note."
+      - "Printers that are not Mopria-certified still depend on the maker's driver. Windows protected print mode (optional) 'provides additional print security features by allowing PCs to exclusively print using Windows Ready Print.'"
+      - "Summary-era quotes not found on the pages and dropped: 'universal, inbox driver that can communicate via IPP with any Mopria certified printer' and 'allow printer OEMs and IHVs to extend our existing IPP support for their specific needs'. The 'Mopria compliant ... via the Microsoft IPP Class Driver' sentence above is the real wording. The page says 'Windows Store', not 'Microsoft Store'."
+      - "Mopria's own page (mopria.org/scan-with-windows, read) says Windows 10 and 11 (June 2022 update or later) support Mopria-certified scanners and MFPs: 'When installing a new scanner or MFP and the manufacturer's driver is unavailable on Windows Update, Windows will automatically install the Mopria certified scanner or MFP.' The 2026-10-23 caveat that 'a driver is not installed automatically if Windows Update is unavailable' was only half of Mopria's sentence: Mopria adds that in that case Windows installs the Mopria certified scanner or MFP without an external driver. Status secondary."
   scanners:
     claim: "Microsoft says Windows usually installs a USB scanner automatically when it is plugged in and turned on; for wireless setup and further troubleshooting Microsoft points to the scanner's instructions or the manufacturer's website."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/hardware/printer/install-and-use-a-scanner-in-windows
-    quote: "For instructions on connecting a scanner with wireless capabilities to a wireless network, consult the instructions that came with the scanner or the manufacturer's website."
-    note: "One search. See item 15 for the Scan app. Microsoft's Word article 'Insert scanned text or images into Word' also says (one search): 'If you're looking for instructions on how to connect your scanner or copier to Microsoft Windows, please visit the manufacturer's support website for your device.'"
+      - https://support.microsoft.com/en-au/word/insert-scanned-text-or-images-into-word
+    quotes:
+      - speaker: "Microsoft Support, 'Install and use a scanner in Windows'"
+        text: "In most cases, all that needs to be done to set up a scanner in Windows is to connect the scanner to the Windows device. Plug the USB cable from the scanner into an available USB port on the Windows device and then turn on the scanner. Windows proceeds to install the scanner."
+      - speaker: "same article"
+        text: "For instructions on connecting a scanner with wireless capabilities to a wireless network, consult the instructions that came with the scanner or the manufacturer's website."
+    note: "Opening lines recovered from the page. Microsoft's Word article 'Insert scanned text or images into Word' also says: 'If you're looking for instructions on how to connect your scanner or copier to Microsoft Windows, please visit the manufacturer's support website for your device.' (read; status secondary: Word article, not the Windows one)."
   graphics:
     claim: "When the graphics card maker's driver is missing, Windows uses a generic built-in driver, the Microsoft basic display adapter. Microsoft recommends installing the maker's driver (Windows Update first, then the maker's website) for better performance, multiple-monitor support and stability."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://support.microsoft.com/en-us/windows/hardware/display-graphics/microsoft-basic-display-adapter-in-windows
     quotes:
-      - speaker: "Microsoft Support, 'Microsoft basic display adapter in Windows' - seen in two searches"
-        text: "a generic display adapter driver that's built into Windows that provides basic display and graphics capabilities"
-      - speaker: "same article (one search)"
-        text: "it is used when a driver made specifically for the display adapter by the manufacturer isn't available or installed"
-      - speaker: "same article (one search)"
+      - speaker: "Microsoft Support, 'Microsoft basic display adapter in Windows' (Summary)"
+        text: "The Microsoft basic display adapter is a generic display adapter driver that's built into Windows that provides basic display and graphics capabilities."
+      - speaker: "same article"
+        text: "The Microsoft Basic Display Adapter is used when a driver made specifically for the display adapter by the manufacturer isn't available or installed."
+      - speaker: "same article"
         text: "If Microsoft Basic Display Adapter is listed under the Display adapters node, then the generic Microsoft Basic Display Adapter driver is being used instead of a manufacturer specific driver."
-    note: "The same article says a display driver is often already in Windows or arrives through Windows Update; some come only from the manufacturer's website. So 'graphics cards use the maker's driver' is right, but students usually get it through Windows Update, not by downloading it."
-  verdict: "Graphics: supported. Scanners: partly - Windows usually installs them; the maker's software matters for wireless setup and extras. Printers: the planned sentence is out of date for 2026. Safer wording: 'Most current printers work with Windows' built-in driver (Mopria); the maker's app adds extra features. Older or non-Mopria printers still need the maker's driver. Graphics cards need the maker's driver (Windows Update usually installs it).'"
+    note: "The summary-era second quote was lower-case 'it is used when ...'; the page has 'The Microsoft Basic Display Adapter is used when ...'. The page also says: 'To get the best experience from a Windows device, it's best to install a driver from the display adapter manufacturer.' So 'graphics cards use the maker's driver' is right, but students usually get it through Windows Update, not by downloading it."
+  verdict: "Graphics: supported. Scanners: partly - Windows usually installs them; the maker's software matters for wireless setup and extras. Printers: the planned sentence is out of date for 2026. Safer wording (matches the slide): 'usually Windows' built-in driver; the maker's app adds extras; older models may need the maker's driver.' Graphics cards need the maker's driver (Windows Update usually installs it)."
 
 # ---------------------------------------------------------------------------
 # 6. DEVICE MANAGER  (lecture item 6)
 # ---------------------------------------------------------------------------
 device_manager:
-  claim: "Device Manager is where Windows lists each device with its type, status, manufacturer, properties and driver; a device with a problem gets a yellow exclamation mark."
+  claim: "Device Manager is where Windows lists each device with its type, status, manufacturer, properties and driver; a device with a problem gets a yellow exclamation point."
   status: confirmed
-  read_via: websearch_summary
+  read_via: raw_html
   source_urls:
     - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager
-  quote: "Device Manager displays information about each device, including the device type, device status, manufacturer"
-  note: "Exact-phrase hit for the quoted words (Microsoft Learn 'Using Device Manager', also the old msdn ff553570 URL). The sentence continues with device-specific properties and driver information (summary: 'device-specific properties, and driver information'), wording unverified. The yellow exclamation mark is from the same page (summary). Older pages (Windows Server 2003: 'Device Manager displays a graphical view of the hardware that is installed on your computer') are dated; prefer the Learn page."
+  quotes:
+    - speaker: "Microsoft Learn, 'Using Device Manager'"
+      text: "Device Manager displays information about each device. This information includes the device type, device status, manufacturer, device-specific properties, and information about the driver for the device."
+    - speaker: "same page"
+      text: "If there's a problem with your device that isn't required to boot the computer, Device Manager places a yellow exclamation point next that device's name in the Device Manager dialog."
+  note: "Summary-era quote corrected: it was 'Device Manager displays information about each device, including the device type ...'; the page splits it into two sentences (verbatim above). The page's wording is 'yellow exclamation point' (with the page's own typo 'next that device's name'). Slide check: 'lists each device with its type, its status, and its maker' is supported."
   verdict: "Supported. One sentence: 'Device Manager shows every device with its type, status, maker and driver; a yellow ! marks a problem.'"
 
 # ---------------------------------------------------------------------------
@@ -311,67 +355,88 @@ usb_enumeration:
   descriptors:
     claim: "A USB device describes itself in data structures called descriptors. The host asks for them with standard GET_DESCRIPTOR control requests to the device's default endpoint, and the device replies with descriptors about itself, its configurations, interfaces and endpoints."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-descriptors
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors
     quotes:
-      - speaker: "Microsoft Learn, 'USB Descriptors' (one search)"
-        text: "The host obtains descriptors from an attached device by sending various standard control requests (GET_DESCRIPTOR requests) to the default endpoint. In response to such requests, the device sends descriptors that include information about the device, its configurations, interfaces and the related endpoints."
-      - speaker: "Microsoft Learn, 'USB Device Descriptors' (exact-phrase hit)"
+      - speaker: "Microsoft Learn, 'USB descriptors'"
+        text: "A USB device provides information about itself in data structures called USB descriptors."
+      - speaker: "same page"
+        text: "The host obtains descriptors from an attached device by sending various standard control requests (GET_DESCRIPTOR requests) to the default endpoint. Those requests specify the type of descriptor to retrieve. In response to such requests, the device sends descriptors that include information about the device, its configurations, interfaces and the related endpoints."
+      - speaker: "Microsoft Learn, 'USB device descriptors'"
         text: "contains information about a USB device as a whole"
-      - speaker: "same page (exact-phrase hit for 'single device descriptor')"
-        text: "Every USB device must be able to provide a single device descriptor"
-      - speaker: "same page (one search)"
+      - speaker: "same page"
+        text: "Every Universal Serial Bus (USB) device must be able to provide a single device descriptor that contains relevant information about the device."
+      - speaker: "same page"
         text: "The host obtains the device descriptor through a control transfer."
+    note: "Summary-era quote corrected: the descriptors page has the extra sentence 'Those requests specify the type of descriptor to retrieve.'; the device-descriptor sentence spells out 'Universal Serial Bus (USB)' and continues 'that contains relevant information about the device.'"
   ids_in_the_descriptor:
     claim: "The device descriptor carries a vendor ID (idVendor) and a product ID (idProduct); Windows builds the device's hardware ID from them. It also has a class code field (bDeviceClass)."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_device_descriptor
     quotes:
-      - speaker: "Microsoft Learn, 'USB Device Descriptors' - seen in two searches"
+      - speaker: "Microsoft Learn, 'USB device descriptors'"
         text: "the idVendor and idProduct fields specify vendor and product identifiers, respectively. Windows uses those field values to construct a hardware ID for the device."
-      - speaker: "Microsoft Learn, _USB_DEVICE_DESCRIPTOR structure reference, as summarized (one search; could be reworded)"
-        text: "idVendor ... a vendor identifier assigned by the USB specification committee. idProduct ... a product identifier, which the manufacturer assigns and which is device-specific."
-      - speaker: "same reference, as summarized (one search)"
-        text: "bDeviceClass specifies the class code of the device as assigned by the USB specification group."
+      - speaker: "Microsoft Learn, '_USB_DEVICE_DESCRIPTOR structure (usbspec.h)', member list"
+        text: "idVendor Specifies the vendor identifier for the device as assigned by the USB specification committee."
+      - speaker: "same reference"
+        text: "idProduct Specifies the product identifier. This value is assigned by the manufacturer and is device-specific."
+      - speaker: "same reference"
+        text: "Specifies the class code of the device as assigned by the USB specification group."
+    note: "The last quote is the bDeviceClass entry's text; the page prints 'bDeviceClass' before it. Summary-era versions of the idVendor and idProduct lines were paraphrases; these are the page's words."
   vendor_ids_from_usbif:
     claim: "USB-IF (USB Implementers Forum) assigns USB vendor IDs; each vendor ID belongs to one company. A company gets one by joining USB-IF (membership includes a vendor ID) or by buying one."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
-      - https://www.usb.org/getting-vendor-id
       - https://www.usb.org/developers
-    quote: "the USB Implementers Forum is the authority which assigns and maintains all USB Vendor ID Numbers. Each number is assigned to one company which has exclusive rights to its use."
-    note: "The summary attributed this sentence to 'one developer page' on usb.org without saying which (getting-vendor-id or developers). Fees from the Getting a Vendor ID page (summary): US$5,000/year membership including a vendor ID, or US$6,000 to buy a vendor ID alone; the summary warned the page may be dated. Microsoft's EFI USB-function docs say the same ('vendor IDs are assigned and maintained by the USB-IF, and the product IDs are set by each vendor', summary)."
+      - https://www.usb.org/getting-vendor-id
+    quotes:
+      - speaker: "USB-IF, 'Information for Developers', section 'Valid USB Vendor ID Numbers'"
+        text: "The USB Implementers Forum is the authority which assigns and maintains all USB Vendor ID Numbers. Each number is assigned to one company which has exclusive rights to its use."
+      - speaker: "USB-IF, 'Getting a Vendor ID'"
+        text: "Among the many benefits of being a member is the assignment of a vendor ID to your company (if one has not been previously assigned)."
+    note: "CORRECTION: the 'authority which assigns and maintains all USB Vendor ID Numbers' sentence is on usb.org/developers, NOT on usb.org/getting-vendor-id (refs.bib key usbif_vid points to getting-vendor-id, which carries only the membership and fee text). The slide sentence 'The USB Implementers Forum assigns every vendor ID, so no two companies share one [@usbif_vid]' needs the developers page. Fees on 'Getting a Vendor ID' as read 2026-10-24: membership US$5,000 per year (includes a vendor ID); logo licensee US$3,500 for two years (waived for members); a vendor ID alone US$6,000. The USB-IF vendor list is a PDF linked from usb.org/developers (vendor_ids07072026_0.pdf, updated quarterly); see logitech_ids for two lookups."
   class_code_wrinkle:
-    claim: "The class code does not always sit in the device descriptor. Composite devices (several functions in one, like a webcam with a microphone) set the device-level class to 0 or a special code and declare each function's class in its interface descriptor; HID keyboards and mice normally declare HID in the interface descriptor."
-    status: computed
-    read_via: websearch_summary
+    claim: "The class code does not always sit in the device descriptor. Composite devices (several functions in one, like a webcam with a microphone) set the device-level class to 0 or a special code and declare each function's class in its interface descriptor; HID, Mass Storage, Audio and Video class codes can be used only in interface descriptors."
+    status: confirmed
+    read_via: raw_html
     source_urls:
+      - https://www.usb.org/defined-class-codes
       - https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ms923225(v=msdn.10)
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors
-    quote: "For composite devices, manufacturers typically assign a value of zero to the device class, subclass, and protocol fields in the device descriptor."
-    note: "The quote is from an old Windows CE 5.0 reference (one search). Microsoft's current 'USB Device Descriptors' page shows a sample webcam descriptor with bDeviceClass 0xEF (the miscellaneous/IAD code), not 0Eh Video - so the video class is declared further down. The HID-in-interface point is the researcher's knowledge of the USB HID spec, not quoted. Safer lecture wording: 'its descriptors include a vendor ID, a product ID and class codes'."
+    quotes:
+      - speaker: "USB-IF, 'Defined Class Codes'"
+        text: "USB defines class code information that is used to identify a device's functionality and to nominally load a device driver based on that functionality."
+      - speaker: "same page"
+        text: "There are two places on a device where class code information can be placed. One place is in the Device Descriptor, and the other is in Interface Descriptors."
+      - speaker: "same page, Base Class 03h (HID)"
+        text: "This base class is defined for devices that conform to the HID Device Class Specification found on the USB-IF website. That specification defines the usable set of SubClass and Protocol values. Values outside of that defined spec are reserved. These class codes can only be used in Interface Descriptors."
+      - speaker: "same page, Base Class 08h (Mass Storage) and 0Eh (Video) carry the same closing sentence"
+        text: "These class codes can only be used in Interface Descriptors."
+      - speaker: "Microsoft Learn, 'USB_DEVICE_DESCRIPTOR (Windows CE 5.0)', bDeviceClass (old page, last updated 2012-09-14)"
+        text: "If this member is zero (0), each of the USB device's interfaces within a configuration specifies its own class information. The interfaces act independently."
+    note: "Upgraded from 'computed': USB-IF itself says class codes live in the device descriptor, the interface descriptors, or both, and that the HID, Mass Storage and Video class codes may be used only in interface descriptors. The summary-era Windows CE quote ('For composite devices, manufacturers typically assign a value of zero ...') is not on the page; the zero-means-per-interface sentence above is. Microsoft's current 'USB Device Descriptors' page shows a sample webcam descriptor with bDeviceClass 0xEF (the miscellaneous/IAD code), not 0Eh Video - so the video class is declared further down. Safer lecture wording (and the slide already uses it): 'its descriptors include a vendor ID, a product ID and class codes'."
   enumeration_steps:
     claim: "Enumeration in order: the host reads the first part of the device descriptor, gives the device an address (SET_ADDRESS), reads the full device descriptor and the configuration descriptors, then Windows picks and loads a driver. If enumeration fails, Device Manager shows an 'Unknown USB device' with ID VID_0000&PID_0000."
     status: secondary
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/archive/blogs/xiz/usb-device-enumeration-process
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/case-study--troubleshooting-an-unknown-usb-device-by-using-etw-and-netmon
     quotes:
-      - speaker: "Microsoft archived blog 'USB Device ENUMERATION PROCESS' (a Microsoft employee's blog; one search)"
+      - speaker: "Microsoft archived blog 'USB Device ENUMERATION PROCESS' (a Microsoft employee's blog; last updated 2013-11-03)"
         text: "The host assigns an address by sending a Set_Address request. Device is now in the Address state."
-      - speaker: "Microsoft Learn, 'Case Study - Troubleshooting an Unknown USB Device' (one search)"
+      - speaker: "Microsoft Learn, 'Case Study - Troubleshooting an Unknown USB Device by Using ETW and Netmon'"
         text: "the USB device is marked as an unknown device in Device Manager"
-      - speaker: "same case study, a listed cause (one search)"
-        text: "the request for the USB device's Device Descriptor failed"
-    note: "The step list is from the archived blog (not formal documentation), hence secondary. The unknown-device facts are from a current Learn page and suit the lecture's troubleshooting half: an 'Unknown USB device' means the descriptor exchange failed, so no driver could be matched."
-  verdict: "Supported. Planned wording is fine except 'the device descriptor includes ... a device class' - say 'its descriptors include ... class codes', because many devices put the class in the interface descriptor."
+      - speaker: "same case study, its conclusion"
+        text: "You have determined that the device is unknown because enumeration failed and that enumeration failed because the device did not complete the request for its device descriptor."
+    note: "The step list is from the archived blog (not formal documentation), hence secondary. The unknown-device facts are from a current Learn page (last updated 2025-05-29) and suit the lecture's troubleshooting half. The summary-era 'a listed cause' quote ('the request for the USB device's Device Descriptor failed') was not verbatim; replaced with the case study's conclusion. The 'VID_0000&PID_0000' detail was not re-checked on the page."
+  verdict: "Supported. Planned wording is fine except 'the device descriptor includes ... a device class' - say 'its descriptors include ... class codes', because many devices put the class in the interface descriptor (confirmed by USB-IF)."
 
 # ---------------------------------------------------------------------------
 # 8. HARDWARE IDS  (lecture item 8)
@@ -380,46 +445,59 @@ hardware_ids:
   format:
     claim: "Windows' USB hub driver builds a device ID from the device descriptor in the form USB\\VID_xxxx&PID_yyyy&REV_zzzz, where the vendor and product codes are four-digit hexadecimal numbers taken from idVendor and idProduct, and the revision from bcdDevice. Multi-function devices add &MI_zz (interface number)."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/standard-usb-identifiers
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/enumeration-of-the-composite-parent-device
     quotes:
-      - speaker: "Microsoft Learn, 'Standard USB Identifiers' (two searches; the ID template came back the same)"
+      - speaker: "Microsoft Learn, 'Standard USB identifiers' (page last updated 2024-11-05)"
         text: 'USB\VID_v(4)&PID_d(4)&REV_r(4)'
-      - speaker: "same page, as summarized (one search; could be reworded)"
-        text: "The system-supplied USB hub driver composes this device ID from information in the device's device descriptor."
-      - speaker: "Microsoft Learn, 'Enumeration of USB composite devices' (one search)"
+      - speaker: "same page"
+        text: "When a new USB device is plugged in, the system-supplied USB hub driver composes the following device ID by using information extracted from the device's device descriptor:"
+      - speaker: "same page, 'Where:'"
+        text: "v(4) is the vendor code that the USB committee assigns to the vendor."
+      - speaker: "same page, 'Where:'"
+        text: "d(4) is the product code that the vendor assigns to the device."
+      - speaker: "same page"
+        text: "The hub driver extracts the vendor and product codes from the idVendor, idProduct, and bcdDevice fields of the device descriptor, respectively. These codes are four-digit hexadecimal numbers."
+      - speaker: "Microsoft Learn, 'Enumeration of USB composite devices'"
         text: "The xxxx and yyyy values are taken directly from idVendor and idProduct fields of the device descriptor, respectively."
-    note: "The search tool said the Standard USB Identifiers page calls v(4) the vendor code 'that the USB committee assigns' and d(4) the product code the vendor assigns, as four-digit hexadecimal numbers; an exact-phrase search for the full 'four-digit vendor code that the USB committee assigns' sentence returned the page (Arabic-locale URL, English text) but the tool would not confirm it verbatim."
+    note: "The summary-era quote 'The system-supplied USB hub driver composes this device ID from information in the device's device descriptor.' was a paraphrase; the page's sentence is the second quote. The &MI_zz part was not re-checked."
   matching:
-    claim: "Windows matches these IDs to driver packages: the hardware IDs give an exact match between a device and a driver package (the first one is the 'device ID'); if none matches, Windows falls back to compatible IDs (more general IDs, such as a USB class code). A driver package matches when one of the device's IDs appears in the package's INF file."
+    claim: "Windows matches these IDs to driver packages: a hardware ID is a vendor-defined string Windows uses to match a device to a driver package (the first one is the 'device ID'); if no driver package matches a hardware ID, Windows falls back to compatible IDs (more general, such as a USB class code). A driver package matches when one of the device's IDs appears in the package's INF file."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hardware-ids
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/compatible-ids
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/step-2--a-driver-for-the-device-is-selected
       - https://learn.microsoft.com/en-us/windows/client-management/client-tools/manage-device-installation-with-group-policy
     quotes:
-      - speaker: "Microsoft Learn, 'Hardware ID' (one search)"
-        text: "Hardware IDs are the identifiers that provide the exact match between a device and a driver package. The first string in the list of hardware IDs is referred to as the device ID."
-      - speaker: "Microsoft Learn, 'Compatible ID' (one search)"
-        text: "Windows uses these identifiers to select a driver if the operating system can't find a match with the device ID or any of the other hardware IDs."
-      - speaker: "Microsoft Learn, 'Step 2: A Driver for the Device is Selected' (one search)"
-        text: "a driver package matches a device if a hardware ID or compatible ID on the device matches an ID in an INF Models section entry of the driver package's INF file"
-      - speaker: "Microsoft Learn, 'Manage Device Installation with Group Policy' (one search)"
+      - speaker: "Microsoft Learn, 'Hardware ID' (last updated 2025-11-01)"
+        text: "A hardware ID is a vendor-defined identification string that Windows uses to match a device to a driver package."
+      - speaker: "same page, 'Obtain the list of hardware IDs for a device'"
+        text: "To find the list of hardware IDs for a device, follow these steps: In Windows search, enter and select Device Manager. In Device Manager, find the device in the tree. Right-select the device and select Properties. Select the Details tab. For Property, select Hardware Ids or Compatible Ids."
+      - speaker: "Microsoft Learn, 'Compatible ID' (last updated 2022-04-08)"
+        text: "If Windows cannot locate a driver package that matches one of a device's hardware IDs, it uses compatible IDs to locate a driver package."
+      - speaker: "Microsoft Learn, 'Step 2: A driver for the device is selected'"
+        text: "A driver package matches a device if a hardware ID or compatible ID on the device matches an ID in an INF Models section entry of the driver package's INF file."
+      - speaker: "Microsoft Learn, 'Manage Device Installation with Group Policy'"
         text: "Windows chooses which driver package to install by matching the device identification strings retrieved from the device to those strings included with the driver packages."
-    note: "That class drivers (item 4) are matched through compatible IDs built from the class code is the researcher's inference (status computed), supported by Microsoft's Usbser.sys page, whose URL slug is 'usb-driver-installation-based-on-compatible-ids' and which says a device with class 02 / subclass 02 gets Usbser.sys automatically (summary)."
+    note: "Summary-era quotes corrected: 'Hardware IDs are the identifiers that provide the exact match between a device and a driver package. The first string in the list of hardware IDs is referred to as the device ID.' and 'Windows uses these identifiers to select a driver if the operating system can't find a match ...' are NOT on the pages now (the Hardware ID page was rewritten; last updated 2025-11-01). The 'Details tab > Hardware Ids' quote is the page that supports the slide's 'A device's properties there include its hardware IDs' (the slide cites ms_hardware_ids for it, which is right). That class drivers (item 4) are matched through compatible IDs built from the class code is the researcher's inference (status computed); Microsoft's 'Standard USB identifiers' page lists compatible IDs of the form USB\\CLASS_d(2) and says d(2) is the device class code."
   microsoft_example_id:
-    claim: "Microsoft's own docs show real IDs that could go on a slide: the UsbDevice class docs use 'USB\\VID_045E&PID_078E' as a Hardware Ids example (045E is Microsoft's vendor ID), and the USB Device Descriptors page shows a webcam descriptor with idVendor 0x045E labeled Microsoft Corporation."
+    claim: "Microsoft's own docs show real IDs that could go on a slide: the UsbDevice class docs use 'USB\\VID_045E&PID_078E' as a Hardware Ids example, and the USB Device Descriptors page shows a webcam descriptor with idVendor 0x045E labeled Microsoft Corporation. The USB-IF vendor list gives Microsoft Corporation = 1118 (decimal)."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
-      - https://learn.microsoft.com/en-us/uwp/api/windows.devices.usb.usbdevice?view=winrt-28000
+      - https://learn.microsoft.com/en-us/uwp/api/windows.devices.usb.usbdevice
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors
-    quote: 'USB\VID_045E&PID_078E'
-    note: "One search each. 0x045E = 1118 decimal (computed)."
+      - https://www.usb.org/sites/default/files/vendor_ids07072026_0.pdf
+    quotes:
+      - speaker: "Microsoft Learn, 'UsbDevice Class (Windows.Devices.Usb)'"
+        text: 'For example, if the Hardware Id is USB\VID_045E&PID_078E, the vendor ID is 0x045E and product Id is 0x078E.'
+      - speaker: "Microsoft Learn, 'USB device descriptors', sample device descriptor for a USB webcam"
+        text: "idVendor: 0x045E (Microsoft Corporation)"
+    note: "0x045E = 1118 decimal (computed), and the USB-IF list (PDF text) has the line 'Microsoft Corporation ... 1118'. The same UsbDevice sentence says the ID can be read from 'the Hardware Ids property in Device Manager' (it does not use that exact wording in the quote above). The UsbDevice page prints no date (HTML metadata ms.date 2017-02-08)."
   verdict: "Supported. 'USB\\VID_xxxx&PID_xxxx, in hex' is Microsoft's format; the OS matches it against the IDs listed in each driver package's INF file, falling back to class-based compatible IDs."
 
 # ---------------------------------------------------------------------------
@@ -428,27 +506,24 @@ hardware_ids:
 logitech_ids:
   vendor_046d:
     value: "046D (hex) = 1133 (decimal)"
-    claim: "Logitech's USB vendor ID is 046D; Logitech's own product specification pages list hardware IDs of the form VID_046D&PID_xxxx."
+    claim: "Logitech's USB vendor ID is 046D; Logitech's own product specification pages list hardware IDs of the form VID_046D&PID_xxxx; the USB-IF vendor list gives Logitech Inc. = 1133."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
-      - https://support.logi.com/hc/zh-cn/articles/360023464573-Logitech-HD-Webcam-C310-Technical-Specifications
-      - https://support.logi.com/hc/zh-cn/articles/360023307014
-      - https://support.logi.com/hc/de-at/articles/360023462133-C210-Technical-Specifications
-      - https://support.logi.com/hc/en-us/articles/360023375193-Logitech-game-devices-compatible-with-Logitech-Gaming-Software-5-10
+      - https://support.logi.com/hc/en-us/articles/360023464573-Logitech-HD-Webcam-C310-Technical-Specifications
+      - https://support.logi.com/hc/en-us/articles/360023462133-C210-Technical-Specifications
+      - https://www.usb.org/sites/default/files/vendor_ids07072026_0.pdf
     quotes:
-      - speaker: "search for the exact string 'VID_046D' on support.logi.com returned eight Logitech technical-specification pages (webcams C100, C160, C200, C210, C270, C310; mice G303, G400)"
+      - speaker: "Logitech Support, 'Logitech HD Webcam C310 Technical Specifications', field 'USB VID_PID'"
         text: "VID_046D&PID_081B"
-      - speaker: "Logitech Support, 'Logitech game devices compatible with Logitech Gaming Software 5.10' (one search)"
-        text: "The VID_PID value here represents the last portion of the VID_PID."
+      - speaker: "USB-IF 'Valid USB Vendor IDs' list (PDF text, 2026-07-07 file), one line"
+        text: "Logitech Inc. 1133"
     caveats:
-      - "Seen in ONE search. The PIDs the summary attached to each page did not all look right (it gave C270 as PID_081A, while C270 is commonly reported as 0825), so do not quote a Logitech PID from this file; only 'VID_046D' is safe."
-      - "VID_046D&PID_081B for the C310 was the search tool's pairing; a second search for that exact ID found nothing."
-      - "The URLs are the locales the search returned (zh-cn, de-at); Logitech's help-center article IDs normally work under /hc/en-us/articles/<id> too (not checked)."
-      - "USB-IF's published vendor ID list (decimal format) was not checked; Logitech should appear there as 1133 (computed from 0x046D)."
+      - "Re-read 2026-10-24: the C310 page shows 'USB VID_PID VID_046D&PID_081B'; the C210 page shows VID_046D&PID_0819. The en-us article IDs work (the zh-cn and de-at URLs were only the locales the search returned)."
+      - "The USB-IF list also has 'Logitech Europe S.A. 1699'; the 046D vendor ID is the Logitech Inc. line."
     computed:
       status: computed
-      formula: "0x046D = 4 x 256 + 6 x 16 + 13 = 1133"
+      formula: "0x046D = 4 x 256 + 6 x 16 + 13 = 1133 (matches the USB-IF list)"
   unifying_c52b:
     value: "C52B (hex) = 50475 (decimal)"
     claim: "A Logitech Unifying receiver reports VID_046D&PID_C52B."
@@ -457,352 +532,799 @@ logitech_ids:
       - https://learn.microsoft.com/fr-fr/answers/questions/5585493/recherche-du-pilote-de-cl-usb-logitech-unifying-us
       - https://learn.microsoft.com/en-us/answers/questions/2548036/previously-known-usb-devices-stop-being-recognized
     quote: 'USB\VID_046D&PID_C52B&REV_1201'
-    note: "Seen only in Microsoft Q&A user posts (community, not Microsoft documentation) and in Linux 'lsusb' output in public bug trackers ('ID 046d:c52b Logitech, Inc. Unifying Receiver'), plus driver-database sites. No Logitech or Microsoft document found. It is very probably right (many independent reports agree), but there is no reliable source. Logitech's existing page (refs.bib logitech_unifying) describes the receiver but gives no ID. Note also that the receiver is a composite device, so Device Manager shows several IDs with &MI_00, &MI_01, &MI_02 (a driver-database listing showed USB\\VID_046D&PID_C52B&MI_02)."
+    read_via: websearch_summary
+    note: "Not re-opened 2026-10-24 (community posts; the claim stays unconfirmed either way). Seen only in Microsoft Q&A user posts (community, not Microsoft documentation) and in Linux 'lsusb' output in public bug trackers ('ID 046d:c52b Logitech, Inc. Unifying Receiver'), plus driver-database sites. No Logitech or Microsoft document found. It is very probably right (many independent reports agree), but there is no reliable source. Logitech's existing page (refs.bib logitech_unifying) describes the receiver but gives no ID. Note also that the receiver is a composite device, so Device Manager shows several IDs with &MI_00, &MI_01, &MI_02."
     computed:
       status: computed
       formula: "0xC52B = 12 x 4096 + 5 x 256 + 2 x 16 + 11 = 50475"
-  verdict: "046D: usable, cite Logitech's spec page. C52B: unconfirmed. Safer slide: show 'USB\\VID_046D&PID_....' as 'Logitech (046D) + a product number', or use Microsoft's documented example 'USB\\VID_045E&PID_078E' (item 8), or have students read their own ID in Device Manager > Properties > Details > Hardware Ids."
+  verdict: "046D: confirmed twice (Logitech's spec page and the USB-IF list). C52B: unconfirmed. Safer slide: show 'USB\\VID_046D&PID_....' as 'Logitech (046D) + a product number', or use Microsoft's documented example 'USB\\VID_045E&PID_078E' (item 8, which the slide already does), or have students read their own ID in Device Manager > Properties > Details > Hardware Ids."
 
 # ---------------------------------------------------------------------------
-# 10. KEYBOARD CONTROLLER AND HID POLLING  (lecture item 10) - NOT RESEARCHED
+# 10. KEYBOARD CONTROLLER AND HID POLLING  (lecture items 8a, 8b; not yet on a slide)
 # ---------------------------------------------------------------------------
 keyboard_controller:
-  claim: "A keyboard contains its own small controller (microcontroller) that scans the keys and sends key reports over USB; the USB host polls HID devices at a set interval."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  note: "Not searched: the WebSearch budget ran out. Candidate sources for a follow-up (from the researcher's memory, NOT seen in this session): USB-IF 'Device Class Definition for HID 1.11' (usb.org document library; it defines input reports and the endpoint polling interval bInterval) and Microsoft Learn's HID overview pages. Per the brief, skip this on the slides unless a follow-up finds plain, sourced wording."
+  keyboards_and_mice_are_hid:
+    item: "8a"
+    claim: "Microsoft describes keyboards and mice as HID (Human Interface Device) class devices."
+    status: confirmed
+    read_via: raw_html
+    source_urls:
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-clients
+    quotes:
+      - speaker: "Microsoft Learn, 'Develop Windows device drivers for Human Interface Devices (HID)' (last updated 2024-10-22)"
+        text: "HID is a device class definition for generic USB drivers to support HID devices such as keyboards, mice, game controllers, and so on."
+      - speaker: "Microsoft Learn, 'HID clients overview' (last updated 2024-09-20)"
+        text: "Keyboards and mice represent the first set of HID clients that were standardized in the HID Usage tables and implemented in Windows operating systems."
+    note: "The page expands HID in its title ('Human Interface Devices (HID)'). The first quote is the one to put on a slide or in a notes block."
+  controller_scans_keys:
+    item: "8b"
+    claim: "A keyboard has its own small controller (a microcontroller) that scans the key switches and sends key codes to the computer over USB as HID keyboard reports."
+    status: secondary
+    read_via: pdf_text
+    source_urls:
+      - https://www.ti.com/lit/an/slaa514/slaa514.pdf
+      - https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input
+    quotes:
+      - speaker: "Texas Instruments, Application Report SLAA514, 'USB Keyboard Using MSP430 Microcontrollers' (December 2011), Abstract"
+        text: "This application report describes a low-cost highly-flexible composite USB keyboard implementation based on MSP430F5xx/MSP430F6xx families."
+      - speaker: "same report, 2.1 Key Matrix"
+        text: "Each key works like a switch, and pulldowns are implemented on each column, keeping the idle state low"
+      - speaker: "same report, 2.1 Key Matrix"
+        text: "In the polling method, each row is scanned separately driving one row at a time in sequential order. The columns are then read giving the exact keys being pressed."
+      - speaker: "same report, 3 Software, Keyboard Report module"
+        text: "Handles the HID Keyboard report, adding and removing keys from the report depending on press/release events and sends the report to the USB Host."
+      - speaker: "Microsoft Learn, 'Keyboard Input Overview' (Win32; last updated 2025-07-14)"
+        text: "Assigned to each key on a keyboard is a unique value called a scan code, a device-dependent identifier for the key on the keyboard. A keyboard generates two scan codes when the user types a key-one when the user presses the key and another when the user releases the key."
+    note: "Secondary because the controller part comes from a chip maker's reference design for one USB keyboard (a 16 x 8 matrix, 101 keys, an MSP430 microcontroller), not from a standard that says every keyboard has one. The TI report is a clear, citable description of the mechanism the lecture diagram shows ('a code for the key, then key A pressed, then the letter A'). Microsoft's Win32 page confirms, in Microsoft's words, that the keyboard hardware generates a scan code per key press and release and that the keyboard driver maps it to a virtual-key code. In the dash quote above the original has an em dash after 'types a key'. Safe slide wording: 'A keyboard has a tiny controller chip that checks which keys are down and sends codes for them to the computer.'"
+  hid_polling:
+    item: "10 (second half)"
+    claim: "The USB host polls HID devices at a set interval."
+    status: unconfirmed
+    source_urls:
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-over-usb
+    quote: null
+    note: "Microsoft's 'HID over USB overview' (read 2026-10-24) has no 'poll', 'interrupt' or 'endpoint' text, so it does not support this. A source would be the USB-IF HID 1.11 specification (bInterval in the endpoint descriptor), not fetched. Not on a slide; skip unless a slide needs it."
 
 # ---------------------------------------------------------------------------
 # 11-17. PER-DEVICE SETUP STEPS
 # ---------------------------------------------------------------------------
 webcam_privacy:
   item: 11
-  claim: "Windows' camera privacy setting must allow apps to use the camera."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  candidate_sources_seen_as_titles_only:
-    - "Microsoft Support, 'Camera doesn't work in Windows' - https://support.microsoft.com/en-us/windows/hardware/camera/camera-doesn-t-work-in-windows (appeared in a result list; content not seen)"
-  note: "Not searched (budget). The page the brief names ('Manage app permissions for your camera' or similar) was not looked up."
+  claim: "Windows' camera privacy setting must be on for apps to use the camera: Start > Settings > Privacy & security > Camera, with camera access on at the device level and for each app (desktop apps share one switch). On a Mac the setting is System Settings > Privacy & Security > Camera, per app."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://support.microsoft.com/en-us/windows/privacy/manage-app-permissions-for-a-camera-in-windows
+    - https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy
+    - https://support.apple.com/guide/mac-help/control-access-to-your-camera-mchlf6d108da/mac
+  quotes:
+    - speaker: "Microsoft Support, 'Manage app permissions for a camera in Windows' (Summary)"
+      text: "To use a camera with apps in Windows, permissions need to be turned on in the privacy settings for Camera. You can control access at the device level and for individual apps."
+    - speaker: "same article"
+      text: "Select Start > Settings > Privacy & security > Camera."
+    - speaker: "same article"
+      text: "To enable the camera for all Desktop apps, turn Let desktop apps access your camera to On."
+    - speaker: "same article"
+      text: "Internet browsers, like Microsoft Edge, and video conferencing apps, like Microsoft Teams, are desktop apps that need this setting turned on."
+    - speaker: "Microsoft Support, 'Windows camera, microphone, and privacy'"
+      text: "Ensure that Camera access, Let apps access your camera, and the individual toggle for the Microsoft Store app you wish to use is turned on."
+    - speaker: "Apple Support, 'Control access to the camera on Mac' (Mac User Guide)"
+      text: "You can decide which apps are allowed to use the camera."
+    - speaker: "same article"
+      text: "Choose Apple menu > System Settings, then click Privacy & Security in the sidebar."
+    - speaker: "same article"
+      text: "Click Camera. Turn access to the camera on or off for each app in the list."
+  note: "Both Microsoft pages also say the setting does not stop Windows Hello sign-in. Both articles carry Windows 11 and Windows 10 versions of the steps (the Windows 10 path is Settings > Privacy > Camera). Apple's built-in apps (FaceTime, Photo Booth) 'automatically have access'. Windows Support pages print no date (HTML metadata ms.date 2026-03-30 and 2026-01-30)."
+  verdict: "Supported. The slide row 'Webcam: allow apps to use the camera, in the privacy settings' is right."
 
 sound_output:
   item: 12
-  claim: "Choose the output device (speakers/headset) in Windows sound settings."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  candidate_sources_seen_as_titles_only:
-    - "Microsoft Support, 'Fix sound or audio problems in Windows' - https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows (appeared in a result list; content not seen)"
-  note: "Not searched (budget)."
+  claim: "Choose the output device (speakers or headset) in Windows sound settings: Start > Settings > System > Sound, then Output; choosing it also makes it the default. Choose the microphone under Input. On a Mac: System Settings > Sound, Output (or Input)."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows
+    - https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows
+    - https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems
+    - https://support.apple.com/guide/mac-help/change-the-sound-output-settings-mchlp2256/mac
+    - https://support.apple.com/guide/mac-help/change-the-sound-input-settings-mchlp2567/mac
+  quotes:
+    - speaker: "Microsoft Support, 'Fix sound or audio problems in Windows', Step 6"
+      text: "If you're connecting to an audio device-such as headphones or speakers-using USB or HDMI, you might need to set that device as the default audio device."
+    - speaker: "same article, Step 6"
+      text: "Select Start > Settings > System > Sound. In the Output section, select the device you want to use for playback as your output device. When you select this device, you're also setting it as the default."
+    - speaker: "Microsoft Support, 'Fix audio issues when no sound plays from speakers or headphones in Windows'"
+      text: "This issue occurs if the wrong audio output device is selected, the sound is muted, audio enhancements are interfering, or the audio driver isn't working correctly."
+    - speaker: "Microsoft Support, 'Fix microphone problems'"
+      text: "Make sure that your microphone or headset is the system default recording device."
+    - speaker: "same article"
+      text: "Select Start > Settings > System > Sound. In Input, go to Choose a device for speaking or recording and select the device to use."
+    - speaker: "Apple Support, 'Change the sound output settings on Mac'"
+      text: "Click Output, then select the device you want to use in the list of sound output devices."
+    - speaker: "Apple Support, 'Change the sound input settings on Mac'"
+      text: "Click Input, then select the device you want to use in the list of sound input devices."
+  note: "The em dashes in the first quote are the page's, written as hyphens by the normalization. The Windows 11 and Windows 10 steps differ slightly; the quotes are the Windows 11 ones. Windows Support pages print no date (ms.date 2026-08-19 and 2026-08-25 in metadata)."
+  verdict: "Supported. The slide row 'Speakers, headset: choose it as the sound output (and microphone)' is right."
 
 shared_drive:
   item: 13
   claims:
-    - claim: "exFAT can be read and written by both Windows and macOS."
-      status: unconfirmed
+    - claim: "exFAT can be used on both Windows and macOS (a drive formatted exFAT works with both)."
+      status: confirmed
+      read_via: raw_html
+      detail: "Apple, 'Format a disk for Windows computers in Disk Utility on Mac', says you can format an external disk 'that you can use with both a Microsoft Windows-based computer and a Mac' and offers ExFAT for disks over 32 GB (MS-DOS (FAT) for 32 GB or less). Apple's 'File system formats available in Disk Utility on Mac' calls both 'File systems that are compatible with Windows'. Apple's 'If your Mac can't save files to an external drive' lists 'MS-DOS (FAT) or ExFat' among the formats a Mac can use, and calls them 'Windows-compatible formats'. Microsoft's exFAT licensing page says exFAT 'enables seamless file exchange between devices that use removable storage, regardless of device or operating system', and that it is 'included in Windows operating systems since Windows CE 6.0 and Windows Vista SP1'; Microsoft's file-system comparison page lists exFAT as one of 'the four main Windows file systems'. No page opened uses the words 'read and write' for macOS and exFAT in one sentence, so 'read and write' is the closest reading of 'use with both' and of the Mac page that treats exFAT as a format a Mac can save to. Consider 'both Windows and macOS can use'."
     - claim: "NTFS is read-only on a Mac by default."
+      status: secondary
+      read_via: raw_html
+      detail: "Apple, 'If your Mac can't save files to an external drive': 'Disk Utility does not support NTFS format, which your Mac might be able to read from, but not write to.' That is Apple's own words, but they say 'might be able to read', not 'read-only by default'. Use Apple's wording, not 'read-only by default'. Not on a slide."
+    - claim: "WINDOWS: eject / 'safely remove' a drive before unplugging it."
+      status: confirmed
+      read_via: raw_html
+      detail: "Microsoft Support, 'Safely remove hardware in Windows': 'To avoid losing data, always safely remove hardware devices like USB flash drives or external hard drives before disconnecting them.' and 'In the menu that pops up, select Eject <device> for the hardware device that needs to be removed.'"
+    - claim: "MAC: eject a drive before unplugging it."
       status: unconfirmed
-    - claim: "Eject / 'safely remove' a drive before unplugging it (Windows and Mac)."
-      status: unconfirmed
-  source_urls: []
-  quote: null
-  note: "Not searched (budget). Candidate pages for a follow-up (researcher's memory, NOT seen): Apple Support 'File system formats available in Disk Utility on Mac'; Apple Support on ejecting disks; Microsoft Support 'Safely remove hardware in Windows'. Whether Apple states NTFS read-only behavior on a current page is uncertain."
+      read_via: raw_html
+      detail: "Apple documents HOW to eject ('Connect and use other storage devices with Mac': 'Select the item to eject, then choose File > Eject.', or the Eject button beside the name in the Finder sidebar) and its 'If you can't eject a disk on Mac, try these solutions' page treats ejecting as the step before disconnecting ('If you still can't eject the disk, choose Apple menu > Shut Down. Disconnect the disk from your computer, then start up your computer again.'), but no Apple page opened (four were searched for it) says 'eject before unplugging' in so many words. The Mac half of the slide is a reasonable reading of Apple's pages, not an Apple sentence: do not attribute the instruction to Apple; cite Microsoft for the rule and Apple only for how to eject."
+  source_urls:
+    - https://support.apple.com/guide/disk-utility/format-a-disk-for-windows-computers-dskutl1010/mac
+    - https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac
+    - https://support.apple.com/en-us/101830
+    - https://www.microsoft.com/en-us/legal/intellectualproperty/tech-licensing/programs
+    - https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison
+    - https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows
+    - https://support.apple.com/guide/mac-help/connect-storage-devices-mac-mchl027f1d66/mac
+    - https://support.apple.com/guide/mac-help/eject-a-disk-mac-solutions-mchlp1285/mac
+  quotes:
+    - speaker: "Apple Support, 'Format a disk for Windows computers in Disk Utility on Mac'"
+      text: "In Disk Utility, you can format an external disk that you can use with both a Microsoft Windows-based computer and a Mac."
+    - speaker: "same article"
+      text: "ExFAT: Choose this format if the size of the disk is over 32 GB."
+    - speaker: "same article"
+      text: "MS-DOS (FAT): Choose this format if the size of the disk is 32 GB or less."
+    - speaker: "Apple Support, 'File system formats available in Disk Utility on Mac'"
+      text: "MS-DOS (FAT) and ExFAT: File systems that are compatible with Windows."
+    - speaker: "Apple Support, 'If your Mac can't save files to an external drive'"
+      text: "MS-DOS (FAT) or ExFat: These are Windows-compatible formats. Disk Utility does not support NTFS format, which your Mac might be able to read from, but not write to."
+    - speaker: "Microsoft, 'Tech Licensing Programs: exFAT and more' (Microsoft Legal)"
+      text: "exFAT can handle extremely large file sizes and enables seamless file exchange between devices that use removable storage, regardless of device or operating system."
+    - speaker: "same page"
+      text: "exFAT has been included in Windows operating systems since Windows CE 6.0 and Windows Vista SP1."
+    - speaker: "Microsoft Learn, 'File System Functionality Comparison' (last updated 2023-03-27)"
+      text: "The following tables list functionality and feature support comparisons for the four main Windows file systems, NTFS, exFAT, UDF, and FAT32:"
+    - speaker: "Microsoft Support, 'Safely remove hardware in Windows'"
+      text: "To avoid losing data, always safely remove hardware devices like USB flash drives or external hard drives before disconnecting them."
+    - speaker: "same article"
+      text: "In the menu that pops up, select Eject <device> for the hardware device that needs to be removed."
+    - speaker: "Apple Support, 'Connect and use other storage devices with Mac', section 'Eject a storage device'"
+      text: "Select the item to eject, then choose File > Eject."
+    - speaker: "Apple Support, 'If you can't eject a disk on Mac, try these solutions'"
+      text: "If you still can't eject the disk, choose Apple menu > Shut Down. Disconnect the disk from your computer, then start up your computer again."
+  note: "Apple's FAT/exFAT split is by disk size (FAT up to 32 GB, exFAT over 32 GB); the slide's 'format it as exFAT' suits any modern external drive, but a small flash drive may be sold as FAT32. None of the Apple pages print a date (footer shows only 'Copyright 2026 Apple Inc.'); Microsoft's licensing page prints none."
+  verdict: "exFAT claim: supported. Mac eject-before-unplugging: Windows is supported in Microsoft's words; the Mac half is an inference from Apple's eject instructions. Slide wording that is safe: 'format it as exFAT, which both Windows and macOS can use; eject it (Windows: Safely Remove Hardware) before unplugging'."
 
 printer_setup:
   item: 14
-  claim: "Add/install a printer in Windows, set a default printer, print a test page."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  candidate_sources_seen_as_titles_only:
-    - "Microsoft Support, 'Add or install a printer in Windows' - https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows (appeared in a result list; content not seen)"
-    - "Microsoft Support, 'Fix printer connection and printing problems in Windows' - https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows (summary: drivers step; 'In most cases, you should select Replace the current driver.')"
-  note: "Not searched (budget). See item 5: from mid-2026 Windows prefers its inbox IPP driver for Mopria printers, so 'add a printer' on Windows 11 usually needs no maker's driver."
+  claim: "Add/install a printer in Windows (most printers install automatically), set a default printer, print a test page. Mac: add the printer in Printers & Scanners and choose the default there."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows
+    - https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows
+    - https://support.microsoft.com/en-us/windows/hardware/printer/fix-printing-problems-in-word-excel-or-other-apps
+    - https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows
+    - https://support.apple.com/guide/mac-help/add-and-manage-printers-mh14004/mac
+  quotes:
+    - speaker: "Microsoft Support, 'Set a default printer in Windows', 'Manually set the default printer'"
+      text: "To manually choose a default printer:"
+    - speaker: "same article, step 1"
+      text: "Select Start > Settings > Bluetooth & devices > Printers & scanners."
+    - speaker: "same article, step 2"
+      text: "Under Printer preferences, make sure Let Windows manage my default printer is turned Off."
+    - speaker: "same article, step 4"
+      text: "Next to the printer's name, select the Set as default button."
+    - speaker: "Microsoft Support, 'Fix printing problems in Word, Excel, or other apps', 'Step 4: Print a test page from Windows 11'"
+      text: "This helps confirm that Windows can communicate with the printer."
+    - speaker: "same section"
+      text: "Select your printer, then select Printer properties. On the General tab, select Print Test Page."
+    - speaker: "Microsoft Support, 'Fix printer connection and printing problems in Windows' (manual add steps)"
+      text: "Select Print a test page to confirm that the printer is working and then select Finish."
+    - speaker: "Apple Support, 'Add and manage printers on Mac', 'Set a default printer, or rename or remove a printer'"
+      text: "On your Mac, choose Apple menu > System Settings, then click Printers & Scanners in the sidebar."
+    - speaker: "same section"
+      text: "Set the default printer: Click the 'Default printer' pop-up menu, then choose a printer."
+  note: "The default-printer article has Windows 11 and Windows 10 versions of the steps; the quotes are the Windows 11 ones. Microsoft's 'Add or install a printer in Windows' quote (the printer 'normally installs automatically') is under maker_drivers.printers_now. The summary-era note that Windows prefers its inbox IPP driver for Mopria printers is still a plan (see printers_now). Windows Support pages print no date (ms.date 2026-08-26, 2026-01-07, 2026-08-06 in metadata); Apple's page prints none. On a Mac the test page is not documented on the pages opened (not claimed)."
+  verdict: "Supported for Windows (default printer, test page) and for the Mac default printer. The slide row 'Printer: load paper; install the ink or toner; set it as the default printer; print a test page' is supported for the last two steps; paper and ink are not sourced here."
 
 scanner_setup:
   item: 15
-  claim: "Scanner: plug in a USB scanner and turn it on and Windows usually installs it (or add it under Settings > Printers & scanners > Add device); scan with the Windows Scan app, which can be installed from the Microsoft Store if it is missing; scans are saved to Pictures > Scans by default. The maker's software or instructions are the route for wireless setup and extra features."
+  claim: "Scanner: plug in a USB scanner and turn it on and Windows usually installs it (or add it under Settings > Bluetooth & devices > Printers & scanners > Add device); scan with the Windows Scan app, which can be installed from the Microsoft Store if it is missing; scans are saved to Pictures/Scans by default. The maker's software or instructions are the route for wireless setup and extra features."
   status: confirmed
-  read_via: websearch_summary
+  read_via: raw_html
   source_urls:
     - https://support.microsoft.com/en-us/windows/hardware/printer/install-and-use-a-scanner-in-windows
   quotes:
-    - speaker: "Microsoft Support, 'Install and use a scanner in Windows' (one search; 'install it from the Microsoft Store' came back in three summaries)"
-      text: "If the Scan app doesn't appear in the search results, it might not be installed"
-    - speaker: "same article (one search)"
+    - speaker: "Microsoft Support, 'Install and use a scanner in Windows'"
+      text: "In most cases, Windows automatically discovers and installs both scanners connected locally and scanners located in the network."
+    - speaker: "same article"
+      text: "If the Scan app doesn't appear in the list of search results, it might not be installed."
+    - speaker: "same article"
+      text: "If a save location isn't selected, the default location the Windows Scan app saves scans to is the Pictures/Scans folder in the user folder."
+    - speaker: "same article"
       text: "For instructions on connecting a scanner with wireless capabilities to a wireless network, consult the instructions that came with the scanner or the manufacturer's website."
-  note: "The English article was summarized as about three years old, so Settings menu names may differ slightly on current Windows 11. An exact-phrase search for the remembered opening line 'you can usually start scanning pictures and documents right away' did NOT find the Microsoft page; do not use that wording."
+  note: "Summary-era quote 'If the Scan app doesn't appear in the search results, it might not be installed' was a paraphrase; the page says 'in the list of search results'. The page's menu path is 'Bluetooth & devices > Printers & scanners' with an 'Add device' button next to 'Add printer or scanner' (current Windows 11 wording). The 2026-10-23 worry that the opening line 'you can usually start scanning pictures and documents right away' was not on the page stands: it is not; use the quoted lines instead."
   verdict: "Supported."
 
 projector_setup:
   item: 16
-  claim: "Projector: select the input source, focus, and correct keystone (image shape)."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  note: "Not searched (budget). Candidate: an Epson projector user's guide page on image shape / keystone correction (files.support.epson.com hosts Epson HTML manuals; one such Epson scanner manual appeared in an unrelated search)."
+  claim: "Projector: choose the input source, focus, and correct the keystone (image shape)."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_source_selecting_multi_button_and_home_screen.html
+    - https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_focusing_ring_ebu50.html
+    - https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Concepts/image_shape_auto.html
+    - https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_shape_keystone_buttons.html
+    - https://esupportdownload.benq.com/esupport/PROJECTOR%20FOR%20CONSUMER/UserManual/GP520/GP520_UM_EN_260324150604.pdf
+  quotes:
+    - speaker: "Epson, PowerLite E24/W53+/W55+ (and related models) User's Guide (6/2025), 'Selecting an Image Source'"
+      text: "When multiple image sources are connected to the projector, such as a computer and DVD player, you can switch from one image source to the other."
+    - speaker: "same page"
+      text: "Press the Source Search button on the control panel or remote control until you see the image from the source you want."
+    - speaker: "same guide, 'Focusing the Image Using the Focus Ring'"
+      text: "You can correct the focus using the focus ring."
+    - speaker: "same page, steps 1-2"
+      text: "Turn on the projector and display an image. Rotate the focus ring to adjust the focus."
+    - speaker: "same guide, 'Image Shape'"
+      text: "You can project an even, rectangular image by placing the projector directly in front of the center of the screen and keeping it level. If you place the projector at an angle to the screen, or tilt it up or down, or off to the side, you may need to correct the image shape."
+    - speaker: "same page"
+      text: "For the best quality images, we recommend adjusting the installation position of the projector to achieve the correct image size and shape."
+    - speaker: "same guide, 'Correcting the Image Shape with the Keystone Buttons'"
+      text: "You can use the projector's keystone correction buttons to correct the shape of an image that is unevenly rectangular."
+    - speaker: "BenQ, Digital Projector User Manual, Home Series GP520 (Copyright 2026), 'Changing the input source'"
+      text: "Connect a device to one of the projector's input ports. Press the source key on the remote control and select the desired input source from the source menu."
+    - speaker: "same manual, 'Adjusting the projected image: Fine-tuning the image clarity'"
+      text: "To sharpen the picture, adjust the focus."
+    - speaker: "same manual, 'Fitting the image to your screen: Keystone'"
+      text: "The keystone effect refers to the situation where the projected image is noticeably wider at the top / bottom / left / right."
+  note: "Both makers support the three tasks. They do NOT fix an order between focus and keystone: Epson's guide lists Image Shape, zoom, focus, then source; BenQ's manual lists focus, then keystone, then (later) input source. What both say is that an image has to be showing first (Epson's focus page starts 'Turn on the projector and display an image.', and the keystone page starts the same way). Newer projectors (the BenQ GP520) adjust focus and keystone automatically at startup. 'Squaring the picture' is the slide's gloss; Epson's words are 'an even, rectangular image' and 'correct the shape of an image that is unevenly rectangular'. The Epson manual prints '6/2025 CPD-65860R1' (Copyright 2025 Epson America, Inc.)."
+  verdict: "Supported with one wording fix: say 'choose the input source so there's a picture, then focus it and fix the keystone (square it up)'. Do not imply a required order between focus and keystone."
 
 tv_input:
   item: 17
-  claim: "Smart TV: select the HDMI input the computer is connected to."
-  status: unconfirmed
-  source_urls: []
-  quote: null
-  note: "Not searched (budget). Candidate: a TV maker's support page (Samsung, LG, Sony) on changing the input source."
+  claim: "Smart TV: select the HDMI input (source) the computer is connected to, using the remote's Source (Samsung) or Input / External Input (LG) button."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://www.samsung.com/au/support/tv-audio-video/connect-external-devices-and-switch-sources-on-a-samsung-tv0/
+    - https://www.samsung.com/ae/support/tv-audio-video/how-to-change-samsung-tv-source/
+    - https://www.lg.com/africa/support/product-help/CT20080005-20154713340981
+  quotes:
+    - speaker: "Samsung Australia, 'Connect External Devices and Switch Sources on a Samsung TV' (intro)"
+      text: "Once the connection is complete, you'll be able to switch the TV's input source in the Connected Devices menu so you can use your desired device."
+    - speaker: "same page, 'Connect a PC'"
+      text: "Connect a PC You can connect a PC using an HDMI cable. 1 Connect one end of the HDMI cable to the PC. 2 Connect the other end of the cable to the HDMI IN port on the TV. 3 If the device is not automatically recognised, it will appear as an HDMI port in Connected Devices."
+    - speaker: "Samsung Gulf (AE), 'How to change the source on a Samsung TV' (Last Update date 2026-06-15)"
+      text: "To change the source on your Samsung TV, press the Source button on the remote control to cycle through available inputs such as HDMI, airplay, or external devices."
+    - speaker: "LG Nigeria (LG Africa Help Library), 'How to Connect a Set-Top Box' (page dated 14/08/2025)"
+      text: "Press the [External Input] button on the TV remote and select the input mode corresponding to the HDMI port number connected to the set-top box on the TV screen."
+  note: "Regional pages: the US Samsung page opened ('Connect your cable box and other devices to your Samsung TV') is about cable boxes and has no laptop section, and LG USA's Help Library pages did not return their article text to a scripted request. Menu names vary by model and region (Samsung pages say so); the LG page is about a set-top box but its step (choose the HDMI input for the port you plugged into) is the same. The Samsung AU page prints no date."
+  verdict: "Supported. 'Choose the HDMI input it's plugged into' is exactly the makers' instruction."
 
 # ---------------------------------------------------------------------------
 # LECTURE CHECK (item by item)
 # ---------------------------------------------------------------------------
 lecture_check:
   - item: "1 Plug and play"
-    verdict: "Supported (ms_pnp + ms_driver_rules). Microsoft's definition is about recognizing the device; say the driver is loaded 'if Windows can find a matching one (on the PC or from Windows Update)'."
+    verdict: "Supported (ms_pnp + ms_driver_rules). Microsoft's definition is about recognizing the device; the driver part comes from the rules page: PnP uses a compatible driver on the computer, else searches Windows Update."
   - item: "2 Driver"
-    verdict: "Supported (ms_driver): 'A driver is a software component that lets the operating system and a device communicate...'"
+    verdict: "Supported (ms_driver): 'A driver is a software component that lets the operating system and a device communicate.'"
   - item: "3 Windows Update / maker's site / warning"
-    verdict: "Supported, warning included (ms_update_drivers: 'Avoid downloading drivers from any websites other than the manufacturer's official site.'). Re-open the page before quoting."
+    verdict: "Supported, warning included (ms_update_drivers: 'Avoid downloading drivers from any websites other than the manufacturer's official site.'). Re-opened and confirmed verbatim."
   - item: "4 Class drivers"
-    verdict: "Supported (ms_usb_classes); HID, mass storage, audio, video rows confirmed. Device examples (keyboards/mice = HID, etc.) not quoted in this session."
+    verdict: "Supported (ms_usb_classes); HID, mass storage, audio, video rows confirmed. Device examples: keyboards and mice = HID (ms_hid, Microsoft), webcams = UVC (ms_uvc). 'Works with every brand' is a fair paraphrase but not every feature (the page says class drivers 'might not support all of the features')."
   - item: "5 Printers/scanners/graphics"
-    verdict: "Graphics supported (ms_basic_display). Printers: OUT OF DATE - Windows 11 now prefers its inbox IPP driver for Mopria printers (ms_printer_eos). Scanners: Windows usually installs them; maker's software for wireless and extras."
+    verdict: "Graphics supported (ms_basic_display). Printers: the slide's 'usually Windows' built-in driver' is supported (Microsoft: 'Windows supports most printers out of the box'; ms_printer_eos plan). Scanners: Windows usually installs them; maker's software for wireless and extras."
   - item: "6 Device Manager"
     verdict: "Supported (ms_device_manager)."
   - item: "7 Enumeration, descriptors, USB-IF vendor IDs"
-    verdict: "Supported (ms_usb_descriptors, ms_usb_device_descriptors, usbif_vid). Say 'class codes', not 'the device descriptor includes a device class'."
+    verdict: "Supported (ms_usb_descriptors, ms_usb_device_descriptors). usbif_vid as cited (Getting a Vendor ID) does NOT contain 'assigns and maintains all vendor IDs ... one company'; that sentence is on usb.org/developers. Say 'class codes', not 'the device descriptor includes a device class' (the slide already does)."
   - item: "8 USB\\VID_xxxx&PID_xxxx, hex, matched to a driver"
-    verdict: "Supported (ms_usb_ids, ms_hardware_ids)."
+    verdict: "Supported (ms_usb_ids, ms_hardware_ids). The slide's 'Microsoft's own example is USB\\VID_045E&PID_078E; 045E is Microsoft's vendor ID' is supported (ms_usbdevice for the example; ms_usb_device_descriptors shows 'idVendor: 0x045E (Microsoft Corporation)')."
   - item: "9 Logitech 046D / C52B"
-    verdict: "046D supported by Logitech spec pages (one search). C52B unconfirmed; use a different example or label it 'as reported by Device Manager on a test PC' after checking a real receiver."
+    verdict: "046D confirmed (Logitech spec page and USB-IF list). C52B unconfirmed; the slide does not use it."
   - item: "10 Keyboard controller, HID polling"
-    verdict: "Not researched; skip."
-  - item: "11 Camera privacy; 12 sound output; 13 exFAT/NTFS/eject; 14 add printer/default/test page; 16 projector; 17 TV input"
-    verdict: "Not researched (search budget exhausted). All unconfirmed; need a follow-up session."
+    verdict: "Controller: secondary (TI SLAA514 + Microsoft Win32 scan codes). HID polling: unconfirmed; skip."
+  - item: "11 Camera privacy; 12 sound output; 13 exFAT/eject; 14 add printer/default/test page; 16 projector; 17 TV input"
+    verdict: "All now sourced (see items). Wording fixes: Mac 'eject before unplugging' has no Apple sentence; projector 'then' order between focus and keystone is not in the makers' manuals."
   - item: "15 Scanner"
     verdict: "Supported (ms_scanner)."
 
 # ---------------------------------------------------------------------------
 # SOURCES
 # ---------------------------------------------------------------------------
+# date_shown = a date the page prints ('Last updated on ...'); null = none printed. accessed = 2026-10-24
+# unless read_note says otherwise.
 sources:
   # --- Plug and play and drivers -----------------------------------------
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-plug-and-play-manager
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Windows Kernel-Mode Plug and Play Manager"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2025-05-12"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/understanding-windows-update-automatic-and-optional-rules-for-driver-distribution
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Understanding Windows Update rules for driver distribution"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2024-09-20"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "The page's title is 'Understanding Windows Update rules for driver distribution' (the URL slug has 'automatic-and-optional'). refs.bib ms_driver_rules says 'Understanding Windows Update Rules for Driver Distribution' (capital R): fine."
   - url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb490837(v=technet.10)
     publisher: "Microsoft (Microsoft Learn, previous versions, Windows XP)"
     title: "Plug and Play"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2009-09-11"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "What is a Driver?"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "What is a driver?"
+    date_shown: "2025-10-31"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6
     publisher: "Microsoft Support"
     title: "Update drivers through Device Manager in Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://support.microsoft.com/en-us/windows/hardware/drivers/automatically-get-recommended-and-updated-hardware-drivers
     publisher: "Microsoft Support"
     title: "Automatically get recommended and updated hardware drivers"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-    read_note: "Also served at https://support.microsoft.com/help/15046"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Also served at https://support.microsoft.com/help/15046. HTML metadata ms.date 03/11/2026 (not printed on the page)."
   - url: https://www.intel.com/content/www/us/en/support/articles/000095799/graphics.html
     publisher: "Intel Corporation (Intel Support)"
     title: "Driver Updates for Intel Arc from Third-Party Websites"
+    date_shown: null
     accessed: "2026-10-23"
     read_via: websearch_summary
-  # --- Class drivers --------------------------------------------------------
+    read_note: "Re-fetch on 2026-10-24 returned HTTP 403 (www.intel.com refuses scripted requests); the quote is still the search tool's rendering. Not cited on a slide."
+  # --- Class drivers, HID, keyboard ----------------------------------------
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "USB Device Class Drivers Included in Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2025-06-13"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/usb-video-class-driver-overview
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "USB Video Class Driver Overview"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "USB Video Class driver overview"
+    date_shown: "2024-12-18"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/
+    publisher: "Microsoft (Microsoft Learn, Windows drivers)"
+    title: "Develop Windows device drivers for Human Interface Devices (HID)"
+    date_shown: "2024-10-22"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-clients
+    publisher: "Microsoft (Microsoft Learn, Windows drivers)"
+    title: "HID Clients Overview"
+    date_shown: "2024-09-20"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers
+    publisher: "Microsoft (Microsoft Learn, Windows drivers)"
+    title: "Developing Keyboard and Mouse HID Client Drivers"
+    date_shown: "2025-04-16"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-over-usb
+    publisher: "Microsoft (Microsoft Learn, Windows drivers)"
+    title: "HID Over USB Overview"
+    date_shown: "2024-01-11"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Opened to look for HID polling text; none."
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-class-system-driver--usbaudio-sys-
+    publisher: "Microsoft (Microsoft Learn, Windows drivers)"
+    title: "USB Audio Class System Driver (Usbaudio.sys)"
+    date_shown: "2021-12-15"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input
+    publisher: "Microsoft (Microsoft Learn, Win32 apps)"
+    title: "Keyboard Input Overview"
+    date_shown: "2025-07-14"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.ti.com/lit/an/slaa514/slaa514.pdf
+    publisher: "Texas Instruments"
+    title: "USB Keyboard Using MSP430 Microcontrollers (Application Report SLAA514), by David Racine and Luis Reynoso"
+    date_shown: "December 2011"
+    accessed: "2026-10-24"
+    read_via: pdf_text
+    read_note: "Fetched from https://ti.com/lit/pdf/SLAA514 (redirects to the URL here)."
+  - url: https://www.usb.org/defined-class-codes
+    publisher: "USB Implementers Forum (USB-IF)"
+    title: "Defined Class Codes"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   # --- Printers, scanners, graphics ----------------------------------------
   - url: https://support.microsoft.com/en-us/windows/hardware/printer/download-and-install-the-latest-printer-drivers
     publisher: "Microsoft Support"
     title: "Download and install the latest printer drivers"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-  - url: https://support.microsoft.com/en-my/help/4492989/windows-10-how-to-install-the-latest-driver-for-your-printer
-    publisher: "Microsoft Support"
-    title: "How to install the latest driver for your printer (Windows 10)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "The old Windows 10 article support.microsoft.com/help/4492989 ('How to install the latest driver for your printer') redirects here, so it is no longer a separate source."
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/end-of-servicing-plan-for-third-party-printer-drivers-on-windows
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "End of Servicing Plan for Third-Party Printer Drivers on Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "End of servicing plan for third-party printer drivers on Windows"
+    date_shown: "2025-05-09"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows/modern-print/windows-ready-print
     publisher: "Microsoft (Microsoft Learn)"
-    title: "Windows Ready Print and Windows Protected Print Mode"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Windows Ready Print and Windows protected print mode"
+    date_shown: "2026-06-18"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-printer-in-windows
+    publisher: "Microsoft Support"
+    title: "Add or install a printer in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://mopria.org/scan-with-windows
     publisher: "Mopria Alliance"
-    title: "Scan With Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Scanning with Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://support.microsoft.com/en-us/windows/hardware/printer/install-and-use-a-scanner-in-windows
     publisher: "Microsoft Support"
     title: "Install and use a scanner in Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "HTML metadata ms.date 09/24/2025 (not printed on the page)."
   - url: https://support.microsoft.com/en-au/word/insert-scanned-text-or-images-into-word
     publisher: "Microsoft Support"
     title: "Insert scanned text or images into Word"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://support.microsoft.com/en-us/windows/hardware/display-graphics/microsoft-basic-display-adapter-in-windows
     publisher: "Microsoft Support"
     title: "Microsoft basic display adapter in Windows"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   # --- Device Manager --------------------------------------------------------
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Using Device Manager"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2025-04-23"
+    accessed: "2026-10-24"
+    read_via: raw_html
   # --- USB descriptors, enumeration, IDs -----------------------------------
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-descriptors
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "USB Descriptors"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "USB descriptors"
+    date_shown: "2024-01-17"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "USB Device Descriptors"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "USB device descriptors"
+    date_shown: "2024-11-18"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_device_descriptor
     publisher: "Microsoft (Microsoft Learn, Windows driver API reference)"
     title: "_USB_DEVICE_DESCRIPTOR structure (usbspec.h)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2021-04-01"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ms923225(v=msdn.10)
     publisher: "Microsoft (Microsoft Learn, previous versions, Windows CE 5.0)"
     title: "USB_DEVICE_DESCRIPTOR (Windows CE 5.0)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2012-09-14"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/archive/blogs/xiz/usb-device-enumeration-process
     publisher: "Microsoft (archived MSDN blog of a Microsoft employee)"
     title: "USB Device ENUMERATION PROCESS"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2013-11-03"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/case-study--troubleshooting-an-unknown-usb-device-by-using-etw-and-netmon
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "Case Study - Troubleshooting an Unknown USB Device"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-  - url: https://www.usb.org/getting-vendor-id
-    publisher: "USB Implementers Forum (USB-IF)"
-    title: "Getting a Vendor ID"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Case Study - Troubleshooting an Unknown USB Device by Using ETW and Netmon"
+    date_shown: "2025-05-29"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://www.usb.org/developers
     publisher: "USB Implementers Forum (USB-IF)"
     title: "Information for Developers"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.usb.org/getting-vendor-id
+    publisher: "USB Implementers Forum (USB-IF)"
+    title: "Getting a Vendor ID"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.usb.org/sites/default/files/vendor_ids07072026_0.pdf
+    publisher: "USB Implementers Forum (USB-IF)"
+    title: "Valid USB Vendor IDs (list of companies and decimal vendor IDs)"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: pdf_text
+    read_note: "File name suggests 2026-07-07; the list is 'updated quarterly' per usb.org/developers."
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/standard-usb-identifiers
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "Standard USB Identifiers"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Standard USB identifiers"
+    date_shown: "2024-11-05"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/enumeration-of-the-composite-parent-device
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Enumeration of USB composite devices"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2024-06-27"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hardware-ids
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Hardware ID"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2025-11-01"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/compatible-ids
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
     title: "Compatible ID"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: "2022-04-08"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/install/step-2--a-driver-for-the-device-is-selected
     publisher: "Microsoft (Microsoft Learn, Windows drivers)"
-    title: "Step 2: A Driver for the Device is Selected"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Step 2: A driver for the device is selected"
+    date_shown: "2023-03-23"
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/en-us/windows/client-management/client-tools/manage-device-installation-with-group-policy
     publisher: "Microsoft (Microsoft Learn)"
     title: "Manage Device Installation with Group Policy"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-  - url: https://learn.microsoft.com/en-us/uwp/api/windows.devices.usb.usbdevice?view=winrt-28000
+    date_shown: "2025-08-18"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/uwp/api/windows.devices.usb.usbdevice
     publisher: "Microsoft (Microsoft Learn, Windows apps API reference)"
     title: "UsbDevice Class (Windows.Devices.Usb)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Fetched with a ?view=winrt-28000 suffix (the site's own redirect); the refs.bib URL without the suffix works too."
   # --- Logitech ----------------------------------------------------------------
-  - url: https://support.logi.com/hc/zh-cn/articles/360023464573-Logitech-HD-Webcam-C310-Technical-Specifications
+  - url: https://support.logi.com/hc/en-us/articles/360023464573-Logitech-HD-Webcam-C310-Technical-Specifications
     publisher: "Logitech (Logitech Support)"
     title: "Logitech HD Webcam C310 Technical Specifications"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-    read_note: "Locale as returned by search (zh-cn). Seven sibling spec pages (C100, C160, C200, C210, C270, G303, G400) were returned by the same 'VID_046D' search."
-  - url: https://support.logi.com/hc/zh-cn/articles/360023307014
-    publisher: "Logitech (Logitech Support)"
-    title: "Logitech Webcam C200 Technical Specifications (Chinese-locale title)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-  - url: https://support.logi.com/hc/de-at/articles/360023462133-C210-Technical-Specifications
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.logi.com/hc/en-us/articles/360023462133-C210-Technical-Specifications
     publisher: "Logitech (Logitech Support)"
     title: "C210 Technical Specifications"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-  - url: https://support.logi.com/hc/en-us/articles/360023375193-Logitech-game-devices-compatible-with-Logitech-Gaming-Software-5-10
-    publisher: "Logitech (Logitech Support)"
-    title: "Logitech game devices compatible with Logitech Gaming Software 5.10"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://learn.microsoft.com/fr-fr/answers/questions/5585493/recherche-du-pilote-de-cl-usb-logitech-unifying-us
     publisher: "Microsoft Q&A (community forum; NOT used as evidence)"
     title: "Recherche du pilote de cle USB Logitech Unifying (USB Receiver C52B)"
+    date_shown: null
     accessed: "2026-10-23"
     read_via: websearch_summary
   - url: https://learn.microsoft.com/en-us/answers/questions/2548036/previously-known-usb-devices-stop-being-recognized
     publisher: "Microsoft Q&A (community forum; NOT used as evidence)"
     title: "Previously known usb devices stop being recognized"
+    date_shown: null
     accessed: "2026-10-23"
     read_via: websearch_summary
+  # --- Per-device setup steps (items 11-17) ------------------------------------
+  - url: https://support.microsoft.com/en-us/windows/privacy/manage-app-permissions-for-a-camera-in-windows
+    publisher: "Microsoft Support"
+    title: "Manage app permissions for a camera in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy
+    publisher: "Microsoft Support"
+    title: "Windows camera, microphone, and privacy"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows
+    publisher: "Microsoft Support"
+    title: "Fix sound or audio problems in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows
+    publisher: "Microsoft Support"
+    title: "Fix audio issues when no sound plays from speakers or headphones in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems
+    publisher: "Microsoft Support"
+    title: "Fix microphone problems"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/printer/set-a-default-printer-in-windows
+    publisher: "Microsoft Support"
+    title: "Set a default printer in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/printer/fix-printing-problems-in-word-excel-or-other-apps
+    publisher: "Microsoft Support"
+    title: "Fix printing problems in Word, Excel, or other apps"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows
+    publisher: "Microsoft Support"
+    title: "Fix printer connection and printing problems in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.microsoft.com/en-us/windows/hardware/safely-remove-hardware-in-windows
+    publisher: "Microsoft Support"
+    title: "Safely remove hardware in Windows"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.microsoft.com/en-us/legal/intellectualproperty/tech-licensing/programs
+    publisher: "Microsoft (Microsoft Legal)"
+    title: "Tech Licensing Programs: exFAT and more"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison
+    publisher: "Microsoft (Microsoft Learn, Win32 apps)"
+    title: "File System Functionality Comparison"
+    date_shown: "2023-03-27"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/control-access-to-your-camera-mchlf6d108da/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "Control access to the camera on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/change-the-sound-output-settings-mchlp2256/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "Change the sound output settings on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/change-the-sound-input-settings-mchlp2567/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "Change the sound input settings on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/add-and-manage-printers-mh14004/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "Add and manage printers on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "The shorter URL .../guide/mac-help/mh14004/mac redirects to the Mac User Guide welcome page; use the long form."
+  - url: https://support.apple.com/guide/disk-utility/format-a-disk-for-windows-computers-dskutl1010/mac
+    publisher: "Apple (Apple Support, Disk Utility User Guide)"
+    title: "Format a disk for Windows computers in Disk Utility on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac
+    publisher: "Apple (Apple Support, Disk Utility User Guide)"
+    title: "File system formats available in Disk Utility on Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/en-us/101830
+    publisher: "Apple (Apple Support)"
+    title: "If your Mac can't save files to an external drive"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/connect-storage-devices-mac-mchl027f1d66/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "Connect and use other storage devices with Mac"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://support.apple.com/guide/mac-help/eject-a-disk-mac-solutions-mchlp1285/mac
+    publisher: "Apple (Apple Support, Mac User Guide)"
+    title: "If you can't eject a disk on Mac, try these solutions"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_source_selecting_multi_button_and_home_screen.html
+    publisher: "Epson America, Inc. (PowerLite E24/W53+/W55+, EX3290, EB-FH08/EB-X52/EB-E12 User's Guide)"
+    title: "Selecting an Image Source"
+    date_shown: "6/2025 (guide edition CPD-65860R1; Copyright 2025 Epson America, Inc.; the edition line is on the guide's Copyright Attribution page, Appendix/Reference/EB992F/copyright_date_number_eb992f.html)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_focusing_ring_ebu50.html
+    publisher: "Epson America, Inc. (same User's Guide)"
+    title: "Focusing the Image Using the Focus Ring"
+    date_shown: "6/2025 (guide edition CPD-65860R1)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Concepts/image_shape_auto.html
+    publisher: "Epson America, Inc. (same User's Guide)"
+    title: "Image Shape"
+    date_shown: "6/2025 (guide edition CPD-65860R1)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://files.support.epson.com/docid/cpd6/cpd65860/EN/Basic_Use/Tasks/image_shape_keystone_buttons.html
+    publisher: "Epson America, Inc. (same User's Guide)"
+    title: "Correcting the Image Shape with the Keystone Buttons"
+    date_shown: "6/2025 (guide edition CPD-65860R1)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://esupportdownload.benq.com/esupport/PROJECTOR%20FOR%20CONSUMER/UserManual/GP520/GP520_UM_EN_260324150604.pdf
+    publisher: "BenQ Corporation"
+    title: "Digital Projector User Manual, Home Series GP520"
+    date_shown: "2026 (Copyright 2026 by BenQ Corporation)"
+    accessed: "2026-10-24"
+    read_via: pdf_text
+  - url: https://www.samsung.com/au/support/tv-audio-video/connect-external-devices-and-switch-sources-on-a-samsung-tv0/
+    publisher: "Samsung Electronics Australia"
+    title: "Connect External Devices and Switch Sources on a Samsung TV"
+    date_shown: null
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.samsung.com/ae/support/tv-audio-video/how-to-change-samsung-tv-source/
+    publisher: "Samsung Gulf (Samsung Electronics)"
+    title: "How to change the source on a Samsung TV"
+    date_shown: "2026-06-15 (Last Update date)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+  - url: https://www.lg.com/africa/support/product-help/CT20080005-20154713340981
+    publisher: "LG Electronics (LG Nigeria / Africa Help Library)"
+    title: "[LG OLED TV HDMI Connection] How to Connect a Set-Top Box"
+    date_shown: "14/08/2025"
+    accessed: "2026-10-24"
+    read_via: raw_html
 
 # ---------------------------------------------------------------------------
 # NOTES: conflicts, uncertainty, things not to say
 # ---------------------------------------------------------------------------
 notes:
-  - topic: "Nothing in this file was read as a full page"
-    text: "Only WebSearch was used, and every quote is the search tool's rendering of the page. Quotes marked 'exact-phrase hit' or 'seen in two searches' are the most reliable; re-open every page before a slide quotes it verbatim."
-  - topic: "Search budget ran out"
-    text: "WebSearch refused further calls after about 52 searches (limit of 200 per turn shared with other agents). Items 10, 11, 12, 13, 14, 16 and 17 were not searched and are all unconfirmed. The cross-check searches for Logitech (USB-IF vendor list, a second Logitech spec page) were refused too."
+  - topic: "What changed on 2026-10-24"
+    text: "All sources the slides cite were re-opened and every recorded quote was re-checked verbatim. About a dozen summary-era quotes were reworded or not on the page; each is corrected where it appears (plug_and_play.driver_found_automatically, printers_traditional, printers_now, graphics, device_manager, usb_enumeration, hardware_ids.matching, class_code_wrinkle). Wording that came back changed: Hardware ID page (rewritten), Windows XP PnP page (the 'not guaranteed' sentence is not there), the Windows 10 printer article (now redirects)."
+  - topic: "usbif_vid cites the wrong page for its sentence"
+    text: "refs.bib usbif_vid = https://www.usb.org/getting-vendor-id. That page only says membership includes a vendor ID and gives fees. The sentence 'The USB Implementers Forum is the authority which assigns and maintains all USB Vendor ID Numbers. Each number is assigned to one company which has exclusive rights to its use.' is on https://www.usb.org/developers. The slide's 'assigns every vendor ID, so no two companies share one' needs the developers page."
   - topic: "Printers changed in 2026"
-    text: "Microsoft's end-of-servicing plan moves Windows 11 to its inbox IPP class driver for Mopria-certified printers (no new third-party printer drivers on Windows Update from 2026-01-15; ranking prefers the inbox driver from 2026-07-01; third-party updates end 2027-07-01 except security). 'Printers often need the maker's driver' is now true mainly of older or non-Mopria printers. Whether the July 2026 ranking change shipped on schedule was not confirmed."
+    text: "Microsoft's end-of-servicing plan moves Windows 11 to its inbox IPP class driver for Mopria-certified printers (no new third-party printer drivers on Windows Update from 2026-01-15; ranking prefers the inbox driver from 2026-07-01; third-party updates end 2027-07-01 except security). The page is a plan (last updated 2025-05-09), so the July 2026 ranking change is not confirmed as shipped. 'Printers often need the maker's driver' is now true mainly of older or non-Mopria printers; Microsoft's 'Add or install a printer' page says 'Windows supports most printers out of the box'."
   - topic: "Device class is often in the interface descriptor"
-    text: "Composite devices put 0 (or the IAD code 0xEF) in the device descriptor's class field and declare classes per interface; Microsoft's own sample webcam descriptor shows bDeviceClass 0xEF. Say 'descriptors include class codes' rather than 'the device descriptor includes a device class'."
+    text: "USB-IF: the HID, Mass Storage, Audio and Video class codes can be used only in interface descriptors. Composite devices put 0 (or the IAD code 0xEF) in the device descriptor's class field; Microsoft's own sample webcam descriptor shows bDeviceClass 0xEF. Say 'descriptors include class codes' rather than 'the device descriptor includes a device class'."
   - topic: "Logitech IDs"
-    text: "VID 046D = Logitech is on Logitech's own spec pages (one search). PID C52B = Unifying receiver appears only in community posts and Linux lsusb output, so it is unconfirmed. Microsoft documents its own example 'USB\\VID_045E&PID_078E', which is a safe alternative."
+    text: "VID 046D = Logitech Inc. (decimal 1133) is confirmed on Logitech's spec page and in the USB-IF list. PID C52B = Unifying receiver appears only in community posts and Linux lsusb output, so it is unconfirmed. Microsoft documents its own example 'USB\\VID_045E&PID_078E' (045E = Microsoft Corporation = 1118), which is the safe example."
   - topic: "Microsoft Q&A is not Microsoft documentation"
     text: "Several search results were Microsoft Q&A threads on learn.microsoft.com/answers. They are volunteer or AI-generated answers and were not used as evidence."
+  - topic: "Slide wording not supported as written"
+    text: "(1) Item 13 Mac: 'eject it before unplugging' has no Apple sentence behind it (Windows does). (2) Item 16: the order 'choose its input source, then focus, and fix the keystone' - sources agree an image must be showing first, but neither maker orders focus before keystone. (3) Item 4: 'One driver built into the OS works with every brand in the class' - class drivers 'might not support all of the features' of a class; the slide's other row says the maker's app adds extras, which is consistent. (4) usbif_vid: wrong page (above)."
   - topic: "Arithmetic in this file (researcher's own)"
-    text: "0x046D = 1133; 0xC52B = 50475; 0x045E = 1118."
+    text: "0x046D = 1133 (matches USB-IF); 0xC52B = 50475; 0x045E = 1118 (matches USB-IF)."

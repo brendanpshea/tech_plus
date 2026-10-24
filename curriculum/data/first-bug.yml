@@ -2,63 +2,75 @@
 #   for the lecture "Setting Up Peripherals, and Fixing Them When They Break" (Lecture 6),
 #   slide 20 "Why a problem is called a 'bug'" (history) and the reading-version .more block on the
 #   full logbook story; also P22 (the logbook photo, deferred).
-# Prepared 2026-10-23. Audience: late high school / early college.
+# Prepared 2026-10-23 from search-result summaries; sources re-opened and quotes checked 2026-10-24.
+# Audience: late high school / early college.
 #
 # How to read this file
 #   - Same conventions as curriculum/data/display-bandwidth.yml and connectors.yml. Every factual item
 #     carries source_urls (full records are in the `sources` list at the bottom, matched by url).
 #   - status: confirmed   = stated by an authoritative body for this subject (Smithsonian National Museum
 #                           of American History, U.S. Naval History and Heritage Command, Computer History
-#                           Museum, the Thomas A. Edison Papers at Rutgers, IEEE) in its own wording, as that
-#                           wording reached the researcher. In THIS file every source has
-#                           read_via: websearch_summary (see below), so 'confirmed' means 'the authoritative
-#                           source's wording, as shown in search results'.
-#   - status: secondary   = taken from a reliable source that is not the record-holder (here: the Navy's CHIPS
-#                           magazine, JSTOR Daily, the IEEE Computer Society's 'Computer Pioneers' profile), or
-#                           a quotation of a primary document (Edison's letter) whose full text was seen only
-#                           in secondary transcriptions
+#                           Museum, IEEE) in its own wording, read in the page itself (the source's
+#                           `read_via` says how). Where an item still rests on a search summary, the item says so.
+#   - status: secondary   = taken from a reliable source that is not the record-holder (here: JSTOR Daily,
+#                           the IEEE Computer Society's 'Computer Pioneers' profile, the Navy's CHIPS
+#                           magazine), or a quotation of a primary document (Edison's letters) whose text was
+#                           seen only as printed in a secondary source (IEEE Spectrum)
 #   - status: computed    = arithmetic or inference done by the researcher (Claude); the reasoning is shown
 #   - status: unconfirmed = could not be verified from a reliable source; do NOT state in lecture as fact
-#   - Text in `quote` / `quotes` fields is the source's wording as it reached the researcher. Normalizations
-#     only: curly quotes, en/em dashes and non-breaking spaces converted to ASCII, extra whitespace
-#     collapsed, inner double quotes written as single quotes, line breaks joined.
-#   - read_via values: as in display-bandwidth.yml.
+#   - Text in `quote` / `quotes` fields is the source's wording. Normalizations only: curly quotes, en/em
+#     dashes and non-breaking spaces converted to ASCII, extra whitespace collapsed, inner double quotes
+#     written as single quotes, line breaks joined.
+#   - read_via values: raw_html / pdf_text / webfetch_summary as in connectors.yml, plus
 #       websearch_summary = the page was NOT opened. The text was seen only inside the WebSearch tool's
-#                           result summary for a search restricted to (or naming) that page. Such quotes
-#                           COULD BE PARAPHRASED or slightly reworded by the tool. Re-open the page and
-#                           compare before putting any of these quotes on a slide verbatim.
-#   - Why: in this session plain curl and the WebFetch tool both failed for every host. Only WebSearch
-#     worked, and its per-turn budget (shared with other agents) ran out partway through this research,
-#     so a few cross-checks planned for this file could not be run (listed under notes).
-#   - Wikipedia and Wikimedia Commons were not used as evidence anywhere in this file (they appeared in
-#     some search results and were ignored). Popular sites that also appeared (maketecheasier.com,
-#     siliconcanals.com, marinelink.com, a-z-animals.com, Atlas Obscura, Mental Floss, forum posts) are
-#     not used as evidence; where one raised a point worth checking, the item says so and is unconfirmed.
+#                           result summary. Such quotes COULD BE PARAPHRASED. Re-open the page and compare
+#                           before putting any of these quotes on a slide verbatim.
+#       raw_html          = the page's own HTML was downloaded and read. For the Smithsonian record it is the
+#                           raw JSON of the same record from the Smithsonian's own Open Access API
+#                           (api.si.edu), because americanhistory.si.edu and si.edu answered scripted
+#                           requests with a 'Smithsonian request verification' page (HTTP 403).
+#   - 2026-10-24 re-check, what was and was not opened:
+#       opened as raw HTML: NHHC photo record NH 96566-KN, CHM 'This Day in History' (September 9), CHM
+#         catalog 102640477, IEEE Spectrum (Edison), JSTOR Daily, IEEE Computer Society 'Computer Pioneers'
+#         (Hopper), the old Naval Historical Center caption (ibiblio mirror), the Edison Papers 'Quadruplex
+#         Telegraph' essay, three NHHC photo-policy pages, and the NMAH record (via api.si.edu).
+#       NOT opened (scripted requests refused; no workaround was tried beyond the official API above):
+#         NMAH web pages and the 'Grace under pressure' story (HTTP 403 verification page), the Edison
+#         Papers digital edition (LB003487, D7838ZAN: 'Verifying your browser' page), IEEE Xplore
+#         (Kidwell 1998: bot-challenge page, HTTP 202), Navy CHIPS on doncio.navy.mil (connection reset
+#         twice, by curl and by the WebFetch tool). Items resting on those pages keep websearch_summary,
+#         and their `accessed` stays 2026-10-23 (the date of the search summary); the 2026-10-24 attempt
+#         is in the source's read_note. Every source with read_via raw_html has accessed 2026-10-24.
+#   - Wikipedia and Wikimedia Commons were not used as evidence anywhere in this file. Popular sites that
+#     appeared in 2026-10-23 search results (maketecheasier.com, siliconcanals.com, marinelink.com,
+#     a-z-animals.com, Atlas Obscura, Mental Floss, forum posts) are not used as evidence; where one raised
+#     a point worth checking, the item says so and is unconfirmed.
+#   - No email address was used in any request; downloads used a generic browser User-Agent string.
 
 meta:
   topic: The 1947 Harvard Mark II logbook moth ('First actual case of bug being found'), who found it, Grace Hopper's role, where the logbook is, Edison's 1878 'bugs', and the U.S. Navy photo of the page
   prepared_on: "2026-10-23"
-  accessed_default: "2026-10-23"
+  verified_on: "2026-10-24"
+  accessed_default: "2026-10-24"
   audience: late high school / early college
   suggested_bib_keys:
-    nmah_bug: "Smithsonian NMAH object record 'Log Book With Computer Bug' (catalog 1994.0191.01) - date, wording, 'probably not Hopper's', location"
-    nhhc_bug: "Naval History and Heritage Command photo NH 96566-KN 'The First Computer Bug' - relay #70 Panel F, 9 September 1947, 'operators', 1988 at Dahlgren; the photo for P22"
-    chm_bug: "Computer History Museum, 'This Day in History' September 9 - 'one of the team members wrote in the log'; Hopper 'present' and 'made the incident famous'"
-    chm_bugphoto: "Computer History Museum catalog 102640477 (a print of the same Navy photo) - the '1545 Relay #70 Panel F (moth) in relay' line"
-    ieee_edison_bug: "IEEE Spectrum / The Institute, 'Did You Know? Edison Coined the Term Bug' - Edison's March 1878 (Orton) and November 1878 (Puskas) letters"
-    edison1878puskas: "Thomas A. Edison Papers, document LB003487, Edison to Theodore Puskas, 13 November 1878 (catalog record only)"
+    nmah_bug: "Smithsonian NMAH object record 'Log Book With Computer Bug' (ID number 1994.0191.01) - date, wording, 'probably not Hopper's', location"
+    nhhc_bug: "Naval History and Heritage Command photo NH 96566-KN 'The First Computer Bug' - Relay # 70 Panel F, 9 September 1947, 'operators', 1988 at Dahlgren; the photo for P22"
+    chm_bug: "Computer History Museum, 'This Day in History' September 9 - 'one of the team members wrote in the log'; Hopper 'was present and made the incident famous'"
+    chm_bugphoto: "Computer History Museum catalog 102640477 (a black-and-white photograph of the same logbook page) - the '1545 Relay #70 Panel F (moth) in relay' line"
+    ieee_edison_bug: "IEEE Spectrum / The Institute, 'Did You Know? Edison Coined the Term Bug' (Magoun and Israel, 1 Aug 2013) - Edison's March 1878 (Orton) and November 1878 (Puskas) letters"
   headline_findings:
-    - "Date, time, wording: 9 September 1947 (NMAH, NHHC, CHM). The entry is timed 1545 (3:45 p.m.) and reads '1545 Relay #70 Panel F (moth) in relay.' with the moth taped below and 'First actual case of bug being found.' (CHM catalog transcription; NHHC caption)."
-    - "Who: NHHC says 'The operators affixed the moth to the computer log'; NMAH says 'engineers'; CHM says 'one of the team members wrote in the log'. No reliable source names the finder or the writer."
-    - "Hopper: on the Mark II team in 1947 (NMAH) and the person who made the story famous in her lectures (CHM). NMAH: the log book 'was probably not Hopper's'. Sources DISAGREE on whether she was in the room: CHM says she 'was present'; the Navy's CHIPS magazine says she 'was always careful to admit that she was not present when the moth was discovered'."
-    - "Where: Smithsonian National Museum of American History, 'Log Book With Computer Bug', ID 1994.0191.01, transferred from the U.S. Navy's Naval Surface Warfare Center; listed as NOT on view. In 1988 it was in the Naval Surface Warfare Center Computer Museum at Dahlgren, Virginia (NHHC). The 1994 accession year is inferred from the catalog number."
-    - "Edison: IEEE says Edison used 'bug' for technical faults in letters of March 1878 (to Western Union's William Orton) and November 1878 (to Theodore Puskas: 'little faults and difficulties'); the term is in his notebooks from 1876. The Edison Papers list a 13 November 1878 Edison-to-Puskas letter on 'process of invention'."
-    - "Photo: NHHC NH 96566-KN 'The First Computer Bug', credited 'Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988'. NHHC says most of its photos are public domain and flags those that are not; the copyright field of this record was not seen."
-    - "Two common errors to avoid: the date 1945 (an old Navy caption and some Navy 'This Day' items) and 'the moth gave us the word debugging' (NHHC's caption implies it, but JSTOR Daily reports 'debug' in print in 1945)."
+    - "Date, time, wording: 9 September 1947 (NHHC, CHM, NMAH all read). The page is timed 1545 (3:45 p.m.) and reads '1545 Relay #70 Panel F (moth) in relay.' (CHM catalog description of its photograph); the moth is taped in with the note 'First actual case of bug being found.' (NHHC caption; CHM This Day in History; NMAH). The slide's wording is right."
+    - "Who: nobody is named. NHHC: 'The operators affixed the moth to the computer log'. NMAH: 'engineers ... found a moth ... They taped the insect in their logbook'. CHM: 'a team of computer scientists and engineers reported a moth' and 'one of the team members wrote in the log'. IEEE Spectrum: 'After a technician found the moth'. JSTOR Daily: 'somebody taped it to the log book'."
+    - "Hopper: NMAH (read): 'Among those working on the Mark II in 1947 was mathematician and computer programmer Grace Hopper' and 'This log book was probably not Hopper's, but she and the rest of the Mark II team helped popularize the use of the term computer bug and the related phrase debug.' CHM (read): she 'was present and made the incident famous later on in her many public lectures'. The Navy CHIPS claim that she always said she was NOT present could not be re-opened (still websearch_summary)."
+    - "Where: Smithsonian National Museum of American History, 'Log Book With Computer Bug', ID number 1994.0191.01, credit line 'Transfer from U.S. Department of Defense, Department of the Navy, Naval Surface Warfare Center, Strategic and Space Systems'; location field: 'Currently not on view'. JSTOR Daily also says the log book is 'in the collection of the Smithsonian Institution's National Museum of American History today'. The slide's 'The logbook is at the Smithsonian' is right; do not say it is on display."
+    - "Edison (IEEE Spectrum, read; authors include Paul Israel, director of the Edison Papers): March 1878 letter to Western Union's William Orton: 'I did find a 'bug' in my apparatus'; November 1878 letter to Theodore Puskas: ''Bug'--as such little faults and difficulties are called--show themselves'. The term 'appeared in his notebooks in 1876'. The slide's 'Thomas Edison wrote of bugs in 1878' is right. IEEE's headline says he 'coined' it; JSTOR Daily (Shapiro) and the OED's 1889 citation make 'coined' too strong."
+    - "Photo: NHHC NH 96566-KN, credited 'Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988. U.S. Naval History and Heritage Command Photograph.' NHHC says most photos are public domain and that exceptions 'will be noted in the copyright section of the image description'; the NH 96566-KN record has no copyright section."
+    - "Two common errors to avoid: the date 1945 (the old Naval Historical Center caption, still mirrored at ibiblio.org, and the IEEE Computer Society 'Computer Pioneers' profile both say 1945) and 'the moth gave us the word debugging' (the current NHHC caption still says so, but JSTOR Daily, citing Shapiro, reports 'debug' in print in 1945)."
+    - "Small disagreements between sources that do not affect the slide: IEEE Spectrum says a 'technician' found the moth and credits 'Hopper and her staff'; the IEEE Computer Society profile says Hopper herself taped it in (and dates it summer 1945); CHM's catalog description of its photograph spells the note 'acutal' (a transcription slip: NHHC, NMAH and CHM's own This Day page all spell it 'actual'); JSTOR Daily misquotes the note as 'first actual case of a bug being found' (extra 'a'). Use NHHC's or NMAH's wording."
   how_the_web_was_read:
-    - "Only the WebSearch tool worked in this session (see header). Every source below has read_via: websearch_summary: the page was not opened, and quotes could be paraphrased."
-    - "Search-result titles (for example 'NH 96566-KN The First \"Computer Bug\"', 'September 9: First Instance of Actual Computer Bug Being Found', 'Log Book With Computer Bug') are the page titles as the search engine returned them and are the most reliable verbatim text here."
-    - "Some quotes were checked with a second, differently worded search and came back the same; those items say 'seen in two searches'. That raises confidence but is still not a read of the page."
+    - "2026-10-24: the pages listed in the header were downloaded and read as raw HTML (or JSON from the Smithsonian's official API). Quotes below are copied from them. Items whose pages could not be opened keep read_via: websearch_summary and say so."
+    - "2026-10-23 (first pass): only the WebSearch tool worked; every quote was a search summary. Search-result titles are the page titles as the search engine returned them."
     - "No email address was used in any request."
 
 # ---------------------------------------------------------------------------
@@ -69,185 +81,214 @@ entry:
     value: "9 September 1947"
     claim: "The moth was found, and the logbook entry made, on 9 September 1947, while the Mark II (the 'Mark II Aiken Relay Calculator') was being tested at Harvard University in Cambridge, Massachusetts."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
       - https://www.computerhistory.org/tdih/september/9/
       - https://americanhistory.si.edu/collections/object/nmah_334663
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
     quotes:
-      - speaker: "Naval History and Heritage Command (NHHC), photo record NH 96566-KN 'The First \"Computer Bug\"' - seen in three searches with this content; the exact punctuation of 'Relay # 70' could not be pinned down (an exact-phrase search with 'Relay # 70' found nothing)"
+      - speaker: "Naval History and Heritage Command (NHHC), photo record NH 96566-KN 'The First Computer Bug' - description field (raw HTML; the page prints 'Relay # 70' with a space)"
         text: "Moth found trapped between points at Relay # 70, Panel F, of the Mark II Aiken Relay Calculator while it was being tested at Harvard University, 9 September 1947."
-      - speaker: "Computer History Museum (CHM), 'September 9: First Instance of Actual Computer Bug Being Found' - seen in two searches"
+      - speaker: "Computer History Museum (CHM), 'September 9: First Instance of Actual Computer Bug Being Found' (raw HTML)"
         text: "On September 9, 1947, a team of computer scientists and engineers reported a moth caught between the relay contacts of the Harvard Mark II computer in Cambridge, Massachusetts."
-      - speaker: "Smithsonian NMAH object record 'Log Book With Computer Bug' (gives the year only) - seen in three searches"
+      - speaker: "Smithsonian NMAH object record 'Log Book With Computer Bug' (gives the year only; raw JSON from api.si.edu, 'Date made: 1947')"
         text: "In 1947, engineers working on the Mark II computer at Harvard University found a moth stuck in one of the components."
     the_1945_error:
       claim: "Some older Navy material dates the find 9 September 1945. That is wrong: the Smithsonian, CHM and the current NHHC record all say 1947."
       status: confirmed
-      read_via: websearch_summary
+      read_via: raw_html
       source_urls:
         - https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/h96000/h96566kc.htm
-        - https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
         - https://history.computer.org/pioneers/hopper.html
-      note: "The 1945 date appears in a mirror of the old Naval Historical Center online caption for NH 96566-KN (ibiblio.org, search summary), in a 2012 Navy CHIPS article (one of the doncio.navy.mil items listed in sources; which one was not pinned down: 'In 1945, LTJG Grace Murray was working on the Harvard University Mark II Aiken Relay Calculator'), in Navy 'This Day in Naval History' items reprinted by news sites, and in the IEEE Computer Society 'Computer Pioneers' profile of Hopper ('in the summer of 1945'). Several search summaries reported that the 1988 Dahlgren museum display carried the 1945 date; that detail came only from a Wikimedia Commons description and is not relied on. Do not use 1945."
+      quotes:
+        - speaker: "Former Naval Historical Center online caption for NH 96566-KN, mirrored at ibiblio.org HyperWar (page footer dated 24 August 1999)"
+          text: "Moth found trapped between points at Relay # 70, Panel F, of the Mark II Aiken Relay Calculator while it was being tested at Harvard University, 9 September 1945."
+        - speaker: "IEEE Computer Society, 'Computer Pioneers - Grace Brewster Murray Hopper' (J. A. N. Lee's book text, updated)"
+          text: "It was while working with the successor to the Mark I, the Mark II, in the summer of 1945, that the incident of what has come to be called the First Bug occurred."
+      note: "Both pages were read on 2026-10-24. The IEEE profile adds: 'A letter in Vol. 13, No. 4, 1991, pp. 360-361, raises a question about the date of the event.' A 2012 Navy CHIPS article and Navy 'This Day in Naval History' items were also reported (2026-10-23, search summaries) to carry 1945; those were not re-opened (doncio.navy.mil refused the connection). Do not use 1945."
   time:
     value: "1545 (3:45 p.m.)"
     claim: "The entry is timed 1545 (3:45 p.m. on the 24-hour clock)."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.computerhistory.org/collections/catalog/102640477
-    quote: "1545 Relay #70 Panel F (moth) in relay."
-    note: "From CHM's catalog transcription of its print of the logbook photo (search summary; a second, CHM-restricted search also returned 'a 1545 entry for \"Relay #70 Panel F (moth)\"'). 1545 = 3:45 p.m. is the researcher's conversion. Only popular sites otherwise give the time; the Smithsonian and NHHC summaries did not."
+    quote: "In the photograph are times and actions taken for that time. '1545' reads 'Relay #70 Panel F (moth) in relay.' The moth is in the photograph."
+    speaker: "CHM catalog 102640477, description of its black-and-white photograph of the logbook page (raw HTML)"
+    note: "1545 = 3:45 p.m. is the researcher's conversion (computed). Only CHM's catalog description gives the time in a source read; NHHC, NMAH and the This Day page do not."
   wording:
     claim: "The handwritten entry reads '1545 Relay #70 Panel F (moth) in relay.' The moth is taped below it, with the note 'First actual case of bug being found.'"
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.computerhistory.org/collections/catalog/102640477
       - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
       - https://www.computerhistory.org/tdih/september/9/
-      - https://americanhistory.si.edu/collections/object/nmah_334663
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
     quotes:
-      - speaker: "NHHC NH 96566-KN caption - seen in three searches"
-        text: "The operators affixed the moth to the computer log, with the entry: 'First actual case of bug being found'."
-      - speaker: "CHM, This Day in History, September 9 - seen in two searches"
-        text: "'First actual case of bug being found,' one of the team members wrote in the log."
-      - speaker: "Smithsonian NMAH object record (lower-case 'first' is the museum's) - seen in two searches"
+      - speaker: "NHHC NH 96566-KN, description field (raw HTML; the page prints the note without quotation marks)"
+        text: "The operators affixed the moth to the computer log, with the entry: First actual case of bug being found."
+      - speaker: "CHM, This Day in History, September 9 (raw HTML)"
+        text: "They taped the dead moth into the logbook for the computer. 'First actual case of bug being found,' one of the team members wrote in the log."
+      - speaker: "Smithsonian NMAH object record (raw JSON; lower-case 'first' is the museum's)"
         text: "They taped the insect in their logbook and labeled it 'first actual case of bug being found.'"
-      - speaker: "CHM catalog 102640477, transcription of the photo (search summary)"
-        text: "First acutal case of bug being found"
-        note: "The search tool reported this spelling as a typo 'in the original'. It is more likely a typo in CHM's catalog transcription: NHHC, NMAH and CHM's own This Day in History page all spell it 'actual'. Use 'actual'."
+      - speaker: "CHM catalog 102640477, description of its photograph (raw HTML)"
+        text: "Underneath the photograph reads 'First acutal case of bug being found.'"
+        note: "'acutal' is a slip in CHM's catalog description (its own This Day page, NHHC and NMAH all spell it 'actual'). Use 'actual'."
     relay_and_panel:
       claim: "The moth was in relay #70 of Panel F."
       status: confirmed
-      note: "Stated by NHHC ('Relay # 70, Panel F' or 'Relay 70, Panel F', depending on the summary) and CHM's catalog ('Relay #70 Panel F'). On the page itself it reads '#70 Panel F', so the lecture can write 'relay #70, Panel F'."
+      read_via: raw_html
+      note: "NHHC prints 'Relay # 70, Panel F'; CHM's catalog prints 'Relay #70 Panel F'; IEEE Spectrum's photo caption says 'Relay 70'. On the page itself it reads '#70 Panel F', so the lecture can write 'Relay #70, Panel F'."
     other_entries_on_the_page:
       status: unconfirmed
-      note: "The researcher recalls other timed entries on the same page (an arctangent run in the morning, a 'Multi Adder Test' started at 1525, 'closed down' at 1700). None of these were seen in a reliable source in this session. Read them off the photo itself before using any."
+      note: "CHM's catalog describes the page only as 'a grid lined paper with date and times' with 'times and actions taken for that time'; it does not transcribe the other lines. The researcher recalls other timed entries (an arctangent run, a 'Multi Adder Test' at 1525, 'closed down' at 1700); none was seen in a source. Read them off the photo itself before using any."
   lecture_wording_check:
-    planned: "9 September 1947: Harvard Mark II operators taped a moth into the logbook: 'First actual case of bug being found.'"
-    verdict: "Supported. 'Operators' is NHHC's word; NMAH says 'engineers' and CHM 'one of the team members'. Optional detail: 'at 3:45 p.m., in relay #70, Panel F'."
+    planned: "9 September 1947, operators testing the Harvard Mark II found a moth in Relay #70 and taped it into the logbook: 'First actual case of bug being found' [nhhc_bug]."
+    verdict: "Supported. NHHC says the moth was 'found trapped' (passive) and that 'The operators affixed the moth to the computer log'; NMAH says 'engineers ... found a moth ... They taped the insect in their logbook'; CHM says 'a team of computer scientists and engineers reported a moth'. 'Operators' is NHHC's word; 'engineers' (NMAH) or 'the team' (CHM) are equally safe. Optional detail: 'at 3:45 p.m.' (CHM catalog)."
 
 # ---------------------------------------------------------------------------
 # 2. WHO FOUND AND TAPED IT, AND GRACE HOPPER'S ROLE
 # ---------------------------------------------------------------------------
 who:
   finder_and_writer:
-    claim: "The sources say only that the Mark II's operators, engineers, or 'one of the team members' found the moth, taped it in, and wrote the note. No reliable source names the person."
+    claim: "The sources say only that the Mark II's operators, engineers, a 'technician', or 'one of the team members' found the moth, taped it in, and wrote the note. No source read names the person."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
-      - https://americanhistory.si.edu/collections/object/nmah_334663
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
       - https://www.computerhistory.org/tdih/september/9/
+      - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+      - https://daily.jstor.org/the-bug-in-the-computer-bug-story/
     quotes:
       - speaker: "NHHC NH 96566-KN"
         text: "The operators affixed the moth to the computer log"
       - speaker: "CHM, This Day in History, September 9"
         text: "one of the team members wrote in the log"
+      - speaker: "IEEE Spectrum (Magoun and Israel, 2013)"
+        text: "After a technician found the moth, Hopper and her staff used the word 'bug' to describe the issues that complicated the input of data and the writing, loading, and processing of programs in their Mark I and II computers."
+      - speaker: "JSTOR Daily (2022-05-03; on Fred R. Shapiro's research)"
+        text: "After extracting it, somebody taped it to the log book with the caption 'first actual case of a bug being found.'"
+        note: "JSTOR Daily's quotation of the caption has an extra 'a' that no other source has; do not copy it."
     named_candidates:
       status: unconfirmed
-      note: "A popular site (maketecheasier.com) says CHM and other historians attribute the handwriting to William 'Bill' Burke; no CHM page seen says so, and a search for Burke with the logbook found nothing reliable. A Spanish-language blog names Richard Bloch and Robert Campbell as Mark II team members. The IEEE Computer Society 'Computer Pioneers' profile says Hopper herself 'entered the moth, with Scotch tape, in the log book' (search summary) but also dates it to 1945, and NMAH's later record contradicts it. Name no one on the slide."
+      note: "A popular site (maketecheasier.com, not re-checked) says historians attribute the handwriting to William 'Bill' Burke; no page read says so. A Spanish-language blog names Richard Bloch and Robert Campbell as Mark II team members (not re-checked). The IEEE Computer Society 'Computer Pioneers' profile (read 2026-10-24) says: 'Hopper entered the moth, with Scotch tape, in the log book with the note, 'First actual case of bug being found.'' but it also dates the event to the summer of 1945, and NMAH's record says the log book 'was probably not Hopper's'. Name no one on the slide."
   hopper_on_the_team:
     claim: "Grace Hopper was working on the Mark II at Harvard in 1947. The Smithsonian says this log book was probably not hers, but that she and the rest of the Mark II team helped popularize 'computer bug' and 'debug'."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://americanhistory.si.edu/collections/object/nmah_334663
-      - https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
     quotes:
-      - speaker: "Smithsonian NMAH object record (search summaries of this sentence varied slightly; seen in four searches with the same content)"
-        text: "This log book was probably not Hopper's, but she and the rest of the Mark II team helped popularize the use of the term computer bug and the related phrase 'debug.'"
-      - speaker: "Navy CHIPS magazine (Department of the Navy CIO), on Hopper's status in 1946-47"
+      - speaker: "Smithsonian NMAH object record (raw JSON from api.si.edu; Description field)"
+        text: "Among those working on the Mark II in 1947 was mathematician and computer programmer Grace Hopper, who later became a Navy rear admiral. This log book was probably not Hopper's, but she and the rest of the Mark II team helped popularize the use of the term computer bug and the related phrase 'debug.'"
+      - speaker: "Navy CHIPS magazine (Department of the Navy CIO), on Hopper's status in 1946-47 - NOT re-opened (doncio.navy.mil reset the connection); search-summary wording from 2026-10-23"
         text: "In 1946, Hopper was released from active duty and joined the Harvard Faculty at the Computation Laboratory where her work continued on the Mark II and Mark III computers for the Navy."
-    note: "So in September 1947 Hopper was on Harvard's staff, not on active Navy duty. Some Navy items call her 'Lt. Grace Hopper' at the time; avoid the rank on the slide."
+        read_via: websearch_summary
+    note: "So in September 1947 Hopper was on Harvard's staff, not on active Navy duty (the CHIPS wording; the IEEE Computer Society profile also lists her as a Harvard research fellow after the war). Some Navy items call her 'Lt. Grace Hopper' at the time; avoid the rank on the slide."
   was_she_present:
     claim: "Whether Hopper was in the room when the moth was found is disputed between reliable sources."
     status: unconfirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.computerhistory.org/tdih/september/9/
       - https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
       - https://www.doncio.navy.mil/CHIPS/ArticleDetails.aspx?id=5475
     quotes:
-      - speaker: "CHM, This Day in History, September 9 - seen in two searches"
+      - speaker: "CHM, This Day in History, September 9 (raw HTML, read 2026-10-24)"
         text: "Programmer Grace Hopper -- a CHM Fellow (1987) -- was present and made the incident famous later on in her many public lectures."
-      - speaker: "Navy CHIPS magazine (doncio.navy.mil) - seen in two searches (one restricted to navy.mil, one to doncio.navy.mil); which of the CHIPS 'First Computer Bug' articles carries it was not pinned down (ID=3489 most likely)"
+      - speaker: "Navy CHIPS magazine (doncio.navy.mil) - NOT re-opened; search-summary wording from 2026-10-23, so it could be reworded"
         text: "Although, Hopper was always careful to admit that she was not present when the moth was discovered, it was one of her favorite stories."
-      - speaker: "Navy CHIPS magazine, a different 'First Computer Bug' item (search summary)"
+        read_via: websearch_summary
+      - speaker: "Navy CHIPS magazine, a different 'First Computer Bug' item - NOT re-opened (search summary)"
         text: "On Sept. 9, 1947 - Lt. Grace Hopper is part of a team that finds a moth that is bugging up the Mark II Aiken Relay Calculator at Harvard."
-    note: "CHM and CHIPS agree that she made the story famous; only CHIPS says she always said she wasn't there. Neither says she found the moth. Safe wording: 'Hopper was on the Mark II team and told the story for years.' Leave her presence out."
+        read_via: websearch_summary
+    note: "Status stays unconfirmed because only one side of the disagreement could be read: CHM says 'was present'; the Navy-CHIPS 'not present' wording rests on a search summary. Neither says she found the moth, and NMAH says the log book 'was probably not Hopper's'. Safe wording: 'Hopper was on the Mark II team and told the story for years.' Leave her presence out. (The slide does.)"
   what_hopper_said:
     claim: "Hopper told the moth story often in her lectures, and did not claim to have coined 'bug'."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.computerhistory.org/tdih/september/9/
-      - https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
       - https://history.computer.org/pioneers/hopper.html
+      - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+      - https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
     quotes:
-      - speaker: "CHM (see above)"
+      - speaker: "CHM, This Day in History, September 9 (raw HTML)"
         text: "made the incident famous later on in her many public lectures"
-      - speaker: "Navy CHIPS (see above)"
-        text: "it was one of her favorite stories"
-      - speaker: "IEEE Computer Society, 'Computer Pioneers - Grace Brewster Murray Hopper' (J.A.N. Lee) - search-summary PARAPHRASE in two searches, not a verbatim quote"
-        text: "Hopper did not claim to have coined the term; it has been traced back at least to the time of Edison."
+      - speaker: "IEEE Computer Society, 'Computer Pioneers - Grace Brewster Murray Hopper' (J. A. N. Lee; raw HTML)"
+        text: "It is clear from her note that she did not believe she had invented the term, which has since been traced back to at least the time of Edison, but was humorously pleased to have found a real bug that had caused a bug in the machine."
         status: secondary
+      - speaker: "IEEE Spectrum (Magoun and Israel, 2013; raw HTML)"
+        text: "Grace Hopper did not invent the bug, but she did draw cartoons of gremlins that represented chads, or fragments, created when holes are made in her computer's punched paper tapes."
+        status: secondary
+      - speaker: "Navy CHIPS (see above) - NOT re-opened (search summary)"
+        text: "it was one of her favorite stories"
+        read_via: websearch_summary
     her_own_account:
       status: unconfirmed
       citation: "Hopper, Grace Murray. 'The First Bug.' Annals of the History of Computing 3, no. 3 (July 1981): 285-286."
-      note: "Hopper's own short account, printed with the logbook photo, is cited by NMAH's record and by bibliographies seen in search, but its text was NOT seen. A secondary search summary said a 1981 newspaper report of one of her talks placed the event 'one August night in 1945' on the Mark I, i.e. her retellings drifted from the logbook's facts; that report was not identified and is not relied on. Widely circulated 'Hopper quotes' about tweezers and a 'two-inch moth' could not be found in any source by exact-phrase search; do not quote them."
+      note: "The citation is confirmed: NMAH's record lists 'Grace Murray Hopper,'The First Bug,' Annals of the History of Computing,vol. 3 #3, 1981, pp. 285-286.' and the IEEE Computer Society profile lists 'Hopper, Grace Murray, 'The First Bug,' Ann. Hist. Comp., Vol. 3, No. 3, 1981, pp. 285-286.' The article's TEXT was not seen, so what she said there is unconfirmed. Widely circulated 'Hopper quotes' about tweezers and a 'two-inch moth' were not found in any page read; do not quote them. (The 'July 1981' month is the researcher's, not in the records read.)"
     kidwell_1998:
       status: secondary
       citation: "Kidwell, P. A. 'Stalking the Elusive Computer Bug.' IEEE Annals of the History of Computing 20, no. 4 (1998): 5-9. doi:10.1109/85.728224"
       read_via: websearch_summary
       source_urls:
         - https://ieeexplore.ieee.org/document/728224
-      note: "The scholarly article on this story (NMAH's record cites it). Only the abstract was summarized by search: U.S. engineers have used 'bug' for flaws in their systems 'from at least the time of Thomas Edison', and Hopper 'used the word with particular enthusiasm in documents relating to her work' (wording could be reworded; an exact-phrase search for 'particular enthusiasm' found nothing). The researcher recalls Kidwell as an NMAH curator; not confirmed here. Best single source for the .more block if someone can read it."
+        - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
+      note: "The citation (title, journal, volume 20, no. 4, 1998, pp. 5-9) is confirmed by NMAH's record ('P. A. Kidwell, 'Stalking the ElusiveComputer Bug,' IEEE Annals of the History of Computing, vo.20, #4, 1998, pp.5-9.'). IEEE Xplore answered the scripted request with a bot-challenge page, so the abstract is still only a 2026-10-23 search summary: U.S. engineers have used 'bug' for flaws in their systems 'from at least the time of Thomas Edison', and Hopper 'used the word with particular enthusiasm in documents relating to her work' (wording could be reworded). The researcher recalls Kidwell as an NMAH curator; not confirmed. Best single source for the .more block if someone can read it."
   lecture_wording_check:
-    planned: "Grace Hopper told the story for decades"
-    verdict: "Supported in substance (CHM: 'her many public lectures'; CHIPS: 'one of her favorite stories'). 'For decades' itself is not stated by any source seen. Safer: 'Grace Hopper, who worked on the Mark II, told the story often in her lectures.' Add, if wanted: 'the Smithsonian says the logbook probably wasn't hers.'"
+    planned: "Grace Hopper, who worked on the Mark II, often told the story [chm_bug]."
+    verdict: "Supported. NMAH (for 'worked on the Mark II': 'Among those working on the Mark II in 1947 was ... Grace Hopper') and CHM (for 'told the story': 'made the incident famous later on in her many public lectures'). The slide cites only chm_bug for both halves, and CHM's page does not say she worked on the Mark II; the next sentence cites nmah_bug, which does. Optional: add nmah_bug to that citation, and add 'the Smithsonian says the logbook probably wasn't hers'."
 
 # ---------------------------------------------------------------------------
 # 3. WHERE THE LOGBOOK IS NOW
 # ---------------------------------------------------------------------------
 location:
   museum:
-    claim: "The logbook, with the moth still taped in, is in the Smithsonian's National Museum of American History (Washington, D.C.), catalogued as 'Log Book With Computer Bug', ID number 1994.0191.01, transferred from the U.S. Department of the Navy, Naval Surface Warfare Center. The record lists it as not on view."
+    claim: "The logbook, with the moth still taped in, is in the Smithsonian's National Museum of American History (Washington, D.C.), catalogued as 'Log Book With Computer Bug', ID number 1994.0191.01, transferred from the U.S. Department of Defense, Department of the Navy, Naval Surface Warfare Center, Strategic and Space Systems. The record lists it as not on view."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://americanhistory.si.edu/collections/object/nmah_334663
-      - https://www.si.edu/object/log-book-computer-bug:nmah_334663
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
+      - https://daily.jstor.org/the-bug-in-the-computer-bug-story/
     details:
       title: "Log Book With Computer Bug"
-      id_number: "1994.0191.01 (one summary rendered the catalog number as 1994.0191.1; accession 1994.0191)"
-      made: "1947, Cambridge, Massachusetts (per record)"
-      credit: "Transfer from U.S. Department of the Navy, Naval Surface Warfare Center (per record, summarized)"
-      materials: "tape, paper, cloth, ink, biological material (per record, summarized)"
-      on_view: "Currently not on view (seen in two searches)"
+      id_number: "1994.0191.01 (the same record also lists 'catalog number 1994.0191.1' and 'accession number 1994.0191')"
+      made: "1947; place made: United States: Massachusetts, Cambridge; makers listed: Harvard University, IBM, Howard Aiken (director)"
+      credit: "Transfer from U.S. Department of Defense, Department of the Navy, Naval Surface Warfare Center, Strategic and Space Systems"
+      materials: "tape, paper, cloth, ink, biologicals (overall material); overall 1.5 cm x 48.4 cm x 29.5 cm"
+      on_view: "Location: Currently not on view"
       edan_id: "nmah_334663"
-    note: "A Smithsonian showcase titled 'Stalking the Elusive Computer Bug' (si.edu exhibitions listing, event-exhib-4182) featured the moth; whether it is current was not established. The lecture should not say the logbook is on display."
+    quotes:
+      - speaker: "Smithsonian NMAH object record (raw JSON from api.si.edu), Location field"
+        text: "Currently not on view"
+      - speaker: "JSTOR Daily (2022-05-03)"
+        text: "That log book, with moth intact, is in the collection of the Smithsonian Institution's National Museum of American History today."
+    note: "The record does not name the city; that NMAH is in Washington, D.C. is the researcher's knowledge. The record's data is licensed CC0 (metadata_usage). The 2026-10-23 note about a Smithsonian showcase 'Stalking the Elusive Computer Bug' (si.edu exhibitions listing) was not re-checked (si.edu blocked scripted requests); the lecture should not say the logbook is on display."
   since_when:
     value: "1994 (inferred)"
     claim: "The Smithsonian has held the logbook since about 1994."
     status: computed
-    reasoning: "Smithsonian accession numbers begin with the year of accession; 1994.0191 implies the transfer was accessioned in 1994. NHHC's caption says that in 1988 'the log, with the moth still taped by the entry, was in the Naval Surface Warfare Center Computer Museum at Dahlgren, Virginia', which fits. No source seen states the transfer date."
+    reasoning: "The record's accession number is 1994.0191 and Smithsonian accession numbers begin with the year of accession, so the transfer was accessioned in 1994. NHHC's caption says that in 1988 'the log, with the moth still taped by the entry, was in the Naval Surface Warfare Center Computer Museum at Dahlgren, Virginia', which fits. No source read states the transfer date."
     source_urls:
-      - https://americanhistory.si.edu/collections/object/nmah_334663
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
       - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
     quote: "In 1988, the log, with the moth still taped by the entry, was in the Naval Surface Warfare Center Computer Museum at Dahlgren, Virginia."
-    quote_speaker: "NHHC NH 96566-KN - seen in three searches"
+    quote_speaker: "NHHC NH 96566-KN (raw HTML)"
     smithsonian_first_declined:
       status: unconfirmed
-      note: "computinghistory.org.uk (Centre for Computing History, UK) says the Navy offered the logbook to the Smithsonian, which at first declined it. Not found in a Smithsonian or Navy source."
+      note: "computinghistory.org.uk (Centre for Computing History, UK) is reported (2026-10-23 search) to say the Navy offered the logbook to the Smithsonian, which at first declined it. Not found in any Smithsonian or Navy page read."
   why_dahlgren:
     status: unconfirmed
-    note: "Navy CHIPS says Hopper's Harvard work on the Mark II was 'for the Navy'; that the machine then moved to the Naval Proving Ground at Dahlgren, Virginia (spring 1948) came only from a popular site. That move would explain how the logbook reached the Navy's Dahlgren museum, but it was not checked."
+    note: "Navy CHIPS says (search summary) Hopper's Harvard work on the Mark II was 'for the Navy'; that the machine moved to the Naval Proving Ground at Dahlgren, Virginia (spring 1948) came only from a popular site. That move would explain how the logbook reached the Navy's Dahlgren museum, but it was not checked. Consistent with it: CHM's print of the photo carries the verso stamp 'PRINTED FROM CUSTOMERS NEGATIVE BY PHOTO LAB. NAVAL SURFACE WEAPONS CENTER DAHLGREN, VIRGINIA 22448', and NMAH's credit line names the Naval Surface Warfare Center."
   lecture_wording_check:
-    planned: "The logbook is at the Smithsonian"
-    verdict: "Supported (NMAH, catalog 1994.0191.01). If space allows: 'at the Smithsonian's National Museum of American History (not currently on display)'."
+    planned: "The logbook is at the Smithsonian [nmah_bug]."
+    verdict: "Supported (NMAH, ID number 1994.0191.01). If space allows: 'at the Smithsonian's National Museum of American History (not currently on display)'."
 
 # ---------------------------------------------------------------------------
 # 4. 'BUG' BEFORE 1947: EDISON
@@ -256,70 +297,83 @@ edison:
   used_in_1878:
     claim: "Thomas Edison used 'bug' for a fault in a technical system in 1878: in a March 1878 letter to Western Union president William Orton (joking that he had found a 'bug' in his apparatus) and in a November 1878 letter to Theodore Puskas, where he called such 'little faults and difficulties' bugs. The word appears in his notebooks from 1876, and he later called a device from his 1873 quadruplex-telegraph work a 'bug trap'."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
-      - https://edisondigital.rutgers.edu/document/LB003487
       - https://edison.rutgers.edu/component/content/article/quadruplex-telegraph?Itemid=101&catid=91
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
     quotes:
-      - speaker: "IEEE Spectrum (The Institute), 'Did You Know? Edison Coined the Term \"Bug\"' (search summary; authors given as Alexander B. Magoun and Paul Israel, 2013) - seen in four searches"
-        text: "The use of 'bug' to describe a flaw in the design or operation of a technical system dates back to Thomas Edison."
-      - speaker: "same article (search summary)"
-        text: "By 1878, Edison was also using the term to describe technical problems to associates outside of the laboratory."
-      - speaker: "same article (search summary) - seen in two searches"
+      - speaker: "IEEE Spectrum (The Institute), 'Did You Know? Edison Coined the Term Bug' by Alexander B. Magoun and Paul Israel, 1 Aug 2013 (raw HTML)"
+        text: "The use of 'bug' to describe a flaw in the design or operation of a technical system dates back to Thomas Edison. He coined the phrase 140 years ago to describe technical problems during the process of innovation."
+      - speaker: "same article"
         text: "The term itself appeared in his notebooks in 1876, first occurring that July in connection with his experiments on another approach to multiplexing signals over a wire."
-      - speaker: "Thomas A. Edison Papers (Rutgers), catalog record LB003487 - title and editors' note as returned by search"
-        text: "Letter from Thomas Alva Edison to Theodore Puskas, November 13th, 1878 ... TAE on process of invention re electric light"
-      - speaker: "Edison Papers, essay 'Quadruplex Telegraph' (search summary)"
+      - speaker: "same article"
+        text: "By 1878, Edison was also using the term to describe technical problems to associates outside of the laboratory."
+      - speaker: "same article, on the 1873 quadruplex telegraph"
+        text: "Edison worked around this by building what he later called a 'bug trap' to isolate the unwanted break so that it wouldn't interfere with the meaning of the Morse-coded signal."
+      - speaker: "Thomas A. Edison Papers (Rutgers), essay 'Quadruplex Telegraph' (raw HTML)"
         text: "He did this by means of what he called a 'bug trap.'"
-    note: "A search restricted to spectrum.ieee.org and the Edison Papers for the exact phrase 'little faults and difficulties' plus 'Puskas' returned only the IEEE article, so the phrase is on that page. That the 13 November 1878 letter (LB003487) is the 'bugs' letter is the researcher's match of IEEE's 'November 1878 letter to Theodore Puskas' with the Edison Papers' record of a November 1878 Edison-to-Puskas letter on the process of invention; the record's text was not seen."
+      - speaker: "Smithsonian NMAH object record (raw JSON), Description field"
+        text: "Thomas Edison talked about bugs in electrical circuits in the 1870s."
+    note: "The Edison Papers digital edition (edisondigital.rutgers.edu LB003487, D7838ZAN) answered with a 'Verifying your browser' page, so Edison's letters themselves were not seen as images or transcriptions; the letters are quoted as IEEE Spectrum prints them (see below). Paul Israel, a co-author, is director and general editor of the Edison Papers (per the article's byline note). That the Edison Papers record LB003487 (13 November 1878, Edison to Puskas, 'process of invention') is the same letter IEEE quotes is still the researcher's match, not confirmed."
   puskas_quote:
-    claim: "Edison's wording to Puskas."
+    claim: "Edison's wording to Puskas, November 1878, as IEEE Spectrum prints it."
     status: secondary
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
-      - https://edisondigital.rutgers.edu/document/LB003487
-    fragments_seen:
-      - text: "little faults and difficulties"
-        where: "IEEE Spectrum article (a domain-restricted exact-phrase search returned it)"
-      - text: "It has been just so in all of my inventions"
-        where: "search summaries of secondary transcriptions; 'in all my inventions' also printed"
-      - text: "This thing gives out and then that"
-        where: "one search summary"
-      - text: "show themselves and months of anxious watching, study, and labor are requisite before commercial success or failure is certainly reached"
-        where: "two search summaries (a forum post quoting the letter; a summary attributed to the Puskas letter); one transcription has 'study and labor'"
-    reconstruction:
-      status: unconfirmed
-      text: "It has been just so in all of my inventions. The first step is an intuition, and comes with a burst, then difficulties arise--this thing gives out and then that--'Bugs'--as such little faults and difficulties are called--show themselves and months of [anxious/intense] watching, study and labor are requisite before commercial success or failure is certainly reached."
-      note: "The researcher's assembly of the fragments above with the version the researcher recalls from Edison biographies ('intense watching'); 'comes with a burst' was NOT seen in any search result, and 'anxious' (seen twice) vs 'intense' (recalled) is unresolved. Do not put this full sentence on a slide."
-    note: "Secondary transcriptions seen (summaries only): a 2001 Yale mailing-list post quoting Edward Tenner, a book excerpt on e-bookshelf.de, todayinsci.com, a retrocomputing forum post. Only the fragment 'Bugs ... as such little faults and difficulties are called' is safe to quote, and only after the Edison Papers image of LB003487 has been checked. The lecture plan uses the fragment, which matches every version seen."
+    quote: "This thing gives out and then that. 'Bug'--as such little faults and difficulties are called--show themselves, and months of anxious watching, study, and labor are requisite before commercial success--or failure--is certainly reached."
+    quote_speaker: "IEEE Spectrum article, introduced with: 'And in November of that year he wrote to Thedore Puskas about what happens after conceiving an invention, when difficulties arise and the unexpected occurs:' ('Thedore' is the article's spelling)"
+    resolved_from_2026_10_23:
+      - "'anxious' (not 'intense') is the word IEEE prints, so the unresolved anxious/intense question is settled for this source."
+      - "'It has been just so in all of my inventions' and 'comes with a burst' are NOT on the IEEE page; they came from other transcriptions and remain unverified. Do not put any text but the IEEE passage above on a slide."
+    note: "Safe to quote on a slide as a short fragment: 'Bug'--as such little faults and difficulties are called. Secondary because IEEE is printing a primary document; the Edison Papers image was not seen. JSTOR Daily (raw HTML) gives the same fragment: ''Bugs' as such little faults and difficulties are called.'"
   orton_letter:
-    claim: "Edison to William Orton, March 1878 (dated March 3, 1878 by secondary sources): he had found a 'bug' in his apparatus, but not in the telephone itself."
+    claim: "Edison to William Orton, March 1878: he had found a 'bug' in his apparatus, but not in the telephone itself."
     status: secondary
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
-      - https://edisondigital.rutgers.edu/document/D7838ZAN
-    note: "IEEE (search summary) gives the month and recipient. The exact wording ('You were partly correct, I did find a \"bug\" in my apparatus, but it was not in the telephone proper. It was of the genus \"callbellum\"') reached the researcher only through popular sources and an American Dialect Society list post about a 2018 auction of the letter; not verified. The Edison Papers record D7838ZAN (Edison to Orton, March 1878, about the telephone contract) may or may not be this letter."
+    quote: "You were partly correct, I did find a 'bug' in my apparatus, but it was not in the telephone proper. It was of the genus 'callbellum.' The insect appears to find conditions for its existence in all call apparatus of Telephones."
+    quote_speaker: "IEEE Spectrum article: 'In March he joked in a letter to Western Union President William Orton:'"
+    note: "The month and the wording are IEEE's; IEEE gives no day. Secondary sources elsewhere say March 3, 1878 (not verified). The Edison Papers record D7838ZAN (Edison to Orton, March 1878, about the telephone contract) was not opened (browser-verification page) and may or may not be this letter."
   did_edison_coin_it:
     status: unconfirmed
-    note: "IEEE's headline says Edison 'coined' the term, and a book excerpt attributed to Edison Papers scholarship says he 'probably coined it'. Others disagree or hedge: JSTOR Daily (on Fred Shapiro's research) dates this sense of 'bug' to the late nineteenth century and cites the Oxford English Dictionary's 1889 Pall Mall Gazette quotation about Edison and a 'bug' in his phonograph; Mental Floss says the OED has an 1875 example (not checked). IEEE also cites Sloane's 1892 Standard Electrical Dictionary: a bug is '[a]ny fault or trouble in the connections or working of electric apparatus'. Say 'Edison was already using it in 1878', not 'Edison coined it'."
+    read_via: raw_html
+    source_urls:
+      - https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
+      - https://www.computerhistory.org/tdih/september/9/
+      - https://daily.jstor.org/the-bug-in-the-computer-bug-story/
+    quotes:
+      - speaker: "IEEE Spectrum (headline and text)"
+        text: "He coined the phrase 140 years ago to describe technical problems during the process of innovation."
+      - speaker: "CHM, This Day in History, September 9"
+        text: "Originating with Thomas Edison in the 1800s, the term 'bug' is still used widely to describe a mistake or failure in a technical system."
+      - speaker: "JSTOR Daily, on Fred R. Shapiro (American Speech 62:4, Winter 1987, pp. 376-378)"
+        text: "The real bug in this narrative, as Shapiro points out, is that 'bug' in this sense actually goes back to the late nineteenth century."
+      - speaker: "JSTOR Daily, quoting the OED"
+        text: "The OED cites the March 11, 1889, Pall Mall Gazette as a source: 'Mr [Thomas] Edison... had been up the two previous nights discovering a 'bug' in his phonograph--an expression for solving a difficulty, and implying that some imaginary insect had secreted itself inside and is causing all the trouble.'"
+      - speaker: "IEEE Spectrum, quoting the same 1889 newspaper (different verb)"
+        text: "Mr. Edison...had been up the two previous nights working on fixing 'a bug' in his phonograph--an expression for solving a difficulty, and implying that some imaginary insect has secreted itself inside and is causing all the trouble."
+      - speaker: "IEEE Spectrum, on Sloane's Standard Electrical Dictionary (1892)"
+        text: "He defined a bug as '[a]ny fault or trouble in the connections or working of electric apparatus,' with a bug trap being a 'connection or arrangement for overcoming' said bug."
+    note: "IEEE and CHM say Edison originated or coined it; JSTOR Daily (Shapiro) and the OED citation date the general sense to the late nineteenth century and show it was already ordinary talk by 1889. The two sources quote the 1889 Pall Mall Gazette sentence with different verbs ('discovering' / 'working on fixing'); quote neither without checking the OED. Mental Floss's claim of an 1875 OED example was not checked. Say 'Edison was already using it in 1878', not 'Edison coined it'."
   smithsonian_agrees:
     claim: "The Smithsonian's own material says 'bug' for electrical faults predates the moth."
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
+      - https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
       - https://americanhistory.si.edu/explore/stories/grace-under-pressure
-      - https://americanhistory.si.edu/collections/object/nmah_334663
     quotes:
-      - speaker: "NMAH story 'Grace under pressure' (search summary, not a verbatim quote)"
+      - speaker: "Smithsonian NMAH object record (raw JSON), Description field"
+        text: "American engineers have been calling small flaws in machines 'bugs' for over a century. Thomas Edison talked about bugs in electrical circuits in the 1870s."
+      - speaker: "NMAH story 'Grace under pressure' - NOT re-opened (403 verification page); search-summary wording from 2026-10-23, not a verbatim quote"
         text: "the term 'bug' had been used to refer to interference in electrical circuits since the 1800s"
-      - speaker: "attributed by two search summaries to NMAH's object record or its essay (exact page not pinned down)"
-        text: "Thomas Edison talked about bugs in electrical circuits in the 1870s"
+        read_via: websearch_summary
   lecture_wording_check:
-    planned: "'Bug' already meant a fault (Edison used it in 1878) ... but the moth wasn't the origin of the word."
-    verdict: "Supported (IEEE; Edison Papers; NMAH; JSTOR Daily). The joke in 'First actual case' only works because 'bug' already meant a fault."
+    planned: "'Bug' already meant a fault: Thomas Edison wrote of 'bugs' in 1878 [ieee_edison_bug]."
+    verdict: "Supported. IEEE prints both 1878 letters: March ('I did find a 'bug' in my apparatus') and November (''Bug'--as such little faults and difficulties are called'). Edison's letters use the word in the singular in the Orton letter and capitalized 'Bug' in the Puskas fragment, so 'wrote of 'bugs'' is a fair plural. The joke in 'First actual case' only works because 'bug' already meant a fault. Don't say Edison coined it."
 
 # ---------------------------------------------------------------------------
 # 5. 'DEBUGGING' - A CLAIM TO AVOID
@@ -327,14 +381,18 @@ edison:
 debugging_claim:
   claim: "The moth did NOT introduce the word 'debugging'."
   status: secondary
-  read_via: websearch_summary
+  read_via: raw_html
   source_urls:
     - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
     - https://daily.jstor.org/the-bug-in-the-computer-bug-story/
   quotes:
-    - speaker: "Old Naval Historical Center caption for NH 96566-KN (ibiblio.org mirror, search summary); the current NHHC record is summarized as saying the same"
-      text: "They put out the word that they had 'debugged' the machine, thus introducing the term 'debugging a computer program'."
-  note: "JSTOR Daily (on Fred Shapiro's research, search summary) reports 'debug' in a 1945 journal issue, two years before the moth. The joke in 'First actual case of bug being found' also implies 'bug' was already in use. So the lecture should not say the moth gave us 'debugging'; it doesn't, and the plan doesn't."
+    - speaker: "NHHC NH 96566-KN, current description (raw HTML, 2026-10-24; the old caption mirrored at ibiblio.org has the same sentence with quotation marks around 'debugged' and 'debugging a computer program')"
+      text: "They put out the word that they had debugged the machine, thus introducing the term debugging a computer program."
+    - speaker: "JSTOR Daily (2022-05-03), on Fred R. Shapiro's research"
+      text: "'Debug,' by the way, was also used in an 1945 issue of the Journal of the Royal Aeronautical Society, which Shapiro takes to suggest it was 'probably preceded by several years of oral use in engineering slang.'"
+    - speaker: "JSTOR Daily, on the log book's caption"
+      text: "The wording in the Harvard log book--'first actual case of a bug being found'--suggests the computer programmers and engineers there were already quite familiar with the time-honored usage and were remarking on the novelty of finding an actual insect bugging up the computer."
+  note: "The current NHHC page still carries the 'introducing the term' sentence, so the Navy's caption and JSTOR Daily disagree; the lecture should not say the moth gave us 'debugging', and the slide does not. NMAH's record is softer: 'The words 'bug' and 'debug' soon became a standard part of the language of computer programmers.'"
 
 # ---------------------------------------------------------------------------
 # 6. THE PHOTO OF THE LOGBOOK PAGE (P22, deferred)
@@ -343,55 +401,52 @@ photo:
   record:
     claim: "The well-known color photo of the logbook page is U.S. Naval History and Heritage Command photo NH 96566-KN, titled 'The First \"Computer Bug\"', credited 'Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988.' and 'U.S. Naval History and Heritage Command Photograph.'"
     status: confirmed
-    read_via: websearch_summary
+    read_via: raw_html
     source_urls:
       - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
       - https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/h96000/h96566kc.htm
     details:
-      id: "NH 96566-KN (a color image: the old Naval Historical Center page was titled 'Photo #: NH 96566-KN (Color)'; that '-KN' always means color is the researcher's inference)"
+      id: "NH 96566-KN (the old Naval Historical Center page was titled 'Photo #: NH 96566-KN (Color)'; that '-KN' always means color is the researcher's inference)"
       page_title: "NH 96566-KN The First \"Computer Bug\""
-      credit_seen: "Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988. / U.S. Naval History and Heritage Command Photograph."
-      download: "NHHC offers low/medium/high download options under each image (NHHC photo policy page); not tried (no page could be opened)."
+      credit_seen: "Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988. U.S. Naval History and Heritage Command Photograph."
+      download: "Listed under the image: 'Low (PNG, 319x319px, 151KB)', 'Med (JPEG, 1280x1280px, 219KB)', 'High (TIFF, 2889x2285px, 12MB)'. The files were not downloaded in this pass."
   public_domain:
-    claim: "NH 96566-KN is very likely in the public domain as a work of the U.S. government (a Navy photo of a Navy-held log, supplied by the Navy's Naval Surface Warfare Center), but the copyright field of this record was not seen."
-    status: unconfirmed
-    read_via: websearch_summary
+    claim: "NH 96566-KN is very likely in the public domain: NHHC says most of its photos are, and the record has no copyright section."
+    status: computed
+    read_via: raw_html
     source_urls:
       - https://www.history.navy.mil/our-collections/photography.html
       - https://www.history.navy.mil/about-us/instructions-and-forms/obtain-duplications-of-records-and-photos.html
       - https://www.history.navy.mil/about-us/services-and-policies/scan-copyright.html
+      - https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
     quotes:
-      - speaker: "NHHC photo policy (search summary of the Photo Archives / duplication pages)"
-        text: "most of the photos found in our collection are in the public domain and may be downloaded and used without permissions or special requirements"
-      - speaker: "same (search summary)"
-        text: "the Photo Section does not confirm the copyright status of photographs but will provide any information known about said status. It is the user's responsibility to obtain all necessary clearances."
-      - speaker: "NHHC 'Scanning, Copyright & Citation Information' (search summary, not a verbatim quote)"
-        text: "official government photographs and documents are in the public domain and may be scanned and reproduced in print or online"
-    requested_credit: "NHHC's requested credit format for NH-numbered photos (search summary): 'NH 1234 courtesy of the Naval History & Heritage Command.' So: 'NH 96566-KN courtesy of the Naval History & Heritage Command.'"
-    to_do: "When the network allows, open the NH 96566-KN page and read its copyright line; if it says nothing (NHHC flags items that are not public domain), treat it as public domain and use the credit above."
+      - speaker: "NHHC Photo Archives page (raw HTML)"
+        text: "Most of the photos found in our collection are in the public domain and may be downloaded and used without permissions or special requirements (those which are not will be noted in the copyright section of the image description). The Photo Section does not confirm the copyright status of photographs but will provide any information known about said status. It is the user's responsibility to obtain all necessary clearances."
+      - speaker: "NHHC 'Obtain Duplications of Records and Photos' (raw HTML)"
+        text: "As the majority of the photographs found in our collection are in the public domain, you may obtain digital copies (image files) by selecting one of the download options (low, med, high) located beneath each image on our website."
+    reasoning: "The NH 96566-KN record (read 2026-10-24) shows Title, Description, Catalog # and Related Content, and no copyright section; NHHC says exceptions are noted in that section. So by NHHC's own policy it is treated as public domain. This is an inference, and NHHC itself 'does not confirm the copyright status', so the item is computed, not confirmed."
+    requested_credit: "NHHC's requested credit format for NH-numbered photos (Photo Archives page): 'NH 1234 courtesy of the Naval History & Heritage Command.' So: 'NH 96566-KN courtesy of the Naval History & Heritage Command.'"
   other_copies:
-    - "CHM holds a print of the same photo: catalog 102640477, 'Grace Hopper finds computer bug', photographic print, gift of J.A.N. Lee, X3191.2005, with a Naval Surface Weapons Center, Dahlgren stamp on the back (search summary). CHM's title credits Hopper, which NMAH does not; prefer NHHC as the photo's source."
-    - "The NMAH object record has its own photographs of the logbook; their rights were not checked."
+    - "CHM holds a black-and-white photograph of the same logbook page: catalog 102640477, titled 'Grace Hopper finds computer bug', dated 1947 (made), 'Photographic Print', credit 'Gift of J.A.N. Lee', acquisition number X3191.2005, with the verso stamp 'PRINTED FROM CUSTOMERS NEGATIVE BY PHOTO LAB. NAVAL SURFACE WEAPONS CENTER DAHLGREN, VIRGINIA 22448' (raw HTML). It is not the same file as NHHC's color image. CHM's title credits Hopper, which NMAH does not; prefer NHHC as the photo's source."
+    - "The NMAH object record has its own photographs of the logbook (the record lists 'Images' as online media); their rights were not checked."
     - "Wikimedia Commons hosts copies; not used."
 
 # ---------------------------------------------------------------------------
 # 7. LECTURE CHECK (slide 20)
 # ---------------------------------------------------------------------------
 lecture_check:
-  - part: "9 September 1947"
-    verdict: "Supported (NHHC, CHM, NMAH). Avoid 1945."
-  - part: "Harvard Mark II operators taped a moth into the logbook"
-    verdict: "Supported ('The operators affixed the moth to the computer log', NHHC). NMAH says engineers; no one is named."
-  - part: "'First actual case of bug being found.'"
-    verdict: "Supported (NHHC, CHM, NMAH). The line above it reads '1545 Relay #70 Panel F (moth) in relay.' (CHM catalog)."
-  - part: "'Bug' already meant a fault (Edison used it in 1878)"
-    verdict: "Supported (IEEE: March and November 1878 letters; in his notebooks from 1876). Don't say Edison coined it."
-  - part: "Grace Hopper told the story for decades"
-    verdict: "Supported in substance ('her many public lectures', CHM; 'one of her favorite stories', Navy CHIPS); 'for decades' is not in any source. Avoid implying she found the moth or wrote the entry: NMAH says the log book was 'probably not Hopper's', and whether she was present is disputed."
-  - part: "but the moth wasn't the origin of the word"
-    verdict: "Supported. Also don't say it was the origin of 'debugging' (see debugging_claim)."
+  - part: "On 9 September 1947"
+    verdict: "Confirmed (NHHC, CHM read in full; NMAH gives 1947). Avoid 1945."
+  - part: "operators testing the Harvard Mark II found a moth in Relay #70 and taped it into the logbook"
+    verdict: "Confirmed in substance. NHHC: moth 'found trapped between points at Relay # 70, Panel F' and 'The operators affixed the moth to the computer log'. NMAH says engineers; CHM says a team; IEEE Spectrum says a technician; no one is named."
+  - part: "'First actual case of bug being found'"
+    verdict: "Confirmed (NHHC, CHM, NMAH). The line above it reads '1545 Relay #70 Panel F (moth) in relay.' (CHM catalog)."
+  - part: "'Bug' already meant a fault: Thomas Edison wrote of 'bugs' in 1878"
+    verdict: "Confirmed (IEEE Spectrum prints the March 1878 Orton and November 1878 Puskas letters; Edison's notebooks use it from 1876). Don't say Edison coined it."
+  - part: "Grace Hopper, who worked on the Mark II, often told the story"
+    verdict: "Confirmed (NMAH: 'Among those working on the Mark II in 1947 was ... Grace Hopper'; CHM: 'made the incident famous later on in her many public lectures'). Avoid implying she found the moth or wrote the entry: NMAH says the log book 'was probably not Hopper's', and whether she was present is disputed."
   - part: "The logbook is at the Smithsonian"
-    verdict: "Supported (NMAH 1994.0191.01). It is not on view."
+    verdict: "Confirmed (NMAH 1994.0191.01, credit line from the Navy's Naval Surface Warfare Center). It is 'Currently not on view'."
   - part: "suggested wording for the whole slide"
     verdict: "9 September 1947, 3:45 p.m.: operators testing the Harvard Mark II found a moth in relay #70 and taped it into the logbook: 'First actual case of bug being found.' The joke works because 'bug' already meant a fault: Edison used it in 1878. Grace Hopper, who worked on the Mark II, made the story famous in her talks; the Smithsonian says the logbook probably wasn't hers. It is now at the Smithsonian."
 
@@ -405,132 +460,142 @@ sources:
     title: "Log Book With Computer Bug (ID number 1994.0191.01)"
     accessed: "2026-10-23"
     read_via: websearch_summary
-    read_note: "Same record also served at https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+    read_note: "The web page itself was NOT opened: americanhistory.si.edu, www.si.edu/object/... and collections.si.edu all answered a scripted request with a 'Smithsonian request verification' page (HTTP 403). The same record was read through the Smithsonian's Open Access API (next entry); items that quote it cite both urls."
+  - url: https://api.si.edu/openaccess/api/v1.0/content/edanmdm:nmah_334663
+    publisher: "Smithsonian Institution, Open Access API (record edanmdm:nmah_334663 = NMAH nmah_334663)"
+    title: "Log Book With Computer Bug (record JSON; metadata_usage access CC0)"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Raw JSON of the museum's own record, fetched with the public api.data.gov DEMO_KEY. Description, Location, Credit Line, ID Number and references are quoted from it."
   - url: https://www.si.edu/object/log-book-computer-bug:nmah_334663
     publisher: "Smithsonian Institution (si.edu collections search)"
     title: "Log Book With Computer Bug"
     accessed: "2026-10-23"
     read_via: websearch_summary
+    read_note: "Not opened (403 verification page); same record as the two entries above."
   - url: https://americanhistory.si.edu/explore/stories/grace-under-pressure
     publisher: "Smithsonian Institution, National Museum of American History"
     title: "Grace under pressure (museum story; also at https://americanhistory.si.edu/blog/grace-under-pressure)"
     accessed: "2026-10-23"
     read_via: websearch_summary
+    read_note: "Not opened (403 verification page)."
   - url: https://www.si.edu/exhibitions/stalking-elusive-computer-bug:event-exhib-4182
     publisher: "Smithsonian Institution"
     title: "Stalking the Elusive Computer Bug (exhibition listing)"
     accessed: "2026-10-23"
     read_via: websearch_summary
+    read_note: "Not re-opened (si.edu refuses scripted requests)."
   # --- U.S. Navy -----------------------------------------------------------
   - url: https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96566-KN.html
     publisher: "U.S. Naval History and Heritage Command (NHHC)"
     title: "NH 96566-KN The First \"Computer Bug\""
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/h96000/h96566kc.htm
     publisher: "Mirror (ibiblio.org HyperWar) of the former Naval Historical Center Online Library page"
-    title: "Photo #: NH 96566-KN (Color)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-    read_note: "Used only to show the older caption's wording (and its 1945 date); the current NHHC page is the source."
+    title: "Photo # NH 96566-KN picture data (Photo #: NH 96566-KN (Color))"
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Used only to show the older caption's wording (and its 1945 date; page footer dated 24 August 1999); the current NHHC page is the source."
   - url: https://www.history.navy.mil/our-collections/photography.html
     publisher: "U.S. Naval History and Heritage Command"
     title: "Photo Archives"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://www.history.navy.mil/about-us/instructions-and-forms/obtain-duplications-of-records-and-photos.html
     publisher: "U.S. Naval History and Heritage Command"
     title: "Obtain Duplications of Records and Photos"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://www.history.navy.mil/about-us/services-and-policies/scan-copyright.html
     publisher: "U.S. Naval History and Heritage Command"
     title: "Scanning, Copyright & Citation Information"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Opened, but the public-domain wording and the credit format quoted in this file come from the Photo Archives page above."
   - url: https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=3489
     publisher: "Department of the Navy Chief Information Officer (DON CIO), CHIPS magazine"
     title: "The First Computer Bug"
     accessed: "2026-10-23"
     read_via: websearch_summary
-    read_note: "Two other CHIPS items on the same story were returned with it: https://www.doncio.navy.mil/CHIPS/ArticleDetails.aspx?id=5475 ('First Computer Bug Discovered') and https://www.doncio.navy.mil/Chips/ArticleDetails.aspx?ID=6767 ('First Computer Bug'). Which one has 'careful to admit that she was not present' was not pinned down."
+    read_note: "NOT opened: doncio.navy.mil reset the connection (curl: 'Recv failure: Connection was reset'; the WebFetch tool: ECONNRESET). Quotes from this article rest on the 2026-10-23 search summaries. Two other CHIPS items on the same story were returned with it: https://www.doncio.navy.mil/CHIPS/ArticleDetails.aspx?id=5475 ('First Computer Bug Discovered') and https://www.doncio.navy.mil/Chips/ArticleDetails.aspx?ID=6767 ('First Computer Bug'). Which one has 'careful to admit that she was not present' was never pinned down."
   - url: https://www.doncio.navy.mil/CHIPS/ArticleDetails.aspx?id=5475
     publisher: "DON CIO, CHIPS magazine"
     title: "First Computer Bug Discovered"
     accessed: "2026-10-23"
     read_via: websearch_summary
+    read_note: "NOT opened (connection reset by the WebFetch tool)."
   # --- Computer History Museum ---------------------------------------------
   - url: https://www.computerhistory.org/tdih/september/9/
     publisher: "Computer History Museum (CHM)"
     title: "September 9: First Instance of Actual Computer Bug Being Found (This Day in History)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   - url: https://www.computerhistory.org/collections/catalog/102640477
     publisher: "Computer History Museum"
     title: "Grace Hopper finds computer bug (catalog 102640477; photographic print, gift of J.A.N. Lee)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   # --- IEEE ----------------------------------------------------------------
   - url: https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
     publisher: "IEEE Spectrum (The Institute, IEEE History)"
-    title: "Did You Know? Edison Coined the Term \"Bug\" (Alexander B. Magoun and Paul Israel, 2013, per search summary)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "Did You Know? Edison Coined the Term \"Bug\" (Alexander B. Magoun and Paul Israel, 1 Aug 2013)"
+    accessed: "2026-10-24"
+    read_via: raw_html
     read_note: "Also served at https://spectrum.ieee.org/the-institute/ieee-history/did-you-know-edison-coined-the-term-bug"
   - url: https://ieeexplore.ieee.org/document/728224
     publisher: "IEEE Annals of the History of Computing"
     title: "Stalking the Elusive Computer Bug (P. A. Kidwell, vol. 20, no. 4, 1998, pp. 5-9; abstract only)"
     accessed: "2026-10-23"
     read_via: websearch_summary
+    read_note: "NOT opened: IEEE Xplore returned a bot-challenge page (HTTP 202) to a scripted request. The abstract rests on the 2026-10-23 search summary."
   - url: https://history.computer.org/pioneers/hopper.html
     publisher: "IEEE Computer Society, Computer Pioneers (J.A.N. Lee)"
     title: "Computer Pioneers - Grace Brewster Murray Hopper"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
-    read_note: "Gives the old 1945 date and says Hopper taped the moth in; contradicted by NMAH and NHHC. Used only for 'did not claim to have coined the term'."
+    accessed: "2026-10-24"
+    read_via: raw_html
+    read_note: "Gives the old 1945 date and says Hopper taped the moth in; contradicted by NMAH and NHHC. Used only for 'she did not believe she had invented the term' and the 1981 Annals citation."
   # --- Edison Papers -------------------------------------------------------
   - url: https://edisondigital.rutgers.edu/document/LB003487
     publisher: "Thomas A. Edison Papers, Rutgers University (Digital Edition)"
     title: "[LB003487], Letter from Thomas Alva Edison to Theodore Puskas, November 13th, 1878"
     accessed: "2026-10-23"
     read_via: websearch_summary
-    read_note: "Catalog record only (title, editors' note 'TAE on process of invention re electric light', CC0 licence); the letter's text was not seen."
+    read_note: "NOT opened: the site answers scripted requests with a 'Verifying your browser' page. Catalog record only in the 2026-10-23 search summary (title, editors' note 'TAE on process of invention re electric light', CC0 licence); the letter's text was not seen. Not confirmed to be the letter IEEE quotes."
   - url: https://edisondigital.rutgers.edu/document/D7838ZAN
     publisher: "Thomas A. Edison Papers, Rutgers University"
     title: "[D7838ZAN], Letter from Thomas Alva Edison to William Orton, March 1878"
     accessed: "2026-10-23"
     read_via: websearch_summary
-    read_note: "Not confirmed to be the 'bug' letter."
+    read_note: "NOT opened (same browser-verification page). Not confirmed to be the 'bug' letter."
   - url: https://edison.rutgers.edu/component/content/article/quadruplex-telegraph?Itemid=101&catid=91
     publisher: "Thomas A. Edison Papers, Rutgers University"
     title: "Quadruplex Telegraph (essay)"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    accessed: "2026-10-24"
+    read_via: raw_html
   # --- Other secondary -----------------------------------------------------
   - url: https://daily.jstor.org/the-bug-in-the-computer-bug-story/
     publisher: "JSTOR Daily (ITHAKA)"
-    title: "The Bug in the Computer Bug Story"
-    accessed: "2026-10-23"
-    read_via: websearch_summary
+    title: "The Bug in the Computer Bug Story (2022-05-03; on Fred R. Shapiro, 'Etymology of the Computer Bug: History and Folklore', American Speech 62:4, Winter 1987, pp. 376-378)"
+    accessed: "2026-10-24"
+    read_via: raw_html
     read_note: "Secondary; used for the OED's 1889 Pall Mall Gazette citation and 'debug' in 1945 (both via Fred Shapiro)."
 
 # ---------------------------------------------------------------------------
 # NOTES: conflicts, uncertainty, things not to say
 # ---------------------------------------------------------------------------
 notes:
-  - topic: "Nothing in this file was read as a full page in this session"
-    text: "curl and WebFetch failed for every host; every quote is the WebSearch tool's rendering of the page and could be reworded. The facts that matter for the slide (9 September 1947; 'First actual case of bug being found'; relay #70 Panel F; NMAH 1994.0191.01; 'probably not Hopper's'; Edison 1878) came back the same in every search that returned them, from at least two of NMAH, NHHC and CHM."
-  - topic: "Search budget ran out"
-    text: "The per-turn WebSearch limit (shared with other agents) was reached before these checks: the NHHC record's copyright line; a second wording check of the Edison-Puskas sentence on a primary page; Hopper's 1981 Annals note; the NMAH record's exact Edison sentence. Each is marked in the item."
+  - topic: "What was opened on 2026-10-24"
+    text: "The facts the slide relies on (9 September 1947; 'First actual case of bug being found'; Relay #70 Panel F; the Smithsonian holds the logbook and it is not on view; 'probably not Hopper's'; Edison's March and November 1878 letters) were checked against pages read as raw HTML or raw JSON from the Smithsonian's own API. NMAH's web pages, the Edison Papers digital edition, IEEE Xplore and Navy CHIPS refused scripted requests, so their items keep websearch_summary or are read through the official API."
   - topic: "1945 vs 1947"
-    text: "1947 is right. The 1945 date comes from older Navy captions and Navy 'This Day in Naval History' items, and from the IEEE Computer Society 'Computer Pioneers' profile. Hopper's own retellings may also have drifted (unconfirmed)."
+    text: "1947 is right. The 1945 date appears in the old Naval Historical Center caption (still mirrored at ibiblio.org) and in the IEEE Computer Society 'Computer Pioneers' profile (both read 2026-10-24); the current NHHC record, NMAH and CHM all say 1947. Hopper's own retellings may also have drifted (unconfirmed)."
   - topic: "Hopper's role"
-    text: "Safe: she worked on the Mark II in 1947 and made the story famous. Not safe: that she found the moth, taped it, or wrote the entry (NMAH: the log book was 'probably not Hopper's'). Disputed: whether she was present (CHM yes; Navy CHIPS says she always said no). CHM's catalog title 'Grace Hopper finds computer bug' is a catalog label, not evidence."
+    text: "Safe: she worked on the Mark II in 1947 (NMAH) and made the story famous (CHM). Not safe: that she found the moth, taped it, or wrote the entry (NMAH: the log book 'was probably not Hopper's'; the IEEE Computer Society profile says she did, but it also has the wrong year). Disputed: whether she was present (CHM, read: 'was present'; Navy CHIPS, search summary only: she said she was not). CHM's catalog title 'Grace Hopper finds computer bug' is a catalog label, not evidence."
   - topic: "Edison coined 'bug'?"
-    text: "IEEE's headline says so; JSTOR Daily/OED and others hedge or disagree. 'Edison used it in 1878' is safe; 'Edison coined it' is not."
+    text: "IEEE's headline and CHM's 'Originating with Thomas Edison in the 1800s' say so; JSTOR Daily/Shapiro/OED date the general sense to the late nineteenth century. 'Edison used it in 1878' is safe; 'Edison coined it' is not."
   - topic: "'Debugging'"
-    text: "NHHC's caption says the operators' 'debugged' introduced 'debugging a computer program'. JSTOR Daily reports 'debug' in print in 1945. Don't repeat the NHHC line."
+    text: "The current NHHC caption still says the operators' 'debugged' introduced 'debugging a computer program'. JSTOR Daily (Shapiro) reports 'debug' in print in 1945. Don't repeat the NHHC line."
   - topic: "Popular-site details not used"
-    text: "Moth size ('two-inch'), tweezers, Bill Burke as the writer, the Smithsonian first declining the log, and the Mark II's spring-1948 move to Dahlgren all came only from popular sites or forums and are unconfirmed."
+    text: "Moth size ('two-inch'), tweezers, Bill Burke as the writer, the Smithsonian first declining the log, and the Mark II's spring-1948 move to Dahlgren all came only from popular sites or forums and remain unconfirmed."
   - topic: "Arithmetic and inference in this file (researcher's own)"
-    text: "1545 on the 24-hour clock = 3:45 p.m.; accession 1994.0191 implies accession in 1994; LB003487 (13 November 1878, Edison to Puskas, 'process of invention') matched to IEEE's 'November 1878 letter to Theodore Puskas'."
+    text: "1545 on the 24-hour clock = 3:45 p.m.; accession 1994.0191 implies accession in 1994; LB003487 (13 November 1878, Edison to Puskas, 'process of invention') matched to IEEE's 'November 1878 letter to Theodore Puskas' (not confirmed); NH 96566-KN treated as public domain because NHHC's record has no copyright section."

@@ -214,12 +214,12 @@ Then set the display: duplicate or extend (later in this part).
 | DisplayPort 1.4 | 32.4 Gbps |
 | Thunderbolt 4 | 40 Gbps |
 
-[Top speeds from hdmi.org, VESA, and Intel [@hdmi_cables; @hdmi20; @hdmi21; @vesa_dp20; @intel_tb4].]{.source-line}
+[Top speeds from hdmi.org (for HDMI 1.4, its High Speed cable rating), VESA, and Intel [@hdmi_cables; @hdmi20; @hdmi21; @vesa_dp20; @intel_tb4].]{.source-line}
 :::
 ::::
 
 ::: {.more}
-Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI 2.0, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need up to about one and a half times this estimate [@ti_tmds; @lattice_dphy]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
+Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI's TMDS signal, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need up to about one and a half times this estimate [@ti_tmds; @lattice_dphy]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
 :::
 
 ## Try it: how much does a picture need?
@@ -294,7 +294,7 @@ The setup is the hard part: which numbers matter, and what to compare them with.
 |:----|:--------------------|
 | Setup | 3840 × 2160, 24 bits, 60 frames per second; the screen size, response time, and price don't matter |
 | 1 | at least 11.9 Gbps; HDMI 1.4 carries 10.2: **no**. Use a USB-C to DisplayPort cable from the Thunderbolt port |
-| 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes**. Intel says one Thunderbolt 4 port can run two 4K 60 Hz monitors through a dock [@intel_tb4_gaming] |
+| 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes**; Thunderbolt 4 supports "two 4K displays" [@intel_tb4] |
 :::
 
 ## Check your understanding {.check}
