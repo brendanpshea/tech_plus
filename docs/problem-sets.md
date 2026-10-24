@@ -19,7 +19,7 @@ Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
 |---|---|---|---|
 | 1 | L01 What Is a Computer? · L02 Counting Like a Computer | `techplus_01_computers_and_counting.json` | Done (50) |
 | 2 | L03 Units of Measure · L04 Inside the Box | `techplus_02_measuring_and_inside_the_box.json` | Done (50) |
-| 3 | L05 Ports and Connectors · L06 Peripherals and Troubleshooting | `techplus_03_ports_peripherals_troubleshooting.json` | Not started |
+| 3 | L05 Ports and Connectors · L06 Peripherals and Troubleshooting | `techplus_03_ports_peripherals_troubleshooting.json` | Done (50) |
 | 4 | L07 Operating Systems · L08 Files, Processes, and the Command Line | `techplus_04_operating_systems.json` | Not started |
 | 5 | L09 Software at Work · L10 How Networks Communicate | `techplus_05_software_and_networks.json` | Not started |
 | 6 | L11 Network Hardware and Internet Service · L12 The Web and Your Browser | `techplus_06_network_hardware_and_web.json` | Not started |
@@ -190,3 +190,43 @@ question). ESD, ENIAC, and the FTC's right-to-repair report are untagged on purp
 Lesson from this set: the length check (key longest no more than about a quarter of
 the time) failed at first, 10 of 18. Write the right answer first, then make at least
 one distractor as long as it, rather than trimming afterward.
+
+## Set 3: what was built
+
+`techplus_03_ports_peripherals_troubleshooting.json` holds 50 questions and 4 teaching
+scenes, all with Ada, built in one pass after both lectures were drafted. It passed
+LotRD's tests on the first run, because the build script checks the audit rules itself
+before writing: banned words in distractors, how often the key is the longest option
+(2 of 23 single-answer questions here), select-all shapes, runs of one type, and the
+repeat-resistant share of each half.
+
+**Lecture 5 half** (ports and connectors): 11 single-answer and 2 select-all multiple
+choice, 3 matching, 3 cloze, 2 ordering, 1 fill-in, and 3 dynamic numeric (32%
+repeat-resistant). The numeric questions:
+- a file copy's best-case time at a USB speed;
+- a USB speed in MB/s;
+- a display's minimum bandwidth (pixels × 24 × frames per second), rounded to one
+  decimal place.
+
+Scenes follow Lecture 5's three checks:
+- a VGA projector, whose video clip would play silently (signal), before a party TV
+  with no sound;
+- whether 4K at 60 fits HDMI 1.4 (speed), before the randomized bandwidth question,
+  which never uses 60 frames per second.
+
+One applied question gives a monitor's needs and both links' speeds, and asks which
+cable, with the two-thirds rule deciding. The EU common-charger law and eSATA questions
+are untagged on purpose.
+
+**Lecture 6 half** (peripherals and troubleshooting): 12 single-answer and 1 select-all
+multiple choice, 3 matching, 3 cloze, 3 ordering, 1 fill-in, and 2 dynamic numeric
+(32% repeat-resistant). The numeric questions size a UPS both ways: the most a rating
+should carry at 80%, and the smallest rating for a given load. Scenes:
+- a shared drive's catch (exFAT), before a video club's SSD;
+- a printer ticket walked through steps 1 to 3, before a "which step comes next?"
+  question about a webcam permission.
+
+Two orderings apply the six steps to new tickets (a mouse whose receiver stayed in the
+old dock), and one matching maps each step to an action on a projector ticket. The
+"bug" history, scientific-method, and confirmation-bias questions are untagged on
+purpose.
