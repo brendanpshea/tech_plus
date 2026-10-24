@@ -202,14 +202,19 @@ Assembly order:
 - **Avoid paper where you can.** Models fake writing on paper even when told the
   pages are empty. Small, illegible scribbles are tolerable; a page as the main
   subject is not.
-- **Draw people's demographics at random; don't hand-pick them.** Run
-  `python tools/draw_people.py <count>` (add `--adults` for working roles), use each
-  line it prints in the description, and record the seed in the sheet file. Then add
-  the role's clothing and tools by hand. Avoid tech stereotypes (no hoodie-in-the-dark
+- **Draw people's demographics with the tool; don't hand-pick them.** The course aims
+  for an even spread of ancestry, gender, and age across everything the slides show.
+  Run `python tools/draw_people.py <count> --record <sheet>` (add `--adults` for working
+  roles, `--recurring` for a character who will appear again). Use each line it prints
+  in the description, in the order drawn, and record the seed in the sheet file. Each
+  draw takes whichever groups the slides show least so far, counted in appearances: a
+  character on three slides counts three times. Once an image exists, add its file to
+  that person's `images` list in `images/people.yml`; `--report` shows the running
+  tally. Then add the role's clothing and tools by hand. Avoid tech stereotypes (no hoodie-in-the-dark
   hackers), and rotate who is the expert and who makes the mistake.
 - **That includes every metaphor figure.** A role noun on its own ("a conjurer," "a
   blacksmith," "a guard") makes most models draw a man, usually light-skinned. Always
-  follow the role with a drawn description: "a blacksmith, an older woman with tan
+  follow the role with a drawn description: "a blacksmith, an older Hispanic woman with tan
   skin, mending a gap in armor." For a group, draw one person for each clearly
   visible figure (up to about three), and describe anyone beyond that as a crowd of
   mixed ages, skin tones, and genders.
@@ -306,17 +311,24 @@ one look.
 
 A small recurring cast for scenarios: the user with the broken printer, the target of
 the phishing email, the person setting up the office Wi-Fi. Generate each as a sprite
-and paste the description when they appear in a scene. Ages, skin tones, and genders
-were drawn with `tools/draw_people.py` (student: seed 527192; the others: seed
-345421, draws 1–3); roles, clothes, and props were added by hand. File names are
+and paste the description when they appear in a scene. Each was drawn with
+`tools/draw_people.py` and is listed in `images/people.yml`; roles, clothes, and props
+were added by hand. The student was drawn before the tool balanced ancestry (seed
+527192). The owner and office worker, never generated in their first form, were
+redrawn on 2026-10-24 with `--recurring` (seed 74705), and so was the technician (seed
+749111), whose "older person" description had come out a man in one image and a woman
+in the next. Sheets s09 and s10 draw them. Every
+time a cast member's image goes on a slide, it counts toward the balance, so use the
+cast where a scenario needs a familiar face, not by default. File names are
 `cast/<name>.webp`.
 
 | Name | Description (paste verbatim) |
 |---|---|
 | `student` | a young woman with very dark brown skin, short hair, round glasses, a mustard-yellow hoodie with the hood down, and a backpack over one shoulder |
-| `owner` | a middle-aged man with fair skin, a short salt-and-pepper beard, rolled-up blue shirt sleeves, and a flour-dusted baker's apron |
-| `technician` | an older person with tan skin, cropped gray hair, a moss-green work polo, a lanyard with a blank badge, and a tool bag over one shoulder |
-| `office-worker` | a middle-aged woman with very dark brown skin, hair in a low bun, a burnt-orange blazer, and a coffee mug in one hand |
+| `owner` | a middle-aged Pacific Islander man with medium brown skin, a short salt-and-pepper beard, rolled-up blue shirt sleeves, and a flour-dusted baker's apron |
+| `technician` | an older Native American man with tan skin, cropped gray hair, a moss-green work polo, a lanyard with a blank badge, and a tool bag over one shoulder |
+| `steward` | the castle's steward, a young Southeast Asian man with light tan skin, in a plain royal-violet tunic over a parchment-cream shirt, with a ring of brass keys on his belt, one hand raised as if directing workers |
+| `office-worker` | a middle-aged South Asian woman with light brown skin, hair in a low bun, a burnt-orange blazer, and a coffee mug in one hand |
 
 ## Metaphor lexicon
 
@@ -327,7 +339,8 @@ a good discussion question.
 
 Many motifs include people (a courier, a scribe, a conjurer). Draw their demographics
 with `tools/draw_people.py` each time, like any other person. The one recurring
-figure, the Steward, was drawn once (seed 963178) and keeps the same description.
+figure, the Steward, keeps the same description: first drawn with seed 963178, it was
+redrawn on 2026-10-24 (seed 74705, with `--recurring`) before any image of it existed.
 
 ### Foundations and hardware
 
@@ -347,7 +360,7 @@ log-scale chart, not a generated image.
 
 | Concept | Motif | Note |
 |---|---|---|
-| Operating system | **The Steward**: a middle-aged woman with very dark brown skin, keys on her belt, directing the castle's workers | |
+| Operating system | **The Steward**: a young Southeast Asian man with light tan skin, keys on his belt, directing the castle's workers | |
 | Process / service | Workers busy in the great hall / night guards working while the castle sleeps | |
 | Driver | An interpreter standing between the Steward and a foreign visitor | No speech bubbles; show it by stance |
 | Permissions | A key ring; each key opens only certain doors | |
@@ -430,8 +443,8 @@ log-scale chart, not a generated image.
 
 Career spotlight portraits are **literal** Hero subjects: a person doing the real job
 in modern work clothes, with its real tools (a lab bench, a server aisle, a help-desk
-headset). Draw each person's age, skin tone, and gender with
-`tools/draw_people.py --adults`. Take the job details from the career's source
+headset). Draw each person's ancestry, gender, and age with
+`tools/draw_people.py 1 --adults --record <sheet>`. Take the job details from the career's source
 description, so the picture matches what students read about the job.
 
 Optionally, careers also have RPG job classes, for an occasional title card or a

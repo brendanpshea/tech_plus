@@ -59,3 +59,5 @@ about 955 px, 150 KB of WebP in all, no warnings.
 | `car-network` | Keep. Not a true cutaway: the modules sit on the body rather than inside it, but the linked network of small computers reads clearly. |
 | `medical-devices` | Keep. Empty bed, monitor, infusion pump, and the sensor beside a phone; no people. |
 | `gym-media` | Keep. Treadmill console, TV with a streaming stick, and a security camera, each with a cyan light. |
+
+**2026-10-24:** `city-street` redrawn on [s09](s09-redraws.md) with new people, for an even cast across the course; the lectures now use the s09 files. The files from this sheet stay on disk, unused.

@@ -5,7 +5,7 @@ date: last-modified
 lecture-id: peripherals-and-troubleshooting
 tech-plus: ["2.4", "1.4"]
 title-slide-attributes:
-  data-background-image: ../images/scenes/s03-br-printer-bug.webp
+  data-background-image: ../images/scenes/s09-br-printer-bug.webp
   data-background-size: 42%
   data-background-position: 94% 55%
 ---
@@ -318,7 +318,7 @@ Which step comes first, and what's the most obvious theory?
 
 :::: {.columns}
 ::: {.column width="34%"}
-![](../images/scenes/s03-bl-support-specialist.webp){fig-alt="A pixel-art computer support specialist in a moss-green cardigan and a headset with a small microphone, holding an open laptop and giving a thumbs up, with a small toolkit beside her shoes."}
+![](../images/scenes/s09-tl-support-specialist.webp){fig-alt="A pixel-art computer support specialist in a moss-green cardigan and a headset with a small microphone, holding an open laptop and giving a thumbs up, with a small toolkit beside her shoes."}
 :::
 
 ::: {.column width="66%"}

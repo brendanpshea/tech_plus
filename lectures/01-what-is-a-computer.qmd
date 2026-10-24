@@ -5,7 +5,7 @@ date: last-modified
 lecture-id: what-is-a-computer
 tech-plus: ["1.1", "2.1"]
 title-slide-attributes:
-  data-background-image: ../images/scenes/s06-tl-city-street.webp
+  data-background-image: ../images/scenes/s09-tr-city-street.webp
   data-background-size: 42%
   data-background-position: 94% 55%
 ---

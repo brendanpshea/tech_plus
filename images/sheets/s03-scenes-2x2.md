@@ -67,3 +67,5 @@ about 940 px, 159 KB of WebP in all, no pipeline warnings.
 Compared with the 3×3 sheet (s01), 2×2 followed instructions much better: full-body
 figures, nothing crossing gutters, dramatic proportions when asked. It still ignored
 "chibi," and it still fakes writing on paper.
+
+**2026-10-24:** `support-specialist` and `printer-bug` redrawn on [s09](s09-redraws.md) with new people, for an even cast across the course; the lectures now use the s09 files. The files from this sheet stay on disk, unused.

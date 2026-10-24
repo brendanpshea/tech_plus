@@ -1,0 +1,140 @@
+# Every character the course's generated images show, one entry per character.
+# tools/draw_people.py reads this to choose the next draw, and --record appends to it.
+#
+#   ancestry, gender, age   as the image shows the character (for characters drawn
+#                           before 2026-10-24, as Gemini actually rendered them, which
+#                           isn't always what the prompt said); "unclear" counts toward
+#                           no group
+#   images                  paths under images/ of every picture that shows the
+#                           character. The tool counts how many times the lectures use
+#                           those files, so a character on three slides counts three
+#                           times. Leave it empty until the image exists (it counts once).
+#   replaced_by             set when a redraw replaces the character; they then count
+#                           zero, though their old images stay listed for the record
+#
+# Real people in photos (the ENIAC programmers, for instance) aren't listed: the
+# balance is for invented characters.
+
+people:
+  - id: student
+    sheet: s02
+    description: "a young woman with very dark brown skin"
+    ancestry: Black
+    gender: woman
+    age: young
+    images: [cast/student.webp]   # stock cast; not on a slide yet
+
+  - id: hardware-engineer
+    sheet: s01
+    description: "an older woman with medium brown skin"
+    ancestry: Black
+    gender: woman
+    age: older
+    images: [scenes/s01-bl-hardware-engineer.webp]
+
+  - id: technician-s01
+    replaced_by: s09 bottom right and s10 (the stock-cast technician, redrawn with --recurring)
+    sheet: s01
+    description: "an older person with tan skin"
+    ancestry: unclear     # tan skin, gray hair: could read as Hispanic or South Asian
+    gender: unclear       # drawn as a man in s01, closer to a woman in s03
+    age: older
+    images: [scenes/s01-br-printer-bug.webp, scenes/s03-br-printer-bug.webp]
+
+  - id: support-specialist-s03
+    replaced_by: s09 top left (sheet s09 redraws)
+    sheet: s03
+    description: "a young woman with deep brown skin"
+    ancestry: Black
+    gender: woman
+    age: young
+    images: [scenes/s03-bl-support-specialist.webp]
+
+  - id: commuter-s06
+    replaced_by: s09 top right (sheet s09 redraws)
+    sheet: s06
+    description: "a middle-aged woman with very dark brown skin"
+    ancestry: Black
+    gender: woman
+    age: middle
+    images: [scenes/s06-tl-city-street.webp]
+
+  - id: forensics-analyst
+    sheet: s07
+    description: "a middle-aged man with light olive skin"
+    ancestry: white
+    gender: man
+    age: middle
+    images: [scenes/s07-tr-forensics-analyst.webp]
+
+  - id: broadcast-technician-s07
+    replaced_by: s09 bottom left (sheet s09 redraws)
+    sheet: s07
+    description: "a young woman with medium brown skin"
+    ancestry: Black
+    gender: woman
+    age: young
+    images: [scenes/s07-bl-broadcast-technician.webp]
+
+  - id: av-installer
+    sheet: s08
+    description: "an older man with fair skin"
+    ancestry: white
+    gender: man
+    age: older
+    images: [scenes/s08-bl-av-installer.webp]
+
+  - id: steward       # the operating-system metaphor (style guide); recast 2026-10-24
+    sheet: cast
+    description: "a young Southeast Asian man with light tan skin"
+    ancestry: Southeast Asian
+    gender: man
+    age: young
+    images: [cast/steward.webp]
+
+  - id: owner       # stock cast, the bakery owner; recast 2026-10-24
+    sheet: cast
+    description: "a middle-aged Pacific Islander man with medium brown skin"
+    ancestry: Pacific Islander
+    gender: man
+    age: middle
+    images: [cast/owner.webp]
+
+  - id: office-worker       # stock cast; recast 2026-10-24
+    sheet: cast
+    description: "a middle-aged South Asian woman with light brown skin"
+    ancestry: unclear     # s10 drew light skin and light-brown hair, closer to white; retry before first use
+    gender: woman
+    age: middle
+    images: [cast/office-worker.webp]
+  - id: support-specialist       # L06 career; redraw of support-specialist-s03 (file will be scenes/s09-tl-support-specialist.webp)
+    sheet: s09
+    description: "a young Middle Eastern woman with light olive skin"
+    ancestry: Middle Eastern
+    gender: woman
+    age: young
+    images: [scenes/s09-tl-support-specialist.webp]
+
+  - id: commuter       # L01 title; redraw of commuter-s06 (scenes/s09-tr-city-street.webp)
+    sheet: s09
+    description: "an older Hispanic woman with tan skin"
+    ancestry: Hispanic
+    gender: woman
+    age: older
+    images: [scenes/s09-tr-city-street.webp]
+
+  - id: broadcast-technician       # L03 career; redraw of broadcast-technician-s07 (scenes/s09-bl-broadcast-technician.webp)
+    sheet: s09
+    description: "a young East Asian woman with fair skin"
+    ancestry: East Asian
+    gender: woman
+    age: young
+    images: [scenes/s09-bl-broadcast-technician.webp]
+
+  - id: technician       # stock cast, recurring; redraw of technician-s01 (scenes/s09-br-printer-bug.webp, cast/technician.webp)
+    sheet: s09
+    description: "an older Native American man with tan skin"
+    ancestry: Native American
+    gender: man
+    age: older
+    images: [scenes/s09-br-printer-bug.webp, cast/technician.webp]

@@ -411,7 +411,7 @@ The law also lets buyers purchase a device without a charger in the box, and req
 :::
 
 ::: {.column width="45%"}
-![](../images/scenes/s03-br-printer-bug.webp){fig-alt="A pixel-art battle scene: a bug creature climbs out of a printer on the left, facing a technician on the right."}
+![](../images/scenes/s09-br-printer-bug.webp){fig-alt="A pixel-art battle scene: a bug creature climbs out of a printer on the left, facing a technician on the right."}
 :::
 ::::
 

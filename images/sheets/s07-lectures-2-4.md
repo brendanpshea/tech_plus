@@ -59,3 +59,5 @@ about 938 px, 131 KB of WebP in all, no warnings.
 | `forensics-analyst` | Keep. Matches the drawn description, full body, gloves, drive in hand, laptop on a case cabled to a box with a green light (a write blocker, if you squint). |
 | `broadcast-technician` | Keep. Matches the drawn description; camera on a tripod and an unmarked mixing board. |
 | `pc-cutaway` | Keep. Side panel off; board, cooler, memory, graphics card, power supply, and drive are each distinct. |
+
+**2026-10-24:** `broadcast-technician` redrawn on [s09](s09-redraws.md) with new people, for an even cast across the course; the lectures now use the s09 files. The files from this sheet stay on disk, unused.

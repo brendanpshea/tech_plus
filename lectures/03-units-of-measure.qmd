@@ -310,7 +310,7 @@ D.  There's no way to tell from these units
 
 :::: {.columns}
 ::: {.column width="34%"}
-![](../images/scenes/s07-bl-broadcast-technician.webp){fig-alt="A pixel-art broadcast technician in a charcoal work shirt, with headphones around the neck, adjusts a video camera on a tripod; a small audio mixing board sits on the floor beside the tripod."}
+![](../images/scenes/s09-bl-broadcast-technician.webp){fig-alt="A pixel-art broadcast technician in a charcoal work shirt, with headphones around the neck, adjusts a video camera on a tripod; a small audio mixing board sits on the floor beside the tripod."}
 :::
 
 ::: {.column width="66%"}
