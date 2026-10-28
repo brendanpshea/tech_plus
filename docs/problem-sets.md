@@ -90,8 +90,9 @@ table from the outline before writing the next set.
 - At least 30% of questions are repeat-resistant: `dynamic_numeric`, `cloze`,
   `ordering`, `code_trace`, `code_line`. For a 25-question half, that is eight.
 - No six questions of one type in a row.
-- One or two `npc_demo` teaching scenes per lecture, each immediately followed by the
-  question it prepares, which uses the same idea with different surface details.
+- At least one `npc_demo` teaching scene per set, each immediately followed by a
+  question. (That the question uses the scene's idea with different surface details is
+  ours to check; how many scenes to write is a course convention, below.)
 - Single-answer multiple choice has exactly three distractors; select-all questions
   vary their shape (no one `correct/incorrect` count over half of them).
 - No fill-in answer appears in its own stem; typed answers fit in 12 characters.
@@ -121,6 +122,28 @@ table from the outline before writing the next set.
   cannot* out of distractors.
 - **Feedback teaches.** Say why the answer is right and what each tempting wrong
   answer confuses it with.
+- **Scenes teach procedures, the basic ones first.** Give a scene to each procedure
+  the half's numeric, ordering, or tracing questions rely on, including the most basic
+  one (reading binary before writing it), not just the hardest. Use different numbers
+  from the paired question, say every term the paired question uses, and end by
+  checking the answer where a check exists (80% of 350 is 280). That comes to about
+  two or three per lecture; coverage, not count, is the test.
+- **Numeric questions are applied.** Keep one or two bare conversions per half for
+  fluency, ideally right after their scene. Put the rest in a situation (a spec
+  sheet, a plan, a product listing), some with a detail that doesn't matter, so
+  choosing the numbers is part of the problem. State the units and any rounding in
+  the stem.
+- **Review earlier lectures.** Each half includes two or three questions that use an
+  earlier lecture's skill in this lecture's setting, as set 3's USB copy time reuses
+  Lecture 3's download math. Tag them with the earlier Tech+ items too. They count
+  toward the 25.
+- **Tickets stand alone.** From Lecture 7 on, lectures that reinforce objective 1.4
+  include a troubleshooting ticket. A ticket's questions may follow a scene that sets
+  it up, but LotRD's reviews show each question by itself, so each one restates what it
+  needs: the device, the symptom, and what's been tried.
+- **Identify by description until questions can show pictures.** LotRD shows images
+  only on monsters for now. Test what a student would see, in words (a slot with one
+  cut corner, a lightning-bolt icon), as set 3 does.
 - **Pick the mentor by subject** for teaching scenes (ids from LotRD's
   `assets/npcs.json`):
 
@@ -136,9 +159,32 @@ table from the outline before writing the next set.
 
 **Target mix for 25 questions** (adjust to the material): about 11–13 multiple
 choice (some select-all), 2–3 fill-in, 2–3 matching, 2–3 cloze, 2–3 ordering, and
-2–3 dynamic numeric, plus one or two teaching scenes. Numeric lectures (number
-systems, units, storage math) lean on `dynamic_numeric`; descriptive ones lean on
-cloze and ordering to reach the 30%.
+2–3 dynamic numeric, plus a teaching scene for each procedure (about two or three).
+Numeric lectures (number systems, units, storage math) lean on `dynamic_numeric`;
+descriptive ones lean on cloze and ordering to reach the 30%.
+
+## Question types for the later lectures
+
+LotRD already supports every type below; sets 1–3 haven't needed the code and query
+types. These are starting points, to adjust once each lecture exists.
+
+| Lectures | Lean on |
+|---|---|
+| L07–L08: operating systems; files, processes, and the command line | `code_line` for typing a command; ordering for a sequence (startup, an install); tickets |
+| L09–L14: software, networks, the web, wireless, the cloud | ordering for a path or a setup; matching; numeric review of Lecture 3's throughput and transfer math; tickets. Picture questions here (ports, devices) if LotRD adds them |
+| L15–L17: programming | `code_trace` (what does this pseudocode print?); ordering as Parsons problems (put the lines in order); `code_line`; `code_write` sparingly, since Tech+ tests concepts rather than coding |
+| L18: data as an asset | matching, cloze, select-all |
+| L19–L20: databases | `sql_write`, graded against a real database; `code_trace` on a query's result |
+| L21: artificial intelligence | scenario multiple choice, select-all, cloze |
+| L22–L24: security, threats, privacy, and encryption | numeric questions on password strength (how many passwords a length and character set allow); ordering; matching threats to defenses |
+
+Two LotRD features would help but don't exist yet. **Pictures in questions**
+(multiple choice and matching, with required alt text) would pay off first in the
+networking sets; until then, describe what a student would see. **Review packages**
+need no new feature: an edition file can offer several sets in one package (LotRD's
+`SCORM/editions/computing_1_3.json` does), so midterm and final review packages are one
+file each. Students still pick one set at a time; a review that mixes questions from
+several sets would have to be written as a set of its own.
 
 ## Set 1: what was built
 
