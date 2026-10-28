@@ -183,10 +183,11 @@ types. These are starting points, to adjust once each lecture exists.
 | L21: artificial intelligence | scenario multiple choice, select-all, cloze |
 | L22–L24: security, threats, privacy, and encryption | numeric questions on password strength (how many passwords a length and character set allow); ordering; matching threats to defenses |
 
-**Pictures in questions** arrived in LotRD on 2026-10-28 (files and photos; set 3's
-graphics-card and port-icon questions use them). Diagrams written as Graphviz
-source in the question itself are the planned next step. **Review packages** need
-no new feature: an edition file can offer several sets in one package (LotRD's
+**Pictures in questions** arrived in LotRD on 2026-10-28: files and photos (set 3's
+graphics-card and port-icon questions), and diagrams written as Graphviz source in
+the question itself, drawn by LotRD's `tools/render_figures.py` (set 3's
+printer-ticket scene opens with the six steps drawn that way). **Review packages**
+need no new feature: an edition file can offer several sets in one package (LotRD's
 `SCORM/editions/computing_1_3.json` does), so midterm and final review packages are one
 file each. Students still pick one set at a time; a review that mixes questions from
 several sets would have to be written as a set of its own.
