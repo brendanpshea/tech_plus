@@ -191,6 +191,33 @@ Lesson from this set: the length check (key longest no more than about a quarter
 the time) failed at first, 10 of 18. Write the right answer first, then make at least
 one distractor as long as it, rather than trimming afterward.
 
+## Pass over sets 1–3 (2026-10-28)
+
+A review found two gaps, fixed by a pass script kept in the local LotRD clone,
+`audits/techplus_01-03_2026-10/tp_pass.py` (LotRD doesn't track `audits/`):
+
+- **Scenes taught the harder procedure and skipped the basic one** the numeric
+  questions lean on. Four scenes were added, each just before its paired question and
+  on different numbers from it:
+  - reading binary as a number, and reading a hex color (set 1);
+  - where a "1 TB" drive's gigabytes go (set 2);
+  - sizing a UPS backward from its load (set 3).
+
+  The sets now have 6, 5, and 5 scenes.
+- **About a third of the numeric questions were bare conversions.** Eight now sit in
+  a practical situation, some with a detail that doesn't matter (a clip's length, a
+  processor's cores), so the student has to choose what to convert:
+  - a smart bulb's brightness byte;
+  - a hex color's green;
+  - Linux permissions in octal;
+  - a plain-text note;
+  - an upload in MB;
+  - a project folder in GB;
+  - a game launcher's MB/s;
+  - a spec sheet's clock speed.
+
+  One plain binary-to-decimal drill stays, as fluency practice right after its scene.
+
 ## Set 3: what was built
 
 `techplus_03_ports_peripherals_troubleshooting.json` holds 50 questions and 4 teaching
