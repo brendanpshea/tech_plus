@@ -141,9 +141,14 @@ table from the outline before writing the next set.
   include a troubleshooting ticket. A ticket's questions may follow a scene that sets
   it up, but LotRD's reviews show each question by itself, so each one restates what it
   needs: the device, the symptom, and what's been tried.
-- **Identify by description until questions can show pictures.** LotRD shows images
-  only on monsters for now. Test what a student would see, in words (a slot with one
-  cut corner, a lightning-bolt icon), as set 3 does.
+- **Show a picture when seeing is the skill.** Any question can carry a `figure`: a
+  photo or diagram shown below the question, with alt text and a credit (LotRD's
+  writing guide, "Pictures in Questions"). Export a course image with
+  `python tools/export_figure.py <image> <name>` (add `--own` for the course's own
+  diagrams and art). It writes `figures/techplus/<name>.webp` in LotRD, resized under
+  200 KB, with its credit file filled from the photo's `.yml`. The alt text describes
+  what a student would see (a slot with two cut corners) and never names the answer,
+  and a diagram whose labels give the answer away can't be that question's picture.
 - **Pick the mentor by subject** for teaching scenes (ids from LotRD's
   `assets/npcs.json`):
 
@@ -171,17 +176,17 @@ types. These are starting points, to adjust once each lecture exists.
 | Lectures | Lean on |
 |---|---|
 | L07–L08: operating systems; files, processes, and the command line | `code_line` for typing a command; ordering for a sequence (startup, an install); tickets |
-| L09–L14: software, networks, the web, wireless, the cloud | ordering for a path or a setup; matching; numeric review of Lecture 3's throughput and transfer math; tickets. Picture questions here (ports, devices) if LotRD adds them |
+| L09–L14: software, networks, the web, wireless, the cloud | ordering for a path or a setup; matching; numeric review of Lecture 3's throughput and transfer math; tickets; picture questions (ports, devices, network diagrams) |
 | L15–L17: programming | `code_trace` (what does this pseudocode print?); ordering as Parsons problems (put the lines in order); `code_line`; `code_write` sparingly, since Tech+ tests concepts rather than coding |
 | L18: data as an asset | matching, cloze, select-all |
 | L19–L20: databases | `sql_write`, graded against a real database; `code_trace` on a query's result |
 | L21: artificial intelligence | scenario multiple choice, select-all, cloze |
 | L22–L24: security, threats, privacy, and encryption | numeric questions on password strength (how many passwords a length and character set allow); ordering; matching threats to defenses |
 
-Two LotRD features would help but don't exist yet. **Pictures in questions**
-(multiple choice and matching, with required alt text) would pay off first in the
-networking sets; until then, describe what a student would see. **Review packages**
-need no new feature: an edition file can offer several sets in one package (LotRD's
+**Pictures in questions** arrived in LotRD on 2026-10-28 (files and photos; set 3's
+graphics-card and port-icon questions use them). Diagrams written as Graphviz
+source in the question itself are the planned next step. **Review packages** need
+no new feature: an edition file can offer several sets in one package (LotRD's
 `SCORM/editions/computing_1_3.json` does), so midterm and final review packages are one
 file each. Students still pick one set at a time; a review that mixes questions from
 several sets would have to be written as a set of its own.
