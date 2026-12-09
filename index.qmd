@@ -1,0 +1,144 @@
+---
+pagetitle: "Computing Concepts · Brendan Shea, PhD"
+description: "Computing Concepts: free lecture slides and readings for an introductory computing course aligned to CompTIA Tech+, by Brendan Shea, PhD. Licensed CC BY-NC 4.0."
+shortcodes:
+  - filters/lectures.lua
+format:
+  html:
+    output-ext: html
+    toc: false
+    page-layout: custom
+    css: theme/home.css
+---
+
+```{=html}
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-kicker">An open course in computing</p>
+      <h1 class="hero-title">Computing Concepts</h1>
+      <p class="hero-lede">How computers count, connect, store, and keep things safe, from the
+      bits inside a byte to the networks, software, data, and security we all rely on.
+      Aligned to the CompTIA Tech+ exam, with the history, philosophy, ethics, and careers
+      behind the technology.</p>
+      <p class="hero-byline">By <strong>Brendan Shea, PhD</strong></p>
+      <div class="hero-actions">
+        <a class="btn-hero btn-hero-primary" href="lectures/01-what-is-a-computer.html">Start with Lecture 1</a>
+        <a class="btn-hero btn-hero-secondary" href="#lectures">Browse lectures</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="images/cast/student.webp" alt="" class="cast cast-student">
+      <img src="images/cast/technician.webp" alt="" class="cast cast-technician">
+      <img src="images/cast/office-worker.webp" alt="" class="cast cast-office">
+      <img src="images/cast/owner.webp" alt="" class="cast cast-owner">
+      <img src="images/cast/steward.webp" alt="" class="cast cast-steward">
+    </div>
+  </div>
+</header>
+
+<main class="home">
+
+<section class="home-section" id="how">
+  <h2>Two ways into every lecture</h2>
+  <p class="section-lede">Each lecture comes from one source in two versions. Use whichever fits
+  what you're doing; they always match.</p>
+  <div class="modes">
+    <div class="mode mode-slides">
+      <h3>Slides</h3>
+      <p>What we use in class. Step through the bell ringer, worked examples, checks, and
+      discussions one slide at a time; answers appear when you click.</p>
+      <ul class="keys">
+        <li><kbd>→</kbd> / <kbd>Space</kbd> next &nbsp; <kbd>←</kbd> back</li>
+        <li><kbd>F</kbd> full screen &nbsp; <kbd>M</kbd> slide menu &nbsp; <kbd>Esc</kbd> overview</li>
+      </ul>
+    </div>
+    <div class="mode mode-reading">
+      <h3>Reading</h3>
+      <p>The same lecture as a web page, with extra detail the slides leave out. Best for
+      studying, reviewing before a quiz, reading on your phone, or printing. Checks have a
+      <em>Show answer</em> button, so you can test yourself first.</p>
+      <ul class="keys">
+        <li>Contents sidebar to jump between sections</li>
+        <li>Citations and a reference list on every lecture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" id="lectures">
+  <h2>Lectures</h2>
+```
+
+{{< lectures >}}
+
+```{=html}
+</section>
+
+<section class="home-section" id="tools">
+  <h2>Practice tools</h2>
+  <a class="tool-card" href="calculators.html">
+    <img src="images/props/cpu.webp" alt="" class="tool-art">
+    <span class="tool-text">
+      <span class="tool-title">Calculators</span>
+      <span class="tool-desc">Number-system converters, a bit flipper, storage and download-time
+      calculators, and more. Each shows its work step by step, the way the lectures do.</span>
+    </span>
+  </a>
+</section>
+
+<section class="home-section about" id="about">
+  <div class="about-grid">
+    <div>
+      <h2>About the course</h2>
+      <p>Computing Concepts is an introductory course for students with no technical
+      background. It covers all six domains of the CompTIA Tech+ (FC0-U71) exam objectives:
+      IT concepts and terminology, infrastructure, applications and software, software
+      development, data and databases, and security. Along the way it asks where these ideas
+      came from, what they mean for us, and who does this work for a living.</p>
+      <p>Every lecture follows the same rhythm: a bell ringer to start the conversation,
+      learning outcomes, exam-style checks and discussions along the way, and a glossary at
+      the end for review.</p>
+    </div>
+    <div>
+      <h2>About the author</h2>
+      <p>The lectures, readings, diagrams, and calculators were written by
+      <strong>Brendan Shea, PhD</strong>, as open educational resources: free for students
+      to use, and free for other teachers to share and adapt.</p>
+      <p>Found a mistake, or using these materials in your own class? The source is on
+      <a href="https://github.com/brendanpshea/tech_plus">GitHub</a>; issues and suggestions are welcome.</p>
+    </div>
+  </div>
+</section>
+
+<section class="home-section license" id="license">
+  <h2>Share and adapt</h2>
+  <div class="license-grid">
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" class="cc-badge" rel="license">
+      <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc.svg"
+           alt="Creative Commons Attribution-NonCommercial 4.0 International License" width="88" height="31">
+    </a>
+    <div>
+      <p>These materials are licensed under the
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons
+      Attribution-NonCommercial 4.0 International License</a> (CC BY-NC 4.0). You may copy,
+      share, and adapt them for noncommercial purposes, as long as you give credit, link to the
+      license, and say if you made changes.</p>
+      <p class="attribution-label">Suggested attribution</p>
+      <blockquote class="attribution"><em>Computing Concepts</em> by Brendan Shea, PhD,
+      licensed under CC BY-NC 4.0.
+      https://brendanpshea.github.io/tech_plus/</blockquote>
+      <p class="fine-print">Photos and other third-party material keep their own licenses,
+      listed on each lecture's image-credits slide. This course is independent and is not
+      affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Tech+ are trademarks
+      of CompTIA, Inc.; the exam objectives themselves are not reproduced here.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="home-footer">
+  <p>Computing Concepts · Brendan Shea, PhD · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://github.com/brendanpshea/tech_plus">Source on GitHub</a></p>
+</footer>
+```

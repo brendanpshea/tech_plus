@@ -3,6 +3,11 @@
 #   reading  (html)      lectures/NN-<id>.notes.html  the same slides, plus ::: {.more}
 #                                                     blocks, for online study and review
 #   calculators.qmd -> calculators.html: every course calculator on one page (reading only)
+#   index.qmd       -> index.html: the course home page. Its lecture list is built from
+#                      curriculum/outline.yml (filters/lectures.lua); a lecture appears as
+#                      soon as lectures/NN-<id>.qmd exists, so there is nothing to update.
+# GitHub Actions (.github/workflows/publish.yml) renders and publishes _site to GitHub
+# Pages on every push to main.
 # Start a lecture from lectures/_template.qmd. Render with:  quarto render
 # Citations use Chicago author-date (18th edition), with one course variation: a source
 # with no date shows the year it was accessed instead of "n.d." Its reference entry
@@ -12,6 +17,7 @@ project:
   type: default
   output-dir: _site
   render:
+    - index.qmd
     - lectures/*.qmd
     - calculators.qmd
 
@@ -23,6 +29,7 @@ csl: theme/chicago-author-date-access-year.csl
 link-citations: true
 filters:
   - filters/codex.lua
+  - filters/nav.lua
 
 format:
   revealjs:

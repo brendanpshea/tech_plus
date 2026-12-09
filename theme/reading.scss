@@ -125,3 +125,21 @@ details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green;
   color: #5A5670;
   font-size: 0.85rem;
 }
+
+// The bar above each reading page (filters/nav.lua): back home, and over to the slides.
+.course-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  background: #2D2C42;
+  font-weight: 700;
+  font-size: 0.95rem;
+  a { color: #F2B544; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .course-nav-spacer { flex: 1; }
+  .course-nav-alt { color: #4CD3E6; }
+}
+@media print { .course-nav { display: none; } }
