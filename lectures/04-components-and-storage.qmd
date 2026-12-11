@@ -213,6 +213,13 @@ Each new DDR generation moves data faster: DDR5 doubled DDR4's bandwidth [@jedec
 - **Random-access memory (RAM)** holds the programs and files in use, so the CPU can reach them quickly. More RAM means more can be open at once.
 - It comes on sticks called **DIMMs** (dual in-line memory modules). Generations of **DDR** (double data rate) memory, such as DDR4 and DDR5, are notched differently, so each fits only its own slots.
 
+## Try it: pull the plug
+
+Open some apps, change things, and save some of them. **Predict, then check:** what will still be there after a power cut?
+
+::: {.lab kind="plug"}
+:::
+
 ## From fast and small to slow and huge
 
 ![The memory ladder: each step down holds more, costs less per gigabyte, and runs slower.](../images/diagrams/memory-ladder.webp){fig-alt="A stepped pyramid of four bands, widening toward the bottom: cache, inside the CPU, megabytes; RAM, the working space, gigabytes; SSD, flash storage, hundreds of GB to TBs; hard drive, spinning disks, terabytes. An arrow pointing up is labeled faster and costlier per gigabyte; an arrow pointing down is labeled bigger and cheaper per gigabyte. A dashed red line between RAM and SSD separates volatile, forgets without power, from non-volatile, keeps its data." width="1000px" fig-align="center"}

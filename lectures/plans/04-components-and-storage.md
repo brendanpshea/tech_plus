@@ -161,6 +161,11 @@ s09 sheet). Changes from the plan:
 - **Calculator** (added 2026-10-23): "Try it: how many discs?" follows the backup
   "Your turn," starting from Example 1 (100 GB on DVDs), with prompts for dual-layer
   DVDs and CDs. Its steps match the worked examples (`theme/calc.js`, kind `need`).
+- **Lab** (added 2026-12-11): "Try it: pull the plug" sits before "From fast and small to
+  slow and huge." Students open apps (copied from the vault to the workbench), change and
+  save work, then cut the power and see what was lost and kept. It uses only the
+  lecture's workbench/vault and volatile/non-volatile ideas (`theme/labs/plug.js`,
+  `plug.css`, kind `plug`; `node --test tests/lab-plug.test.js`).
 - Wording the research corrected: DDR generations "are notched differently" (no
   citation needed); "several" laws exclude consoles, not "most"; the hardware
   engineer's education is "typically a bachelor's degree."

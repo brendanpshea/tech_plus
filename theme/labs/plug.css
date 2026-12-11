@@ -1,0 +1,82 @@
+/* "Pull the plug" lab (theme/labs/plug.js): two panels, the RAM workbench and the storage
+   vault. Colors come from the --calc-* variables; the frame and buttons from lab.css. */
+
+.lab[data-kind="plug"] { padding-bottom: 0.3em; }
+.lab[data-kind="plug"] .lab-status { min-height: 2.5em; margin-top: 0.3em; }
+.lab[data-kind="plug"] .lab-bar { margin-bottom: 0.3em; }
+
+.plug-stage { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.6em; align-items: start; }
+
+.plug-panel {
+  min-width: 0;
+  padding: 0.3em 0.5em 0.4em;
+  background: var(--calc-input-bg);
+  border: 2px solid var(--calc-line);
+  border-radius: 8px;
+}
+.plug-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.4em;
+  margin: 0 0 0.1em; font-size: 0.95em; font-weight: 700; color: var(--calc-ink);
+}
+.plug-tag {
+  font-size: 0.75em; font-weight: 700; padding: 0 0.5em;
+  border: 2px solid var(--calc-accent); border-radius: 1em; color: var(--calc-accent);
+}
+.plug-ram { border-color: var(--calc-close); }
+.plug-ram .plug-tag { border-color: var(--calc-close); color: var(--calc-close); }
+
+/* RAM: the capacity bar, one segment per open app, then free space. */
+.plug-usage { display: flex; align-items: center; gap: 0.6em; margin: 0 0 0.3em; }
+.plug-used { font-size: 0.9em; white-space: nowrap; }
+.plug-meter {
+  flex: 1; display: flex; height: 0.7em;
+  border: 2px solid var(--calc-line); border-radius: 4px; overflow: hidden;
+}
+.plug-seg { flex-basis: 0; background: var(--calc-close); border-right: 2px solid var(--calc-input-bg); }
+.plug-free { flex-basis: 0; }
+
+.plug-bench { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35em; }
+.plug-block {
+  min-width: 0; padding: 0.1em 0.35em 0.25em;
+  border: 2px solid var(--calc-line); border-radius: 6px; background: var(--calc-bg);
+}
+.plug-dirty { border-style: dashed; border-color: var(--calc-close); }
+.plug-block-head { line-height: 1.15; }
+.plug-badge { display: block; font-size: 0.8em; line-height: 1.2; margin: 0 0 0.15em; white-space: nowrap; }
+.plug-actions { display: flex; gap: 0.25em; }
+.plug-actions button { font-size: 0.8em; padding: 0 0.4em; line-height: 1.25; }
+
+.plug-empty { margin: 0.6em 0.2em; }
+
+/* After the outage: the screen is off, and the report says what was lost and kept. */
+.plug-off { background: rgba(0, 0, 0, 0.35); border-style: dashed; animation: plug-off 0.8s ease-out; }
+@keyframes plug-off { from { opacity: 0.2; background: var(--calc-close); } to { opacity: 1; } }
+.plug-report { font-size: 0.9em; animation: plug-in 0.6s ease-out; }
+@keyframes plug-in { from { opacity: 0; } to { opacity: 1; } }
+.plug-report-title { color: var(--calc-muted); font-style: italic; }
+.plug-report-head { font-weight: 700; margin-top: 0.15em; }
+.plug-report ul { list-style: none; margin: 0; padding: 0 0 0 0.3em; }
+.plug-report li { margin: 0; line-height: 1.25; }
+
+/* Storage: always lists every app, with the saved version of its work. */
+.plug-rows { list-style: none; margin: 0; padding: 0; }
+.plug-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.4em;
+  padding: 0.1em 0; border-top: 1px solid var(--calc-line);
+}
+.plug-row:first-child { border-top: 0; }
+.plug-row p { line-height: 1.15; }
+.plug-row-note { font-size: 0.8em; color: var(--calc-muted); }
+.plug-copy { white-space: nowrap; font-size: 0.8em; color: var(--calc-accent); font-weight: 700; }
+.plug-row button { flex: none; font-size: 0.8em; padding: 0 0.6em; line-height: 1.25; }
+
+/* A phone: the panels stack. */
+@media (max-width: 640px) {
+  .plug-stage { grid-template-columns: 1fr; }
+  .plug-bench { grid-template-columns: 1fr; }
+  .plug-badge { white-space: normal; }
+}
+
+/* On a slide this lab is a little smaller than the others, to fit both panels under the prompt. */
+.reveal .lab[data-kind="plug"] { font-size: 0.56em; }
+.plug-row-head .lab-muted { white-space: nowrap; }
