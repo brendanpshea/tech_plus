@@ -1,0 +1,61 @@
+/* Load the UPS lab (theme/labs/ups.js). Colors are the --calc-* variables only. */
+
+.lab[data-kind="ups"] .lab-bar { margin-bottom: 0.3em; }
+.ups-power { font-size: 0.85em; margin-right: 0.4em; }
+
+/* Three zones. Narrow: stacked. Medium (reading page): two UPS zones side by side, the wall under them.
+   Slide: all three in a row. */
+.ups-stage { display: grid; grid-template-columns: 1fr; gap: 0.5em; }
+@media (min-width: 560px) {
+  .ups-stage { grid-template-columns: 1fr 1fr; }
+  .ups-zone-wall { grid-column: 1 / -1; }
+  .ups-zone-wall .ups-slots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.reveal .ups-stage { grid-template-columns: 1.15fr 1.15fr 2.3fr; gap: 0.5em; }
+.reveal .ups-zone-wall .ups-slots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.reveal .ups-zone-wall { grid-column: auto; grid-row: auto; }
+.reveal .ups-zone-wall { order: 0; }
+
+.ups-zone { border: 2px solid var(--calc-line); border-radius: 8px; padding: 0.25em 0.4em 0.4em; background: var(--calc-input-bg); min-width: 0; }
+.ups-zone-battery { border-color: var(--calc-ok); }
+.ups-zone-surge { border-color: var(--calc-close); }
+.ups-zone-wall { border-style: dashed; }
+.ups-zone-head { display: flex; align-items: center; gap: 0.4em; height: 1.6em; flex-wrap: nowrap; }
+.ups-zone-title { margin: 0; font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; line-height: 1.2; color: var(--calc-ink); text-transform: none; letter-spacing: 0; }
+.ups-zone-head .lab-muted { font-size: 0.75em; }
+.lab .ups-here { margin-left: auto; font-size: 0.75em; white-space: nowrap; flex: none; padding: 0 0.5em; background: var(--calc-accent); color: var(--calc-bg); border-color: var(--calc-accent); font-weight: 700; }
+.lab .ups-here[hidden] { display: none; }
+
+.ups-slots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2em; }
+.lab .ups-chip, .lab .ups-empty { display: flex; align-items: center; gap: 0.3em; height: 1.8em; border-radius: 6px; font-size: 0.76em; }
+.lab .ups-chip { width: 100%; text-align: left; padding: 0 0.3em; background: var(--calc-bg); }
+.ups-chip img { width: 1.2em; height: 1.2em; object-fit: contain; flex: none; }
+.ups-nosprite { width: 1.2em; flex: none; }
+.ups-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ups-watts { font-weight: 700; white-space: nowrap; }
+.ups-chip[aria-pressed="true"] .ups-watts { color: inherit; }
+.lab .ups-empty { border: 2px dashed var(--calc-line); color: var(--calc-muted); padding: 0 0.5em; font-size: 0.75em; }
+
+/* An unpowered device is dimmed and grey, and says "off" in words. */
+.ups-off { opacity: 0.6; }
+.ups-off img { filter: grayscale(1) brightness(0.8); }
+
+/* The load meter. */
+.ups-meter { display: grid; grid-template-columns: 1fr; gap: 0.3em 1em; margin-top: 0.5em; }
+@media (min-width: 560px) { .ups-meter { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+.ups-meter-title { font-size: 0.8em; font-weight: 700; margin-bottom: 0.15em; }
+.ups-track { position: relative; height: 1.1em; border: 2px solid var(--calc-line); border-radius: 6px; background: var(--calc-input-bg); overflow: hidden; }
+.ups-fill { height: 100%; width: 0; background: var(--calc-ok); transition: width 0.2s; }
+.ups-fill-close { background: var(--calc-close); }
+.ups-fill-over { background: var(--calc-no); }
+.ups-mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--calc-ink); }
+.ups-scale { position: relative; display: flex; justify-content: space-between; height: 1.3em; font-size: 0.75em; }
+.ups-scale-limit { position: absolute; transform: translateX(-100%); padding-right: 0.4em; white-space: nowrap; }
+.ups-readout p { margin: 0; }
+.ups-reading { font-weight: 700; }
+.ups-verdict { font-weight: 700; }
+.ups-runtime { font-size: 0.9em; }
+.ups-note { margin-top: 0.2em; font-size: 0.7em; }
+.lab[data-kind="ups"] .lab-status { min-height: 2.6em; }
+.reveal .lab[data-kind="ups"] { margin: 0.2em 0; padding-top: 0.3em; padding-bottom: 0.3em; }
+.reveal .lab[data-kind="ups"] .lab-status { min-height: 2.4em; margin-top: 0.25em; }
