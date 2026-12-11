@@ -1,0 +1,77 @@
+/* "Sort the parts" lab (theme/labs/sorter.js). A tray of part chips and four job bins laid
+   out like the IPOS diagram: Input, Processing, Output in a row; Storage under Processing.
+   Wide (a slide, or a wide page): tray on the left, stage on the right. Narrow: stacked. */
+
+.lab[data-kind="sorter"] { container-type: inline-size; }
+
+.sorter-devices { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.sorter-progress { margin-left: auto; }
+
+.sorter-body { display: grid; gap: 0.6em; }
+.sorter-tray {
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.35em;
+}
+.lab .sorter-chip { text-align: left; }
+.lab .sorter-chip[aria-pressed="true"] { font-weight: 400; outline: 3px solid var(--calc-ink); outline-offset: 1px; }
+.sorter-tray[hidden] { display: none; }
+.sorter-shake { animation: sorter-shake 0.4s; border-color: var(--calc-no) !important; }
+@keyframes sorter-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Stage: 5 columns (bin, arrow, bin, arrow, bin); Storage sits under Processing. */
+.sorter-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.6em 1fr 1.6em 1fr;
+  grid-template-rows: auto 1.2em auto;
+  align-items: stretch;
+}
+.sorter-stage > .sorter-bin[data-job="input"] { grid-area: 1 / 1; }
+.sorter-stage > .sorter-bin[data-job="processing"] { grid-area: 1 / 3; }
+.sorter-stage > .sorter-bin[data-job="output"] { grid-area: 1 / 5; }
+.sorter-stage > .sorter-bin[data-job="storage"] { grid-area: 3 / 3; }
+.sorter-a1 { grid-area: 1 / 2; }
+.sorter-a2 { grid-area: 1 / 4; }
+.sorter-a3 { grid-area: 2 / 3; }
+.sorter-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--calc-muted); font-weight: 700; font-size: 1.2em;
+}
+
+.lab button.sorter-bin {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.1em;
+  text-align: left; padding: 0.2em 0.5em; min-height: 4.4em;
+  border-style: dashed;
+}
+.sorter-bin-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5em; }
+.sorter-bin-name { font-weight: 700; color: var(--calc-accent); }
+.sorter-bin-meaning { color: var(--calc-muted); font-size: 0.85em; }
+.sorter-placed { display: flex; flex-direction: column; margin-top: 0.1em; }
+.sorter-part { color: var(--calc-ok); font-weight: 700; font-size: 0.8em; line-height: 1.2; }
+.lab button.sorter-bin.sorter-lit {
+  border-style: solid; border-color: var(--calc-close);
+  box-shadow: 0 0 0 2px var(--calc-close);
+}
+
+/* Wide: the tray is a grid of four columns above the stage. */
+@container (min-width: 760px) {
+  .sorter-body { gap: 0.35em; }
+  .sorter-tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25em; }
+  .lab button.sorter-chip { font-size: 0.9em; padding: 0.05em 0.4em; line-height: 1.2; }
+  .lab button.sorter-bin { min-height: 0; }
+}
+
+/* Phone: bins stack, arrows hide. */
+@container (max-width: 560px) {
+  .sorter-stage { grid-template-columns: 1fr; grid-template-rows: none; gap: 0.4em; }
+  .sorter-stage > .sorter-bin[data-job] { grid-area: auto; }
+  .sorter-arrow { display: none; }
+  .sorter-progress { margin-left: 0; }
+}
+
+/* On a slide the chips are a little smaller so the whole lab fits 450px. */
+@container (min-width: 760px) {
+  .reveal .lab button.sorter-chip { font-size: 0.8em; }
+}

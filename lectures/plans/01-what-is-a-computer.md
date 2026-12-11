@@ -108,3 +108,9 @@ with the page URL and access date, for D4 and slide 30.
   infusion pump, and a wearable glucose sensor, G5 a home gym and media corner (a
   treadmill with a screen, a TV with a streaming stick, a security camera). Any
   people get demographics from `tools/draw_people.py`.
+
+- **Lab** (added 2026-12-11): "Try it: sort the parts" (kind `sorter`), after the four
+  jobs are taught and before "Predict: which of these is a computer?". Students sort
+  8 parts each of a game console, smart thermostat, car, and smartphone into input,
+  processing, output, and storage (`theme/labs/sorter.js`, `theme/labs/sorter.css`;
+  `node --test tests/lab-sorter.test.js`).
