@@ -1,5 +1,5 @@
 ---
-title: "Calculators"
+title: "Labs and Calculators"
 subtitle: "Computing Concepts"
 date: last-modified
 format:
@@ -9,7 +9,16 @@ format:
     toc-depth: 3
 ---
 
-These calculators show their work in the same Step | Work tables the lectures use for worked examples. Use one to check an answer you've already worked out, or to explore: change one input, predict what will happen, then look. Each is also in its lecture, on a "Try it" slide.
+The **labs** are for exploring: move things around and watch what happens. The **calculators** show their work in the same Step | Work tables the lectures use for worked examples. Use one to check an answer you've already worked out, or to explore: change one input, predict what will happen, then look. Each is also in its lecture, on a "Try it" slide.
+
+## Lecture 1: What Is a Computer?
+
+### Sort the parts (lab)
+
+Pick a device, then sort its parts into the four jobs every computer does. Background: [every computer does four jobs](lectures/01-what-is-a-computer.notes.html#every-computer-does-four-jobs).
+
+::: {.lab kind="sorter"}
+:::
 
 ## Lecture 2: Counting Like a Computer
 
@@ -59,6 +68,13 @@ How long a file takes to download at a given speed, at best. Method: [how to wor
 
 ## Lecture 4: Inside the Box
 
+### Pull the plug (lab)
+
+Open apps, make changes, save some of them, then cut the power and see what survives. Background: [RAM forgets; storage remembers](lectures/04-components-and-storage.notes.html#ram-forgets-storage-remembers).
+
+::: {.lab kind="plug"}
+:::
+
 ### How many discs or drives?
 
 How many discs or drives a backup needs, rounding up. Method: [how to work out how many discs or drives you need](lectures/04-components-and-storage.notes.html#how-to-work-out-how-many-discs-or-drives-you-need).
@@ -73,4 +89,13 @@ How many discs or drives a backup needs, rounding up. Method: [how to work out h
 The bits per second a picture needs, at least, and whether a link can carry it. Over two-thirds of a link's top speed is a close call. Method: [a picture is a lot of bits](lectures/05-ports-and-connectors.notes.html#a-picture-is-a-lot-of-bits).
 
 ::: {.calc kind="bandwidth" link="18"}
+:::
+
+## Lecture 6: It Worked Yesterday
+
+### Load the UPS (lab)
+
+Decide which devices get the battery outlets, watch the load, then cut the wall power. Background: [a UPS buys time to shut down safely](lectures/06-peripherals-and-troubleshooting.notes.html#a-ups-buys-time-to-shut-down-safely).
+
+::: {.lab kind="ups"}
 :::

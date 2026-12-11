@@ -20,6 +20,9 @@ project:
     - index.qmd
     - lectures/*.qmd
     - calculators.qmd
+  resources:              # sprites the labs load from script (theme/labs/*.js)
+    - images/props/*.webp
+    - images/cast/*.webp
 
 author: "Brendan Shea, PhD"
 license: "CC BY-NC"

@@ -80,9 +80,10 @@ format:
   <a class="tool-card" href="calculators.html">
     <img src="images/props/cpu.webp" alt="" class="tool-art">
     <span class="tool-text">
-      <span class="tool-title">Calculators</span>
-      <span class="tool-desc">Number-system converters, a bit flipper, storage and download-time
-      calculators, and more. Each shows its work step by step, the way the lectures do.</span>
+      <span class="tool-title">Labs and calculators</span>
+      <span class="tool-desc">Hands-on labs (sort a device's parts, pull the plug on a computer, load a
+      battery backup) and calculators for number systems, storage, and download times that show
+      their work step by step, the way the lectures do.</span>
     </span>
   </a>
 </section>

@@ -19,9 +19,10 @@ Every lecture is written once, in [Quarto](https://quarto.org), and published tw
 | **Slides** | `lectures/NN-<id>.html` | Class. Reveal.js slides; answers and steps appear on click. |
 | **Reading** | `lectures/NN-<id>.notes.html` | Study and review. The same content as a web page, with extra detail, *Show answer* toggles, a table of contents, and references. |
 
-The site also has a [calculators page](https://brendanpshea.github.io/tech_plus/calculators.html)
-that collects every in-lecture calculator (number systems, storage units, download times,
-and more), each showing its work step by step.
+The site also has a [labs and calculators page](https://brendanpshea.github.io/tech_plus/calculators.html)
+that collects every in-lecture lab (hands-on widgets students click through, such as sorting a
+device's parts or loading a battery backup) and calculator (number systems, storage units,
+download times, and more, each showing its work step by step).
 
 ## Repository layout
 
@@ -32,8 +33,9 @@ and more), each showing its work step by step.
 | `curriculum/` | The course outline mapped to the Tech+ objectives, acronyms, and sourced data for diagrams |
 | `diagrams/` | Python scripts that draw the course diagrams into `images/diagrams/` |
 | `images/` | Illustrations, photos (each with a `.yml` credit file), and the image style guide |
-| `theme/` | Slide and reading styles, the home page style, citation style, and the calculator code |
+| `theme/` | Slide and reading styles, the home page style, citation style, the calculator code, and the labs (`theme/labs/`) |
 | `filters/` | Quarto Lua filters: course conventions (`codex.lua`), the reading-page nav bar, and the home page's lecture list |
+| `tests/` | Tests for the calculators' and labs' logic: `node --test tests/` |
 | `tools/` | Checks and helpers, e.g. `python tools/check_outline.py` |
 | `refs.bib` | Bibliography (Chicago author-date) |
 

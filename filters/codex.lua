@@ -7,6 +7,8 @@
 --                    slides: the header shows, then each row on click.  reading: all shown.
 --   ::: {.calc kind="bandwidth"}   a calculator (theme/calc.js), the same in both formats;
 --                    its other attributes preset the inputs, e.g. width="3840".
+--   ::: {.lab kind="sorter"}       a hands-on lab (theme/labs/<kind>.js), the same in both
+--                    formats: things to click and move, with the result shown visually.
 --   ::: {.notes}     not used: slides carry themselves. Warns, so the text isn't lost.
 --   . . .            slides: a pause.             reading: removed (it would print as dots).
 --   A. B. C. lists   wrapped in .upper-alpha so the letters stay capitals (browsers
@@ -78,6 +80,34 @@ function Div(div)
     table.sort(data)
     return pandoc.RawBlock("html", '<div class="calc"' .. table.concat(data) ..
       '><noscript>This calculator needs JavaScript.</noscript></div>')
+  end
+
+  if div.classes:includes("lab") then
+    -- A lab is a hands-on widget: theme/labs/<kind>.js builds it, with theme/labs/<kind>.css
+    -- on top of the shared theme/labs/lab.css. data-root is the path from this page back
+    -- to the project root, so a lab can load the course's sprites (images/props, ...).
+    local kind = div.attributes.kind or ""
+    quarto.doc.add_html_dependency({
+      name = "course-lab",
+      version = "1.0.0",
+      stylesheets = { "../theme/labs/lab.css" },
+    })
+    quarto.doc.add_html_dependency({
+      name = "course-lab-" .. kind,
+      version = "1.0.0",
+      scripts = { { path = "../theme/labs/" .. kind .. ".js", afterBody = true } },
+      stylesheets = { "../theme/labs/" .. kind .. ".css" },
+    })
+    local input = quarto.doc.input_file or ""
+    local in_lectures = input:match("[/\\]lectures[/\\][^/\\]+$") ~= nil
+    local data = { string.format(' data-root="%s"', in_lectures and "../" or "") }
+    for key, value in pairs(div.attributes) do
+      local escaped = value:gsub("&", "&amp;"):gsub('"', "&quot;"):gsub("<", "&lt;")
+      table.insert(data, string.format(' data-%s="%s"', key, escaped))
+    end
+    table.sort(data)
+    return pandoc.RawBlock("html", '<div class="lab"' .. table.concat(data) ..
+      '><noscript>This lab needs JavaScript.</noscript></div>')
   end
 
   if div.classes:includes("more") and is_slides() then
