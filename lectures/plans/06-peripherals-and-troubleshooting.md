@@ -231,6 +231,12 @@ gone. Changes the checks forced:
   *Engineering and Science* 37(7), June 1974.
 - D2's caption: the details in each box and the loop back are the course's own; CompTIA's 1.4
   lists only the six step names.
+- **UPS lab** (one added slide, "Try it: load the UPS", right after the UPS slide; no calculator):
+  `::: {.lab kind="ups"}` (`theme/labs/ups.js`, `ups.css`; `node --test tests/lab-ups.test.js`).
+  Students plug eight devices into battery, surge-only, or wall and cut the power. The UPS figures
+  (SX650U 650 VA / 360 W, 4 + 4 outlets, 9 min at half load, 2 at full, the 80% rule, no laser
+  printer) come from `curriculum/data/ups.yml`; the device wattages are illustrative and the lab says
+  so. It takes the role of the earlier planned `ups` calculator.
 - UPS: "minutes" of battery (Eaton says 10 to 15; the SX650U, 2 to 9); shutdown over USB needs
   software; VA and watts cite Eaton's FAQ (APC FA157485 is gone, and Eaton's "VA Versus Watts"
   couldn't be opened).

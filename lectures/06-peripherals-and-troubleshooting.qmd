@@ -176,6 +176,13 @@ A student's new external drive needs to work on their Windows laptop **and** on 
 A UPS carries two ratings, VA (volt-amperes) and watts. Add up your equipment's watts and compare them with the watt rating, and make sure the VA rating covers it too [@eaton_ups_faq]. A small UPS such as CyberPower's SX650U (650 VA, 360 W) runs for about nine minutes at half its load and two at full load [@cyberpower_sx650u]: enough to shut down, not to keep working. APC adds two cautions: don't plug a laser printer into either kind of outlet [@apc_laser_printer], and expect to replace the battery every three to five years [@apc_battery_life]. A Mac can be set to shut itself down when a USB-connected UPS runs low [@apple_mac_ups].
 :::
 
+## Try it: load the UPS
+
+Plug devices into the UPS, then cut the power. **Predict first:** which devices should get the four battery outlets?
+
+::: {.lab kind="ups"}
+:::
+
 ## Discuss {.prompt}
 
 [Have you ever fixed something by restarting it? Why might that work, and what doesn't it tell you?]{.prompt-question}

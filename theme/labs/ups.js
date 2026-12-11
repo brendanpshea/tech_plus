@@ -84,7 +84,7 @@
       warnings.push({ key: "laser", text: "Don't plug a laser printer into a UPS, on either kind of outlet." });
     }
     if (assignments.pc === "battery" && !usb) {
-      warnings.push({ key: "no-usb", text: "Nothing will tell the PC to shut down when the battery runs low. Connect the USB cable." });
+      warnings.push({ key: "no-usb", text: "Nothing will tell the PC to shut down when the battery runs low." });
     }
     return { watts, percent: (watts / UPS.watts) * 100, verdict, runtime: runtimeBand(watts), warnings };
   }
