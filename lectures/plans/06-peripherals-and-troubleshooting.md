@@ -70,7 +70,7 @@ a sub-agent, **T** a Markdown table on the slide. A dash means text-only.
 | 29 | Your turn | Put six actions for a headset that makes no sound in order; answer in `.answer` | - |
 | 30 | Troubleshooting ticket | "My second monitor says 'No signal.'" Which step first, and what's the obvious theory? (identify; then question the obvious: the monitor's input source, the cable, a USB-C port without video, extend vs. duplicate) | - |
 | 31 | Career spotlight: computer support specialists | BLS: what they do; education varies; median pay $62,890 (May 2025); projected −3% (decline), 2025–35. "Why here": AI now takes some first-line questions (only as far as the research supports) | E s03 support specialist |
-| 32 | Discuss | "Would you let an AI chatbot fix your computer? What would you check before following its advice?" | - |
+| 32 | Discuss | "Think of advice you followed, from a video, a forum, or an AI chatbot, that turned out to be wrong. How did you find out? How do you decide what to trust when you can't test it yourself?" | - |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
 | 34 | Coming up next | Lecture 7: What an Operating System Does. "Your phone, your laptop, and your car all run an OS. What is it doing for you?" | D4 `sprite_row.py`: smartphone, laptop, game console |
 | 35 | **Review** | Section slide | - |

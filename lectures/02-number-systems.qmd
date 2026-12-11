@@ -304,7 +304,7 @@ How fine is fine enough? A music CD stores 44,100 samples per second, each round
 
 ## Discuss {.prompt}
 
-[What is lost when something smooth, like a voice or a painting, becomes digital? Does it matter if no one can notice the difference?]{.prompt-question}
+[Think of something you've known both live and as a recording: a concert, a sunset, a friend's voice. What did the digital version leave out? Does it matter if no one can notice the difference?]{.prompt-question}
 
 # Part 3: Hexadecimal and Octal
 

@@ -184,7 +184,7 @@ ENIAC's vacuum tubes were switches, like Lecture 2's relays but with no moving p
 
 ## Discuss {.prompt}
 
-[The ENIAC programmers were left out of the story for fifty years. Why are some people who build technology remembered, and others forgotten?]{.prompt-question}
+[The ENIAC programmers were left out of the story for fifty years. Pick something you use every day. Who built it, and how would you find out? Why are some builders remembered and others forgotten?]{.prompt-question}
 
 # Part 2: Memory and Storage
 
@@ -374,7 +374,7 @@ Apple, Samsung, and Google began selling parts and tools to the public in 2022 [
 
 ## Discuss {.prompt}
 
-[Should you have the right to fix your own phone, even if its maker says that's less safe or less secure? Where would you draw the line?]{.prompt-question}
+[Think of something you own that broke. Did you fix it, pay someone, or replace it, and what decided that? Should its maker have a say in who can fix it?]{.prompt-question}
 
 ## Exit ticket {.prompt}
 

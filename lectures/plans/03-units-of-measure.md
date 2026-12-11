@@ -44,7 +44,7 @@ A dash means the slide is deliberately text-only.
 | 12 | Check your understanding | Which is largest: 2,000 MB, 0.5 TB, 3 GB, 900,000 KB? (0.5 TB) | - |
 | 13 | Why does a "1 TB" drive show 931 GB? *(ethics)* | Drive makers count 1 TB = 1,000,000,000,000 bytes. Windows divides by 1,024 three times (binary, from Lecture 2: 2^10^ = 1,024) and still writes "GB". Nothing is missing; two meanings share one name | D2 `drive_capacity.py`: the same bytes measured both ways |
 | 14 | The lawsuits, and the fix | Class actions against Western Digital (settled 2006) and Seagate (settled 2007) [details from the research file]; the IEC's binary names KiB, MiB, GiB (1998); macOS switched to decimal in 2009 | - |
-| 15 | Discuss | "Was the drive lying? Who should decide what a gigabyte means: drive makers, software makers, or the law?" | - |
+| 15 | Discuss | "Was the drive lying? Think of another number, on a label or in an ad, that was true but still misled you. What made it misleading, and who should set the rule?" | - |
 | 16 | **Part 2: How Fast? Throughput** | Section slide | - |
 | 17 | Throughput is how much data moves per second | Measured in **bits** per second: bps, Kbps, Mbps, Gbps, Tbps, each 1,000 times the last; bandwidth is the width of the channel | E aqueduct scene (s03) |
 | 18 | Small b is bits; big B is bytes | Speeds come in bits (Mbps), sizes in bytes (MB). 8 bits = 1 byte, so 500 Mbps moves 62.5 MB each second. Exam tip: CompTIA's list says "Terabytes per second (Tbps)"; Tbps means terabits per second | T Mbps vs. MB/s · exam-tip box |
@@ -61,7 +61,7 @@ A dash means the slide is deliberately text-only.
 | 29 | The phone in your pocket vs. a 1990s supercomputer | TOP500 figures for a 1990s No. 1 machine vs. a phone, with the caveats from the research file | P8 a 1990s supercomputer |
 | 30 | Check your understanding | Which unit measures processing speed? GHz vs. GB, Gbps, MB | - |
 | 31 | Three kinds of "how much," at a glance | Measures, base unit, example: storage (bytes, B: 512 GB), throughput (bits per second, bps: 500 Mbps), processing speed (hertz, Hz: 3.2 GHz). Tell them apart by the ending | T |
-| 32 | Discuss | "Moore's law is slowing down. If computers stopped getting faster, what would change, and what wouldn't?" | - |
+| 32 | Discuss | "Think of a device you gave up because it felt too slow. Did the device change, or did what you asked of it? If computers stopped getting faster, what would we do differently?" | - |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
 | 34 | Coming up next | Lecture 4: Inside the Box | E s07 PC cutaway |
 | 35 | **Review** | Section slide | - |

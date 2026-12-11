@@ -176,7 +176,12 @@ images show machines and places, never real people; use archival photos for peop
 
 ## Discuss {.prompt}
 
-<!-- The middle discussion question: open-ended, connected to what was just taught. -->
+<!-- The middle discussion question: open-ended, connected to what was just taught.
+The rule for discussion questions: at least one per lecture must have no single right
+answer and must not be answerable with "I agree with X" (so not yes/no, and not "pick
+one of these"). What works: ask students to recall their own experience or to give an
+example of their own, then widen it into a bigger question (what is lost, who decides,
+what can we know). Keep it to about 40 words so it fits the slide. -->
 
 [Is there any information that *can't* be stored as 0s and 1s? What would be lost if we tried?]{.prompt-question}
 
@@ -214,7 +219,7 @@ Which step of the troubleshooting method comes first, and what would you ask?
 
 ## Discuss {.prompt}
 
-<!-- The closing discussion question: reflective, looking outward. -->
+<!-- The closing discussion question: reflective, looking outward. Same rule as above. -->
 
 [Should every home device be "smart"? Name one you'd keep "dumb" on purpose, and explain why.]{.prompt-question}
 

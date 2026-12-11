@@ -37,7 +37,7 @@ A dash means the slide is deliberately text-only.
 | 15 | Decimal to binary: take the biggest power of two that fits, and repeat | 45: 32 fits (13 left), 8 (5 left), 4 (1 left), 1 → 00101101, as a step-by-step build | D2 byte lanterns 00101101, with values |
 | 16 | Counting in binary is counting with only two digits | 0, 1, 10, 11, 100 …; like an odometer that rolls over at 1 instead of 9 | T decimal 0–15 beside binary |
 | 17 | Check your understanding | Which decimal number does binary 1101 represent? | - |
-| 18 | Discuss *(philosophy)* | "Can everything be captured in 0s and 1s? What is lost when something smooth, like a voice, becomes digital?" | D4 a smooth wave beside its stepped digital version |
+| 18 | Discuss *(philosophy)* | "Think of something you've known both live and as a recording: a concert, a sunset, a friend's voice. What did the digital version leave out? Does it matter if no one can notice the difference?" | D4 a smooth wave beside its stepped digital version |
 | 19 | **Part 3: Hexadecimal and octal** | Section slide | - |
 | 20 | Hexadecimal is base 16, written 0–9 and A–F | Each place is worth 16 times the next; 2F = 2×16 + 15 = 47 | T the sixteen hex digits with their decimal and binary values |
 | 21 | One hex digit stands for exactly four bits | 1010 1111 → A F; hex is a shorthand people use for binary | D2 byte lanterns grouped in fours, hex under each group |

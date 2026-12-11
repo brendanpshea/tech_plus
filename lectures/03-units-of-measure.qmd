@@ -194,7 +194,7 @@ The international standards body IEC approved the binary prefixes in December 19
 
 ## Discuss {.prompt}
 
-[Was the drive lying? Who should decide what a gigabyte means: the drive makers, the software makers, or the law?]{.prompt-question}
+[Was the drive lying? Think of another number, on a label or in an ad, that was true but still misled you. What made it misleading, and who should set the rule?]{.prompt-question}
 
 # Part 2: How Fast? Throughput
 
@@ -408,7 +408,7 @@ D.  MB
 
 ## Discuss {.prompt}
 
-[Many engineers say Moore's law is slowing down. If computers stopped getting faster, what would change, and what wouldn't?]{.prompt-question}
+[Think of a device you gave up because it felt too slow. Did the device change, or did what you asked of it? If computers stopped getting faster, what would we do differently?]{.prompt-question}
 
 ## Exit ticket {.prompt}
 

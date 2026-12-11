@@ -188,7 +188,7 @@ The question is older than the computers on your desk. In 1950, the mathematicia
 
 ## Discuss {.prompt}
 
-[Your phone can do most of what a laptop can. Is there still a reason to own a laptop? What is each one better at?]{.prompt-question}
+[Think of something you do without thinking, like catching a ball or knowing a friend's face. Does it feel like following instructions? What does that suggest about whether your brain is a computer?]{.prompt-question}
 
 # Part 2: Computers All Around Us
 
@@ -363,7 +363,7 @@ Every lecture in this course spotlights one career, using the Bureau of Labor St
 
 ## Discuss {.prompt}
 
-[Which device from today will matter most in ten years? Which might disappear?]{.prompt-question}
+[Pick something you own that has no computer in it. What would you gain if it became "smart"? What would you lose?]{.prompt-question}
 
 ## Exit ticket {.prompt}
 

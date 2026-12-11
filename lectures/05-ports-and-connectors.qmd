@@ -144,7 +144,7 @@ D.  The other laptop has less RAM
 
 ## Discuss {.prompt}
 
-[Wired or wireless keyboard and mouse? What do you gain, and what do you give up?]{.prompt-question}
+[Think of a time when two things you owned wouldn't work together: a charger, a file, a controller. What did it cost you? Who gains when things don't fit together?]{.prompt-question}
 
 # Part 2: Displays
 
@@ -367,7 +367,7 @@ The law also lets buyers purchase a device without a charger in the box, and req
 
 ## Discuss {.prompt}
 
-[Who should decide which plug your phone uses: the company that makes it, an industry group, or the government?]{.prompt-question}
+[Who should decide which plug your phone uses: its maker, an industry group, or the government? Think of another rule that makes everyone do something the same way. What does it cost, and is it worth it?]{.prompt-question}
 
 ## Career spotlight: AV installers and repairers {.career}
 

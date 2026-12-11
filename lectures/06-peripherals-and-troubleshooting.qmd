@@ -338,7 +338,7 @@ Which step comes first, and what's the most obvious theory?
 
 ## Discuss {.prompt}
 
-[Would you let an AI chatbot fix your computer? What would you check before following its advice?]{.prompt-question}
+[Think of advice you followed, from a video, a forum, or an AI chatbot, that turned out to be wrong. How did you find out? How do you decide what to trust when you can't test it yourself?]{.prompt-question}
 
 ## Exit ticket {.prompt}
 

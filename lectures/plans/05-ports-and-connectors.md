@@ -42,7 +42,7 @@ a sub-agent, **T** a Markdown table on the slide. A dash means text-only.
 | 12 | Lightning was Apple's own connector | iPhone 5 (2012) to iPhone 14; iPhone 15 (2023) switched to USB-C. Proprietary connectors vs. shared standards (sets up the ethics slide) | P18 Lightning and USB-C plugs |
 | 13 | Check your understanding | Two laptops both have USB-C ports, but only one can drive a monitor. Why? (the standard behind the port differs) | - |
 | 14 | Wireless peripherals: Bluetooth, RF, and IR | Bluetooth (pairs directly, short range, headphones and keyboards); RF (2.4 GHz with its own USB receiver, many wireless mice); IR (infrared light, needs line of sight, TV remotes) | T · D3 `sprite_row.py` with mouse, keyboard, headset |
-| 15 | Discuss | "Wired or wireless keyboard and mouse? What do you gain, and what do you give up?" | - |
+| 15 | Discuss | "Think of a time when two things you owned wouldn't work together: a charger, a file, a controller. What did it cost you? Who gains when things don't fit together?" | - |
 | 16 | **Part 2: Displays** | Section slide | - |
 | 17 | Four display connectors, oldest to newest | VGA (1987, analog, 15 pins, often blue), DVI (1999, digital and analog versions), HDMI (2002, video and audio, TVs), DisplayPort (2006, computers, one corner cut) | D1 `connector_faces.py --group display` · P17 a graphics card's or monitor's ports |
 | 18 | VGA is analog; the rest are digital | Analog video is a smooth voltage that blurs over long cables and through adapters; digital sends bits (Lecture 2's analog vs. digital) | E `analog-digital-16x3` |
@@ -55,7 +55,7 @@ a sub-agent, **T** a Markdown table on the slide. A dash means text-only.
 | 25 | Two monitors: duplicate or extend | Duplicate (mirror) shows the same image; extend makes one wide desktop; on Windows, Windows key + P | - |
 | 26 | Check your understanding | A scenario: a phone keeps playing a movie on the TV even after you lock it. Mirroring or casting? (casting) | - |
 | 27 | One charger for everything? *(ethics)* | Directive (EU) 2022/2380: a USB-C port on phones, tablets, cameras, headphones, and more from 28 December 2024, laptops from 28 April 2026; the option to buy without a charger. The EU's estimates: about 11,000 tonnes of discarded chargers a year, €250 million a year in savings. Apple: one mandated connector "stifles innovation." The iPhone 15 switched to USB-C (September 2023); USB-C itself came from an industry group Apple belongs to | P20 a tangle of old chargers (optional) |
-| 28 | Discuss | "Who should decide which plug your phone uses: the company that makes it, an industry group, or the government?" | - |
+| 28 | Discuss | "Who should decide which plug your phone uses: its maker, an industry group, or the government? Think of another rule that makes everyone do something the same way. What does it cost, and is it worth it?" | - |
 | 29 | Career spotlight: audiovisual equipment installers and repairers | O*NET tasks, education, pay and outlook, with scope noted (research file) | E s08 AV installer |
 | 30 | Ports at a glance | Summary table: connector, carries, where you'll see it; includes eSATA (external SATA, older external drives) and the legacy ports | T |
 | 31 | Exit ticket | One thing learned; one thing still muddy | - |

@@ -29,7 +29,7 @@ means the slide is deliberately text-only.
 | 14 | Predict: which of these is a computer? | Calculator, light switch, dial thermostat, smart thermostat; reveal: apply IPOS, and ask whether it follows changeable instructions | - |
 | 15 | Check your understanding | Fitness tracker: which part is the output? | - |
 | 16 | Is your brain a computer? *(philosophy)* | Senses, thinking, action, memory map onto IPOS; where the analogy breaks | P2 Vesalius's 1543 drawing of the brain |
-| 17 | Discuss | "Your phone can do most of what a laptop can. Is there still a reason to own a laptop? What is each better at?" | - |
+| 17 | Discuss | "Think of something you do without thinking, like catching a ball or knowing a friend's face. Does it feel like following instructions? What does that suggest about whether your brain is a computer?" | - |
 | 18 | **Part 2: Computers all around us** | Section slide | - |
 | 19 | Personal computers: laptops for portability, workstations for heavy work | PC; workstations for CAD/CAM, video, science | D3 sprite row: laptop, desktop tower + monitor |
 | 20 | Mobile devices trade power for portability | Smartphones, tablets, e-readers (e-ink, weeks of battery); built-in sensors including GPS | D3 sprite row: smartphone, tablet, e-reader |
@@ -43,7 +43,7 @@ means the slide is deliberately text-only.
 | 28 | Cameras, streaming sticks, and treadmills are computers too | IP/security cameras, streaming media devices, exercise equipment | G5 home gym and media corner |
 | 29 | Check your understanding | Which device is best described as an IoT device? | - |
 | 30 | Career spotlight: the map of tech careers | The Bureau of Labor Statistics' computer and IT occupations, group pay and outlook; the careers this course will spotlight | D4 chart of median pay by occupation (from current BLS data) |
-| 31 | Discuss | "Which device from today will matter most in ten years? Which might disappear?" | - |
+| 31 | Discuss | "Pick something you own that has no computer in it. What would you gain if it became 'smart'? What would you lose?" | - |
 | 32 | Exit ticket | One thing learned; one thing still muddy | - |
 | 33 | Coming up next | Lecture 2: Counting Like a Computer | E byte-as-lanterns diagram |
 | 34 | **Review** | Section slide | - |
