@@ -139,7 +139,7 @@ The picture is this course's image for a computer, and we'll return to it: raw m
 
 ## Try it: sort the parts
 
-Pick a part, then pick the job it does. **Predict first:** which job will be hardest to find in a car?
+**Predict first:** which job will be hardest to find in a car?
 
 ::: {.lab kind="sorter" device="console"}
 :::

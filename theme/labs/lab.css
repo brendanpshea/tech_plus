@@ -76,3 +76,12 @@
 @media (prefers-reduced-motion: reduce) {
   .lab *, .lab *::before, .lab *::after { animation: none !important; transition: none !important; }
 }
+
+/* Each theme styles bare elements for prose (lists indented, paragraphs spaced apart,
+   table-like spacing on slides). Inside a lab, start from nothing. */
+.lab :is(ul, ol),
+.reveal .lab :is(ul, ol) { display: block; list-style: none; margin: 0; padding: 0; }
+.lab li,
+.reveal .lab li { margin: 0; }
+.reveal .lab p { margin: 0; line-height: 1.3; }
+.reveal .lab img { margin: 0; max-height: none; }

@@ -178,7 +178,7 @@ A UPS carries two ratings, VA (volt-amperes) and watts. Add up your equipment's 
 
 ## Try it: load the UPS
 
-Plug devices into the UPS, then cut the power. **Predict first:** which devices should get the four battery outlets?
+**Predict first:** which devices should get the four battery outlets?
 
 ::: {.lab kind="ups"}
 :::

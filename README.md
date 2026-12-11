@@ -35,7 +35,7 @@ download times, and more, each showing its work step by step).
 | `images/` | Illustrations, photos (each with a `.yml` credit file), and the image style guide |
 | `theme/` | Slide and reading styles, the home page style, citation style, the calculator code, and the labs (`theme/labs/`) |
 | `filters/` | Quarto Lua filters: course conventions (`codex.lua`), the reading-page nav bar, and the home page's lecture list |
-| `tests/` | Tests for the calculators' and labs' logic: `node --test tests/` |
+| `tests/` | Tests for the calculators' and labs' logic: `node --test tests/*.test.js` |
 | `tools/` | Checks and helpers, e.g. `python tools/check_outline.py` |
 | `refs.bib` | Bibliography (Chicago author-date) |
 

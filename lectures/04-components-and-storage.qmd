@@ -215,7 +215,7 @@ Each new DDR generation moves data faster: DDR5 doubled DDR4's bandwidth [@jedec
 
 ## Try it: pull the plug
 
-Open some apps, change things, and save some of them. **Predict, then check:** what will still be there after a power cut?
+**Predict, then check:** what will still be there after a power cut?
 
 ::: {.lab kind="plug"}
 :::

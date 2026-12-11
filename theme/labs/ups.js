@@ -155,7 +155,7 @@
     box.addEventListener("keydown", (e) => e.stopPropagation());
 
     const cutButton = element("button", { type: "button", class: "lab-primary" });
-    const usbButton = element("button", { type: "button", "aria-pressed": "false", text: "USB cable to the PC" });
+    const usbButton = element("button", { type: "button", "aria-pressed": "false", text: "USB cable to the PC: off" });
     const resetButton = element("button", { type: "button", class: "lab-quiet", text: "Reset" });
     const power = element("span", { class: "ups-power" });
     const bar = element("div", { class: "lab-bar" }, [
@@ -171,8 +171,8 @@
       const here = element("button", { type: "button", class: "ups-here", hidden: "", text: zone === "wall" ? "Unplug" : "Plug in" });
       const list = element("div", { class: "ups-slots" });
       const head = element("div", { class: "ups-zone-head" }, [
-        element("h3", { class: "ups-zone-title", text: title }), here]);
-      const section = element("section", { class: `ups-zone ups-zone-${zone}`, "aria-label": title }, [head, list]);
+        element("p", { class: "ups-zone-title", text: title }), here]);
+      const section = element("div", { role: "group", class: `ups-zone ups-zone-${zone}`, "aria-label": title }, [head, list]);
       here.addEventListener("click", () => place(zone));
       zones[zone] = { section, here, list };
     });
@@ -237,6 +237,7 @@
       power.className = "ups-power " + (cut ? "lab-bad" : "lab-ok");
       cutButton.textContent = cut ? "Restore power" : "Cut the wall power";
       usbButton.setAttribute("aria-pressed", String(usb));
+      usbButton.textContent = `USB cable to the PC: ${usb ? "on" : "off"}`;
 
       ZONES.forEach((zone) => {
         const z = zones[zone];

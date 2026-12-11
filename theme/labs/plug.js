@@ -288,14 +288,14 @@
         state.open.map((id) => element("span", { class: "plug-seg", style: `flex-grow: ${byId(id).gb}` })));
       meter.append(element("span", { class: "plug-free", style: `flex-grow: ${RAM_GB - used}` }));
 
-      const ram = element("section", { class: "plug-panel plug-ram" + (state.power ? "" : " plug-off") }, [
-        element("h3", { class: "plug-head" }, [element("span", { text: "RAM: the workbench" }),
+      const ram = element("div", { role: "group", class: "plug-panel plug-ram" + (state.power ? "" : " plug-off") }, [
+        element("div", { class: "plug-head" }, [element("span", { text: "RAM: the workbench" }),
           element("span", { class: "plug-tag", text: "volatile" })]),
         element("div", { class: "plug-usage" }, [element("p", { class: "plug-used", text: `${used} of ${RAM_GB} GB in use` }), meter]),
         benchBody(),
       ]);
-      const vault = element("section", { class: "plug-panel plug-vault" }, [
-        element("h3", { class: "plug-head" }, [element("span", { text: "Storage: the vault" }),
+      const vault = element("div", { role: "group", class: "plug-panel plug-vault" }, [
+        element("div", { class: "plug-head" }, [element("span", { text: "Storage: the vault" }),
           element("span", { class: "plug-tag", text: "non-volatile" })]),
         element("ul", { class: "plug-rows" }, ITEMS.map(vaultRow)),
       ]);
