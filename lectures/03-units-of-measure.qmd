@@ -132,19 +132,21 @@ Multiplying or dividing by 1,000 just moves the decimal point three places: 2.5 
 | Answer | about **8,000 songs** |
 :::
 
-## Your turn {.check}
+## Your turn: your own numbers {.check}
 
-A 256 GB phone has **30 GB** free. About how many **6 MB** photos will fit?
+Your numbers are your own. Work on paper, then check.
 
-::: {.answer}
-| Step | Work |
-|:-----|:-----|
-| Put both in the same unit | 30 GB = 30,000 MB |
-| Divide the space by one photo's size | 30,000 ÷ 6 = 5,000 |
-| Answer | about **5,000 photos** |
-
-The phone's 256 GB total doesn't matter: only the free space counts.
+:::: {.columns}
+::: {.column width="50%"}
+::: {.game kind="practice" problem="convert"}
 :::
+:::
+
+::: {.column width="50%"}
+::: {.game kind="practice" problem="fit"}
+:::
+:::
+::::
 
 ## Try it: storage units
 
@@ -162,7 +164,7 @@ The phone's 256 GB total doesn't matter: only the free space counts.
 :::
 ::::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which of these is the **largest** amount of storage?
 
@@ -272,18 +274,11 @@ About **80 seconds** (choice C), and longer in practice. Choice B, 10 seconds, i
 | Divide by the speed | 2,400 Mb ÷ 20 Mbps = 120 seconds |
 :::
 
-## Your turn {.check}
+## Your turn: your own numbers {.check}
 
-How long does a **1.2 GB** movie take to download on a **100 Mbps** connection?
+Your file and speed are your own. Work on paper, then check.
 
-::: {.answer}
-| Step | Work |
-|:-----|:-----|
-| Put the size in bits | 1.2 GB × 8 = 9.6 Gb |
-| Match the prefix to Mbps | 9.6 Gb = 9,600 Mb |
-| Divide by the speed | 9,600 Mb ÷ 100 Mbps = 96 seconds |
-
-About **96 seconds**, a little over a minute and a half.
+::: {.game kind="practice" problem="download"}
 :::
 
 ## Try it: download time
@@ -293,7 +288,7 @@ It starts at the opening question: 5 GB at 500 Mbps. **Predict, then check:** on
 ::: {.calc kind="download" size="5" size-unit="GB" speed="500" speed-unit="Mbps"}
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which moves data faster: a **1 Gbps** network connection, or a drive that copies at **100 MB/s**?
 
@@ -383,7 +378,7 @@ Moore's 1965 article was about cost: the number of components on the chip that w
 A flop is one floating-point operation: arithmetic on numbers with fractions, such as 3.14 × 2.5. The first TOP500 list of the world's fastest computers, in June 1993, was led by a Thinking Machines CM-5 at Los Alamos National Laboratory at 59.7 gigaflops [@top500_1993]; ASCI Red reached 1.068 teraflops in 1997 using 7,264 processor cores [@top500_ascired]. Phone makers don't publish comparable figures, so this lecture doesn't put a number on your phone; but a phone chip has billions of transistors, about as many as Apple's M1.
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which unit measures how fast a processor's clock ticks?
 

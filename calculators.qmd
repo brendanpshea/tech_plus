@@ -66,6 +66,19 @@ How long a file takes to download at a given speed, at best. Method: [how to wor
 ::: {.calc kind="download"}
 :::
 
+### Practice with your own numbers
+
+Each gives you a problem with numbers of your own, then shows the worked steps once you've checked your answer. Aim for three right in a row. Methods: [storage units](lectures/03-units-of-measure.notes.html#how-to-convert-storage-units) and [download time](lectures/03-units-of-measure.notes.html#how-to-work-out-a-download-time).
+
+::: {.game kind="practice" problem="convert"}
+:::
+
+::: {.game kind="practice" problem="fit"}
+:::
+
+::: {.game kind="practice" problem="download"}
+:::
+
 ### Bigger or Faster? (game)
 
 Pick the bigger amount, the faster connection, or the download that finishes first. Twelve rounds, three lives. Methods: [storage units](lectures/03-units-of-measure.notes.html#how-to-convert-storage-units), [bits and bytes](lectures/03-units-of-measure.notes.html#small-b-is-bits-big-b-is-bytes), and [download time](lectures/03-units-of-measure.notes.html#how-to-work-out-a-download-time).

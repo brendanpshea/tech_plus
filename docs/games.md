@@ -7,12 +7,39 @@ their own time, and two students can share one screen in class.
 
 | Game | Lecture | Kind | Files |
 |---|---|---|---|
+| Practice (your own numbers) | 3 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
 | Help Desk | 6 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
 
 Put a game on a slide with `::: {.game kind="bigger"}` and a closing `:::`. The filter
 (`filters/codex.lua`) loads `theme/games/play.js` (shared), `theme/games/<kind>.js`, and
 their styles. Run the tests with `node --test tests/*.test.js`.
+
+## Which slides ask students to do something, and how
+
+One test decides the form of every interactive slide: **does each student have their own
+answer to find?** A question with one answer, shown once to a whole room, is used up by
+the first student who says it. Lecture 3 is the first lecture rebuilt this way.
+
+| Slide | Passes? | What to do |
+|---|---|---|
+| Bell ringer, Discuss, Exit ticket | Yes: each student's experience is their own | Keep. Ask for experience and ideas, not a fact |
+| Predict | Yes, if the guess is written down before anyone speaks | Keep the ones that set up a surprise |
+| Worked example | Not a question | Keep: a game practices a method, it doesn't teach it |
+| Your turn (one fixed problem) | No | Replace with `practice`: each student gets their own numbers, types an answer, then sees the steps |
+| Check your understanding (multiple choice) | No | Mark it `{.check .reading-only}`: off the slides, kept in the reading, where a student studying alone has no one to answer first. Exam-style practice is the problem sets' job (`docs/problem-sets.md`) |
+| Game | Yes: each play is its own instance | One per lecture, near the end, once the methods are taught |
+
+A lecture then has fewer, larger things to do: a practice problem after each method, one
+game, and two discussions. When a check comes off the slides, make sure its best line of
+explanation ("10 seconds is what you get if you forget the × 8") lives on in a practice
+problem's mistake note or a game's feedback.
+
+**Adding a practice problem.** Add an entry to `PROBLEMS` in `practice.js`: a `title` and
+a `make(r)` that draws the numbers and returns the question `text`, the `unit` of the
+answer, the computed `answer`, the worked `steps` (the lecture's own Step | Work rows),
+a one-line `result`, and `mistakes`: the answers that named errors would give, each with
+a note. Then use it with `::: {.game kind="practice" problem="<name>"}`.
 
 ## Every play is different, and every play can be repeated
 
@@ -62,6 +89,11 @@ Every question a game asks has to pass both.
   only the method carries over.
 
 ## How each game keeps the rules
+
+**Practice** computes every answer and has the student type it, so there is nothing to
+pick from. A wrong answer that matches a named mistake gets that mistake's note; any other
+wrong answer gets the worked steps and no guess at the cause. It has no game code or
+completion code: it is practice, not credit.
 
 **Bigger or Faster?** generates every round. Each round records which shortcuts would pick
 the wrong card (`traps`), and the tests play each shortcut through thousands of games: each

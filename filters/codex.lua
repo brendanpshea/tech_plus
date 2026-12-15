@@ -11,6 +11,8 @@
 --                    formats: things to click and move, with the result shown visually.
 --   ::: {.game kind="bigger"}      a game (theme/games/<kind>.js): a goal, a score, and a
 --                    game code that makes each play different. See docs/games.md.
+--   ## Title {.reading-only}       a slide left out of the slides and kept in the reading:
+--                    a self-check for a student studying alone, for instance.
 --   ::: {.notes}     not used: slides carry themselves. Warns, so the text isn't lost.
 --   . . .            slides: a pause.             reading: removed (it would print as dots).
 --   A. B. C. lists   wrapped in .upper-alpha so the letters stay capitals (browsers
@@ -156,6 +158,25 @@ function Div(div)
     quarto.log.warning("Speaker notes aren't used in this course, so students never see " ..
       "them. Put the text on the slide, or in a ::: {.more} block for the reading version.")
   end
+end
+
+-- Drop every {.reading-only} slide from the slides: its heading and all that follows, up
+-- to the next slide or section heading.
+function Pandoc(doc)
+  if not is_slides() then
+    return nil
+  end
+  local kept, skipping = {}, false
+  for _, block in ipairs(doc.blocks) do
+    if block.t == "Header" and block.level <= 2 then
+      skipping = block.classes:includes("reading-only")
+    end
+    if not skipping then
+      table.insert(kept, block)
+    end
+  end
+  doc.blocks = kept
+  return doc
 end
 
 function Para(para)

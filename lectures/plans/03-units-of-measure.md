@@ -40,8 +40,8 @@ A dash means the slide is deliberately text-only.
 | 8 | How big is that? | Typical sizes on a log scale: a page of text (KB), a phone photo (MB), a song (MB), an HD movie (GB), a big game (tens of GB), a laptop drive (TB), a data center (PB). "Typical, and rounded" | D1 `storage_ladder.py` with stock sprites |
 | 9 | How to convert storage units | 1. Count the steps between the units (KB → MB → GB → TB). 2. To a bigger unit, divide by 1,000 per step; to a smaller one, multiply. 3. Sanity check: bigger unit, smaller number | - |
 | 10 | Worked examples: storage | 2.5 GB in MB (2,500); 750,000 KB in GB (0.75); how many 4 MB songs fit in 32 GB (8,000), as step tables | T `.steps` tables |
-| 11 | Your turn | A 256 GB phone has 30 GB free. How many 6 MB photos fit? (5,000), answer as a step table | - |
-| 12 | Check your understanding | Which is largest: 2,000 MB, 0.5 TB, 3 GB, 900,000 KB? (0.5 TB) | - |
+| 11 | Your turn: your own numbers | Two practice problems with generated numbers: convert storage units, and how many files fit in a phone's free space | `practice` widgets (`convert`, `fit`) |
+| 12 | Check your understanding *(reading only)* | Which is largest: 2,000 MB, 0.5 TB, 3 GB, 900,000 KB? (0.5 TB) | - |
 | 13 | Why does a "1 TB" drive show 931 GB? *(ethics)* | Drive makers count 1 TB = 1,000,000,000,000 bytes. Windows divides by 1,024 three times (binary, from Lecture 2: 2^10^ = 1,024) and still writes "GB". Nothing is missing; two meanings share one name | D2 `drive_capacity.py`: the same bytes measured both ways |
 | 14 | The lawsuits, and the fix | Class actions against Western Digital (settled 2006) and Seagate (settled 2007) [details from the research file]; the IEC's binary names KiB, MiB, GiB (1998); macOS switched to decimal in 2009 | - |
 | 15 | Discuss | "Was the drive lying? Think of another number, on a label or in an ad, that was true but still misled you. What made it misleading, and who should set the rule?" | - |
@@ -51,15 +51,15 @@ A dash means the slide is deliberately text-only.
 | 19 | From Kbps to Tbps | Where each unit shows up: dial-up modems (56 Kbps), home plans (Mbps), network ports and fiber plans (Gbps), internet backbones and undersea cables (Tbps) | T |
 | 20 | How to work out a download time | 1. Put the size in bits: × 8, and match the prefix to the speed's. 2. Divide by the speed. 3. Expect longer: shared connections, busy servers, and overhead | - |
 | 21 | Worked examples: download time | **The 5 GB game at 500 Mbps:** 5 GB × 8 = 40 Gb = 40,000 Mb; ÷ 500 = 80 s, the answer to slide 5. **A 300 MB video uploaded at 20 Mbps:** 2,400 Mb ÷ 20 = 120 s | T `.steps` tables |
-| 22 | Your turn | A 1.2 GB movie on a 100 Mbps connection (9,600 Mb ÷ 100 = 96 s), as a step table | - |
-| 23 | Check your understanding | Which is faster: a 1 Gbps connection or a 100 MB/s copy? (1 Gbps = 125 MB/s) | - |
+| 22 | Your turn: your own numbers | A practice problem with a generated file and speed: how long is the download? | `practice` widget (`download`) |
+| 23 | Check your understanding *(reading only)* | Which is faster: a 1 Gbps connection or a 100 MB/s copy? (1 Gbps = 125 MB/s) | - |
 | 24 | Career spotlight: broadcast, sound, and video technicians | "Set up, operate, and maintain the electrical equipment for media programs"; four specialties (audio and video, broadcast, sound engineering, lighting); broadcast technicians typically need an associate's degree; median pay $60,150 (May 2025); 136,600 jobs; growth 1% for 2025–35, slower than average, though audio and video technicians grow 4%. Why here: video is the heaviest user of storage and bandwidth | E s07 broadcast technician |
 | 25 | **Part 3: How Fast? Processing** | Section slide | - |
 | 26 | A processor keeps time with a clock | Each tick is a cycle; hertz = cycles per second; MHz = millions, GHz = billions. In one tick of a 3 GHz chip, light travels about 10 cm | D3 `clock_wave.py`: square wave with ticks |
 | 27 | GHz isn't the whole story | Cores (several processors on one chip), work done per tick, and memory and storage speed all matter; compare chips by real tasks, not GHz alone (more in Lecture 4) | - |
 | 28 | Moore's law: twice the transistors about every two years *(history)* | Moore's 1965 prediction and 1975 revision; transistor counts from the Intel 4004 (1971) to today, on a log scale | D4 `moores_law.py` from the research file |
 | 29 | The phone in your pocket vs. a 1990s supercomputer | TOP500 figures for a 1990s No. 1 machine vs. a phone, with the caveats from the research file | P8 a 1990s supercomputer |
-| 30 | Check your understanding | Which unit measures processing speed? GHz vs. GB, Gbps, MB | - |
+| 30 | Check your understanding *(reading only)* | Which unit measures processing speed? GHz vs. GB, Gbps, MB | - |
 | 31 | Three kinds of "how much," at a glance | Measures, base unit, example: storage (bytes, B: 512 GB), throughput (bits per second, bps: 500 Mbps), processing speed (hertz, Hz: 3.2 GHz). Tell them apart by the ending | T |
 | 32 | Discuss | "Think of a device you gave up because it felt too slow. Did the device change, or did what you asked of it? If computers stopped getting faster, what would we do differently?" | - |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
@@ -167,3 +167,10 @@ still shows about 931 GB before teaching slide 13 as written.
   Twelve generated rounds in three levels: units, bits against bytes, and download times. Every
   answer is computed from the lecture's decimal units, and each play has a game code. The design
   rules are in `docs/games.md`.
+- **Rebuilt around "does each student have their own answer to find?"** (`docs/games.md`). The
+  two fixed "Your turn" problems became `practice` widgets with generated numbers
+  (`theme/games/practice.js`; `node --test tests/game-practice.test.js`). The three multiple-choice
+  checks are `{.check .reading-only}`: off the slides, still in the reading. The slides now ask
+  students to do seven things: the bell ringer, the download prediction, two practice slides, the
+  game, and two discussions, plus the exit ticket. The table above keeps its old numbering; the
+  slides also have the two "Try it" calculator slides and the game, which it doesn't list.

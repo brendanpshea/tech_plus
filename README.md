@@ -22,7 +22,8 @@ Every lecture is written once, in [Quarto](https://quarto.org), and published tw
 The site also has a [labs, games, and calculators page](https://brendanpshea.github.io/tech_plus/calculators.html)
 that collects every in-lecture lab (hands-on widgets students click through, such as sorting a
 device's parts or loading a battery backup), game (replayable, scored, and different on every
-play; see [`docs/games.md`](docs/games.md)), and calculator (number systems, storage units,
+play; see [`docs/games.md`](docs/games.md), which also covers the practice problems that give each
+student their own numbers), and calculator (number systems, storage units,
 download times, and more, each showing its work step by step).
 
 ## Repository layout
