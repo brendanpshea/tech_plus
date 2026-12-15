@@ -50,6 +50,13 @@ Type a web color code, or pick a color, and see its three bytes of red, green, a
 ::: {.calc kind="color"}
 :::
 
+### Match the color (game)
+
+It shows you a color; you guess the hex code. After each guess it says whether your red, green, and blue are too low, too high, or close enough. Background: [hex is how people read raw data](lectures/02-number-systems.notes.html#hex-is-how-people-read-raw-data).
+
+::: {.game kind="match"}
+:::
+
 ### Practice with your own numbers
 
 Each box makes a new problem every time. Work on paper, then check. Methods: [binary to decimal](lectures/02-number-systems.notes.html#how-to-convert-binary-to-decimal), [decimal to binary](lectures/02-number-systems.notes.html#how-to-convert-decimal-to-binary), [hex to decimal](lectures/02-number-systems.notes.html#worked-examples-hex-to-decimal), [binary and hex](lectures/02-number-systems.notes.html#worked-examples-binary-to-hex-and-back).

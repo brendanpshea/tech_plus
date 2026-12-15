@@ -1,0 +1,15 @@
+/* Match the Color (theme/games/match.js). Colors are the --calc-* variables only, except
+   the two swatches, whose colors are the data. */
+
+.match-board { display: flex; flex-wrap: wrap; gap: 0.6em 1.4em; align-items: flex-start; }
+.match-pair { display: flex; gap: 0.6em; }
+.match-side { display: flex; flex-direction: column; align-items: center; gap: 0.15em; }
+.match-swatch { width: 7em; height: 5em; border: 2px solid var(--calc-line); border-radius: 6px; }
+.match-swatch.match-empty { border-style: dashed; background: none; }
+.match-work { flex: 1 1 14em; min-width: 0; }
+.match-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; margin-bottom: 0.3em; }
+.lab .match-input { width: 7.5em; text-transform: uppercase; font-size: 1.05em; font-family: var(--calc-mono, monospace); }
+.lab .match-status { min-height: 5.6em; }
+.match-part { display: grid; grid-template-columns: 4em 2.2em 1fr; gap: 0.5em; align-items: baseline; }
+.match-channel { font-weight: 700; }
+.reveal .lab[data-kind="match"] { margin: 0.2em 0; }

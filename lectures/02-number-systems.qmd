@@ -448,11 +448,18 @@ Why do people prefer hex to binary? It's short and it lines up with bytes: a byt
 To turn a decimal number into hex, go through binary: 200 = 11001000 = 1100 1000 = **C8**.
 :::
 
-## Try it: mix a color
+## Try it: mix a color {.reading-only}
 
 It starts at this course's cyan. **Predict, then check:** what color is #FF8000? #808080? What code makes white?
 
 ::: {.calc kind="color" code="#4CD3E6"}
+:::
+
+## Your turn: match the color {.check}
+
+Your color is your own. Guess its code, then use the feedback on red, green, and blue to close in.
+
+::: {.game kind="match"}
 :::
 
 ## Octal is base 8: three bits per digit

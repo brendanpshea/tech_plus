@@ -166,3 +166,8 @@ after the first draft). Changes from the plan above:
 For the problem set, the worked examples set the method students have seen: the
 table method for decimal to binary (repeated division is in `.more` only), place
 values for binary and hex to decimal, and grouping for hex and octal.
+
+**Match the color.** "Try it: mix a color" is now reading-only; its slide is "Your turn: match the
+color" (`theme/games/match.js`). The page shows each student a random color, they type a hex code,
+and it says for red, green, and blue separately whether the byte is too low, too high, or close
+enough (within 8). Slide count is unchanged.
