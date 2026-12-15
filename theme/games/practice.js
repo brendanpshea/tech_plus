@@ -51,11 +51,211 @@
 
   const UNITS = ["KB", "MB", "GB", "TB"];
 
+  const HEX = "0123456789ABCDEF";
+
+  // A binary number of the given length that starts with 1 and has a 0 and
+  // at least two more 1s, so no single shortcut lands on the answer.
+  function someBits(r, length) {
+    for (;;) {
+      let bits = "1";
+      for (let i = 1; i < length; i++) bits += r.chance(0.5) ? "1" : "0";
+      const ones = bits.split("1").length - 1;
+      if (ones >= 3 && ones < length) return bits;
+    }
+  }
+
+  // Two mistakes can land on the same value; the first one listed keeps its note.
+  const distinct = (mistakes) => mistakes.filter(([v], i) => mistakes.findIndex(([w]) => w === v) === i);
+
+  // How an answer is typed. A problem with no `form` takes a decimal number and
+  // allows rounding (TOLERANCE). The forms below are whole numbers, matched exactly;
+  // spaces, leading zeros, capitals and the 0b / 0x prefixes do not matter.
+  const digits = (pattern, base, prefix) => (text) => {
+    const tidy = String(text || "").replace(/[,\s]/g, "").toLowerCase().replace(prefix, "");
+    return pattern.test(tidy) ? parseInt(tidy, base) : null;
+  };
+  const FORMS = {
+    whole: { read: digits(/^\d+$/, 10, /^$/), hint: "Type a whole number, such as 22.", show: (n) => String(n) },
+    binary: { read: digits(/^[01]+$/, 2, /^0b/), hint: "Type a binary number, using only 0s and 1s.", show: (n) => n.toString(2) },
+    hex: { read: digits(/^[0-9a-f]+$/, 16, /^0x/), hint: "Type hex digits: 0 to 9 and A to F.", show: (n) => n.toString(16).toUpperCase() },
+  };
+  const DECIMAL_HINT = "Type a number, such as 2,500 or 0.75.";
+  const hintFor = (problem) => (FORMS[problem.form] || { hint: DECIMAL_HINT }).hint;
+
   const PROBLEMS = {
     // ==== Lecture 2: number systems ====
-    // (problems for Lecture 2 go here)
-    //
-    //
+    // Answers here are whole numbers written in some base, so each problem names a
+    // `form` (see FORMS) and stores `answer` and each mistake as the plain value.
+
+    bin2dec: {
+      title: "Binary to decimal",
+      make(r) {
+        const bits = someBits(r, r.int(5, 8));
+        const n = parseInt(bits, 2);
+        const places = [...bits].map((b, i) => 2 ** (bits.length - 1 - i));
+        const used = places.filter((p, i) => bits[i] === "1");
+        const backward = [...bits].reduce((sum, b, i) => sum + (b === "1" ? 2 ** i : 0), 0);
+        return {
+          text: `Convert binary ${bits} to decimal.`,
+          unit: "decimal", form: "whole", answer: n,
+          steps: [
+            ["Write the place values over the digits, starting from 1 on the right", places.join("  ")],
+            ["Keep the places that hold a 1", used.join(", ")],
+            ["Add them", `${used.join(" + ")} = ${n}`],
+          ],
+          result: `Binary ${bits} is ${n}.`,
+          mistakes: [
+            [used.length, "That counts the 1s. Each 1 is worth its place value, and the places are not all worth 1."],
+            [backward, "That reads the place values in the wrong order. The 1s place is on the right."],
+            [Number(bits), "That reads the digits as a decimal number. In binary each place is worth twice the one to its right."],
+          ],
+        };
+      },
+    },
+
+    dec2bin: {
+      title: "Decimal to binary",
+      make(r) {
+        // Not a number that reads the same both ways: writing it backward must be wrong.
+        let bits;
+        do { bits = someBits(r, r.int(6, 8)); } while (bits === [...bits].reverse().join(""));
+        const n = parseInt(bits, 2);
+        const work = [];
+        let left = n;
+        for (let p = 2 ** (bits.length - 1); p >= 1 && left > 0; p /= 2) {
+          if (p <= left) { work.push(`${left} − ${p} = ${left - p}`); left -= p; }
+        }
+        const used = [...bits].map((b, i) => 2 ** (bits.length - 1 - i)).filter((p, i) => bits[i] === "1");
+        const backward = parseInt([...bits].reverse().join(""), 2);
+        const early = parseInt(bits.replace(/0+$/, ""), 2);
+        return {
+          text: `Convert decimal ${n} to binary.`,
+          unit: "binary", form: "binary", answer: n,
+          steps: [
+            ["Find the largest place value that fits, subtract it, and repeat", work.join("; ")],
+            ["Write 1 for each place you used and 0 for each you skipped", `${used.join(" + ")} = ${n}`],
+            ["Read the digits from the largest place down", bits],
+          ],
+          result: `Decimal ${n} is binary ${bits}.`,
+          // For a number like 111000 the two mistakes are the same value, so one note covers both.
+          mistakes: backward === early
+            ? [[early, "The 1s are there, but not in their places. The largest place goes on the left, and every skipped place needs a 0, down to the 1s place."]]
+            : [
+              [backward, "Those are the right digits in the wrong order. The largest place goes on the left."],
+              [early, "That stops too early. Write a 0 for every place you skipped, down to the 1s place."],
+            ],
+        };
+      },
+    },
+
+    hex2dec: {
+      title: "Hex to decimal",
+      make(r) {
+        // Two digits, at least one of them a letter, and no zero to make a step vanish.
+        let hi, lo;
+        do { hi = r.int(1, 15); lo = r.int(1, 15); } while ((hi < 10 && lo < 10) || hi === lo);
+        const n = hi * 16 + lo;
+        const hex = HEX[hi] + HEX[lo];
+        return {
+          text: `Convert hex ${hex} to decimal.`,
+          unit: "decimal", form: "whole", answer: n,
+          steps: [
+            ["Turn each hex digit into its value", `${HEX[hi]} = ${hi}, ${HEX[lo]} = ${lo}`],
+            ["Multiply each value by its place value", `${hi} × 16 = ${hi * 16}; ${lo} × 1 = ${lo}`],
+            ["Add the results", `${hi * 16} + ${lo} = ${n}`],
+          ],
+          result: `Hex ${hex} is ${n}.`,
+          mistakes: distinct([
+            [hi + lo, "That adds the two digit values. The left digit is in the 16s place, so multiply it by 16 first."],
+            [hi * 16, "That counts only the 16s place. Add the digit in the 1s place too."],
+            [Number(`${hi}${lo}`), "That writes the two digit values side by side. Multiply each by its place value, then add."],
+            ...(lo >= 10 ? [[hi * 10 + lo, "That treats the left place as tens. In hex the place values are 16 and 1."]] : []),
+            [lo * 16 + hi, "That swaps the places. The 16s place is on the left."],
+          ]),
+        };
+      },
+    },
+
+    bin2hex: {
+      title: "Binary to hex",
+      make(r) {
+        // Five to eight bits; both groups hold something, and at least one becomes a letter.
+        let bits, n;
+        do { bits = someBits(r, r.int(5, 8)); n = parseInt(bits, 2); } while ((n >> 4) < 10 && (n & 15) < 10 || (n & 15) === 0);
+        const padded = bits.padStart(8, "0");
+        const groups = [padded.slice(0, 4), padded.slice(4)];
+        const hex = HEX[n >> 4] + HEX[n & 15];
+        const fromLeft = bits.padEnd(8, "0");
+        const sideBySide = `${n >> 4}${n & 15}`;
+        const pad = bits.length < 8 ? `, then pad the left group with ${8 - bits.length === 1 ? "a zero" : "zeros"}` : "";
+        return {
+          text: `Convert binary ${bits} to hex.`,
+          unit: "hex", form: "hex", answer: n,
+          steps: [
+            [`Split into groups of four, starting from the right${pad}`, groups.join("  ")],
+            ["Convert each group to one hex digit", `${groups[0]} = ${HEX[n >> 4]}, ${groups[1]} = ${HEX[n & 15]}`],
+            ["Write the digits side by side", hex],
+          ],
+          result: `Binary ${bits} is hex ${hex}.`,
+          mistakes: distinct([
+            [parseInt(fromLeft, 2), "That splits the groups starting from the left. Start from the right, and pad the left group."],
+            [parseInt(sideBySide, 16), "A group worth 10 to 15 is one hex digit, a letter from A to F, not two decimal digits."],
+            [parseInt(String(n), 16), `That is the decimal value. Write one hex digit for each group of four bits.`],
+            [(n & 15) * 16 + (n >> 4), "Those are the right digits in the wrong order. The left group gives the left digit."],
+          ]),
+        };
+      },
+    },
+
+    hex2bin: {
+      title: "Hex to binary",
+      make(r) {
+        // The second digit is under 8 half the time, so its group needs padding.
+        let hi, lo;
+        do { hi = r.int(1, 15); lo = r.chance(0.5) ? r.int(1, 7) : r.int(8, 15); } while ((hi < 10 && lo < 10) || hi === lo || parseInt(hi.toString(2) + lo.toString(2), 2) === lo * 16 + hi);
+        const n = hi * 16 + lo;
+        const hex = HEX[hi] + HEX[lo];
+        const four = (d) => d.toString(2).padStart(4, "0");
+        return {
+          text: `Convert hex ${hex} to binary.`,
+          unit: "binary", form: "binary", answer: n,
+          steps: [
+            ["Write each hex digit as its own group of four bits", `${HEX[hi]} = ${four(hi)}, ${HEX[lo]} = ${four(lo)}`],
+            ["Put the groups side by side", `${four(hi)} ${four(lo)}`],
+          ],
+          result: `Hex ${hex} is binary ${four(hi)}${four(lo)}.`,
+          mistakes: [
+            [parseInt(hi.toString(2) + lo.toString(2), 2), "Every hex digit is exactly four bits. Pad a short group with zeros on its left."],
+            [lo * 16 + hi, "Those are the right groups in the wrong order. The left digit gives the left group."],
+          ],
+        };
+      },
+    },
+
+    oct2bin: {
+      title: "Octal to binary",
+      make(r) {
+        let digits;
+        do { digits = [r.int(1, 7), r.int(0, 7), r.int(0, 7)]; } while (digits.every((d) => d >= 4) || digits.filter((d) => d === 0).length > 1);
+        const n = digits[0] * 64 + digits[1] * 8 + digits[2];
+        const octal = digits.join("");
+        const three = (d) => d.toString(2).padStart(3, "0");
+        return {
+          text: `Convert octal ${octal} to binary.`,
+          unit: "binary", form: "binary", answer: n,
+          steps: [
+            ["Write each octal digit as its own group of three bits", digits.map((d) => `${d} = ${three(d)}`).join(", ")],
+            ["Put the groups side by side", digits.map(three).join(" ")],
+          ],
+          result: `Octal ${octal} is binary ${digits.map(three).join("")}.`,
+          mistakes: distinct([
+            [parseInt(digits.map((d) => d.toString(2)).join(""), 2), "Every octal digit is exactly three bits. Pad a short group with zeros on its left."],
+            [parseInt(digits.map((d) => d.toString(2).padStart(4, "0")).join(""), 2), "Groups of four are for hex. An octal digit is three bits."],
+            [parseInt(digits.map(three).reverse().join(""), 2), "Those are the right groups in the wrong order. The left digit gives the left group."],
+          ]),
+        };
+      },
+    },
 
     // ==== Lecture 3: units of measure ====
 
@@ -188,11 +388,12 @@
     const problem = spec.make(Play.rng(KIND, code, `${type}:${n}`));
     problem.type = type;
     // A mistake that happens to give the right answer isn't a mistake.
-    problem.mistakes = problem.mistakes.filter(([value]) => !close(value, problem.answer));
+    problem.mistakes = problem.mistakes.filter(([value]) => !same(problem, value, problem.answer));
     return problem;
   }
 
   const close = (a, b) => Math.abs(a - b) <= Math.abs(b) * TOLERANCE;
+  const same = (problem, a, b) => (FORMS[problem.form] ? a === b : close(a, b));
 
   // What the student typed, as a number: commas and spaces are fine. null if it isn't one.
   function readNumber(text) {
@@ -203,10 +404,10 @@
 
   // { ok, value, note }: note names the likely mistake when the answer matches one.
   function grade(problem, text) {
-    const value = readNumber(text);
+    const value = (FORMS[problem.form] || { read: readNumber }).read(text);
     if (value === null) return { ok: false, value: null, note: "" };
-    if (close(value, problem.answer)) return { ok: true, value, note: "" };
-    const mistake = problem.mistakes.find(([wrong]) => close(value, wrong));
+    if (same(problem, value, problem.answer)) return { ok: true, value, note: "" };
+    const mistake = problem.mistakes.find(([wrong]) => same(problem, value, wrong));
     return { ok: false, value, note: mistake ? mistake[1] : "" };
   }
 
@@ -244,7 +445,7 @@
       if (result) return;
       const graded = grade(problem, input.value);
       if (graded.value === null) {
-        status.replaceChildren(element("p", { class: "lab-warn", text: "Type a number, such as 2,500 or 0.75." }));
+        status.replaceChildren(element("p", { class: "lab-warn", text: hintFor(problem) }));
         return;
       }
       result = graded;
@@ -268,6 +469,7 @@
       ask.textContent = problem.text;
       unit.textContent = problem.unit;
       input.setAttribute("aria-label", `Your answer, in ${problem.unit}`);
+      input.setAttribute("inputmode", problem.form && problem.form !== "whole" ? "text" : "decimal");
       input.disabled = !!result;
       check.disabled = !!result;
       if (!result) {
@@ -293,7 +495,7 @@
   }
 
   if (inNode) {
-    module.exports = { KIND, GOAL, TOLERANCE, PROBLEMS, fmt, makeProblem, readNumber, grade, streakAfter };
+    module.exports = { KIND, GOAL, TOLERANCE, PROBLEMS, FORMS, hintFor, fmt, makeProblem, readNumber, grade, streakAfter };
   } else {
     const startAll = () => document.querySelectorAll("div.game[data-kind='practice']").forEach(build);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll);
