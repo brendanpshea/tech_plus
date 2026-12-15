@@ -10,7 +10,8 @@ their own time, and two students can share one screen in class.
 | Spot the Computers | 1 | `spot` | `theme/games/spot.js`, `tests/game-spot.test.js` |
 | The Lantern Vault | 2 | `vault` | `theme/games/vault.js`, `tests/game-vault.test.js` |
 | Build It for the Client | 4 | `build` | `theme/games/build.js`, `tests/game-build.test.js` |
-| Practice (your own numbers) | 2, 3, 4 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
+| The Cable Drawer | 5 | `cables` | `theme/games/cables.js`, `tests/game-cables.test.js` |
+| Practice (your own numbers) | 2, 3, 4, 5 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
 | Help Desk | 6 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
 

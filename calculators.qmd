@@ -161,6 +161,20 @@ The bits per second a picture needs, at least, and whether a link can carry it. 
 ::: {.calc kind="bandwidth" link="18"}
 :::
 
+### Practice with your own numbers
+
+It gives you a picture of your own: work out the bits per second it needs, then check. Aim for three right in a row. Method: [a picture is a lot of bits](lectures/05-ports-and-connectors.notes.html#a-picture-is-a-lot-of-bits).
+
+::: {.game kind="practice" problem="bandwidth"}
+:::
+
+### The Cable Drawer (game)
+
+Six jobs, three lives, and a new drawer in every game. Pick a port, a cable, and a port, and read the labels first. Background: [how to choose a display connection](lectures/05-ports-and-connectors.notes.html#how-to-choose-a-display-connection).
+
+::: {.game kind="cables"}
+:::
+
 ## Lecture 6: It Worked Yesterday
 
 ### Load the UPS (lab)
