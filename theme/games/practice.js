@@ -176,9 +176,49 @@
     //
 
     // ==== Lecture 5: ports and connectors ====
-    // (problems for Lecture 5 go here)
-    //
-    //
+
+    // "A picture is a lot of bits": pixels x 24 bits x frames per second, in Gbps. The
+    // lecture names two sizes (1080p and 4K); any other size is given in pixels.
+    bandwidth: {
+      title: "Practice: the bits a picture needs",
+      make(r) {
+        const [name, width, height] = r.pick([
+          ["1080p", 1920, 1080], ["1080p", 1920, 1080], ["4K", 3840, 2160], ["4K", 3840, 2160],
+          ["", 1280, 720], ["", 2560, 1440], ["", 3440, 1440]]);
+        const fps = r.pick([24, 30, 50, 60, 75, 90, 100, 120, 144, 165, 240]);
+        const screens = r.chance(0.3) ? 2 : 1;
+        const pixels = width * height;
+        const perFrame = pixels * 24;
+        const perSecond = perFrame * fps * screens;
+        const gbps = perSecond / 1e9;
+        const round3 = (n) => Number(n.toPrecision(3)).toLocaleString("en-US");
+        const whole = (n) => n.toLocaleString("en-US");
+        const size = name || `${whole(width)} × ${whole(height)}`;
+        const what = screens === 2 ? `two ${size} screens` : (name ? `a ${size} picture` : `a ${size} picture (in pixels)`);
+        const steps = [
+          ["Bits per frame", `${whole(width)} × ${whole(height)} × 24 = ${whole(perFrame)}`],
+          ["Bits per second", `${whole(perFrame)} × ${fps}${screens === 2 ? " × 2 screens" : ""} = ${whole(perSecond)}`],
+          ["In Gbps", `${whole(perSecond)} ÷ 1,000,000,000 = ${round3(gbps)}`],
+        ];
+        const mistakes = [
+          [gbps / 24, "That counts pixels, not bits. Each pixel takes 24 bits: multiply by 24."],
+          [gbps / 3, "Each pixel takes 24 bits, not 8: 8 bits for each of red, green, and blue."],
+          [gbps / fps, `That is one frame. The screen shows ${fps} frames every second: multiply by ${fps}.`],
+          [gbps * 1000, "That is in Mbps. Divide the bits per second by 1,000,000,000 to get Gbps."],
+          [gbps * 8, "No × 8 here: 24 is already the bits in a pixel, not the bytes."],
+          [perSecond, "That is in bits per second. Divide by 1,000,000,000 to get Gbps."],
+        ];
+        if (screens === 2) mistakes.push([gbps / 2, "That is one screen. Two screens need twice the bits."]);
+        return {
+          text: `How many gigabits per second do${screens === 2 ? "" : "es"} ${what} at ${fps} Hz need, at least?`,
+          unit: "Gbps",
+          answer: gbps,
+          steps,
+          result: `At least ${round3(gbps)} Gbps. Over two-thirds of a link's top speed is a close call.`,
+          mistakes,
+        };
+      },
+    },
   };
 
   // Problem number n for a code. The same code and number always give the same problem.

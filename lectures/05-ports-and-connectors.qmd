@@ -119,7 +119,7 @@ The cable matters as much as the port. A USB-C cable that charges a phone perfec
 :::
 ::::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Two laptops both have USB-C ports, but only one can run a monitor through its port. Why?
 
@@ -222,7 +222,7 @@ Then set the display: duplicate or extend (later in this part).
 Why only a minimum? Between frames, a link also sends timing signals, and most links spend part of their speed on encoding: HDMI's TMDS signal, for example, sends 10 bits for every 8 bits of picture. Together, these can make the real need up to about one and a half times this estimate [@ti_tmds; @lattice_dphy]. That's where this course's two-thirds rule of thumb comes from: two-thirds of a link, times one and a half, fills the whole link.
 :::
 
-## Try it: how much does a picture need?
+## Try it: how much does a picture need? {.reading-only}
 
 **Predict, then check:** does it fit at 120 frames per second? 4K at 60?
 
@@ -265,7 +265,14 @@ Now try HDMI 2.1: a link of 48.
 :::
 ::::
 
-## Your turn {.check}
+## Your turn: your own picture {.check}
+
+Your picture is your own. Work on paper, then check.
+
+::: {.game kind="practice" problem="bandwidth"}
+:::
+
+## Your turn: read a listing {.check .reading-only}
 
 :::: {.columns}
 ::: {.column width="46%"}
@@ -285,7 +292,7 @@ Now try HDMI 2.1: a link of 48.
 :::
 ::::
 
-## Your turn: check your setup {.check}
+## Your turn: check your setup {.check .reading-only}
 
 The setup is the hard part: which numbers matter, and what to compare them with.
 
@@ -297,7 +304,7 @@ The setup is the hard part: which numbers matter, and what to compare them with.
 | 2 | 2 screens: 23.9 Gbps, 60% of Thunderbolt 4's 40: **yes**; Thunderbolt 4 supports "two 4K displays" [@intel_tb4] |
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -334,7 +341,7 @@ Companies use these words differently. Apple's AirPlay can either stream a video
 - **Extend** spreads one wide desktop across both screens: good for working with several windows.
 - On Windows, press the Windows key + P to choose [@microsoft_monitors].
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 You start a movie on your phone and send it to the TV. Then you lock your phone, and the movie keeps playing on the TV. Was that mirroring or casting?
 
@@ -363,6 +370,13 @@ D.  An RF connection
 
 ::: {.more}
 The law also lets buyers purchase a device without a charger in the box, and requires a label showing what charging power the device needs [@eu2022charger]. Apple never said it switched because of the law, but its marketing chief said in 2022, "Obviously, we'll have to comply; we have no choice" [@verge2022usbc]. USB-C itself wasn't written by the EU: it was written by the companies behind USB, Apple among them, and the law made that existing standard mandatory [@usbif_typec_spec; @usbif_about].
+:::
+
+## Play: The Cable Drawer
+
+Six jobs, three lives, and a new drawer in every game. Read the labels.
+
+::: {.game kind="cables"}
 :::
 
 ## Discuss {.prompt}
