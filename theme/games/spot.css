@@ -1,0 +1,59 @@
+/* Spot the Computers (theme/games/spot.js). Colors are the --calc-* variables only. */
+
+/* The cards on the left, the explanation on the right. Narrow: stacked. */
+.spot-main { display: grid; grid-template-columns: 1fr; gap: 0.5em; margin-top: 0.45em; }
+@media (min-width: 700px) { .spot-main { grid-template-columns: 1.9fr 1fr; align-items: start; } }
+.reveal .spot-main { grid-template-columns: 2fr 1fr; align-items: stretch; }
+
+.spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3em; min-width: 0; }
+@media (min-width: 560px) { .spot-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.reveal .spot-grid { grid-template-columns: 1fr 1fr 1fr; }
+
+/* Every card has the same form, computer or not: a name and what the thing does. */
+.lab .spot-card {
+  display: grid;
+  align-content: start;
+  gap: 0.1em;
+  width: 100%;
+  min-height: 4.6em;
+  padding: 0.3em 0.5em;
+  text-align: left;
+  line-height: 1.2;
+  border: 2px solid var(--calc-line);
+  border-radius: 8px;
+  background: var(--calc-input-bg);
+  color: var(--calc-ink);
+}
+.spot-name { font-weight: 700; }
+.spot-does { font-size: 0.85em; color: var(--calc-muted); }
+.spot-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0 0.5em; }
+.spot-tag { font-size: 0.8em; font-weight: 700; white-space: nowrap; }
+/* The card whose explanation is showing. */
+.lab .spot-card[aria-pressed="true"] { background: var(--calc-input-bg); color: var(--calc-ink); outline: 3px solid var(--calc-accent); outline-offset: 1px; }
+.lab .spot-right { border-color: var(--calc-ok); }
+.spot-right .spot-tag { color: var(--calc-ok); }
+.lab .spot-wrong { border-color: var(--calc-no); }
+.spot-wrong .spot-tag { color: var(--calc-no); }
+.lab .spot-missed { border-style: dashed; border-color: var(--calc-close); }
+.spot-missed .spot-tag { color: var(--calc-close); }
+.lab .spot-plain { opacity: 0.7; }
+.spot-plain .spot-tag { color: var(--calc-muted); }
+
+.spot-panel { min-width: 0; padding: 0.4em 0.6em; border: 2px dashed var(--calc-line); border-radius: 8px; }
+.spot-panel-head { display: flex; gap: 0.5em; align-items: center; }
+.spot-panel-head img { width: 2.6em; height: 2.6em; object-fit: contain; flex: none; }
+.spot-panel-title { font-weight: 700; font-size: 1.05em; }
+.lab .spot-panel p, .reveal .lab .spot-panel p { margin: 0 0 0.35em; }
+.lab .spot-jobs, .reveal .lab .spot-jobs { display: grid; gap: 0.3em; margin: 0.3em 0 0; padding: 0; list-style: none; font-size: 0.92em; }
+.lab .spot-jobs li, .reveal .lab .spot-jobs li { margin: 0; }
+.spot-jobs strong { color: var(--calc-accent); }
+
+.spot-foot { display: flex; flex-wrap: wrap; gap: 0.3em 0.8em; align-items: flex-start; margin-top: 0.45em; }
+.spot-foot > button { flex: none; }
+.lab .spot-status, .reveal .lab .spot-status { flex: 1 1 14em; min-width: 0; margin-top: 0; min-height: 2em; }
+.lab .spot-status p, .reveal .lab .spot-status p { margin: 0 0 0.2em; }
+.spot-end { display: grid; gap: 0.1em; }
+.spot-end-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.6em; }
+
+/* On a slide: the whole board fits under a one-line prompt. */
+.reveal .lab[data-kind="spot"] { font-size: 0.55em; margin: 0.2em 0; padding-top: 0.3em; padding-bottom: 0.3em; }
