@@ -25,9 +25,10 @@ title-slide-attributes:
 
 - A **bell ringer** to start the conversation
 - **Learning outcomes:** what you'll be able to do by the end
-- **Checks** (exam-style questions) and **discussions** along the way
+- **Practice and a game**, different for every student
+- **Discussions** that ask for your own experience and ideas
 - A **glossary** at the end, for review
-- A **reading version** of every lecture, with extra detail
+- A **reading version** with extra detail and **exam-style questions** (more are in the problem sets)
 
 ## Learning outcomes {.outcomes}
 
@@ -70,6 +71,7 @@ One of the West Area Computers, Katherine Johnson, later checked by hand the orb
 - **Data:** facts and signals, such as keystrokes, temperatures, photos, or sound.
 - **Instructions:** a *program*, a list of steps the computer follows exactly.
 - **Programmable:** change the instructions, and the same machine does a new job.
+- **Not a computer:** a light switch only connects a circuit. An old dial thermostat reacts mechanically. Neither follows instructions.
 :::
 ::::
 
@@ -144,7 +146,7 @@ The picture is this course's image for a computer, and we'll return to it: raw m
 ::: {.lab kind="sorter" device="console"}
 :::
 
-## Predict: which of these is a computer?
+## Predict: which of these is a computer? {.reading-only}
 
 1. A pocket calculator
 2. A light switch
@@ -155,7 +157,7 @@ The picture is this course's image for a computer, and we'll return to it: raw m
 **Apply the four jobs.** A light switch only connects a circuit: no processing, no storage. An old dial thermostat reacts mechanically and follows no instructions. A calculator takes input, processes it, and shows output, and many can store a number, so it's a simple computer. A smart thermostat does all four jobs and runs a program that can be updated. "Computer" turns out to be a matter of degree.
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 A fitness tracker counts your steps with a motion sensor, works out the distance you walked, shows it on its screen, and keeps a week of history. Which part is **output**?
 
@@ -334,7 +336,7 @@ The question is older than the computers on your desk. In 1950, the mathematicia
 :::
 ::::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which of these is best described as an **Internet of Things (IoT)** device?
 
@@ -345,6 +347,13 @@ D.  A desktop workstation used for video editing
 
 ::: {.answer}
 **C.** IoT devices are everyday objects with a computer and a network connection built in. Laptops, servers, and workstations are general-purpose computers.
+:::
+
+## Play: Spot the Computers
+
+Twelve everyday things, three lives, and a new set in every game.
+
+::: {.game kind="spot"}
 :::
 
 ## Career spotlight: the map of tech careers {.career}

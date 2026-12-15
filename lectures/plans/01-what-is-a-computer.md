@@ -114,3 +114,17 @@ with the page URL and access date, for D4 and slide 30.
   8 parts each of a game console, smart thermostat, car, and smartphone into input,
   processing, output, and storage (`theme/labs/sorter.js`, `theme/labs/sorter.css`;
   `node --test tests/lab-sorter.test.js`).
+- **Rebuilt around "does each student have their own answer to find?"** (`docs/games.md`),
+  2026-12-15. A new slide, "Play: Spot the Computers" (kind `spot`), follows the tour of
+  devices and comes before the career slides: twelve everyday things drawn by the game code,
+  seven of them computers, and the student marks the computers (`theme/games/spot.js`,
+  `theme/games/spot.css`; `node --test tests/game-spot.test.js`). The two "Check your
+  understanding" slides and "Predict: which of these is a computer?" are now reading-only:
+  they stay in the reading and leave the slides, because the game asks the same question of
+  every student. The Predict slide's two non-computers (the light switch and the dial
+  thermostat) became a bullet on the definition slide, so the game's decoys rest on a line the
+  slides still show. "Try it: sort the parts" stays: it sorts one device's parts into the four
+  jobs, which is the skill the game then uses. "Every lecture follows the same rhythm" now
+  names practice, a game, and discussions, and says exam-style questions live in the reading
+  and the problem sets. The slides go from 42 to 40 (36 without the glossary). The table above
+  keeps its old numbering.
