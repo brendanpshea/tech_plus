@@ -139,7 +139,7 @@ test("what the student reads before choosing doesn't give the answer away", () =
   puzzles.forEach((z) => {
     const shown = JSON.stringify([z.goal.text, z.ports.map((x) => x.name), z.inputs.map((x) => x.name), z.cables.map((x) => [x.name, x.label])]);
     assert.ok(!/Gbps is|fits|too much|close call|seconds\)/i.test(shown.replace("that fits with room to spare", "")), shown);
-    assert.ok(!/—/.test(shown + JSON.stringify(C.outcomes(z).map((o) => o.result))), "no em dashes");
+    assert.ok(!/\u2014/.test(shown + JSON.stringify(C.outcomes(z).map((o) => o.result))), "no em dashes");
   });
 });
 
