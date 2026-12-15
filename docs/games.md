@@ -113,8 +113,8 @@ is right about half the time, and none finishes a game more than rarely.
 
 ## Writing a Help Desk ticket
 
-A ticket is one object in `theme/games/helpdesk-tickets.js`. The format example, with
-comments, is [`tests/fixtures/ticket-monitor.js`](../tests/fixtures/ticket-monitor.js).
+A ticket is one object in `theme/games/helpdesk-tickets.js`. The first ticket there, the
+monitor that says "No signal", is the format example: its comments say what each part is for.
 
 **Work only from the lecture.** Every cause, check, and fix must be something the
 ticket's lecture (or an earlier one) teaches. Read the lecture's `.qmd` first, and use its

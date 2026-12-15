@@ -6,14 +6,15 @@ const assert = require("node:assert/strict");
 const Play = require("../theme/games/play.js");
 const H = require("../theme/games/helpdesk.js");
 const TICKETS = require("../theme/games/helpdesk-tickets.js");
-const monitor = require("./fixtures/ticket-monitor.js");
+// The monitor ticket is the one these tests play and change.
+const monitor = TICKETS.find((ticket) => ticket.id === "monitor");
 
 const copy = (ticket) => JSON.parse(JSON.stringify(ticket));
-// The example ticket with one thing changed.
+// The monitor ticket with one thing changed.
 const changed = (edit) => { const t = copy(monitor); edit(t); return H.audit(t); };
 const mentions = (problems, words) => problems.some((p) => p.includes(words));
 
-// Play a list of actions on the example ticket, with a chosen true cause.
+// Play a list of actions on the monitor ticket, with a chosen true cause.
 function play(cause, actions, residual = false) {
   let call = H.newCall({ ticket: "monitor", cause, residual, theories: [], notes: [] });
   actions.forEach((a) => { call = H.act(call, monitor, typeof a === "string" ? { type: a } : { type: a[0], id: a[1] }); });
@@ -22,7 +23,7 @@ function play(cause, actions, residual = false) {
 
 // ---- The rules ----
 
-test("the example ticket passes every rule", () => {
+test("the monitor ticket passes every rule", () => {
   assert.deepEqual(H.audit(monitor), []);
 });
 
@@ -78,7 +79,7 @@ test("a question that tells nothing, and a check that confirms nothing, are refu
 test("guessing must cost more than working the steps", () => {
   const problems = changed((t) => { t.asks.forEach((a) => { a.minutes = 6; }); });
   assert.ok(mentions(problems, "Guessing must cost at least 4 minutes more"));
-  TICKETS.concat(monitor).forEach((ticket) => ticket.causes.forEach((c) => {
+  TICKETS.forEach((ticket) => ticket.causes.forEach((c) => {
     assert.ok(H.guessMinutes(ticket, c.id) > H.par(ticket, c.id, false) - ticket.verify.minutes);
   }));
 });

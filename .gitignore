@@ -14,3 +14,6 @@ build/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Temporary worktrees for parallel work
+.claude/worktrees/

@@ -84,7 +84,7 @@ Windows' Device Manager lists each device with its type, its status, and its mak
 
 [From Microsoft [@ms_usb_classes; @ms_printer_eos; @ms_basic_display].]{.source-line}
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 A new USB mouse works seconds after you plug it in. What did the computer learn from it?
 
@@ -266,7 +266,7 @@ The study followed customer-support agents at one software company as an AI assi
 - Change one thing at a time, or you won't know which change worked.
 - **Confirmation bias** is the tendency to look for evidence that fits what you already expect, and to dismiss or not seek evidence against it [@apa_bias]. As Richard Feynman put it: "The first principle is that you must not fool yourself—and you are the easiest person to fool" [@feynman1974].
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 You've reseated a printer's loose cable, and a test page prints. What's the next step?
 
@@ -296,7 +296,7 @@ D.  Escalate the problem
 
 That's the answer to "Where do you start?": **identify** the problem, then **question the obvious**.
 
-## Your turn {.check}
+## Your turn {.check .reading-only}
 
 A headset makes no sound. Put these steps in order.
 
