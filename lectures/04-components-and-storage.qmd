@@ -125,7 +125,7 @@ ARM originally stood for Acorn RISC Machine, after the British company that desi
 ![Not to scale: a real GPU has thousands of cores.](../images/diagrams/cpu-gpu.webp){fig-alt="Two panels. On the left, labeled CPU, eight large gold squares stand for a few powerful cores. On the right, labeled GPU, a grid of hundreds of small cyan squares stands for many small cores." width="850px" fig-align="center"}
 
 - A **graphics processing unit (GPU)** uses many small cores to do the same simple job on lots of data at once: every pixel in a frame, or the math behind AI.
-- It can be built into the processor or sit on its own expansion card.
+- It can be built into the processor, which is enough for everyday work, or sit on its own expansion card for heavy graphics and AI.
 
 ## Expansion slots add abilities
 
@@ -150,7 +150,7 @@ ARM originally stood for Acorn RISC Machine, after the British company that desi
 | **Onboard:** built into the motherboard | the Ethernet port on the back of most desktops | the Wi-Fi in most laptops |
 | **Expansion card:** added in a slot | a PCIe card with extra or faster Ethernet ports | a PCIe card with Wi-Fi antennas |
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 You press the power button. Which part's built-in program checks the hardware and starts the operating system?
 
@@ -298,25 +298,21 @@ Each new DDR generation moves data faster: DDR5 doubled DDR4's bandwidth [@jedec
 
 A single 1 TB drive holds the same photos ten times over.
 
-## Your turn {.check}
+## Your turn: your own numbers {.check}
 
-A 60 GB game library needs backing up. How many **25 GB Blu-ray discs** would it take? How many **8 GB flash drives**?
+Your backup is your own. Work on paper, then check.
 
-::: {.answer}
-| Step | Work |
-|:-----|:-----|
-| Blu-ray | 60 ÷ 25 = 2.4, so round up to **3 discs** |
-| Flash drives | 60 ÷ 8 = 7.5, so round up to **8 drives** |
+::: {.game kind="practice" problem="need"}
 :::
 
-## Try it: how many discs?
+## Try it: how many discs? {.reading-only}
 
 It starts at Example 1: 100 GB on DVDs. **Predict, then check:** on 8.5 GB dual-layer DVDs? On 700 MB CDs?
 
 ::: {.calc kind="need" data="100" data-unit="GB" each="4.7" each-unit="GB"}
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which of these is **volatile**?
 
@@ -371,6 +367,13 @@ Apple, Samsung, and Google began selling parts and tools to the public in 2022 [
 | RAM | holds what's in use | how many GB |
 | Storage | keeps everything | SSD or hard drive; NVMe or SATA; how many GB or TB |
 | NIC | connects to networks | wired or wireless; built in, or a card |
+
+## Play: Build It for the Client
+
+Three clients, one build each, and new clients in every game.
+
+::: {.game kind="build"}
+:::
 
 ## Discuss {.prompt}
 

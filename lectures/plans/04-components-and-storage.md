@@ -169,3 +169,21 @@ s09 sheet). Changes from the plan:
 - Wording the research corrected: DDR generations "are notched differently" (no
   citation needed); "several" laws exclude consoles, not "most"; the hardware
   engineer's education is "typically a bachelor's degree."
+- **Rebuilt around "does each student have their own answer to find?"** (added 2026-12-15;
+  `docs/games.md`). The fixed "Your turn" became a `practice` widget with generated numbers
+  (problem `need` in `theme/games/practice.js`; `node --test tests/game-practice-l04.test.js`):
+  each student gets their own backup and disc or drive, and the named mistakes are rounding
+  down, not matching units, and dividing the wrong way. The two multiple-choice checks are
+  `{.check .reading-only}`, and so is "Try it: how many discs?", which covers the same ground
+  as the practice: off the slides, still in the reading. "Try it: pull the plug" stays.
+- **Game** (one added slide, "Play: Build It for the Client", after "Choosing parts, at a
+  glance" and before the closing discussion): `::: {.game kind="build"}`
+  (`theme/games/build.js`, `build.css`; `node --test tests/game-build.test.js`). Three generated
+  clients say what they do and what they can spend, without naming a part. The student picks a
+  processor family, RAM, storage, graphics and a spare copy, and hands the build over once.
+  Every judgment is a line from this lecture: RAM against what is open at once, storage against
+  what is saved, SSD for faster, quieter or tougher, a separate card for frames or AI math, ARM
+  for battery life, x86 for old software, and the round-up method for the spare copy. To make
+  the graphics rule a stated one, the GPU slide's second bullet now says built-in graphics "is
+  enough for everyday work" and a card is "for heavy graphics and AI."
+- The slides are now 42 with the title, 37 without the five glossary slides.
