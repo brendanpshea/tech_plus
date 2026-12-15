@@ -1,0 +1,42 @@
+/* The Cable Drawer (theme/games/cables.js). Colors are the --calc-* variables only. */
+
+.cables-goal { font-weight: 700; }
+.lab .cables-goal, .reveal .lab .cables-goal { margin: 0.1em 0 0.3em; }
+
+/* The computer's ports, the drawer, the device's ports. Narrow: stacked. */
+.cables-stage { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 0.6em; align-items: start; }
+@media (max-width: 560px) { .cables-stage { grid-template-columns: 1fr; } }
+.cables-title { color: var(--calc-muted); font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.lab .cables-title, .reveal .lab .cables-title { margin: 0 0 0.2em; }
+.cables-list { display: flex; flex-direction: column; gap: 0.25em; }
+
+.lab .cables-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding: 0.25em 0.5em;
+  border-width: 2px;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.2;
+}
+.cables-main { font-weight: 700; }
+.cables-second { color: var(--calc-muted); font-size: 0.82em; }
+.lab .cables-choice[aria-pressed="true"] { border-color: var(--calc-accent); box-shadow: inset 0 0 0 2px var(--calc-accent); }
+.lab .cables-choice[aria-pressed="true"] .cables-second { color: inherit; }
+.lab .cables-choice:disabled { opacity: 1; }
+.cables-stage[hidden], .cables-go[hidden] { display: none; }
+
+/* A cable and, until it has been read, the button that reads its label. */
+.cables-cable { display: flex; gap: 0.25em; align-items: stretch; }
+.lab .cables-read { padding: 0.2em 0.45em; font-size: 0.8em; white-space: nowrap; }
+
+.cables-go { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; justify-content: flex-end; margin-top: 0.35em; }
+.cables-rates { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin-right: auto; }
+.lab .cables-rates .cables-title, .reveal .lab .cables-rates .cables-title { margin: 0 0.2em 0 0; }
+.lab .cables-rates .cables-choice { flex: none; padding: 0.2em 0.6em; }
+
+.lab .cables-status { min-height: 2.6em; }
+.reveal .lab[data-kind="cables"] { margin: 0.2em 0; font-size: 0.55em; }

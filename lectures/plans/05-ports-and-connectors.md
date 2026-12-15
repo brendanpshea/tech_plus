@@ -190,3 +190,18 @@ slides' last lines (credits slides, figure captions in a column). They're now sm
 and placed in the empty band reveal leaves beside and below each slide, which
 `margin: 0.08` in `_quarto.yml` keeps at least 4% of the window wide
 (`theme/slides.scss`).
+- **Rebuilt around "does each student have their own answer to find?"** (`docs/games.md`).
+  - **Practice** (`::: {.game kind="practice" problem="bandwidth"}`, `theme/games/practice.js`;
+    `node --test tests/game-practice-l05.test.js`): the bits per second a picture needs, with
+    generated sizes, refresh rates, and one or two screens. It replaces the fixed monitor-listing
+    "Your turn" on the slides; that problem and its answer are now `{.check .reading-only}`.
+  - **Game** (one added slide, "Play: The Cable Drawer", before the closing discussion):
+    `::: {.game kind="cables"}` (`theme/games/cables.js`; `node --test tests/game-cables.test.js`).
+    Six generated puzzles: a computer's ports, a device's ports, a job, and a drawer of four
+    cables, some told apart only by their labels. Every outcome is computed from this lecture's
+    USB speed table, its link speed table, the bandwidth method, and the two-thirds rule. For a
+    picture, the student also picks the highest refresh rate on the device's list that fits.
+  - The three multiple-choice checks and "Try it: how much does a picture need?" are
+    reading-only: off the slides, still in the reading. The speed worked example keeps its
+    calculator. The table above keeps its old numbering.
+  - Slides, not counting the glossary: 39 before, 35 after.
