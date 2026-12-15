@@ -171,9 +171,71 @@
     },
 
     // ==== Lecture 4: components and storage ====
-    // (problems for Lecture 4 go here)
-    //
-    //
+
+    // Lecture 4, "How to work out how many discs or drives you need": same unit, divide,
+    // round up. The capacities are the lecture's. Answers stay at 30 or under, and a
+    // quotient that needs rounding sits well clear of a whole number, so the answer, the
+    // one below it, and the unrounded quotient can't be taken for one another.
+    need: {
+      title: "How many do you need?",
+      make(r) {
+        const MEDIA = [
+          { one: "CD", many: "CDs", cap: 700, unit: "MB" },
+          { one: "DVD", many: "DVDs", cap: 4.7, unit: "GB" },
+          { one: "dual-layer DVD", many: "dual-layer DVDs", cap: 8.5, unit: "GB" },
+          { one: "Blu-ray disc", many: "Blu-ray discs", cap: 25, unit: "GB" },
+          { one: "dual-layer Blu-ray disc", many: "dual-layer Blu-ray discs", cap: 50, unit: "GB" },
+          { one: "flash drive", many: "flash drives", cap: 8, unit: "GB" },
+          { one: "flash drive", many: "flash drives", cap: 32, unit: "GB" },
+          { one: "flash drive", many: "flash drives", cap: 64, unit: "GB" },
+        ];
+        const NOUNS = ["photo library", "video project", "game library", "music collection"];
+        for (;;) {
+          const media = r.pick(MEDIA);
+          const capMb = media.unit === "MB" ? media.cap : media.cap * 1000;
+          // The data: in GB, or (for the big media) sometimes in TB, so the units differ.
+          const inTb = media.cap >= 25 && r.chance(0.4);
+          const amount = inTb ? r.pick([0.5, 0.6, 0.75, 0.8, 1, 1.2, 1.5]) : r.pick([5, 6, 8, 10, 12, 15, 20, 30, 40, 60, 80, 100, 120, 150, 200, 250, 300, 400]);
+          const dataUnit = inTb ? "TB" : "GB";
+          const dataMb = amount * (inTb ? 1e6 : 1e3);
+          const raw = dataMb / capMb;
+          const answer = Math.ceil(raw - 1e-9);
+          const whole = Math.abs(raw - Math.round(raw)) < 1e-9;
+          if (answer < 2 || answer > 30) continue;
+          if (!whole && (answer - raw < 0.2 || raw - Math.floor(raw) < 0.1)) continue;
+
+          const sameUnit = dataUnit === media.unit;
+          // Both amounts in the disc's or drive's own unit.
+          const dataIn = media.unit === "MB" ? dataMb : dataMb / 1000;
+          const shown = whole ? fmt(Math.round(raw)) : (Math.round(raw * 10) / 10).toFixed(1);
+          const mistakes = [];
+          if (!whole) {
+            mistakes.push([Math.floor(raw), `Round up, not down: ${shown} means ${fmt(answer - 1)} full and one more partly filled, and a partly filled ${media.one} is still a whole one.`]);
+            mistakes.push([raw, `Round up to a whole number: you can't use part of a ${media.one}.`]);
+          }
+          if (!sameUnit) {
+            const naive = amount / media.cap;
+            const note = `Put both in the same unit first: ${fmt(amount)} ${dataUnit} is ${fmt(dataIn)} ${media.unit}.`;
+            mistakes.push([naive, note], [Math.ceil(naive), note]);
+          }
+          const flipped = capMb / dataMb;
+          const flipNote = `Divide the data by the size of one ${media.one}, not the other way around.`;
+          mistakes.push([flipped, flipNote]);
+          return {
+            text: `A ${fmt(amount)} ${dataUnit} ${r.pick(NOUNS)} needs backing up. How many ${fmt(media.cap)} ${media.unit} ${media.many} would it take?`,
+            unit: media.many,
+            answer,
+            steps: [
+              ["Put both in the same unit", sameUnit ? `both in ${media.unit} already` : `${fmt(amount)} ${dataUnit} = ${fmt(dataIn)} ${media.unit}`],
+              ["Divide", `${fmt(dataIn)} \u00f7 ${fmt(media.cap)} = ${shown}`],
+              ["Round up", whole ? `exactly ${fmt(answer)} (nothing to round)` : `${fmt(answer)}: a partly filled ${media.one} is still a whole one`],
+            ],
+            result: `It takes ${fmt(answer)} ${media.many}.`,
+            mistakes,
+          };
+        }
+      },
+    },
 
     // ==== Lecture 5: ports and connectors ====
     // (problems for Lecture 5 go here)

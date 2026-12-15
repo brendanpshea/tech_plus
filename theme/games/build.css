@@ -1,0 +1,64 @@
+/* Build It for the Client (theme/games/build.js). Colors are the --calc-* variables only. */
+
+/* The client on the left, the shelf (then the verdict) on the right. Narrow: stacked. */
+.build-stage { display: grid; grid-template-columns: 1fr; gap: 0.6em; }
+.build-stage[hidden], .build-shelf[hidden], .build-verdict[hidden] { display: none; }
+@media (min-width: 700px) { .build-stage { grid-template-columns: 1fr 1.7fr; align-items: start; } }
+.reveal .build-stage { grid-template-columns: 1fr 1.7fr; align-items: start; }
+
+.build-client { padding: 0.4em 0.55em; border: 2px solid var(--calc-line); border-radius: 8px; background: var(--calc-input-bg); }
+.build-head { display: flex; align-items: center; gap: 0.5em; }
+.build-head img { width: 3em; height: 3em; object-fit: contain; flex: none; }
+.build-who { font-size: 0.75em; font-weight: 700; color: var(--calc-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.lab .build-speech, .reveal .lab .build-speech { margin: 0.3em 0 0; font-size: 0.92em; line-height: 1.3; }
+
+.build-shelf, .build-verdict { min-width: 0; }
+.build-row { display: grid; grid-template-columns: 5.2em 1fr; gap: 0.4em; align-items: center; margin-bottom: 0.3em; }
+.build-row-title { font-size: 0.75em; font-weight: 700; color: var(--calc-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.lab .build-row-title, .reveal .lab .build-row-title { margin: 0; }
+.build-options { display: grid; gap: 0.25em; }
+.build-options-2 { grid-template-columns: 1fr 1fr; }
+.build-options-3 { grid-template-columns: 1fr 1fr 1fr; }
+.build-options-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+@media (max-width: 480px) { .build-options-3, .build-options-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .build-row { grid-template-columns: 1fr; gap: 0.15em; } }
+.build-options > * { min-width: 0; }
+
+.lab .build-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4em;
+  width: 100%;
+  padding: 0.15em 0.45em;
+  font-size: 0.85em;
+  line-height: 1.25;
+  text-align: left;
+}
+.build-price { font-weight: 700; color: var(--calc-accent); white-space: nowrap; }
+.lab .build-option[aria-pressed="true"] { border-color: var(--calc-accent); box-shadow: inset 0 0 0 2px var(--calc-accent); font-weight: 700; }
+
+.build-copies { font-size: 0.85em; }
+.lab .build-count {
+  font: inherit;
+  width: 4em;
+  padding: 0.1em 0.3em;
+  color: var(--calc-ink);
+  background: var(--calc-input-bg);
+  border: 2px solid var(--calc-line);
+  border-radius: 6px;
+}
+.lab .build-count:focus-visible { outline: 3px solid var(--calc-accent); outline-offset: 1px; }
+
+.build-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5em; margin-top: 0.4em; padding-top: 0.35em; border-top: 2px solid var(--calc-line); }
+
+/* The verdict: one line per row of the shelf. */
+.build-headline { font-weight: 700; }
+.lab .build-headline, .reveal .lab .build-headline { margin: 0 0 0.3em; }
+.lab ul.build-lines, .reveal .lab ul.build-lines { display: grid; gap: 0.25em; margin: 0 0 0.5em; padding: 0; list-style: none; font-size: 0.85em; line-height: 1.25; }
+.lab .build-line, .reveal .lab .build-line { display: grid; grid-template-columns: 1.2em 1fr; gap: 0.2em; margin: 0; }
+.build-mark { font-weight: 700; }
+.build-rule { font-style: italic; }
+
+/* On a slide: a little smaller, so every stage fits under a one-line prompt. */
+.reveal .lab[data-kind="build"] { font-size: 0.55em; margin: 0.2em 0; }
