@@ -1,5 +1,5 @@
 ---
-title: "Labs and Calculators"
+title: "Labs, Games, and Calculators"
 subtitle: "Computing Concepts"
 date: last-modified
 format:
@@ -9,7 +9,7 @@ format:
     toc-depth: 3
 ---
 
-The **labs** are for exploring: move things around and watch what happens. The **calculators** show their work in the same Step | Work tables the lectures use for worked examples. Use one to check an answer you've already worked out, or to explore: change one input, predict what will happen, then look. Each is also in its lecture, on a "Try it" slide.
+The **labs** are for exploring: move things around and watch what happens. The **games** have a goal and a score, and every game has new numbers; type a game code to replay one, or to check a completion code. The **calculators** show their work in the same Step | Work tables the lectures use for worked examples. Use one to check an answer you've already worked out, or to explore: change one input, predict what will happen, then look. Each is also in its lecture, on a "Try it" slide.
 
 ## Lecture 1: What Is a Computer?
 
@@ -66,6 +66,13 @@ How long a file takes to download at a given speed, at best. Method: [how to wor
 ::: {.calc kind="download"}
 :::
 
+### Bigger or Faster? (game)
+
+Pick the bigger amount, the faster connection, or the download that finishes first. Twelve rounds, three lives. Methods: [storage units](lectures/03-units-of-measure.notes.html#how-to-convert-storage-units), [bits and bytes](lectures/03-units-of-measure.notes.html#small-b-is-bits-big-b-is-bytes), and [download time](lectures/03-units-of-measure.notes.html#how-to-work-out-a-download-time).
+
+::: {.game kind="bigger"}
+:::
+
 ## Lecture 4: Inside the Box
 
 ### Pull the plug (lab)
@@ -98,4 +105,11 @@ The bits per second a picture needs, at least, and whether a link can carry it. 
 Decide which devices get the battery outlets, watch the load, then cut the wall power. Background: [a UPS buys time to shut down safely](lectures/06-peripherals-and-troubleshooting.notes.html#a-ups-buys-time-to-shut-down-safely).
 
 ::: {.lab kind="ups"}
+:::
+
+### Help Desk (game)
+
+Work three calls through the six troubleshooting steps. Every action costs minutes on the clock. Method: [troubleshooting takes six steps](lectures/06-peripherals-and-troubleshooting.notes.html#troubleshooting-takes-six-steps).
+
+::: {.game kind="helpdesk"}
 :::

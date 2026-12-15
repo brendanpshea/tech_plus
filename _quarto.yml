@@ -2,7 +2,8 @@
 #   slides   (revealjs)  lectures/NN-<id>.html        for class; carry themselves
 #   reading  (html)      lectures/NN-<id>.notes.html  the same slides, plus ::: {.more}
 #                                                     blocks, for online study and review
-#   calculators.qmd -> calculators.html: every course calculator on one page (reading only)
+#   calculators.qmd -> calculators.html: every course lab, game, and calculator on one page
+#                      (reading only)
 #   index.qmd       -> index.html: the course home page. Its lecture list is built from
 #                      curriculum/outline.yml (filters/lectures.lua); a lecture appears as
 #                      soon as lectures/NN-<id>.qmd exists, so there is nothing to update.

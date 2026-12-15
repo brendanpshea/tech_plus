@@ -321,6 +321,13 @@ Which step comes first, and what's the most obvious theory?
 **Identify the problem** first: what changed, and does the monitor still show its own menu? Then question the obvious, from Lecture 5: the monitor's **input source**, a loose cable, or a USB-C port that doesn't carry video. And check that the Windows key + P setting isn't "PC screen only."
 :::
 
+## Play: Help Desk
+
+Three calls. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk"}
+:::
+
 ## Career spotlight: computer support specialists {.career}
 
 :::: {.columns}

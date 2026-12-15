@@ -1,0 +1,66 @@
+/* Help Desk (theme/games/helpdesk.js). Colors are the --calc-* variables only. */
+
+.hd-clock { font-weight: 700; }
+
+.hd-ticket { display: flex; gap: 0.6em; align-items: flex-start; padding: 0.35em 0.5em; border: 2px solid var(--calc-line); border-radius: 8px; background: var(--calc-input-bg); }
+.hd-ticket img { width: 3em; height: 3em; object-fit: contain; flex: none; }
+.hd-from { font-size: 0.75em; font-weight: 700; color: var(--calc-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.hd-opening { font-size: 1.1em; font-weight: 700; }
+.hd-setup { font-size: 0.8em; }
+
+/* Actions on the left, the notes on the right. Narrow: stacked, notes last. */
+.hd-main { display: grid; grid-template-columns: 1fr; gap: 0.5em; margin-top: 0.45em; }
+@media (min-width: 700px) { .hd-main { grid-template-columns: 1.55fr 1fr; align-items: start; } }
+.reveal .hd-main { grid-template-columns: 1.7fr 1fr; align-items: start; }
+
+.hd-actions { display: grid; gap: 0.4em; min-width: 0; }
+.hd-group-title { font-size: 0.75em; font-weight: 700; color: var(--calc-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.lab .hd-group-title, .reveal .lab .hd-group-title { margin-bottom: 0.15em; }
+.hd-buttons { display: grid; grid-template-columns: 1fr; gap: 0.2em; }
+@media (min-width: 560px) { .hd-buttons { grid-template-columns: 1fr 1fr; } }
+.reveal .hd-buttons { grid-template-columns: 1fr 1fr; }
+.hd-notes-pick .hd-buttons, .reveal .hd-notes-pick .hd-buttons { grid-template-columns: 1fr; }
+
+.lab .hd-action {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 0.5em;
+  width: 100%;
+  padding: 0.15em 0.45em;
+  font-size: 0.82em;
+  line-height: 1.2;
+  text-align: left;
+}
+.hd-label { min-width: 0; }
+.hd-two .hd-label { font-weight: 700; }
+.hd-second { grid-column: 1; color: var(--calc-muted); font-size: 0.92em; }
+.hd-cost { grid-column: 2; grid-row: 1 / span 2; font-weight: 700; font-size: 0.9em; white-space: nowrap; color: var(--calc-accent); }
+.lab .hd-action:disabled { opacity: 0.6; }
+.lab .hd-action:disabled .hd-cost { color: var(--calc-muted); }
+.lab .hd-action:disabled .hd-cost.lab-bad { color: var(--calc-no); }
+
+/* The notes: everything learned so far, in order. */
+.hd-notes { min-width: 0; padding: 0.3em 0.5em; border: 2px dashed var(--calc-line); border-radius: 8px; }
+.lab .hd-log, .reveal .lab .hd-log { display: grid; gap: 0.3em; max-height: 15em; overflow-y: auto; font-size: 0.8em; }
+.reveal .lab .hd-log { max-height: 13.5em; }
+.hd-log-label { font-weight: 700; }
+.hd-log-text { display: block; }
+.hd-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lab[data-kind="helpdesk"] { position: relative; }
+
+/* The end of a call. */
+.hd-result { font-size: 1.05em; }
+.hd-stars { color: var(--calc-close); font-size: 1.3em; letter-spacing: 0.1em; }
+.lab .hd-steps, .reveal .lab .hd-steps { display: grid; gap: 0.15em; margin: 0.3em 0 0.5em; font-size: 0.88em; }
+.reveal .lab[data-kind="helpdesk"] { margin: 0.2em 0; padding-top: 0.3em; padding-bottom: 0.3em; }
+
+/* On a slide: three across for the checks and the theories, and a smaller ticket, so the
+   whole board fits under a one-line prompt. */
+.reveal .lab[data-kind="helpdesk"] { font-size: 0.55em; }
+.reveal .hd-checks .hd-buttons, .reveal .hd-fixes .hd-buttons { grid-template-columns: 1fr 1fr 1fr; }
+.reveal .hd-ticket { padding: 0.2em 0.5em; }
+.reveal .hd-ticket img { width: 2.4em; height: 2.4em; }
+.reveal .hd-opening { font-size: 1em; }
+.reveal .hd-main { margin-top: 0.3em; }
+.reveal .hd-actions { gap: 0.25em; }

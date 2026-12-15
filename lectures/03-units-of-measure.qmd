@@ -406,6 +406,13 @@ D.  MB
 
 - Read the ending first: B, bps, or Hz tells you which question the number answers.
 
+## Play: Bigger or Faster?
+
+Twelve rounds, three lives, and new numbers in every game.
+
+::: {.game kind="bigger"}
+:::
+
 ## Discuss {.prompt}
 
 [Think of a device you gave up because it felt too slow. Did the device change, or did what you asked of it? If computers stopped getting faster, what would we do differently?]{.prompt-question}

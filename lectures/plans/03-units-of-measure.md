@@ -161,3 +161,9 @@ Windows. A scene converts a download time step by step before a paired question.
 **Check before teaching:** a July 2026 Windows 11 update reportedly changed how File
 Explorer shows file sizes. Confirm on a current Windows 11 machine that a 1 TB drive
 still shows about 931 GB before teaching slide 13 as written.
+
+- **Game** (one added slide, "Play: Bigger or Faster?", before the closing discussion):
+  `::: {.game kind="bigger"}` (`theme/games/bigger.js`; `node --test tests/game-bigger.test.js`).
+  Twelve generated rounds in three levels: units, bits against bytes, and download times. Every
+  answer is computed from the lecture's decimal units, and each play has a game code. The design
+  rules are in `docs/games.md`.

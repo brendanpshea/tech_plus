@@ -1,0 +1,55 @@
+/* Course games (theme/games/<kind>.js), in both formats. A game sits in the labs' frame
+   (theme/labs/lab.css) and adds the pieces every game shares: the game code, the score
+   line, the worked-steps table, and the end panel. Colors are the --calc-* variables. */
+
+.game-code { font-weight: 700; font-size: 0.85em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.game-stat { font-size: 0.85em; white-space: nowrap; }
+
+.game-code-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; margin: 0 0 0.4em; font-size: 0.85em; }
+.game-code-form[hidden] { display: none; }
+.lab .game-code-input {
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  width: 10em;
+  padding: 0.1em 0.4em;
+  text-transform: uppercase;
+  color: var(--calc-ink);
+  background: var(--calc-input-bg);
+  border: 2px solid var(--calc-line);
+  border-radius: 6px;
+}
+.lab .game-code-input:focus-visible { outline: 3px solid var(--calc-accent); outline-offset: 1px; }
+
+/* The worked steps, shown after the student commits: the lectures' Step | Work table. */
+.lab table.game-steps,
+.reveal .lab table.game-steps {
+  width: 100%;
+  margin: 0.3em 0;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  line-height: 1.25;
+}
+.lab .game-steps th,
+.lab .game-steps td,
+.reveal .lab .game-steps th,
+.reveal .lab .game-steps td {
+  padding: 0.12em 0.5em 0.12em 0;
+  border: 0;
+  border-bottom: 1px solid var(--calc-line);
+  text-align: left;
+  vertical-align: top;
+}
+.lab .game-steps th { color: var(--calc-muted); font-weight: 700; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; }
+.lab .game-steps td:first-child { width: 38%; color: var(--calc-muted); }
+
+.game-end { margin-top: 0.4em; padding-top: 0.4em; border-top: 2px solid var(--calc-line); }
+.game-done-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.15em;
+  letter-spacing: 0.06em;
+  color: var(--calc-accent);
+  user-select: all;
+}
+.game-end-buttons { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.3em; }
+.lab .game-end-buttons, .reveal .lab .game-end-buttons { margin-top: 0.3em; }
+.game-note { margin-top: 0.3em; font-size: 0.72em; }

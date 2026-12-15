@@ -245,3 +245,10 @@ gone. Changes the checks forced:
   NCSC's; the Air Canada note no longer says the ruling "doesn't bind other courts."
 - New sources: Microsoft's HID and USB video class pages (slide 7), and a TI note on keyboard
   controller chips (`keyboard_controller`, in refs.bib for D1b's caption, not yet on a slide).
+- **Game** (one added slide, "Play: Help Desk", after the troubleshooting ticket):
+  `::: {.game kind="helpdesk"}` (`theme/games/helpdesk.js`, tickets in `helpdesk-tickets.js`;
+  `node --test tests/game-helpdesk.test.js`, `node tools/check_tickets.js`). One ticket so far,
+  the worked example's printer, with six possible causes drawn by the game code. Two of its
+  details go a little past the slides and want a look: Device Manager showing a printer "with a
+  warning mark" when its driver has a problem, and an update being what changed the default
+  printer or the driver. The design rules are in `docs/games.md`.
