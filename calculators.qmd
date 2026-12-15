@@ -20,6 +20,13 @@ Pick a device, then sort its parts into the four jobs every computer does. Backg
 ::: {.lab kind="sorter"}
 :::
 
+### Spot the Computers (game)
+
+Twelve everyday things, and some of them are computers. Mark the ones that are, with three lives. Background: [the four jobs](lectures/01-what-is-a-computer.notes.html#every-computer-does-four-jobs).
+
+::: {.game kind="spot"}
+:::
+
 ## Lecture 2: Counting Like a Computer
 
 ### Bit flipper
