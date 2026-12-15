@@ -16,7 +16,8 @@
 //     using the phone's total instead of its free space), so a wrong answer gets a note
 //     about what probably happened.
 //
-// Problems so far (Lecture 3): convert, fit, download.
+// Problems are grouped by lecture in PROBLEMS, below. Each lecture's problems are tested in
+// tests/game-practice*.test.js.
 // The logic is plain functions, tested in tests/game-practice.test.js.
 
 (function () {
@@ -51,6 +52,13 @@
   const UNITS = ["KB", "MB", "GB", "TB"];
 
   const PROBLEMS = {
+    // ==== Lecture 2: number systems ====
+    // (problems for Lecture 2 go here)
+    //
+    //
+
+    // ==== Lecture 3: units of measure ====
+
     // Lecture 3, "How to convert storage units": count the steps, multiply or divide.
     convert: {
       title: "Convert the units",
@@ -161,6 +169,16 @@
         }
       },
     },
+
+    // ==== Lecture 4: components and storage ====
+    // (problems for Lecture 4 go here)
+    //
+    //
+
+    // ==== Lecture 5: ports and connectors ====
+    // (problems for Lecture 5 go here)
+    //
+    //
   };
 
   // Problem number n for a code. The same code and number always give the same problem.

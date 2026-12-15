@@ -6,14 +6,14 @@ const assert = require("node:assert/strict");
 const Play = require("../theme/games/play.js");
 const P = require("../theme/games/practice.js");
 
-const TYPES = Object.keys(P.PROBLEMS);
+const TYPES = ["convert", "download", "fit"]; // Lecture 3's problems
 const codes = Array.from({ length: 400 }, (_, i) => Play.seedToCode(i * 977 + 3));
 const all = (type) => codes.flatMap((code) => [0, 1, 2].map((n) => P.makeProblem(type, code, n)));
 const number = (text) => Number(text.replace(/,/g, ""));
 const SIZE = { KB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12 };
 
 test("the lecture 3 problems are there", () => {
-  assert.deepEqual(TYPES.sort(), ["convert", "download", "fit"]);
+  TYPES.forEach((type) => assert.ok(P.PROBLEMS[type], type));
   assert.equal(P.makeProblem("nothing", "K7QF", 0), null);
 });
 
