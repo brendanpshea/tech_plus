@@ -138,6 +138,20 @@ How many discs or drives a backup needs, rounding up. Method: [how to work out h
 ::: {.calc kind="need"}
 :::
 
+### Practice with your own numbers
+
+It gives you a backup of your own to work out, then shows the worked steps once you've checked your answer. Aim for three right in a row. Method: [how to work out how many discs or drives you need](lectures/04-components-and-storage.notes.html#how-to-work-out-how-many-discs-or-drives-you-need).
+
+::: {.game kind="practice" problem="need"}
+:::
+
+### Build It for the Client (game)
+
+Three clients say what they do and what they can spend. Pick the parts, then hand the build over: you get one try for each client. Background: [choosing parts, at a glance](lectures/04-components-and-storage.notes.html#choosing-parts-at-a-glance).
+
+::: {.game kind="build"}
+:::
+
 ## Lecture 5: Making Connections
 
 ### Display bandwidth
