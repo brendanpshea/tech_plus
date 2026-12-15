@@ -143,6 +143,26 @@ after the first draft). Changes from the plan above:
   binary for pairs the lecture doesn't teach directly (`theme/calc.js`, kinds `byte`,
   `color`, and `base`; `tests/calc.test.js`).
 
+- **Game** (one added slide, "Play: The Lantern Vault", before the closing discussion):
+  `::: {.game kind="vault"}` (`theme/games/vault.js`; `node --test tests/game-vault.test.js`).
+  Eight lanterns are the bits of one byte. Nine generated locks in three levels: decimal
+  clues with two or three lanterns lit and the place values shown; hex pairs with the place
+  values hidden; then one color byte, one octal number, and one decimal number from 128 up.
+  The student sets the lanterns and tries the lock; a wrong try costs one of three lives, and
+  the steps appear only after the try. Each play has a game code. The design rules are in
+  `docs/games.md`.
+- **Rebuilt around "does each student have their own answer to find?"** (`docs/games.md`). The
+  two fixed "Your turn" slides became `practice` widgets with generated numbers
+  (`theme/games/practice.js`; `node --test tests/game-practice-l02.test.js`): binary to decimal
+  and decimal to binary in Part 2, hex to decimal and binary to hex in Part 3, placed right
+  after the worked examples they practice. Hex to binary and octal to binary are a
+  reading-only practice slide, and the vault asks for both. Binary and hex answers are typed
+  as digits and matched exactly. The fixed "convert 100" answer is kept in the reading as
+  "Worked example: 100 to binary". Off the slides, still in the reading (`.reading-only`): the
+  two multiple-choice checks, "Predict: what is binary 1010?", "Try it: flip the bits", and
+  "Try it: convert anything". "Try it: mix a color" stays on the slides. The lecture is 39
+  slides without the glossary (it was 43). The table above keeps its old numbering.
+
 For the problem set, the worked examples set the method students have seen: the
 table method for decimal to binary (repeated division is in `.more` only), place
 values for binary and hex to decimal, and grouping for hex and octal.

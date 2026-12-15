@@ -208,7 +208,7 @@ Text is numbers too. In the code nearly every computer uses for text (Unicode, w
 
 11001010 = 128 + 64 + 8 + 2 = **202**
 
-## Predict: what is binary 1010?
+## Predict: what is binary 1010? {.reading-only}
 
 Is it one thousand ten?
 
@@ -216,7 +216,7 @@ Is it one thousand ten?
 
 **Ten.** 1010 = 8 + 2 = 10. The same digits mean different numbers in different systems, so when the system isn't clear, label it: 1010~2~ or 0b1010.
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 Which decimal number does binary **1101** represent?
 
@@ -259,11 +259,26 @@ The largest place value that fits in 45 is 32 (64 is too big), so start there.
 
 Read the Bit column from top to bottom: 45 = **101101**, or **00101101** as a full byte. Check: 32 + 8 + 4 + 1 = 45.
 
-## Your turn {.check}
+## Your turn: your own numbers {.check}
 
-Convert **100** to binary. Start with the largest place value that fits.
+Your numbers are your own. Work on paper, then check.
 
-::: {.answer}
+:::: {.columns}
+::: {.column width="50%"}
+::: {.game kind="practice" problem="bin2dec"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.game kind="practice" problem="dec2bin"}
+:::
+:::
+::::
+
+## Worked example: 100 to binary {.reading-only}
+
+Start with the largest place value that fits.
+
 :::: {.columns}
 ::: {.column width="52%"}
 | Place value | What's left | Fits? | Bit | Subtract |
@@ -283,9 +298,8 @@ Convert **100** to binary. Start with the largest place value that fits.
 ![](../images/diagrams/byte-01100100-value.webp){fig-alt="Eight lanterns on a beam; the second, third, and sixth are lit. Beneath them are the bits 0 1 1 0 0 1 0 0, the place values 128 down to 1, and the sum 64 + 32 + 4 = 100."}
 :::
 ::::
-:::
 
-## Try it: flip the bits
+## Try it: flip the bits {.reading-only}
 
 It starts at 01000001, the byte from earlier. **Predict, then check:** which bits make 200? What's the largest number one byte can hold?
 
@@ -404,6 +418,22 @@ Turn each digit into its value (A = 10 … F = 15), multiply by its place value 
 | 2. Join the groups in order | **00111110** |
 :::
 
+## Your turn: hex with your own numbers {.check}
+
+Your numbers are your own. Work on paper, then check.
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.game kind="practice" problem="hex2dec"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.game kind="practice" problem="bin2hex"}
+:::
+:::
+::::
+
 ## Hex is how people read raw data
 
 ![This course's cyan is #4CD3E6: three bytes of red, green, and blue light.](../images/diagrams/hex-color-4CD3E6.webp){fig-alt="The web color code #4CD3E6 split into three bytes: 4C red, D3 green, and E6 blue, equal to 76, 211, and 230 out of 255, each with a meter showing how full it is. An arrow points to a cyan swatch." width="1100px" fig-align="center"}
@@ -445,18 +475,14 @@ It starts at this course's cyan. **Predict, then check:** what color is #FF8000?
 :::
 ::::
 
-## Your turn {.check}
+## Your turn: hex and octal to binary {.check .reading-only}
 
-Convert each number.
+Four bits for each hex digit, three for each octal digit. Work on paper, then check.
 
-1. Binary 11010110 to hex
-2. Hex A7 to binary
-3. Octal 644 to binary
+::: {.game kind="practice" problem="hex2bin"}
+:::
 
-::: {.answer}
-1. **D6:** 1101 = 8 + 4 + 1 = 13 = D, and 0110 = 4 + 2 = 6.
-2. **10100111:** A = 10 = 1010, and 7 = 0111.
-3. **110100100:** 6 = 110, 4 = 100, and 4 = 100.
+::: {.game kind="practice" problem="oct2bin"}
 :::
 
 ## The same number, four ways
@@ -476,7 +502,7 @@ Convert each number.
 Why does octal exist at all? Many early computers handled data in chunks of 12, 24, or 36 bits, which split evenly into groups of three, so octal fit them perfectly. Once the 8-bit byte became standard, hex fit better: a byte is exactly two hex digits but two and two-thirds octal digits.
 :::
 
-## Check your understanding {.check}
+## Check your understanding {.check .reading-only}
 
 What decimal value is hex **1A**?
 
@@ -489,7 +515,7 @@ D.  110
 **C.** 1 × 16 + 10 × 1 = 26. Choice A adds the digits (1 + 10), B counts only the sixteens place, and D writes the two digits' values side by side.
 :::
 
-## Try it: convert anything
+## Try it: convert anything {.reading-only}
 
 **Predict, then check:** 200 in hex? Octal 755 in binary? Hex FF in decimal?
 
@@ -524,6 +550,13 @@ D.  110
 
 ::: {.more}
 O\*NET's task list doesn't mention hex; the connection is ours. One of its tasks is file signature analysis: checking the first bytes of a file to learn what kind of file it really is. A JPEG photo begins with the bytes FF D8 FF whatever its name says, so a photo renamed "notes.txt" still gives itself away. O\*NET places the job in Job Zone Four, where most jobs require a four-year degree, and its broader group is projected to grow faster than average from 2025 to 2035 [@onet_forensics].
+:::
+
+## Play: The Lantern Vault
+
+Eight lanterns make one byte. Nine locks, three lives.
+
+::: {.game kind="vault"}
 :::
 
 ## Discuss {.prompt}

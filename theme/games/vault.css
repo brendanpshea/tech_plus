@@ -1,0 +1,56 @@
+/* The Lantern Vault (theme/games/vault.js). Colors are the --calc-* variables only. */
+
+.vault-clue { font-size: 1.2em; font-weight: 700; }
+.lab .vault-clue, .reveal .lab .vault-clue { margin: 0.1em 0 0.3em; }
+
+/* Eight lanterns in two groups of four, the way a byte splits into two hex digits. */
+.vault-row { display: flex; justify-content: center; gap: 1.6em; }
+.vault-half { display: flex; gap: 0.3em; }
+
+.lab .vault-bit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  padding: 0.2em 0.25em 0.1em;
+  border-width: 3px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: none;
+  line-height: 1.1;
+}
+.lab .vault-bit:hover:not(:disabled) { border-color: var(--calc-line); }
+.lab .vault-bit[aria-pressed="true"] { background: none; color: var(--calc-ink); border-color: transparent; }
+.lab .vault-bit:disabled { opacity: 1; }
+/* After a wrong try: the lanterns that should have been the other way. */
+.lab .vault-bit.vault-off { border-color: var(--calc-no); border-style: dashed; }
+
+.lab .vault-lantern,
+.reveal .lab .vault-lantern {
+  display: block;
+  height: clamp(60px, 3.9em, 96px);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+.vault-place { font-size: 0.8em; font-weight: 700; color: var(--calc-muted); }
+.vault-lit .vault-place { color: var(--calc-ink); }
+.vault-hidden { visibility: hidden; }
+
+.vault-actions { display: flex; justify-content: center; align-items: center; gap: 0.6em; }
+.lab .vault-actions, .reveal .lab .vault-actions { margin: 0.3em 0; }
+.vault-actions[hidden] { display: none; }
+
+.lab .vault-status { min-height: 2.4em; }
+.reveal .lab[data-kind="vault"] { margin: 0.2em 0; }
+
+/* Phones: eight lanterns still fit on one line. */
+@media (max-width: 480px) {
+  .vault-row { gap: 0.6em; }
+  .vault-half { gap: 0; }
+  .lab .vault-bit { padding: 0.15em 0.1em 0.05em; border-width: 2px; }
+  .lab .vault-lantern { height: 48px; }
+  .vault-place { font-size: 0.7em; }
+}
