@@ -50,6 +50,35 @@ Type a web color code, or pick a color, and see its three bytes of red, green, a
 ::: {.calc kind="color"}
 :::
 
+### Practice with your own numbers
+
+Each box makes a new problem every time. Work on paper, then check. Methods: [binary to decimal](lectures/02-number-systems.notes.html#how-to-convert-binary-to-decimal), [decimal to binary](lectures/02-number-systems.notes.html#how-to-convert-decimal-to-binary), [hex to decimal](lectures/02-number-systems.notes.html#worked-examples-hex-to-decimal), [binary and hex](lectures/02-number-systems.notes.html#worked-examples-binary-to-hex-and-back).
+
+::: {.game kind="practice" problem="bin2dec"}
+:::
+
+::: {.game kind="practice" problem="dec2bin"}
+:::
+
+::: {.game kind="practice" problem="hex2dec"}
+:::
+
+::: {.game kind="practice" problem="bin2hex"}
+:::
+
+::: {.game kind="practice" problem="hex2bin"}
+:::
+
+::: {.game kind="practice" problem="oct2bin"}
+:::
+
+### The Lantern Vault (game)
+
+Eight lanterns are the eight bits of one byte. Each lock gives a clue; set the lanterns and try the lock. Nine locks, three lives, and new locks in every game. Methods: [decimal to binary](lectures/02-number-systems.notes.html#how-to-convert-decimal-to-binary), [hex and binary](lectures/02-number-systems.notes.html#worked-examples-binary-to-hex-and-back), [octal](lectures/02-number-systems.notes.html#octal-is-base-8-three-bits-per-digit).
+
+::: {.game kind="vault"}
+:::
+
 ## Lecture 3: How Big? How Fast?
 
 ### Storage unit converter

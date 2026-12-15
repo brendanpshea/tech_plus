@@ -8,7 +8,8 @@ their own time, and two students can share one screen in class.
 | Game | Lecture | Kind | Files |
 |---|---|---|---|
 | Spot the Computers | 1 | `spot` | `theme/games/spot.js`, `tests/game-spot.test.js` |
-| Practice (your own numbers) | 3 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
+| The Lantern Vault | 2 | `vault` | `theme/games/vault.js`, `tests/game-vault.test.js` |
+| Practice (your own numbers) | 2, 3 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
 | Help Desk | 6 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
 
