@@ -164,6 +164,80 @@
         callbackMinutes: 15,
       },
     },
+
+    // Lecture 6: the headset from the lecture's "Your turn", with Lecture 5's Bluetooth.
+    {
+      id: "headset",
+      lecture: 6,
+      title: "No sound",
+      caller: "student",
+      callerName: "Student",
+      opening: "I put on my headset, and I hear nothing.",
+      setup: "A wireless headset with a microphone, and a Windows laptop on a desk. The headset connects to the laptop by Bluetooth.",
+      fixed: "A test sound plays through the headset.",
+      notFixed: "There is still no sound in the headset.",
+
+      asks: [
+        { id: "changed", label: "What changed since it last worked?", minutes: 1,
+          answers: [
+            { causes: ["off", "unpaired"], text: "Nothing on the laptop. I put the headset in my bag on Friday, and I took it out today." },
+            { causes: ["output", "driver"], text: "The laptop updated overnight. It was fine before that." },
+          ] },
+        { id: "when", label: "When did you last hear sound in it?", minutes: 1,
+          answers: [
+            { causes: ["off", "unpaired"], text: "Friday, just before I put it in my bag." },
+            { causes: ["output", "driver"], text: "Last night, before the laptop updated." },
+          ] },
+      ],
+
+      checks: [
+        { id: "light", label: "Look at the headset's power light", minutes: 2,
+          normal: "The light on the headset is on.",
+          findings: [{ causes: ["off"], text: "The light on the headset is off. Nothing happens when you touch it." }] },
+        { id: "btlist", label: "Open the laptop's list of Bluetooth devices", minutes: 2,
+          normal: "The headset is in the list, and it shows as connected.",
+          findings: [
+            { causes: ["unpaired"], text: "The headset is not in the list at all." },
+            { causes: ["off"], text: "The headset is in the list, but it shows as not connected." },
+          ] },
+        { id: "outputs", label: "Open the laptop's sound settings and read the output", minutes: 2,
+          normal: "The headset is the chosen sound output.",
+          findings: [
+            { causes: ["output"], text: "The laptop's own speakers are the chosen sound output. The headset is in the list." },
+            { causes: ["off", "unpaired"], text: "The laptop's own speakers are the chosen sound output. The headset is not in the list." },
+          ] },
+        { id: "devman", label: "Find the headset in Device Manager", minutes: 2,
+          normal: "The headset is listed with its maker's name and no problem.",
+          findings: [{ causes: ["driver"], text: "The headset is listed with a warning mark. Its status says the driver has a problem." }] },
+      ],
+
+      causes: [
+        { id: "off", theory: "The headset is switched off", fix: "Switch the headset on",
+          minutes: 2, confirm: "light", note: "Headset was switched off after being in a bag; switched it on.",
+          giveaways: ["off", "switch", "light", "battery", "power"] },
+        { id: "unpaired", theory: "The headset is not paired with the laptop", fix: "Pair the headset with the laptop",
+          minutes: 3, confirm: "btlist", note: "Headset was not paired with the laptop; paired it again.",
+          giveaways: ["pair", "paired", "bluetooth", "connect", "list"] },
+        { id: "output", theory: "The sound is going to the laptop's speakers", fix: "Choose the headset as the sound output",
+          minutes: 2, confirm: "outputs", note: "Sound output had changed to the laptop's speakers after the update; chose the headset.",
+          giveaways: ["speaker", "speakers", "output", "choose", "chosen"] },
+        { id: "driver", theory: "The headset's driver has stopped working", fix: "Install the maker's driver from the maker's website",
+          minutes: 15, confirm: "devman", note: "Headset's driver had a problem after the update; installed the maker's driver.",
+          giveaways: ["driver", "install", "maker", "software", "warning"] },
+      ],
+
+      verify: {
+        label: "Make a test call in the user's own video app",
+        minutes: 2,
+        pass: "The student hears the other person in the headset, and the other person hears the student.",
+        residual: {
+          found: "The student hears the other person, but the other person cannot hear the student: the video app was set to use a different microphone. You set it to the headset's microphone.",
+          minutes: 1,
+        },
+        callback: "An hour later the student is back: in the video app, the other people cannot hear them. The app was set to use a different microphone, and no one looked.",
+        callbackMinutes: 15,
+      },
+    },
   ];
 
   if (typeof module === "object" && module.exports) module.exports = TICKETS;

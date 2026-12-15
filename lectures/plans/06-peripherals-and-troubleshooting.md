@@ -252,3 +252,10 @@ gone. Changes the checks forced:
   details go a little past the slides and want a look: Device Manager showing a printer "with a
   warning mark" when its driver has a problem, and an update being what changed the default
   printer or the driver. The design rules are in `docs/games.md`.
+
+**Rollout note (slide test).** Two multiple-choice checks (USB mouse; next step after a fix) and the
+headset step-ordering "Your turn" are now `{.reading-only}`: they stay on the reading page and leave
+the slides, since Help Desk asks the same of every student with their own faults. Help Desk now has
+three tickets: printer, monitor ("No signal") and headset ("No sound"). The headset ticket uses a
+Bluetooth device list and a power light, which the slides do not name; both are described in plain
+words on the ticket itself. All three passed the checker and the blind reading (docs/games.md).
