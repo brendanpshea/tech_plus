@@ -38,10 +38,10 @@
   const FAMILIES = { arm: "ARM processor", x86: "x86 processor" };
   const CPU_PRICES = [120, 130, 140, 150, 160, 170, 180];
   const RAM = [
-    { gb: 8, prices: [30, 35, 40] },
-    { gb: 16, prices: [55, 60, 70] },
-    { gb: 32, prices: [100, 110, 125] },
-    { gb: 64, prices: [190, 210, 230] },
+    { gb: 8, prices: [110, 120, 130] },
+    { gb: 16, prices: [220, 240, 260] },
+    { gb: 32, prices: [420, 450, 480] },
+    { gb: 64, prices: [880, 940, 990] },
   ];
   // What a client might keep open at once, for each size of RAM that it calls for.
   const OPEN_GB = { 8: [5, 6], 16: [10, 11, 12], 32: [20, 22, 24, 25], 64: [40, 44, 48, 50] };
@@ -50,9 +50,9 @@
     { id: "hdd1", kind: "hdd", gb: 1000, label: "1 TB hard drive", prices: [40, 45, 50] },
     { id: "hdd2", kind: "hdd", gb: 2000, label: "2 TB hard drive", prices: [60, 65, 70] },
     { id: "hdd4", kind: "hdd", gb: 4000, label: "4 TB hard drive", prices: [90, 100, 110] },
-    { id: "ssd05", kind: "ssd", gb: 500, label: "500 GB SSD", prices: [55, 60, 65] },
-    { id: "ssd1", kind: "ssd", gb: 1000, label: "1 TB SSD", prices: [90, 100, 110] },
-    { id: "ssd2", kind: "ssd", gb: 2000, label: "2 TB SSD", prices: [160, 180, 200] },
+    { id: "ssd05", kind: "ssd", gb: 500, label: "500 GB SSD", prices: [80, 90, 100] },
+    { id: "ssd1", kind: "ssd", gb: 1000, label: "1 TB SSD", prices: [135, 145, 160] },
+    { id: "ssd2", kind: "ssd", gb: 2000, label: "2 TB SSD", prices: [220, 250, 270] },
   ];
   const CARD_PRICES = [150, 180, 200, 220, 250];
   // For the spare copy: discs and drives from the lecture's "Discs and flash drives you
