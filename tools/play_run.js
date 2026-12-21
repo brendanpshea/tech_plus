@@ -28,7 +28,7 @@ if (!setupFile) {
 
 const setup = JSON.parse(fs.readFileSync(setupFile, "utf8"));
 const result = game.play(scenario, setup, choices);
-result.log.forEach((line) => console.log(`${Run.clock(line.time).padStart(5)}  ${line.text}`));
+result.log.forEach((line) => console.log(`${(line.time === null || line.time === undefined ? "" : Run.clock(line.time)).padStart(5)}  ${line.text}`));
 if (result.pending) {
   const p = result.pending;
   console.log(`\nQUESTION. ${p.title}\n${p.text}`);

@@ -23,3 +23,38 @@ A small office keeps its work in one shared folder. Plan the clean-up (old files
 
 ::: {.game kind="tidy"}
 :::
+
+## Outfit the Office (Lecture 9)
+
+Plan: `lectures/plans/09-applications-and-licensing.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="outfit"}
+:::
+
+## Wire Up the Office (Lecture 11)
+
+Plan: `lectures/plans/11-network-hardware-and-isps.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="wireup"}
+:::
+
+## Set Up Their Browser (Lecture 12)
+
+Plan: `lectures/plans/12-web-and-browser.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="setup"}
+:::
+
+## Open the Office's Wi-Fi (Lecture 13)
+
+Plan: `lectures/plans/13-wireless-networks.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="openwifi"}
+:::
+
+## Move the Office to the Cloud, or Not (Lecture 14)
+
+Plan: `lectures/plans/14-network-storage-and-cloud.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="relocate"}
+:::

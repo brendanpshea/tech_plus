@@ -1,0 +1,10 @@
+/* Move the Office to the Cloud, or Not (theme/games/relocate.js), inside the shell (run.css),
+   whose panel parts it uses. Only the office's facts and the plan's running totals are its own.
+   Colors are the --calc-* variables only. */
+
+.lab ul.relocate-facts, .reveal .lab ul.relocate-facts { margin: 0.2em 0 0.4em 1.3em; padding: 0; list-style: disc outside; font-size: 0.92em; }
+.relocate-tally { font-size: 0.9em; font-weight: 700; }
+.lab .relocate-tally, .reveal .lab .relocate-tally { margin-top: 0.3em; }
+.lab .run-panel select { max-width: 100%; }
+
+.reveal .lab[data-kind="relocate"] { font-size: 0.5em; margin: 0.2em 0; }

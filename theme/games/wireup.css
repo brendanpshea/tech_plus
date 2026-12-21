@@ -1,0 +1,11 @@
+/* Wire Up the Office (theme/games/wireup.js), inside the shell (run.css), whose panel
+   parts it uses. Only two small lines and a pair of lists are its own. Colors are the --calc-* variables only. */
+
+.wireup-total { font-size: 0.9em; font-weight: 700; }
+.lab .wireup-total, .reveal .lab .wireup-total { margin-top: 0.3em; }
+.lab .wireup-field { display: block; margin-top: 0.3em; font-size: 0.92em; }
+.lab .wireup-field select { max-width: 100%; }
+.lab .wireup-pair { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.lab .wireup-pair select { max-width: 100%; }
+
+.reveal .lab[data-kind="wireup"] { font-size: 0.5em; margin: 0.2em 0; }

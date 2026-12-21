@@ -64,3 +64,7 @@
   border: 2px solid var(--calc-line); border-radius: 6px; padding: 0.05em 0.3em;
 }
 .lab .run-panel select:focus-visible, .lab .run-tick input:focus-visible { outline: 3px solid var(--calc-accent); outline-offset: 1px; }
+/* A long drop-down must shrink to its row, not push the page wider than a phone. */
+.lab ul.run-rows, .reveal .lab ul.run-rows, .lab .run-row, .reveal .lab .run-row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .lab .run-row { grid-template-columns: minmax(0, 1fr) auto; } }
+.run-row > *, .run-panel label { min-width: 0; max-width: 100%; }
