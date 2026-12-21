@@ -15,9 +15,11 @@
 //   - A clean day exists for every game code: best() finds one by search.
 //   - The router as it came out of the box (open, default sign-in, default name, at the
 //     door where the line comes in) always exposes the office and loses work.
-//   - Found only by running: which people make long video calls, who works through lunch
-//     beside the microwave, which security mode the old label printer knows, and that the
-//     power goes off in the afternoon.
+//   - The setup shows only what a person in the office could see: the rooms, the wall, how
+//     far along a room each device is, and the microwave. Found only by running: the band
+//     each device gets, which people make long video calls, who works through lunch beside
+//     the microwave, which security mode the old label printer knows, that the power goes
+//     off in the afternoon, and the shop next door's open network of the same make.
 //   - People say what they noticed. The log gives causes only after the run.
 //
 // The floor plan is a grid of steps: the front room is x 0 to 6, the back room x 8 to 14,
@@ -38,9 +40,11 @@
     reach: { "2.4": 16, "5": 10, "6": 6 },   // how many steps each band reaches
     cupboard: { "2.4": 2, "5": 3, "6": 4 },  // extra steps for an access point shut in a cupboard, or low on the floor
     microwave: 3,                            // a running microwave drowns out 2.4 GHz this many steps around it
+    farCaller: 0.5,                          // the share of drafts with each room's caller at its far end
+    labelsByMicrowave: 0.45,                 // the share of drafts with the label printer beside the microwave
     apPrice: [70, 80, 90],                   // a second access point, one of these
     adapterPrice: [30, 35, 40],              // a new Wi-Fi adapter for the label printer
-    apAffordable: 0.55,                      // the share of codes whose budget pays for a second access point
+    apAffordable: 0.4,                       // the share of codes whose budget pays for a second access point
     budgetOver: [5, 10, 15],                 // then the budget is the access point's price plus one of these
     budgetSmall: [10, 15, 20, 25],           // else it is the adapter's price plus one of these
   };
@@ -65,7 +69,7 @@
     slow: { slides: [10, 14], text: "2.4 GHz is the slowest band. A long video call needs 5 or 6 GHz." },
     microwave: { slides: [11, 12], text: "A running microwave talks over 2.4 GHz near it. Keep the access point away from the microwave." },
     mode: { slides: [23], text: "A device can join only with a security mode it knows. An old device that knows only an outdated mode is a choice: lower the mode for everyone, or give that device a newer adapter." },
-    lookalike: { slides: [22], text: "A nearby network can have a name that looks almost the same, and it is someone else's." },
+    lookalike: { slides: [22], text: "A default name often names the maker, and the router next door may be the same make. Choose a name the staff will know as theirs." },
     name: { slides: [22], text: "Choose a name that does not say the model, the address, or the owner." },
     admin: { slides: [20, 21], text: "The default sign-in is printed on the sticker and is the same on every router of that model. Whoever signs in controls the network." },
     open: { slides: [19], text: "On an open network, what you send travels as plain text, which anyone nearby can read." },
@@ -92,9 +96,9 @@
     wifi6e: { name: "Wi-Fi 6E", bands: ["2.4", "5", "6"] },
   };
   const OLD = [
-    { std: "Wi-Fi 4", bands: ["2.4"], mode: "wpa2", weight: 25 },
-    { std: "Wi-Fi 5", bands: ["2.4", "5"], mode: "wpa2", weight: 15 },
-    { std: "older than Wi-Fi 4", bands: ["2.4"], mode: "wpa", weight: 60 },
+    { std: "Wi-Fi 4", bands: ["2.4"], mode: "wpa2", weight: 50 },
+    { std: "Wi-Fi 5", bands: ["2.4", "5"], mode: "wpa2", weight: 25 },
+    { std: "older than Wi-Fi 4", bands: ["2.4"], mode: "wpa", weight: 25 },
   ];
 
   const ghz = (band) => `${band} GHz`;
@@ -147,18 +151,20 @@
     const r = Play.rng(KIND, code, `scenario${attempt}`);
     const names = r.shuffle(NAMES);
     const wall = r.pick(Object.keys(WALLS));
-    const sixE = r.chance(0.5);
+    const sixE = Play.rng(KIND, code, "router").chance(0.5); // once for the code, like the label printer's kind
     const router = sixE
       ? { name: "LinkBox AXE5400", std: "Wi-Fi 6E (802.11ax)", bands: ["2.4", "5", "6"] }
       : { name: "LinkBox AX3000", std: "Wi-Fi 6 (802.11ax)", bands: ["2.4", "5"] };
-    const hex = "0123456789ABCDEF";
-    let tail = "";
-    while (tail.length < 4 || tail[2] === tail[3]) tail = Array.from({ length: 4 }, () => r.pick(hex.split(""))).join("");
+    // The shop next door has a router of the same make, left as it came: open, with its
+    // default name. The two names share the maker and differ in every other character.
+    const hex = "0123456789ABCDEF".split("");
+    const tail = Array.from({ length: 4 }, () => r.pick(hex));
+    const other = tail.map((c) => r.pick(hex.filter((h) => !tail.includes(h))));
     const subnet = r.pick([0, 1, 8, 50]);
     const owner = r.pick(OWNERS);
     const sticker = {
       address: `192.168.${subnet}.1`, user: "admin", password: "admin",
-      ssid: `LinkBox-${tail}`, neighbor: `LinkBox-${tail.slice(0, 2)}${tail[3]}${tail[2]}`,
+      ssid: `LinkBox-${tail.join("")}`, neighbor: `LinkBox-${other.join("")}`,
     };
     const names3 = {
       own: r.pick(OWN_NAMES),
@@ -168,23 +174,23 @@
     // The kitchen corner, with the microwave, is in either room.
     const microwave = r.chance(0.5) ? { x: r.int(9, 12), y: r.pick([0, 4]) } : { x: r.int(3, 5), y: r.pick([0, 4]) };
     const places = [
-      { id: "door", x: 0, y: r.int(0, 4), low: true, label: "On the floor by the front door, where the internet line comes in" },
-      { id: "front", x: r.int(1, 4), y: r.int(1, 3), label: "On a high shelf in the middle of the front room" },
-      { id: "cupboard", x: 6, y: r.pick([0, 4]), cupboard: true, label: "Inside the cupboard by the dividing wall" },
-      { id: "back", x: r.int(11, 13), y: r.int(1, 3), label: "On a high shelf in the middle of the back room" },
-      { id: "kitchen", x: microwave.x + (microwave.x < 7 ? -1 : 1), y: microwave.y, label: "On the kitchen shelf beside the microwave" },
-      { id: "window", x: 14, y: 4 - microwave.y, label: "On the back room's windowsill" },
+      { id: "door", x: 0, y: r.int(0, 4), low: true, label: "On the floor by the front door" },
+      { id: "front", x: r.int(1, 4), y: r.int(1, 3), label: "On a high shelf, front room middle" },
+      { id: "cupboard", x: 6, y: r.pick([0, 4]), cupboard: true, label: "In the cupboard at the dividing wall" },
+      { id: "back", x: r.int(11, 13), y: r.int(1, 3), label: "On a high shelf, back room middle" },
+      { id: "kitchen", x: microwave.x + (microwave.x < 7 ? -1 : 1), y: microwave.y, label: "On the kitchen shelf by the microwave" },
+      { id: "window", x: 14, y: 4 - microwave.y, label: "On the back room windowsill" },
     ];
     const scn0 = { wall, router, microwave, places };
 
-    // A spot for a device. No spot sits within one step of the edge of a band's reach from
-    // any marked place, or one step from the edge of the microwave's reach.
+    // A spot for a device. No spot sits within one step of the edge of the reach of a band the
+    // router has, from any marked place, or one step from the edge of the microwave's reach.
     const taken = new Set([...places.map((p) => `${p.x},${p.y}`), `${microwave.x},${microwave.y}`]);
     const spotIn = (xs, ys, extra) => {
       for (let tries = 0; tries < 200; tries++) {
         const s = { x: r.pick(xs), y: r.pick(ys) };
         if (taken.has(`${s.x},${s.y}`)) continue;
-        const edge = places.some((p) => BANDS.some((b) => { const n = steps(scn0, p, s, b); return n === COST.reach[b] || n === COST.reach[b] + 1; }));
+        const edge = places.some((p) => router.bands.some((b) => { const n = steps(scn0, p, s, b); return n === COST.reach[b] || n === COST.reach[b] + 1; }));
         const md = Math.abs(microwave.x - s.x) + Math.abs(microwave.y - s.y);
         if (edge || (!crosses(microwave, s) && md === COST.microwave + 1)) continue;
         if (extra && !extra(s)) continue;
@@ -202,15 +208,15 @@
       return s && { id: `p${i}`, kind: "laptop", name, who: name, std, bands: STD[std].bands, mode: "wpa3", ...s };
     });
     if (people.some((p) => !p)) return null;
-    const reader = spotIn([0, 1, 2], [0, 4]);
+    const reader = spotIn([0, 1, 2, 3], ALL_Y);
     // The old label printer's kind is drawn once for the code, not for each draft, so the
     // drafts that fail do not quietly make the harder kind rare.
     const once = Play.rng(KIND, code, "old");
     const oldKind = (() => { let n = once.int(1, 100); for (const k of OLD) { n -= k.weight; if (n <= 0) return k; } return OLD[0]; })();
     // The label printer sits beside the microwave on some codes, in the kitchen corner.
-    const labels = r.chance(0.4) ? spotIn(microwave.x < 7 ? FRONT : BACK, ALL_Y, (s) => nearMicrowave(scn0, s)) : spotIn(r.chance(0.5) ? FRONT : BACK, ALL_Y);
+    const labels = r.chance(COST.labelsByMicrowave) ? spotIn(microwave.x < 7 ? FRONT : BACK, ALL_Y, (s) => nearMicrowave(scn0, s)) : spotIn(r.chance(0.5) ? FRONT : BACK, ALL_Y);
     // The office printer: 2.4 GHz from every marked place reaches it with room to spare.
-    const printer = spotIn([4, 5, 6, 8, 9, 10], ALL_Y, (s) => places.every((p) => steps(scn0, p, s, "2.4") <= COST.reach["2.4"] - 2));
+    const printer = spotIn([3, 4, 5, 6, 8, 9, 10, 11], ALL_Y, (s) => places.every((p) => steps(scn0, p, s, "2.4") <= COST.reach["2.4"] - 2));
     if (!reader || !labels || !printer) return null;
 
     const devices = [
@@ -228,7 +234,9 @@
     // microwave on most codes that have one.
     const frontWorkers = workers.filter((i) => i < inFront), backWorkers = workers.filter((i) => i >= inFront);
     if (!frontWorkers.length) return null;
-    const callers = r.shuffle([r.pick(frontWorkers), r.pick(backWorkers)]);
+    // On most drafts the caller in each room sits at its far end, away from the dividing wall.
+    const farEnd = (ids) => (r.chance(COST.farCaller) ? ids.reduce((a, b) => (Math.abs(people[b].x - 7) > Math.abs(people[a].x - 7) ? b : a)) : r.pick(ids));
+    const callers = r.shuffle([farEnd(frontWorkers), farEnd(backWorkers)]);
     const besideMicrowave = workers.filter((i) => nearMicrowave(scn0, people[i]));
     const uploader = besideMicrowave.length && r.chance(0.6) ? r.pick(besideMicrowave) : r.pick(workers);
     const printers = r.shuffle(workers).slice(0, 2);
@@ -241,8 +249,8 @@
 
     return {
       code: Play.normalizeCode(code), wall, router, sticker, names: names3, owner, microwave, places, devices, office,
-      roles: { newcomer, callers, uploader, printers }, prices, addresses, cafeBars: 4,
-      shuffle: { q1: r.shuffle(["office", "guest", "cafe"]), q2: r.shuffle(["reserve", "add", "router", "usb"]), q3: r.shuffle(["office", "guest", "no"]) },
+      roles: { newcomer, callers, uploader, printers }, prices, addresses, nextBars: 4,
+      shuffle: { q1: r.shuffle(["office", "guest", "next"]), q2: r.shuffle(["reserve", "add", "router", "usb"]), q3: r.shuffle(["office", "guest", "no"]) },
     };
   }
 
@@ -296,22 +304,25 @@
       const printerLink = link(scn, setup, scn.office, points);
       const rows = { office: [ssid, MODE_NAME[setup.mode].replace(" (no passphrase)", ""), bars(printerLink)],
         guest: [guestSsid(scn, setup), MODE_NAME[setup.mode].replace(" (no passphrase)", ""), bars(printerLink)],
-        cafe: [scn.sticker.neighbor, "Open", scn.cafeBars] };
-      const nets = scn.shuffle.q1.filter((id) => id !== "guest" || setup.guest !== "off");
+        next: [scn.sticker.neighbor, "Open", scn.nextBars] };
+      // The panel lists the strongest first. The shop next door's router is just through the
+      // outside wall, so its network shows full bars and comes first on a tie.
+      const nets = scn.shuffle.q1.filter((id) => id !== "guest" || setup.guest !== "off")
+        .sort((a, b) => rows[b][2] - rows[a][2] || (b === "next") - (a === "next"));
       const joinPick = ask({
         title: `${Run.clock(T.printer)}. The office printer`,
-        text: "You switch on the office printer. Its panel lists the networks it can see. Which one should it join?",
+        text: "You switch on the office printer. Its panel lists the networks it can see, strongest first. Which one should it join?",
         table: { columns: ["Network", "Security", "Signal (bars of 4)"], rows: nets.map((id) => [rows[id][0], rows[id][1], String(rows[id][2])]) },
         options: nets.map((id) => ({ id, label: `Join "${rows[id][0]}"` })),
         ideal: "office",
       });
       let printerNet = joinPick;
-      if (joinPick === "cafe") say(T.printer, `The printer joined "${scn.sticker.neighbor}". It has no passphrase, so it joined at once.`, "info");
+      if (joinPick === "next") say(T.printer, `The printer joined "${scn.sticker.neighbor}". It has no passphrase, so it joined at once.`, "info");
       else say(T.printer, `The printer joined "${rows[joinPick][0]}" on ${ghz(printerLink.band)}.`, "info");
 
       let addressPick = null;
       const usbOwner = scn.roles.printers[0];
-      if (printerNet !== "cafe") {
+      if (printerNet !== "next") {
         addressPick = ask({
           title: `${Run.clock(T.printer + 10)}. The router's device list`,
           text: `You open the router's page at ${scn.sticker.address} and find the printer in its list of devices. Every laptop needs to print to it. What do you do?`,
@@ -343,8 +354,8 @@
         const l = link(scn, setup, dev, points);
         const what = dev.kind === "laptop" ? `${dev.name}'s laptop` : dev.who;
         if (dev.kind === "laptop" && i === scn.roles.newcomer && setup.ssid === "default") {
-          say(T.join, `${dev.name} started today and picked "${scn.sticker.neighbor}" from the list of networks. ${dev.name} says: "It was the one that looked like ours." It is the café's network next door, so ${dev.name} could not reach the office printer or the shared files all day. ${rule("lookalike")}`, "bad");
-          lose(`${dev.name} worked all day on the café's network`);
+          say(T.join, `${dev.name} started today and joined "${scn.sticker.neighbor}". ${dev.name} says: "I was told to use the LinkBox one. This one had the most bars and no lock." It belongs to the shop next door, so ${dev.name} could not reach the office printer or the shared files all day. ${rule("lookalike")}`, "bad");
+          lose(`${dev.name} worked all day on the next-door shop's network`);
           return;
         }
         if (!l) {
@@ -353,7 +364,8 @@
           return;
         }
         if (!knows(scn, setup, dev, setup.mode)) {
-          say(T.join, `${dev.name} could not join. The network accepts only ${setup.mode === "mixed" ? "WPA2 or WPA3" : MODE_NAME[setup.mode]}, and ${dev.name.toLowerCase()} does not know ${setup.mode === "mixed" ? "either" : "it"}. ${rule("mode")}`, "bad");
+          const own = dev.old && setup.adapter ? "wpa3" : dev.mode;
+          say(T.join, `${dev.name} could not join. The network accepts only ${setup.mode === "mixed" ? "WPA2 or WPA3" : MODE_NAME[setup.mode]}. ${dev.name} is old: the newest mode it knows is ${MODE_NAME[own]}. ${rule("mode")}`, "bad");
           lose(`${what} could not join the network`);
           return;
         }
@@ -361,6 +373,13 @@
         joined.push(`${what} (${ghz(l.band)})`);
       });
       if (joined.length) say(T.join, `Joined the office network: ${list(joined)}.`, "ok");
+      // Why a device is on a slower band than it could use: distance, the wall, the place.
+      const slower = scn.devices.filter((dev) => {
+        const l = onNet[dev.id];
+        const top = BANDS.find((b) => bandsOf(scn, setup, dev).includes(b) && scn.router.bands.includes(b));
+        return l && l.band !== top;
+      });
+      if (slower.length) say(T.join, `${list(slower.map((dev) => (dev.kind === "laptop" ? `${dev.name}'s laptop` : dev.who)))} could use a faster band, but it did not reach ${slower.length > 1 ? "them" : "it"} from ${points.length > 1 ? "either access point" : "the access point"}. ${rule("weaker")} ${rule("fastest")}${points.some((p) => p.low || p.cupboard) ? ` ${rule("place")}` : ""}`);
 
       // ---- Printing ----
       const printJob = (time, p, job, afterPower) => {
@@ -371,7 +390,7 @@
           return;
         }
         if (!onNet[person(p).id]) { say(time, `${who} could not print ${job}: the laptop is not on the office network.`, "bad"); return; }
-        if (printerNet === "cafe") { say(time, `${who} could not find the printer to print ${job}. The printer joined "${scn.sticker.neighbor}", the café's network. ${rule("same")}`, "bad"); lose(`${who} could not print ${job}`); return; }
+        if (printerNet === "next") { say(time, `${who} could not find the printer to print ${job}. The printer joined "${scn.sticker.neighbor}", the network of the shop next door. ${rule("same")}`, "bad"); lose(`${who} could not print ${job}`); return; }
         if (printerNet === "guest") { say(time, `${who} sent ${job} to the printer. Nothing came out. The printer is on the guest network. ${rule("guest")} ${rule("same")}`, "bad"); lose(`${who} could not print ${job}`); return; }
         if (addressPick === "router") { say(time, `${who} sent ${job} to ${scn.sticker.address}. Nothing came out. ${rule("routerAddress")}`, "bad"); lose(`${who} could not print ${job}`); return; }
         if (addressPick === "add" && afterPower) {
@@ -492,13 +511,16 @@
 
   // The best day, by search. The router's page has a best answer on every part that does
   // not touch the radio (a new sign-in password, a name of your own, a long passphrase, a
-  // guest network with a long passphrase): each is never worse. The places, the second
-  // access point, the adapter, and the mode are tried in every way by playing the day.
+  // guest network with a long passphrase): each is never worse. So is the mode: open, WEP,
+  // and WPA always expose something, which is worse than any loss of work, and WPA2/WPA3
+  // mixed lets in every device WPA2 or WPA3 would, so only WPA3 (preferred on a tie) and
+  // mixed are tried. The places, the second access point, and the adapter are tried in
+  // every way by playing the day.
   function best(scn) {
     const fixed = { admin: "changed", ssid: "own", pass: "long", guest: "long" };
     let setup = null, totals = null;
     scn.places.forEach((p) => ["none", ...scn.places.filter((q) => q.id !== p.id).map((q) => q.id)].forEach((second) => {
-      [false, true].forEach((adapter) => MODES.forEach((mode) => {
+      [false, true].forEach((adapter) => ["wpa3", "mixed"].forEach((mode) => {
         const candidate = { place: p.id, second, adapter, mode, ...fixed };
         const result = finish(scn, candidate);
         if (!totals || worse(result, totals) < 0) { setup = candidate; totals = result; }
@@ -507,14 +529,31 @@
     return { setup, totals };
   }
 
+  // Whether a draft has a clean day, found faster than best(): a clean day stays within the
+  // budget, so it has the second access point or the adapter but never both (they never fit
+  // together), and only the second access point when the budget pays for it. WPA2/WPA3
+  // mixed stands for every mode that exposes nothing, as in best(). Two access points are
+  // tried in one order only, the cheaper parts first, and the search stops at the first clean day.
+  function hasClean(scn) {
+    const fixed = { admin: "changed", ssid: "own", pass: "long", guest: "long", mode: "mixed" };
+    const tries = [];
+    [false, true].forEach((adapter) => scn.places.forEach((p) => tries.push({ place: p.id, second: "none", adapter })));
+    if (scn.prices.ap <= scn.prices.budget) {
+      scn.places.forEach((p, i) => scn.places.slice(i + 1).forEach((q) => tries.push({ place: p.id, second: q.id, adapter: false })));
+    }
+    // A quick test first: on a clean day every device has a band, and both callers have 5 or 6 GHz.
+    const reaches = (t) => {
+      const points = aps(scn, t);
+      return scn.devices.every((d, i) => { const l = link(scn, t, d, points); return l && (l.band !== "2.4" || !scn.roles.callers.includes(i)); });
+    };
+    return tries.some((t) => reaches(t) && clean(scn, finish(scn, { ...t, ...fixed })));
+  }
+
   // The scenario for a game code: the first draft with a clean day.
   function newScenario(code) {
     for (let attempt = 0; ; attempt++) {
       const scn = draft(code, attempt);
-      if (!scn) continue;
-      const top = best(scn);
-      if (!clean(scn, top.totals)) continue;
-      return scn;
+      if (scn && hasClean(scn)) return scn;
     }
   }
 
@@ -531,51 +570,47 @@
   }
 
   // ---- What the panels show ----
+  // Only what a person standing in the office could see: the rooms, the wall, how far along
+  // a room each thing is, and the microwave. Which band each device gets is found by running.
 
+  const along = (s) => (s.x < 7
+    ? (s.x <= 1 ? "by the front door" : s.x <= 4 ? "in the middle" : "by the dividing wall")
+    : (s.x <= 9 ? "by the dividing wall" : s.x <= 12 ? "in the middle" : "by the window"));
+  const where = (scn, s) => `${along(s)}${nearMicrowave(scn, s) ? ", beside the microwave" : ""}`;
   const deviceLabel = (scn, dev) => (dev.kind === "laptop"
-    ? `${dev.name}'s laptop, ${STD[dev.std].name} (${dev.bands.map(ghz).join(", ")})`
-    : dev.kind === "reader" ? `The card reader at the front counter (2.4 GHz only)`
-      : `The old label printer, ${dev.std} (${dev.bands.length === 1 ? "2.4 GHz only" : dev.bands.map(ghz).join(", ")})`);
-  const where = (scn, spot) => `${room(spot)}${nearMicrowave(scn, spot) ? ", beside the microwave" : ""}`;
-  const bandAt = (scn, setup, dev) => { const l = link(scn, setup, dev); return l ? ghz(l.band) : "no signal"; };
+    ? `${dev.name} (${STD[dev.std].name}${scn.devices.indexOf(dev) === scn.roles.newcomer ? ", starts today" : ""})`
+    : dev.kind === "reader" ? "card reader (2.4 GHz only)"
+      : dev.kind === "printer" ? "office printer"
+        : `old label printer (${dev.std}, ${dev.bands.length === 1 ? "2.4 GHz only" : "2.4 and 5 GHz"})`);
+  const inRoom = (scn, front) => [...scn.devices, scn.office].filter((d) => (d.x < 7) === front);
 
   const MODE_OPTIONS = MODES.map((m) => [m, MODE_NAME[m]]);
-  const SSID_OPTIONS = (scn) => [["default", `Keep the sticker's name, "${scn.sticker.ssid}"`], ["own", `"${scn.names.own}"`], ["owner", `"${scn.names.owner}" (the owner's name and street)`]];
-  const PASS_OPTIONS = [["ssid", "The network's name"], ["short", "A short, common word (8 letters)"], ["long", "A long passphrase (4 words, 26 characters)"]];
-  const GUEST_OPTIONS = [["off", "No guest network"], ["short", "A guest network, short passphrase"], ["long", "A guest network, long passphrase"]];
+  const SSID_OPTIONS = (scn) => [["default", scn.sticker.ssid], ["own", scn.names.own], ["owner", scn.names.owner]];
+  const PASS_OPTIONS = [["ssid", "the network's name"], ["short", "a common word"], ["long", "four words, 26 letters"]];
+  const GUEST_OPTIONS = [["off", "No guest network"], ["short", "Guest network, short passphrase"], ["long", "Guest network, long passphrase"]];
 
-  const modelText = (scn) => [
-    `This game's radio model is simple, not real radio physics. The floor plan is measured in steps. Each band reaches a set number of steps: 2.4 GHz ${COST.reach["2.4"]}, 5 GHz ${COST.reach["5"]}, 6 GHz ${COST.reach["6"]}. The wall between the rooms is ${WALLS[scn.wall].name}: it costs ${WALLS[scn.wall].cost["2.4"]}, ${WALLS[scn.wall].cost["5"]}, and ${WALLS[scn.wall].cost["6"]} steps on those bands. An access point low on the floor or shut in a cupboard costs ${COST.cupboard["2.4"]}, ${COST.cupboard["5"]}, and ${COST.cupboard["6"]} more.`,
-    `A device joins the fastest band that both it and an access point support and that reaches it. 2.4 GHz is the slowest: a long video call needs 5 or 6 GHz. A running microwave drowns out 2.4 GHz within ${COST.microwave} steps of it.`,
-  ];
-  const settingText = (scn) => `${scn.owner}, the owner, has rented a small office: a front room and a back room, with ${WALLS[scn.wall].name} between them. The kitchen corner, with a microwave, is in the ${room(scn.microwave)}. You are setting up the new wireless router before the office opens. Then run the first day and read what happened. A clean day exposes nothing to anyone outside, loses no one's work, and keeps the parts within the budget of ${money(scn.prices.budget)}.`;
-  const routerText = (scn) => `The router: ${scn.router.name}, ${scn.router.std}, bands ${list(scn.router.bands.map(ghz))}. Its sticker: address ${scn.sticker.address}, user name ${scn.sticker.user}, password ${scn.sticker.password}, network name ${scn.sticker.ssid}. It works as it came: an open network.`;
-  const devicesNote = "Every laptop, the card reader, and the office printer know WPA3. The label printer's box and manual are lost. The office printer sits in the middle of the office; you add it on the morning of the first day.";
+  const settingText = (scn) => `${scn.owner} has rented a small office: a front room and a back room, with ${WALLS[scn.wall].name} between. Set up the new router, run the first day, and read the log. A clean day exposes nothing to anyone outside, loses no one's work, and spends at most ${money(scn.prices.budget)} on parts.`;
+  const modelText = () => "The radio model is simple: 2.4 GHz reaches farthest and 6 GHz least. Distance, the wall, a cupboard, and the floor weaken a signal, the faster bands most. A device joins the fastest band it shares with the router that reaches it. A long video call needs 5 or 6 GHz. A running microwave drowns out 2.4 GHz near it.";
+  const routerText = (scn) => `The router: ${scn.router.name} (${scn.router.std.replace(/ \(.*\)/, "")}: ${list(scn.router.bands)} GHz). Its sign-in, ${scn.sticker.user} / ${scn.sticker.password}, is printed on its sticker.`;
+  const devicesNote = "Wi-Fi 5 and 6 laptops use 2.4 and 5 GHz; Wi-Fi 6E adds 6 GHz. The laptops, card reader, and office printer know WPA3. The label printer's manual is lost.";
+  const adapterText = (scn) => `A new adapter for the label printer costs ${money(scn.prices.adapter)}. With it, the label printer gets 5 GHz and knows every mode.`;
 
   // The setting and the setup choices as plain text, for tools/play_run.js (playtests
   // without a browser). It says what the setup panels say, and nothing more.
   function brief(scn) {
-    const cols = scn.places.map((p) => p.id);
+    const opts = (rows) => rows.map(([v, t]) => `"${v}" (${t})`).join(", ");
     return [
-      settingText(scn), "", ...modelText(scn), "", routerText(scn),
-      "", "PEOPLE AND DEVICES (where each one is, and the bands it supports)",
-      ...scn.devices.map((d) => `  ${deviceLabel(scn, d)}: ${where(scn, d)}.${d.kind === "laptop" && scn.devices.indexOf(d) === scn.roles.newcomer ? " Starts today." : ""}`),
-      `  ${devicesNote}`,
-      "", "WHERE THE ACCESS POINT GOES (setup.place, one id)",
-      ...scn.places.map((p) => `  ${p.id}: ${p.label}${nearMicrowave(scn, p) && p.id !== "kitchen" ? " (within reach of the microwave)" : ""}`),
-      "  The band each device would join, for each place on its own:",
-      `  ${"Device".padEnd(22)}${cols.map((c) => c.padEnd(10)).join("")}`,
-      ...scn.devices.map((d) => `  ${(d.kind === "laptop" ? `${d.name}'s laptop` : d.kind === "reader" ? "Card reader" : "Label printer").padEnd(22)}${scn.places.map((p) => { const l = link(scn, { place: p.id, second: "none", adapter: false }, d); return (l ? ghz(l.band) : "none").padEnd(10); }).join("")}`),
-      "  With a second access point, each device joins whichever gives it the faster band.",
-      "", `THE PARTS SHELF. The budget is ${money(scn.prices.budget)}.`,
-      `  setup.second: "none", or a place id for a second access point (${money(scn.prices.ap)}).`,
-      `  setup.adapter: true to buy a new Wi-Fi 6 adapter for the label printer (${money(scn.prices.adapter)}). With it, the label printer supports 2.4 and 5 GHz and knows WPA3.`,
-      "", `THE ROUTER'S PAGE (you sign in at ${scn.sticker.address} with the sticker's user name and password)`,
-      `  setup.admin: "default" (leave the sign-in password as it came) or "changed".`,
-      `  setup.ssid: ${SSID_OPTIONS(scn).map(([v, t]) => `"${v}" = ${t}`).join("; ")}.`,
-      `  setup.mode: ${MODE_OPTIONS.map(([v, t]) => `"${v}" = ${t}`).join("; ")}.`,
-      `  setup.pass (the Wi-Fi passphrase): ${PASS_OPTIONS.map(([v, t]) => `"${v}" = ${t}`).join("; ")}. This game never asks for a real password.`,
-      `  setup.guest: ${GUEST_OPTIONS.map(([v, t]) => `"${v}" = ${t}`).join("; ")}. A guest network uses the same security mode.`,
+      settingText(scn), "", modelText(scn), "", routerText(scn), "",
+      ...[true, false].map((front) => `${front ? "FRONT ROOM" : "BACK ROOM"}${front === (scn.microwave.x < 7) ? ", with the microwave" : ""}: ${inRoom(scn, front).map((d) => `${deviceLabel(scn, d)} ${where(scn, d)}`).join("; ")}.`),
+      devicesNote, "",
+      `setup.place (the access point): ${scn.places.map((p) => `"${p.id}" (${p.label.replace(/^On (the |a )?|^In the /, "").replace(/^kitchen shelf/, "kitchen shelf")}${nearMicrowave(scn, p) && p.id !== "kitchen" ? ", near the microwave" : ""})`).join(", ")}.`,
+      `setup.second: "none", or a place for a second access point (${money(scn.prices.ap)}).`,
+      `setup.adapter: true buys an adapter for the label printer (${money(scn.prices.adapter)}). Then it gets 5 GHz and knows every mode.`,
+      `setup.admin: "default" or "changed".`,
+      `setup.ssid: ${opts(SSID_OPTIONS(scn))}.`,
+      `setup.mode: "open", "wep", "wpa", "wpa2", "mixed" (WPA2/WPA3), or "wpa3".`,
+      `setup.pass: ${opts(PASS_OPTIONS)}.`,
+      `setup.guest: "off", "short", or "long" (a guest network's passphrase).`,
     ].join("\n");
   }
 
@@ -587,7 +622,7 @@
     const el = Play.element;
     box.append(
       el("p", { text: settingText(scn) }),
-      ...modelText(scn).map((t) => el("p", { class: "run-facts", text: t })),
+      el("p", { class: "run-facts", text: modelText(scn) }),
       el("p", { class: "run-facts", text: routerText(scn) }),
     );
   }
@@ -595,46 +630,36 @@
   function renderSetup(scn, setup, box, changed) {
     const w = Run.widgets(changed);
     const el = w.el;
-
-    // The band at each device for the places chosen now, redrawn when a place changes.
-    const cells = scn.devices.map(() => el("span", { class: "wifi-band" }));
     const spentLine = el("p", { class: "wifi-spent" });
     const refresh = () => {
-      scn.devices.forEach((d, i) => { cells[i].textContent = bandAt(scn, setup, d); });
       const spent = spentOf(scn, setup);
       spentLine.textContent = `Spent: ${money(spent)} of ${money(scn.prices.budget)}.${spent > scn.prices.budget ? " That is over the budget." : ""}`;
     };
     refresh();
-    const placeOptions = scn.places.map((p) => [p.id, p.label]);
+    const placeOptions = scn.places.map((p) => [p.id, `${p.label}${nearMicrowave(scn, p) && p.id !== "kitchen" ? ", near the microwave" : ""}`]);
+    const devices = [...inRoom(scn, true), ...inRoom(scn, false)];
 
     box.append(
       w.panel("Where the access point goes", "attenuation and interference", [
-        w.select(placeOptions, () => setup.place, (v) => { setup.place = v; refresh(); }, "Where the access point goes"),
-        w.note(`The microwave is in the ${room(scn.microwave)}${scn.places.filter((p) => nearMicrowave(scn, p) && p.id !== "kitchen").length ? `, within reach of: ${list(scn.places.filter((p) => nearMicrowave(scn, p) && p.id !== "kitchen").map((p) => p.label.toLowerCase()))}` : ""}. The band each device would join now:`),
-        w.table(["Device", "Where", "Joins"], scn.devices.map((d, i) => [
-          `${deviceLabel(scn, d)}${d.kind === "laptop" && i === scn.roles.newcomer ? ". Starts today" : ""}`, where(scn, d), cells[i]])),
+        w.select(placeOptions, () => setup.place, (v) => { setup.place = v; }, "Where the access point goes"),
+        w.note(`The microwave is in the ${room(scn.microwave)}.`),
+        w.table(["Device", "Room", "Where"], devices.map((d) => [deviceLabel(scn, d), room(d), where(scn, d)])),
         w.note(devicesNote)]),
       w.panel("The parts shelf", "budget", [
-        w.note(`A second access point costs ${money(scn.prices.ap)}. A new Wi-Fi 6 adapter for the label printer costs ${money(scn.prices.adapter)}; with it, the label printer supports 2.4 and 5 GHz and knows WPA3.`),
+        w.note(`A second access point costs ${money(scn.prices.ap)}. ${adapterText(scn)}`),
         w.select([["none", "No second access point"], ...scn.places.map((p) => [p.id, `Second access point: ${p.label.toLowerCase()}`])],
           () => setup.second, (v) => { setup.second = v; refresh(); }, "Second access point"),
         w.choice([[false, "No adapter"], [true, "Buy the adapter"]], () => setup.adapter, (v) => { setup.adapter = v; refresh(); }, "Adapter for the label printer"),
         spentLine]),
       w.panel("The router's page", "web-based configuration", [
-        w.note(`You open ${scn.sticker.address} in a browser and sign in with the sticker's user name (${scn.sticker.user}) and password (${scn.sticker.password}).`),
         w.rows([
-          { text: ["Sign-in password:", ""], control: w.choice([["default", "Leave it as it came"], ["changed", "Change it"]], () => setup.admin, (v) => { setup.admin = v; }, "Router sign-in password") },
+          { text: ["Sign-in password:", ""], control: w.choice([["default", "As it came"], ["changed", "Change it"]], () => setup.admin, (v) => { setup.admin = v; }, "Router sign-in password") },
           { text: ["Network name (SSID):", ""], control: w.select(SSID_OPTIONS(scn), () => setup.ssid, (v) => { setup.ssid = v; }, "Network name") },
-        ])]),
-      w.panel("Security", "WPA2 and WPA3", [
-        w.rows([
           { text: ["Security mode:", ""], control: w.select(MODE_OPTIONS, () => setup.mode, (v) => { setup.mode = v; }, "Security mode") },
           { text: ["Wi-Fi passphrase:", ""], control: w.select(PASS_OPTIONS, () => setup.pass, (v) => { setup.pass = v; }, "Wi-Fi passphrase") },
+          { text: ["Guest network:", ""], control: w.select(GUEST_OPTIONS, () => setup.guest, (v) => { setup.guest = v; }, "Guest network") },
         ]),
-        w.note("This game never asks for a real password.")]),
-      w.panel("Visitors", "guest network", [
-        w.select(GUEST_OPTIONS, () => setup.guest, (v) => { setup.guest = v; }, "Guest network"),
-        w.note("A guest network uses the same security mode as the office network.")]),
+        w.note("A guest network uses the same mode. This game never asks for a real password.")]),
     );
   }
 

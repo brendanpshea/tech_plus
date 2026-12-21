@@ -20,8 +20,8 @@ test("the radio follows the stated model: steps, walls, the fastest band that re
         const walk = Math.abs(p.x - d.x) + Math.abs(p.y - d.y);
         const wall = (p.x < 7) !== (d.x < 7) ? W.WALLS[scn.wall].cost[band] : 0;
         assert.equal(n, walk + wall + (p.cupboard || p.low ? W.COST.cupboard[band] : 0));
-        // No device sits within one step of the edge of a band's reach.
-        assert.ok(n !== W.COST.reach[band] && n !== W.COST.reach[band] + 1, `${scn.code}: ${d.id} from ${p.id}`);
+        // No device sits within one step of the edge of the reach of a band the router has.
+        if (scn.router.bands.includes(band)) assert.ok(n !== W.COST.reach[band] && n !== W.COST.reach[band] + 1, `${scn.code}: ${d.id} from ${p.id}`);
       });
       const l = W.link(scn, bare(p.id), d);
       const usable = ["6", "5", "2.4"].filter((b) => d.bands.includes(b) && scn.router.bands.includes(b) && W.steps(scn, p, d, b) <= W.COST.reach[b]);
@@ -114,4 +114,26 @@ test("the game's words are plain, and people say what they noticed, not the caus
       return p.ideal;
     });
   });
+});
+
+test("the wrong networks have clearly different names, and the brief shows no band per device", () => {
+  games.forEach(({ scn }) => {
+    const [mine, theirs] = [scn.sticker.ssid, scn.sticker.neighbor].map((n) => n.replace("LinkBox-", ""));
+    assert.ok([...mine].every((c, i) => c !== theirs[i] && !mine.includes(theirs[i])), `${scn.code}: ${mine} and ${theirs}`);
+  });
+  games.slice(0, 40).forEach(({ scn }) => {
+    const text = W.brief(scn);
+    assert.ok(!/would join|joins:|no signal/i.test(text), scn.code);
+    assert.ok(text.split(/\s+/).length < 400, `${scn.code}: ${text.split(/\s+/).length} words`);
+  });
+});
+
+test("the label printer that knows only WPA2, and so needs mixed mode, is on most codes", () => {
+  assert.ok(share(({ scn }) => scn.devices.find((d) => d.old).mode === "wpa2") >= 0.55);
+});
+
+test("a game code is drafted quickly", () => {
+  const started = Date.now();
+  games.slice(0, 40).forEach(({ scn }) => W.newScenario(scn.code));
+  assert.ok((Date.now() - started) / 40 < 100, `${(Date.now() - started) / 40} ms each`);
 });

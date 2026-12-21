@@ -138,3 +138,10 @@ people:
     gender: man
     age: older
     images: [scenes/s09-br-printer-bug.webp, cast/technician.webp]
+  - id: s11-developer
+    sheet: s11
+    description: "a middle-aged South Asian woman with medium brown skin"
+    ancestry: South Asian
+    gender: woman
+    age: middle
+    images: []         # scenes/s11-bl-software-developer.webp, once generated

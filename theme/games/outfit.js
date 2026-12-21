@@ -1,8 +1,8 @@
 // Outfit the Office (Lecture 9). A small office needs a software plan for three years. The
-// student picks, for each person, a product and an offer for each kind of software their
-// job needs, sets three standing answers (a new major version, the end of a short
-// contract, help with open-source software), runs the 36 months, reads the log, and plans
-// again.
+// student picks a product and an offer for each task in each person's job, and two for a
+// new hire whose job is not known yet, sets three standing answers (a new major version,
+// the end of a short contract, help with open-source software), runs the 36 months, reads
+// the log, and plans again.
 //
 // Use: ::: {.game kind="outfit"}      (the shell is theme/games/run.js)
 //
@@ -13,12 +13,18 @@
 //   - Every reason in the log is a rule Lecture 9 states (see RULES, in the lecture's words),
 //     read with a term printed on a catalog card.
 //   - best() finds the cheapest plan with no lost work and a clean audit by search. The
-//     "lean" mark is that cost plus a little slack; the budget is looser.
+//     "lean" mark is that cost plus a little slack, and the brief states it as a number;
+//     the budget is looser.
 //   - The plan as first shown (one office suite for everyone, a copy installed with a
 //     friend's key) loses work and fails the audit. One-idea shortcuts (open source for
-//     every job, every kind for everyone, the online workspace for everyone, ...) never give
-//     a full score, or give one on few codes.
-//   - People say what they noticed. The log gives causes only after the run.
+//     every job, the online workspace for everyone, ...) never give a full score, or give
+//     one on few codes.
+//   - People say what they do, not the kind of software. The log gives causes only after
+//     the run.
+//
+// The plan: setup.plan[p] is a list of offer ids, one for each task in person p's job, in
+// the order of people[p].needs. The new hire (row HIRE) has two picks, since the hire's job
+// is not known until the hire arrives.
 //
 // Time is in months, 1 to 36. Log lines carry `month`; their `time` is null, so the shell
 // shows no clock, and each line starts with its month.
@@ -34,6 +40,7 @@
   const MAX_STARS = 4;
   const MONTHS = 36;
   const HIRE = 5; // the new hire's row in the plan
+  const HIRE_PICKS = 2;
 
   // ---- Every number the judge uses. Tuning changes COST and nothing else. ----
   // Prices are in dollars; [low, high] is the range a game code draws from.
@@ -44,20 +51,18 @@
     remoteHours: 1,        // fixing it with remote support software
     wipeHours: 4,          // wiping and setting up a computer again
     quill_m: [9, 13], quill_1: [200, 280],
-    cloud: [11, 14],
-    pagewise: [5, 7],
+    cloud: [12, 15],
     tally: [70, 110],
-    plotter_m: [10, 14], plotter_1: [220, 300],
-    sketch: [180, 240],
-    meet: [7, 10],
+    plotter_m: [10, 14], plotter_1: [240, 320],
     slidemax: [150, 200],
     upgrade: [0.5, 0.65],  // a version 2 upgrade, as a share of the one-time price
     call: [40, 60],        // one support call, where the maker charges for it
-    plan: [7, 10],         // the support plan for open-source software, per person per month
+    plan: [9, 12],         // the support plan for open-source software, per person per month
     remote: [15, 30],      // remote support software for one month
     helpHours: [3, 6],     // finding an answer yourself in a community forum
     helpEvents: [8, 11],   // how many times in three years someone needs help
-    leanSlack: 0.05,       // the lean mark: within this share of the cheapest working plan
+    maxTasks: 8,           // the most tasks the five people's jobs have, so the most picks
+    leanSlack: 0.08,       // the lean mark: within this share of the cheapest working plan
     budgetSlack: 0.3,      // the budget: this share above the cheapest working plan, rounded up
   };
 
@@ -77,73 +82,60 @@
   };
 
   const KINDS = ["W", "S", "D", "C"];
-  const KIND_NAME = { W: "word processing", S: "spreadsheet", D: "diagramming", C: "conferencing", P: "presentation" };
-  const KIND_HEAD = { W: "Word processing", S: "Spreadsheet", D: "Diagramming", C: "Video calls (conferencing)" };
+  const KIND_NAME = { W: "word processing", S: "spreadsheet", D: "diagramming", C: "conferencing", P: "slides" };
+  const KIND_CARD = { W: "word processing", S: "spreadsheet", D: "diagramming", C: "video calls", P: "slides" };
 
-  // The catalog. Every card has the same fields in the same order.
+  // The catalog: six products. Every card has the same facts in the same order.
   const PRODUCTS = {
     quill: { name: "Quillwork Suite", kinds: ["W", "S", "P"], source: "Proprietary", support: "maker", opens: [".docx", ".xlsx", ".pptx", ".odt", ".ods"], share: false },
     cloud: { name: "Cloudbench", kinds: ["W", "S", "C"], source: "Proprietary", support: "maker", opens: [".docx", ".xlsx", ".odt", ".ods"], share: true },
-    openleaf: { name: "OpenLeaf Office", kinds: ["W", "S", "P"], source: "Open source", support: "community", opens: [".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], share: false },
-    pagewise: { name: "Pagewise", kinds: ["W"], source: "Proprietary", support: "maker", opens: [".docx", ".odt", ".pdf"], share: false },
+    openleaf: { name: "OpenLeaf Office", kinds: ["W", "S", "P", "C"], source: "Open source", support: "community", opens: [".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"], share: false },
     tally: { name: "Tallyline", kinds: ["S"], source: "Proprietary", support: "paid", opens: [".xlsx", ".csv"], share: false },
     plotter: { name: "Plotter Pro", kinds: ["D"], source: "Proprietary", support: "maker", opens: [".vsdx", ".svg", ".pdf"], share: false },
     freeshape: { name: "FreeShape", kinds: ["D"], source: "Open source", support: "community", opens: [".svg", ".odg", ".png"], share: false },
-    sketch: { name: "Sketchboard", kinds: ["D"], source: "Proprietary", support: "paid", opens: [".vsdx", ".svg", ".png"], share: false },
-    meet: { name: "MeetSpace", kinds: ["C"], source: "Proprietary", support: "maker", opens: [], share: false },
-    opencall: { name: "OpenCall", kinds: ["C"], source: "Open source", support: "community", opens: [], share: false },
-    slidemax: { name: "SlideMax", kinds: ["P"], source: "Proprietary", support: "maker", opens: [".pptx"], share: false },
   };
   // What the plan can choose. type: monthly, once (a one-time purchase), open, or pirate.
   const OFFERS = {
     quill_m: { product: "quill", type: "monthly", per: "person", label: "Quillwork Suite, monthly" },
     quill_1: { product: "quill", type: "once", per: "person", label: "Quillwork Suite, one-time" },
     cloud: { product: "cloud", type: "monthly", per: "person", label: "Cloudbench, monthly" },
-    openleaf: { product: "openleaf", type: "open", per: "person", label: "OpenLeaf Office, open source" },
-    pagewise: { product: "pagewise", type: "monthly", per: "person", label: "Pagewise, monthly" },
+    openleaf: { product: "openleaf", type: "open", per: "person", label: "OpenLeaf Office, free" },
     tally: { product: "tally", type: "once", per: "device", label: "Tallyline, one-time" },
     plotter_m: { product: "plotter", type: "monthly", per: "person", label: "Plotter Pro, monthly" },
     plotter_1: { product: "plotter", type: "once", per: "person", label: "Plotter Pro, one-time" },
-    freeshape: { product: "freeshape", type: "open", per: "person", label: "FreeShape, open source" },
-    sketch: { product: "sketch", type: "once", per: "device", label: "Sketchboard, one-time" },
-    meet: { product: "meet", type: "monthly", per: "person", label: "MeetSpace, monthly" },
-    opencall: { product: "opencall", type: "open", per: "person", label: "OpenCall, open source" },
+    freeshape: { product: "freeshape", type: "open", per: "person", label: "FreeShape, free" },
     pirate: { product: "plotter", type: "pirate", per: "person", label: "Plotter Pro, the copy already installed" },
   };
-  const CHOICES = {
-    W: ["quill_m", "quill_1", "cloud", "openleaf", "pagewise"],
-    S: ["quill_m", "quill_1", "cloud", "openleaf", "tally"],
-    D: ["plotter_m", "plotter_1", "freeshape", "sketch"],
-    C: ["cloud", "meet", "opencall"],
-  };
-  const covers = (offer, k) => PRODUCTS[OFFERS[offer].product].kinds.includes(k);
+  const PICKS = ["quill_m", "quill_1", "cloud", "openleaf", "tally", "plotter_m", "plotter_1", "freeshape"];
+  const covers = (offer, k) => !!OFFERS[offer] && PRODUCTS[OFFERS[offer].product].kinds.includes(k);
+  const CHOICES = Object.fromEntries(KINDS.map((k) => [k, PICKS.filter((o) => covers(o, k))]));
 
   // What people say about their work. Each line implies one kind of software and never names it.
   const DUTIES = {
     S: [
-      { says: "I total the invoices each week and send the numbers to the accountant", missing: "I am adding up the invoices by hand with a calculator." },
+      { says: "I total the invoices each week for the accountant", missing: "I am adding up the invoices by hand with a calculator." },
       { says: "I keep the stock counts and work out what to reorder", missing: "I am keeping the stock counts on paper and doing the sums by hand." },
-      { says: "I track the budget and see what changes when a price goes up", missing: "I redo every total by hand each time a price changes." },
+      { says: "I track how each price rise changes the budget", missing: "I redo every total by hand each time a price changes." },
       { says: "I work out the staff hours and the pay each month", missing: "I am adding up the hours by hand, and it takes all day." },
-      { says: "I check the bank statements against our sales each month", missing: "I am ticking off the bank statement line by line with a pencil." },
-      { says: "I plan next season's prices and compare them with this year's", missing: "I am working out the new prices on paper, one at a time." },
+      { says: "I check the bank statements against our sales", missing: "I am ticking off the bank statement line by line with a pencil." },
+      { says: "I compare next season's prices with this year's", missing: "I am working out the new prices on paper, one at a time." },
     ],
     W: [
       { says: "I write the letters and quotes we send to clients", missing: "I am writing the quotes by hand and scanning them." },
-      { says: "I write the reports and keep the staff handbook up to date", missing: "I have nothing to write the reports in, so they are not done." },
+      { says: "I write the reports and the staff handbook", missing: "I have nothing to write the reports in, so they are not done." },
       { says: "I write the newsletter we mail to customers", missing: "I have nothing to lay out the newsletter in." },
       { says: "I type up the contracts and the meeting notes", missing: "I am writing the meeting notes by hand." },
-      { says: "I write the instructions that go out with each order", missing: "I am copying out the instructions by hand for each order." },
+      { says: "I write the instructions sent with each order", missing: "I am copying out the instructions by hand for each order." },
       { says: "I answer the letters customers send us", missing: "I am answering the customers' letters by hand." },
     ],
     D: [
       { says: "I draw the floor plans we show clients", missing: "I am drawing the floor plans by hand on paper.", client: "a floor plan" },
-      { says: "I draw the charts of how our computers and printers connect", missing: "I am drawing the network charts by hand.", client: "a network chart" },
-      { says: "I draw the flowcharts of how an order moves through the office", missing: "I am drawing the flowcharts by hand.", client: "a flowchart" },
+      { says: "I draw charts of how our computers connect", missing: "I am drawing the network charts by hand.", client: "a network chart" },
+      { says: "I draw flowcharts of how an order moves", missing: "I am drawing the flowcharts by hand.", client: "a flowchart" },
     ],
     C: [
-      { says: "I talk with our suppliers on camera every week, because they are far away", missing: "The supplier will only meet on camera, and I have nothing to join the call with." },
-      { says: "I run the weekly meeting with our other site, where we all see each other on screen", missing: "I have nothing to run the meeting in, so the other site phones me one by one." },
+      { says: "I talk with our far-away suppliers on camera each week", missing: "The supplier will only meet on camera, and I have nothing to join the call with." },
+      { says: "I run the weekly on-screen meeting with our other site", missing: "I have nothing to run the meeting in, so the other site phones me one by one." },
       { says: "I meet new clients on camera before they visit", missing: "A new client wanted to meet on camera, and I had nothing to join with." },
     ],
   };
@@ -155,6 +147,11 @@
     C: ["share the screen during a call", "record a meeting for someone who missed it", "hide the room in the background of a call", "let someone in from the waiting room"],
   };
   const SHARED_FILE = { S: "the price list", W: "the client proposal" };
+  // The lines of the bill, for the summary of where the money went.
+  const BILL = {
+    plan: "the support plan", upgrade: "version 2 upgrades", call: "support calls", hours: "your own hours finding answers",
+    audit: "audit charges", fix: "the computer in the other building", slidemax: "the SlideMax seat",
+  };
 
   const NAMES = ["Ana", "Ben", "Chen", "Dee", "Eli", "Fay", "Gus", "Hana", "Ivo", "Joy", "Kai", "Lia", "Moe", "Nia", "Omar", "Pia", "Raj", "Sam"];
 
@@ -188,6 +185,7 @@
       if (needs[p].length >= 2) needs[p][1] = shareKind;
       else needs[p].push(shareKind);
     });
+    if (needs.reduce((a, n) => a + n.length, 0) > COST.maxTasks) return null;
     const desk = r.shuffle(rest).slice(0, 2).sort((a, b) => a - b); // two people share one computer
 
     const contractEnd = r.int(8, 14);
@@ -232,16 +230,15 @@
 
     const one = (key) => range(r, COST[key]);
     const price = {
-      quill_m: one("quill_m"), quill_1: 10 * Math.round(one("quill_1") / 10), cloud: one("cloud"), pagewise: one("pagewise"),
+      quill_m: one("quill_m"), quill_1: 10 * Math.round(one("quill_1") / 10), cloud: one("cloud"),
       tally: 5 * Math.round(one("tally") / 5), plotter_m: one("plotter_m"), plotter_1: 10 * Math.round(one("plotter_1") / 10),
-      sketch: 5 * Math.round(one("sketch") / 5), meet: one("meet"), slidemax: 5 * Math.round(one("slidemax") / 5),
+      slidemax: 5 * Math.round(one("slidemax") / 5),
       call: 5 * Math.round(one("call") / 5), plan: one("plan"), remote: 5 * Math.round(one("remote") / 5),
     };
     const up = (p) => 10 * Math.round((p * (COST.upgrade[0] + r.next() * (COST.upgrade[1] - COST.upgrade[0]))) / 10);
     price.quill_up = up(price.quill_1);
     price.tally_up = 5 * Math.round(up(price.tally) / 5);
     price.plotter_up = up(price.plotter_1);
-    price.sketch_up = 5 * Math.round(up(price.sketch) / 5);
 
     return {
       code: Play.normalizeCode(code), people, hire, pat, drawer, caller, desk, price,
@@ -257,13 +254,12 @@
     };
   }
 
-  // The plan as it was found: the office suite bought once for everyone, for both writing
-  // and sums, and a copy of Plotter Pro that a friend's key unlocked. Nothing else.
+  // The plan as it was found: the office suite bought once for all writing and sums, a copy
+  // of Plotter Pro that a friend's key unlocked, nothing for calls, and nothing for the hire.
   function firstSetup(scn) {
-    const plan = [0, 1, 2, 3, 4, HIRE].map((p) => ({
-      W: p === HIRE ? "none" : "quill_1", S: p === HIRE ? "none" : "quill_1", D: p === scn.drawer ? "pirate" : "none", C: "none",
-    }));
-    return { plan, version: "stay", contract: "keep" };
+    const plan = [0, 1, 2, 3, 4].map((p) => scn.people[p].needs.map((k) => (k === "D" ? "pirate" : k === "C" ? "none" : "quill_1")));
+    plan.push(Array(HIRE_PICKS).fill("none"));
+    return { plan, version: "stay", contract: "keep", help: "self" };
   }
 
   // ---- The ledger: what a plan costs and what it leaves undone, before the run's questions ----
@@ -272,13 +268,16 @@
   const endOf = (scn, p) => (p === scn.pat ? scn.contractEnd : MONTHS);
   const device = (scn, p) => (p === HIRE ? `pc${scn.pat}` : scn.desk.includes(p) ? "desk" : `pc${p}`);
   const needsOf = (scn, p) => (p === HIRE ? scn.hire.needs : scn.people[p].needs);
-  const offersOf = (setup, p) => [...new Set(KINDS.map((k) => setup.plan[p][k]).filter((o) => o !== "none"))];
-  const seatPrice = (scn, offer) => {
-    const o = OFFERS[offer];
-    if (offer === "pirate") return scn.price.plotter_1;
-    if (o.product === "slidemax") return scn.price.slidemax;
-    return o.type === "monthly" ? 12 * scn.price[offer] : scn.price[offer];
-  };
+  const offersOf = (setup, p) => [...new Set(setup.plan[p].filter((o) => o && o !== "none"))];
+  // The product a person uses for one kind of work: the pick made for that task, if it is
+  // that kind of software; if not, any other software the person has that does that kind.
+  function use(scn, setup, p, k) {
+    const i = p === HIRE ? -1 : needsOf(scn, p).indexOf(k);
+    const own = setup.plan[p][i];
+    if (own && covers(own, k)) return own;
+    return offersOf(setup, p).find((o) => covers(o, k)) || "none";
+  }
+  const seatPrice = (scn, offer) => (offer === "pirate" ? scn.price.plotter_1 : offer === "slidemax" ? scn.price.slidemax : OFFERS[offer].type === "monthly" ? 12 * scn.price[offer] : scn.price[offer]);
   const upgradePrice = (scn, offer) => scn.price[`${OFFERS[offer].product}_up`];
   const opens = (offer, type) => PRODUCTS[OFFERS[offer].product].opens.includes(type);
   const supportOf = (offer) => (offer === "pirate" ? "none" : PRODUCTS[OFFERS[offer].product].support);
@@ -294,7 +293,7 @@
       if (!L.lost.has(p)) L.lost.set(p, new Set());
       for (let m = Math.max(from, startOf(scn, p)); m <= Math.min(to, endOf(scn, p)); m++) L.lost.get(p).add(m);
     };
-    const cell = (p, k) => setup.plan[p][k];
+    const cell = (p, k) => use(scn, setup, p, k);
     const keep = setup.contract === "keep";
     const pat = scn.pat;
     const holds = (p, offer) => offersOf(setup, p).includes(offer);
@@ -379,7 +378,7 @@
       if (s === "paid") cost = scn.price.call;
       else if (s === "community" && setup.help === "plan") outcome = "plan";
       else if (s === "community" || s === "none") cost = h.hours * COST.rate;
-      pay(h.who, cost, "help", h.month);
+      pay(h.who, cost, s === "paid" ? "call" : "hours", h.month);
       return { ...h, offer, outcome, cost };
     });
 
@@ -400,7 +399,7 @@
     const queue = choices.slice();
     const log = [];
     const L = ledger(scn, setup);
-    const totals = { lost: [], lostMonths: 0, short: [], cost: 0 };
+    const totals = { lost: [], lostMonths: 0, short: [], cost: 0, bill: [] };
     const lostSet = new Map([...L.lost].map(([p, s]) => [p, new Set(s)]));
     const extra = []; // costs from the answers to the run's questions
     const say = (month, text, kind) => {
@@ -413,7 +412,7 @@
       throw new Stop(pending);
     };
     const nm = (p) => name(scn, p);
-    const cell = (p, k) => setup.plan[p][k];
+    const cell = (p, k) => use(scn, setup, p, k);
     const prod = (offer) => PRODUCTS[OFFERS[offer].product].name;
     const events = [];
     const at = (month, run) => events.push({ month, run, order: events.length });
@@ -430,7 +429,7 @@
         const o = OFFERS[offer];
         const ps = team.filter((p) => offersOf(setup, p).includes(offer));
         if (!ps.length || o.type === "pirate") return;
-        if (o.type === "open") parts.push(`${o.label} for ${plural(ps.length, "person").replace("persons", "people")}, free`);
+        if (o.type === "open") parts.push(`${prod(offer)} for ${plural(ps.length, "person").replace("persons", "people")}, free`);
         else if (o.type === "monthly") parts.push(`${o.label}: ${plural(ps.length, "seat")}, ${money(ps.length * scn.price[offer])} a month`);
         else {
           const seats = o.per === "device" ? new Set(ps.map((p) => device(scn, p))).size : ps.length;
@@ -451,8 +450,10 @@
       const person = p === HIRE ? scn.hire : scn.people[p];
       if (!missing.length) { say(m, `${nm(p)} starts work with ${list([...new Set(tools)])}.`, "ok"); return; }
       missing.forEach((k) => {
+        const picked = p === HIRE ? null : setup.plan[p][needsOf(scn, p).indexOf(k)];
+        const why = picked && picked !== "none" ? `${prod(picked)} is not ${KIND_NAME[k]} software` : `the plan gives ${nm(p)} no ${KIND_NAME[k]} software`;
         say(m, `${nm(p)} says: "${person.duties[k].missing}"`, "bad");
-        say(m, `${nm(p)}'s work needs ${KIND_NAME[k]} software, and the plan gives ${nm(p)} none. This goes on every month. ${RULES.kind}`, "bad");
+        say(m, `${nm(p)}'s work needs ${KIND_NAME[k]} software, and ${why}. This goes on every month. ${RULES.kind}`, "bad");
         losses.push([p, `${nm(p)} had no ${KIND_NAME[k]} software`]);
       });
     }
@@ -511,6 +512,7 @@
     at(scn.hireMonth, (m) => {
       const h = scn.hire;
       say(m, `${h.name} joins the team and works at ${nm(pat)}'s old computer. ${h.name} says: "${h.needs.map((k) => h.duties[k].says).join(". ")}."`);
+      say(m, `So ${h.name}'s work needs ${list(h.needs.map((k) => KIND_NAME[k]))} software.`);
       const mine = offersOf(setup, HIRE);
       const reused = mine.filter((x) => keep && offersOf(setup, pat).includes(x) && OFFERS[x].type !== "open");
       const fresh = mine.filter((x) => !reused.includes(x) && OFFERS[x].type !== "open");
@@ -526,7 +528,7 @@
       const p = prod(offer);
       at(v.month, (m) => {
         const head = `Version 2 of ${p} comes out. Next month a client starts sending ${nm(v.who)} files that only version 2 opens.`;
-        if (outcome === "included") say(m, `${head} ${nm(v.who)}'s ${p} updates to version 2 at no extra cost. ${OFFERS[offer].type === "open" ? `${p}'s card says later versions are included, free.` : RULES.sub}`, "ok");
+        if (outcome === "included") say(m, `${head} ${nm(v.who)}'s ${p} updates to version 2 at no extra cost. ${OFFERS[offer].type === "open" ? `${p}'s card says version 2 is free.` : RULES.sub}`, "ok");
         else if (outcome === "only") say(m, `${head} You buy version 2 for ${nm(v.who)} only: ${money(upgradePrice(scn, offer))}. ${RULES.once}`, "cost");
         else if (outcome === "all") say(m, `${head} You buy version 2 for everyone with ${OFFERS[offer].label}: ${plural(L.notes.allSeats, "seat")}, ${money(L.notes.allSeats * upgradePrice(scn, offer))}. ${RULES.once}`, "cost");
         else say(m, head);
@@ -561,8 +563,8 @@
       });
       if (!["install", "buy", "suite"].includes(pick)) throw new Error(`"${pick}" is not one of the options.`);
       if (pick === "install") { installed = true; say(m, `${q} installs SlideMax with the friend's key. It works, and the talk goes well.`); }
-      else if (pick === "buy") { extra.push({ who: fr.who, amount: scn.price.slidemax }); say(m, `You buy one SlideMax seat for ${q}: ${money(scn.price.slidemax)}. The talk goes well.`, "cost"); }
-      else say(m, `${q} makes the slides in ${suite ? PRODUCTS[OFFERS[suite].product].name : "OpenLeaf Office, which is open source and free to install"}. The talk goes well.`, "ok");
+      else if (pick === "buy") { extra.push({ amount: scn.price.slidemax, what: "slidemax" }); say(m, `You buy one SlideMax seat for ${q}: ${money(scn.price.slidemax)}. The talk goes well.`, "cost"); }
+      else say(m, `${q} makes the slides in ${suite ? prod(suite) : "OpenLeaf Office, which is open source and free to install"}. The talk goes well.`, "ok");
     });
 
     // A computer in another building.
@@ -581,14 +583,14 @@
         ideal: "remote",
       });
       if (!["drive", "remote", "caller"].includes(pick)) throw new Error(`"${pick}" is not one of the options.`);
-      if (pick === "drive") { extra.push({ amount: COST.driveHours * COST.rate }); say(m, `You drive over and fix the printer setting: ${COST.driveHours} hours, ${money(COST.driveHours * COST.rate)}.`, "cost"); }
+      if (pick === "drive") { extra.push({ amount: COST.driveHours * COST.rate, what: "fix" }); say(m, `You drive over and fix the printer setting: ${COST.driveHours} hours, ${money(COST.driveHours * COST.rate)}.`, "cost"); }
       else if (pick === "remote") {
         const c = scn.price.remote + COST.remoteHours * COST.rate;
-        extra.push({ amount: c });
+        extra.push({ amount: c, what: "fix" });
         say(m, `${q} lets you connect. You see the screen and fix the printer setting: ${money(c)} in all. ${RULES.remote}`, "ok");
       } else {
         const c = COST.wipeHours * COST.rate;
-        extra.push({ amount: c });
+        extra.push({ amount: c, what: "fix" });
         if (!lostSet.has(rm.who)) lostSet.set(rm.who, new Set());
         lostSet.get(rm.who).add(m);
         losses.push([rm.who, `${q}'s computer was wiped`]);
@@ -604,10 +606,10 @@
       const found = shorts();
       if (!found.length) { say(m, `Every installed copy has a seat. The audit passes. ${RULES.audit}`, "ok"); return; }
       found.forEach((s) => {
-        const charge = money((s.offer === "slidemax" ? scn.price.slidemax : seatPrice(scn, s.offer)) + COST.auditFee);
+        const charge = money(seatPrice(scn, s.offer) + COST.auditFee);
         if (s.why === "key") say(m, `Plotter Pro on ${nm(s.who)}'s computer was installed with a key a friend shared. No seat covers it. ${RULES.key} You pay for a seat and the charge: ${charge}.`, "bad");
         else if (s.why === "friend") say(m, `SlideMax on ${nm(s.who)}'s computer was installed with a friend's key. No seat covers it. ${RULES.key} You pay for a seat and the charge: ${charge}.`, "bad");
-        else say(m, `${nm(HIRE)} uses the ${OFFERS[s.offer].label} seat bought for ${nm(pat)}. Its card says a seat stays with the person it was sold to, so no seat covers ${nm(HIRE)}'s copy. ${RULES.seats} You pay for a seat and the charge: ${charge}.`, "bad");
+        else say(m, `${nm(HIRE)} uses the ${OFFERS[s.offer].label} seat bought for ${nm(pat)}. Its card says a one-time seat stays with the person it was sold to, so no seat covers ${nm(HIRE)}'s copy. ${RULES.seats} You pay for a seat and the charge: ${charge}.`, "bad");
       });
       say(m, RULES.audit, "bad");
     });
@@ -615,8 +617,8 @@
     // The end of the plan.
     at(MONTHS, (m) => {
       const unused = [];
-      [...[0, 1, 2, 3, 4], HIRE].forEach((p) => KINDS.forEach((k) => {
-        if (cell(p, k) !== "none" && !needsOf(scn, p).includes(k)) unused.push(`${nm(p)}'s ${KIND_NAME[k]} (${prod(cell(p, k))})`);
+      everyone.forEach((p) => offersOf(setup, p).forEach((o) => {
+        if (!needsOf(scn, p).some((k) => cell(p, k) === o)) unused.push(`${nm(p)}'s ${prod(o)}`);
       }));
       if (unused.length) say(m, `Software no one's work needed: ${list(unused)}. Where it had a seat of its own, you paid for that seat.`, "cost");
       if (keep) {
@@ -626,11 +628,21 @@
         if (waited.length) say(m, `${list(waited.map(prod))}: you paid for ${nm(pat)}'s kept ${waited.length === 1 ? "seat" : "seats"} for ${plural(scn.hireMonth - scn.contractEnd - 1, "month")} before ${nm(HIRE)} started. ${RULES.sub}`, "cost");
       }
       const final = shorts();
-      totals.short = final.map((s) => `${OFFERS[s.offer] ? PRODUCTS[OFFERS[s.offer].product].name : "SlideMax"} on ${nm(s.who)}'s computer`);
+      totals.short = final.map((s) => `${OFFERS[s.offer] ? prod(s.offer) : "SlideMax"} on ${nm(s.who)}'s computer`);
       const installedCharge = installed && present(fr.who, scn.audit) ? scn.price.slidemax + COST.auditFee : 0;
       totals.cost = L.cost + extra.reduce((a, x) => a + x.amount, 0) + installedCharge;
       totals.lostMonths = [...lostSet.values()].reduce((a, s) => a + s.size, 0);
       totals.lost = [...new Set(losses.map(([, t]) => t))];
+      // The bill, by line, biggest first.
+      const bill = new Map();
+      const add = (what, amount) => {
+        const label = OFFERS[what] ? `${OFFERS[what].label} seats` : BILL[what];
+        bill.set(label, (bill.get(label) || 0) + amount);
+      };
+      L.items.forEach((x) => add(x.what, x.amount));
+      extra.forEach((x) => add(x.what, x.amount));
+      if (installedCharge) add("audit", installedCharge);
+      totals.bill = [...bill].sort((a, b) => b[1] - a[1]);
       say(m, `The plan ends. Three years cost ${money(totals.cost)}. The budget was ${money(scn.budget)}.`, totals.cost <= scn.budget ? "ok" : "bad");
     });
 
@@ -662,20 +674,21 @@
   // who share a computer, Pat with the new hire (who takes Pat's computer and maybe Pat's
   // seats), and everyone else alone. Each group is searched in every way, for each answer
   // to the contract and the help question. Buying version 2 only for the person who needs
-  // it is never worse than the other two answers, so the search uses it.
+  // it is never worse than the other two answers, so the search uses it. A pick that is not
+  // the kind a task needs only costs more, so each task is searched over the products of
+  // its kind, and the hire's two picks over the products that cover the hire's tasks.
   function best(scn) {
-    const background = () => everyone.map((p) => {
-      const row = { W: "none", S: "none", D: "none", C: "none" };
-      if (scn.share.pair.includes(p)) row[scn.share.kind] = "cloud";
-      return row;
-    });
+    const background = () => everyone.map((p) => (p === HIRE ? Array(HIRE_PICKS).fill("none") : needsOf(scn, p).map((k) => (scn.share.pair.includes(p) && k === scn.share.kind ? "cloud" : "none"))));
     const rows = (p) => {
-      let out = [{ W: "none", S: "none", D: "none", C: "none" }];
+      let out = [[]];
       needsOf(scn, p).forEach((k) => {
         const opts = scn.share.pair.includes(p) && k === scn.share.kind ? ["cloud"] : CHOICES[k];
-        out = out.flatMap((row) => opts.map((o) => ({ ...row, [k]: o })));
+        out = out.flatMap((row) => opts.map((o) => [...row, o]));
       });
-      return out;
+      if (p !== HIRE) return out;
+      const seen = new Set();
+      return out.map((row) => [...new Set(row)]).filter((row) => row.length <= HIRE_PICKS && !seen.has(row.join()) && seen.add(row.join()))
+        .map((row) => [...row, ...Array(HIRE_PICKS - row.length).fill("none")]);
     };
     const groups = [scn.desk, [scn.pat, HIRE], ...[0, 1, 2, 3, 4].filter((p) => p !== scn.pat && !scn.desk.includes(p)).map((p) => [p])];
     let top = null;
@@ -695,7 +708,7 @@
         else g.forEach((p, i) => { plan[p] = pick[i]; });
       });
       if (!ok) return;
-      const setup = { plan: plan.map((row) => ({ ...row })), version: "only", contract, help };
+      const setup = { plan: plan.map((row) => row.slice()), version: "only", contract, help };
       const totals = finish(scn, setup);
       if (!top || worse(totals, top.totals) < 0) top = { setup, totals };
     }));
@@ -711,18 +724,21 @@
       const top = best(scn);
       if (!top || !works(top.totals)) continue;
       scn.bestCost = top.totals.cost;
-      scn.lean = Math.floor(top.totals.cost * (1 + COST.leanSlack));
+      scn.lean = 10 * Math.floor((top.totals.cost * (1 + COST.leanSlack)) / 10);
       scn.budget = 100 * Math.ceil((top.totals.cost * (1 + COST.budgetSlack)) / 100);
       return scn;
     }
   }
 
+  // Where the money went: the two biggest lines of the bill.
+  const biggest = (totals) => (totals.bill.length ? list(totals.bill.slice(0, 2).map(([label, amount]) => `${label} (${money(amount)})`)) : "none");
+
   function summary(scn, totals) {
     return [
       { label: "Lost work", value: totals.lostMonths ? `${plural(totals.lostMonths, "person-month")}` : "none", ok: totals.lostMonths === 0, note: totals.lost.length ? `(${totals.lost.join("; ")})` : "" },
       { label: "The audit", value: totals.short.length ? `${plural(totals.short.length, "copy")} without a license`.replace("copys", "copies") : "passed", ok: totals.short.length === 0, note: totals.short.length ? `(${totals.short.join("; ")})` : "" },
-      { label: "Cost over three years", value: money(totals.cost), ok: totals.lostMonths === 0 && totals.cost <= scn.budget, note: totals.cost <= scn.budget && totals.lostMonths ? `(within the budget of ${money(scn.budget)}, but the star needs no lost work)` : `(the budget: ${money(scn.budget)})` },
-      { label: "A lean plan", value: money(totals.cost), ok: clean(scn, totals), note: `(a lean plan here costs ${money(scn.lean)} or less, with no lost work and a clean audit)` },
+      { label: "Cost over three years", value: money(totals.cost), ok: totals.lostMonths === 0 && totals.cost <= scn.budget, note: `(${totals.cost <= scn.budget && totals.lostMonths ? `within the budget of ${money(scn.budget)}, but the star needs no lost work` : `the budget: ${money(scn.budget)}`}. The two biggest costs: ${biggest(totals)}.)` },
+      { label: "A lean plan", value: money(totals.cost), ok: clean(scn, totals), note: `(the target: ${money(scn.lean)} or less, with no lost work and a clean audit)` },
     ];
   }
 
@@ -730,51 +746,53 @@
 
   // ---- What the panels say, as plain text too ----
 
-  const setting = (scn) => `You look after the computers in a small office. The owner wants a software plan for the next three years that stays inside a budget of ${money(scn.budget)}. Pick software for each person's job, run the three years, read what happened, and change the plan.`;
+  const setting = () => "You look after a small office's computers. Plan its software for three years: pick software for each task, run the three years, read the log, and change the plan.";
 
   function facts(scn) {
     const pat = scn.people[scn.pat].name;
     const [a, b] = scn.desk.map((p) => scn.people[p].name);
     return [
-      `${a} and ${b} share one computer at the front desk. Everyone else has their own.`,
-      `${pat} is on a short contract that ends in month ${scn.contractEnd}. Later, the owner will hire one more person, who will use ${pat}'s computer.`,
-      `Your own time costs the office ${money(COST.rate)} an hour. If an audit finds a copy without a license, the office pays for a seat plus a charge of ${money(COST.auditFee)}.`,
+      `${a} and ${b} share one computer. ${pat}'s contract ends in month ${scn.contractEnd}. Later a new hire takes ${pat}'s computer. You learn their job when they arrive.`,
+      `Your time costs ${money(COST.rate)} an hour. An audit charges a seat plus ${money(COST.auditFee)} for each copy without a license. You pay for every seat you buy, even if no one's work needs it.`,
+      `Stars: no lost work; a clean audit; within the budget of ${money(scn.budget)}; and a lean plan, at ${money(scn.lean)} or less.`,
     ];
   }
 
-  // One card's fields, in order: [product, kinds, source, offers, seat rule, later major
-  // version, when the team changes, support, opens and saves, document sharing].
+  // One card's facts, in order: what it does, source and help, price and seats, version 2,
+  // and (for diagramming) the files it opens.
   function card(scn, id) {
     const p = PRODUCTS[id], pr = scn.price;
-    const kinds = list(p.kinds.map((k) => KIND_NAME[k]));
-    const sub = "Seats can be added, dropped, or moved to another person any month.";
-    const pass = (offer) => (scn.pass[offer] ? "One-time: a seat can be passed to another person." : "One-time: a seat stays with the person it was sold to.");
-    const rows = {
-      quill: [`${money(pr.quill_m)} a month, or ${money(pr.quill_1)} one-time`, "Per person", `Monthly: included. One-time: not included; version 2 costs ${money(pr.quill_up)} a seat`, `Monthly: ${sub.toLowerCase()} ${pass("quill_1")}`],
-      cloud: [`${money(pr.cloud)} a month`, "Per person", "Included", sub],
-      openleaf: ["Free", "Any number of people", "Included, free", "Nothing to pass on: anyone may install it"],
-      pagewise: [`${money(pr.pagewise)} a month`, "Per person", "Included", sub],
-      tally: [`${money(pr.tally)} one-time`, "Per device (one seat for each computer)", `Not included; version 2 costs ${money(pr.tally_up)} a seat`, "A seat stays with its computer"],
-      plotter: [`${money(pr.plotter_m)} a month, or ${money(pr.plotter_1)} one-time`, "Per person", `Monthly: included. One-time: not included; version 2 costs ${money(pr.plotter_up)} a seat`, `Monthly: ${sub.toLowerCase()} ${pass("plotter_1")}`],
-      freeshape: ["Free", "Any number of people", "Included, free", "Nothing to pass on: anyone may install it"],
-      sketch: [`${money(pr.sketch)} one-time`, "Per device (one seat for each computer)", `Not included; version 2 costs ${money(pr.sketch_up)} a seat`, "A seat stays with its computer"],
-      meet: [`${money(pr.meet)} a month`, "Per person", "Included", sub],
-      opencall: ["Free", "Any number of people", "Included, free", "Nothing to pass on: anyone may install it"],
-      slidemax: [`${money(pr.slidemax)} one-time`, "Per person", "Not included", "A seat stays with the person it was sold to"],
+    const does = `${p.kinds.map((k) => KIND_CARD[k]).join(", ")}${p.share ? ", with one shared copy online for many editors" : ""}.`.replace(/^./, (c) => c.toUpperCase());
+    const help = { maker: "Proprietary; the maker helps free.", paid: `Proprietary; the maker helps for ${money(pr.call)} a call.`, community: "Open source; help from forums, in your own time." }[p.support];
+    const keeps = (offer) => (scn.pass[offer] ? "can pass to a new person" : "stays with its person");
+    const price = {
+      quill: `${money(pr.quill_m)} a month, or ${money(pr.quill_1)} one-time, per person. A one-time seat ${keeps("quill_1")}.`,
+      cloud: `${money(pr.cloud)} a month per person.`,
+      openleaf: "Free for anyone.",
+      tally: `${money(pr.tally)} one-time per computer, for all its users.`,
+      plotter: `${money(pr.plotter_m)} a month, or ${money(pr.plotter_1)} one-time, per person. A one-time seat ${keeps("plotter_1")}.`,
+      freeshape: "Free for anyone.",
     }[id];
-    const support = { maker: "The maker, included in the price", paid: `The maker, ${money(pr.call)} a call`, community: "Its community forums; no company" }[p.support];
-    return [p.name, kinds, p.source, rows[0], rows[1], rows[2], rows[3], support, p.opens.length ? p.opens.join(" ") : "(calls, not files)", p.share ? "Yes: one copy online, many editors" : "No: files are sent as copies"];
+    const version = {
+      quill: `Version 2: free monthly; ${money(pr.quill_up)} a seat one-time.`,
+      tally: `Version 2: ${money(pr.tally_up)} a seat.`,
+      plotter: `Version 2: free monthly; ${money(pr.plotter_up)} a seat one-time.`,
+    }[id] || "Version 2: free.";
+    return [does, help, price, version, ...(p.kinds.includes("D") ? [`Opens ${p.opens.join(" ")}.`] : [])];
   }
-  const CARD_FIELDS = ["Product", "Kinds", "Source", "Price", "Seat rule", "Later major version", "When the team changes", "Support", "Opens and saves", "Document sharing"];
 
   const VERSION = [["all", "Buy it for everyone who has the old version"], ["only", "Buy it only for people whose work needs it"], ["stay", "Stay on the old version"]];
   const CONTRACT = [["drop", "Drop the seats"], ["keep", "Keep the seats for the next person"]];
-  const helpChoices = (scn) => [["self", `Find the answers yourself, in your own time (${money(COST.rate)} an hour)`], ["plan", `Buy a support plan from a support company: ${money(scn.price.plan)} a month for each person who has open-source software`]];
-  const rowLabel = (scn, p) => (p === HIRE ? ["New hire", "(starts later; job not known yet)"] : [scn.people[p].name, `"${scn.people[p].needs.map((k) => scn.people[p].duties[k].says).join(". ")}."`]);
-  const optionsFor = (scn, p, k) => [["none", "None"], ...(p === scn.drawer && k === "D" ? [["pirate", "Plotter Pro, the copy already installed (a friend's key)"]] : []), ...CHOICES[k].map((o) => [o, OFFERS[o].label])];
+  const helpChoices = (scn) => [["self", "Find answers yourself, in your own time"], ["plan", `A support plan: ${money(scn.price.plan)} a month for each person with open-source software`]];
+  const optionsFor = (scn, p, k) => [["none", "None"], ...(p === scn.drawer && k === "D" ? [["pirate", "Plotter Pro, the copy already installed (a friend's key)"]] : []), ...PICKS.map((o) => [o, OFFERS[o].label])];
+  // The picks in the plan, one for each task: [person, words, kind or null].
+  const tasks = (scn) => [
+    ...[0, 1, 2, 3, 4].flatMap((p) => scn.people[p].needs.map((k, i) => [p, i, `"${scn.people[p].duties[k].says}."`, k])),
+    ...Array.from({ length: HIRE_PICKS }, (_, i) => [HIRE, i, i ? "(second pick)" : "(job not known yet; first pick)", null]),
+  ];
 
-  // The seats and the first-year cost, as the plan table adds them up. The new hire's start
-  // is not known, so the hire is not counted.
+  // The seats and the first-year cost, as the plan adds them up. The new hire's start is
+  // not known, so the hire is not counted.
   function firstYear(scn, setup) {
     const team = [0, 1, 2, 3, 4];
     const seats = [];
@@ -783,7 +801,7 @@
       const o = OFFERS[offer];
       const ps = team.filter((p) => offersOf(setup, p).includes(offer));
       if (!ps.length || o.type === "pirate") return;
-      if (o.type === "open") { seats.push(`${o.label}: ${ps.length} (free)`); return; }
+      if (o.type === "open") { seats.push(`${prod(offer)}: ${ps.length} (free)`); return; }
       const n = o.per === "device" ? new Set(ps.map((p) => device(scn, p))).size : ps.length;
       seats.push(`${o.label}: ${n}`);
       if (o.type === "once") cost += n * scn.price[offer];
@@ -792,24 +810,22 @@
     if (setup.help === "plan") team.forEach((p) => { if (offersOf(setup, p).some((x) => OFFERS[x].type === "open")) cost += scn.price.plan * (p === scn.pat ? Math.min(12, scn.contractEnd) : 12); });
     return { seats, cost };
   }
+  const prod = (offer) => PRODUCTS[OFFERS[offer].product].name;
   const firstYearText = (scn, setup) => {
     const f = firstYear(scn, setup);
     return `Seats: ${f.seats.length ? f.seats.join("; ") : "none"}. First-year cost: ${money(f.cost)}.`;
   };
 
   function brief(scn) {
+    const pat = scn.people[scn.pat].name;
     return [
-      setting(scn), "", ...facts(scn),
-      "", `THE CATALOG. Each card: ${CARD_FIELDS.join(" | ")}`,
-      ...Object.keys(PRODUCTS).map((id) => `  ${card(scn, id).join(" | ")}`),
-      "", "THE PLAN (setup.plan: one row for each person, in this order, with W, S, D, C for word processing, spreadsheet, diagramming, and video calls). Each value is \"none\" or an offer id:",
-      ...KINDS.map((k) => `  ${k} (${KIND_HEAD[k]}): ${CHOICES[k].join(", ")}`),
-      `  The row for ${scn.people[scn.drawer].name} may also have D: "pirate", Plotter Pro, the copy already installed (a friend's key). A suite covers several kinds with one seat.`,
-      ...[0, 1, 2, 3, 4, HIRE].map((p) => `  ${p}. ${rowLabel(scn, p).join(" ")}`),
-      "", `A NEW MAJOR VERSION (setup.version): ${VERSION.map(([v, t]) => `"${v}" ${t}`).join("; ")}.`,
-      `WHEN ${scn.people[scn.pat].name.toUpperCase()}'S CONTRACT ENDS (setup.contract): ${CONTRACT.map(([v, t]) => `"${v}" ${t}`).join("; ")}.`,
-      `HELP WITH OPEN-SOURCE SOFTWARE (setup.help): ${helpChoices(scn).map(([v, t]) => `"${v}" ${t}`).join("; ")}.`,
-      "", `The plan table shows, for the plan as it is now: ${firstYearText(scn, firstSetup(scn))}`,
+      setting(scn), ...facts(scn),
+      "", "THE CATALOG",
+      ...Object.keys(PRODUCTS).map((id) => `  ${PRODUCTS[id].name}. ${card(scn, id).join(" ")}`),
+      "", `THE PLAN (setup.plan: a list per person, one pick per task): none, ${PICKS.join(", ")}, or for ${scn.people[scn.drawer].name}'s drawing pirate (the copy installed with a friend's key).`,
+      ...[0, 1, 2, 3, 4].map((p) => `  ${p}. ${scn.people[p].name}: ${scn.people[p].needs.map((k) => `"${scn.people[p].duties[k].says}."`).join(" ")}`),
+      `  5. The new hire: ${HIRE_PICKS} picks.`,
+      `setup.version (new major version): all, only (whose work needs it), or stay. setup.contract (when ${pat} leaves): drop or keep the seats. setup.help (open source): self, or plan (${money(scn.price.plan)} a month a person).`,
     ].join("\n");
   }
 
@@ -830,17 +846,19 @@
     const costLine = el("p", { class: "outfit-cost" });
     const showCost = () => { costLine.textContent = firstYearText(scn, setup); };
     showCost();
-    const person = (p) => { const [a, b] = rowLabel(scn, p); return el("div", { class: "outfit-person" }, [el("strong", { text: a }), el("span", { text: ` ${b}` })]); };
+    const catalog = el("ul", { class: "outfit-catalog" }, Object.keys(PRODUCTS).map((id) => el("li", {}, [
+      el("strong", { text: `${PRODUCTS[id].name}. ` }), el("span", { text: card(scn, id).join(" ") })])));
 
     box.append(
-      w.panel("The catalog", "read each card", [w.table(CARD_FIELDS, Object.keys(PRODUCTS).map((id) => card(scn, id)))]),
-      w.panel("The plan", "one row for each person", [
-        w.note("For each kind of work a person's job needs, pick a product and an offer. A suite covers several kinds with one seat."),
-        w.table(["Person", ...KINDS.map((k) => KIND_HEAD[k])], [0, 1, 2, 3, 4, HIRE].map((p) => [person(p), ...KINDS.map((k) =>
-          w.select(optionsFor(scn, p, k), () => setup.plan[p][k], (v) => { setup.plan[p][k] = v; showCost(); }, `${rowLabel(scn, p)[0]}: ${KIND_HEAD[k]}`))])),
+      w.panel("The catalog", "six products", [catalog]),
+      w.panel("The plan", "one pick for each task", [
+        w.note("A suite covers several tasks with one seat."),
+        w.rows(tasks(scn).map(([p, i, words, k]) => ({
+          text: [p === HIRE ? "New hire" : name(scn, p), words],
+          control: w.select(optionsFor(scn, p, k), () => setup.plan[p][i], (v) => { setup.plan[p][i] = v; showCost(); }, `${p === HIRE ? "New hire" : name(scn, p)}: pick ${i + 1}`),
+        }))),
         costLine]),
       w.panel("A new major version", "one-time or subscription", [
-        w.note("If a new major version comes out while the plan runs:"),
         w.choice(VERSION, () => setup.version, (v) => { setup.version = v; }, "A new major version")]),
       w.panel(`When ${scn.people[scn.pat].name}'s contract ends`, "seats", [
         w.choice(CONTRACT, () => setup.contract, (v) => { setup.contract = v; showCost(); }, "When the contract ends")]),
@@ -855,7 +873,7 @@
     newScenario, firstSetup, play, stars, summary, describeScore, brief, renderIntro, renderSetup,
   };
 
-  const api = { ...game, COST, RULES, PRODUCTS, OFFERS, CHOICES, KINDS, HIRE, DUTIES, draft, ledger, firstYear, best, clean, works, ideal, worse, finish, card, needsOf, offersOf };
+  const api = { ...game, COST, RULES, PRODUCTS, OFFERS, PICKS, CHOICES, KINDS, HIRE, HIRE_PICKS, DUTIES, draft, ledger, use, firstYear, best, clean, works, ideal, worse, finish, card, needsOf, offersOf, tasks };
   if (inNode) { module.exports = api; return; }
 
   const boot = () => document.querySelectorAll("div.game[data-kind='outfit']").forEach((box) => Run.mount(box, game));

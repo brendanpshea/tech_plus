@@ -1,0 +1,518 @@
+---
+title: "What an Operating System Does"
+subtitle: "Computing Concepts · Lecture 7"
+date: last-modified
+lecture-id: operating-systems
+tech-plus: ["3.2"]
+title-slide-attributes:
+  data-background-image: ../images/cast/steward.webp
+  data-background-size: 22%
+  data-background-position: 88% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): the control-room scene (images/sheets/s11-l07-scenes.md).
+Until it exists, the title shows the Steward, the course's sprite for the operating system. -->
+
+[Which devices did you use before you got here today? For each one, could you name its operating system?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** with **plug and play**, the operating system finds a **driver** for a new device by itself. When something breaks, follow the **six troubleshooting steps**.
+:::
+
+[Quick check]{.kicker}
+
+[A new mouse works seconds after you plug it in. What loaded? And what is the first of the six steps?]{.prompt-question}
+
+::: {.answer .two-col}
+- **A standard driver, built into the operating system**
+- **Identify the problem**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** how an operating system acts as the interface between applications and hardware. [Tech+ 3.2]{.objective}
+2. **Describe** its management jobs: tasks and processes, disks, devices, and applications. [Tech+ 3.2]{.objective}
+3. **Explain** access control: accounts, and what each may do. [Tech+ 3.2]{.objective}
+4. **Compare** mobile, desktop, server, and embedded operating systems. [Tech+ 3.2]{.objective}
+5. **Deal with** an app that has stopped responding. [Tech+ 3.2, 1.4]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for.
+:::
+
+## Think about it
+
+:::: {.columns}
+::: {.column width="55%"}
+Your phone, your laptop, and your car all run an operating system (OS).
+
+**What is it doing for you?** Write down three things you think it does. We answer this in Part 2.
+:::
+
+::: {.column width="45%"}
+![](../images/diagrams/os-devices-unlabeled.webp){fig-alt="A smartphone, a laptop, and a game console with its controller."}
+:::
+::::
+
+# Part 1: The OS in the Middle
+
+## Without an OS, every app would have to know every device
+
+Imagine a game with no operating system to help it.
+
+::: {.incremental}
+- It would need its own code for every keyboard, every screen, and every drive ever made.
+- It would need a plan for sharing the computer with your music app and your chat app.
+- Every other app would need the same code, written again.
+:::
+
+. . .
+
+**An operating system does this work once, for every app.**
+
+## The OS sits between applications and hardware
+
+:::: {.columns}
+::: {.column width="52%"}
+![One request, "save this file," goes down through the layers. The result comes back up.](../images/diagrams/os-layers.webp){fig-alt="Five stacked layers: You, Apps, Operating system (outlined in gold), Drivers, and Hardware, with a drive and a printer. Cyan arrows go down the left: click Save, save this file, write these blocks, device commands. Gold arrows go up the right: done, blocks written, the file is saved, Saved on screen."}
+:::
+
+::: {.column width="48%"}
+- An **operating system (OS)** is the software that manages the hardware and runs the other programs.
+- Apps ask the OS. The OS asks the hardware, through drivers.
+- Tech+ calls this the OS's first job: the "interface between applications and hardware" [@comptia2024techplus].
+:::
+::::
+
+::: {.more}
+The core of the OS is called the **kernel**. In Windows, apps run in "user mode," and the "core operating system components function in kernel mode" [@ms_usermode]. An app that crashes in user mode does not take the OS down with it. Android's kernel is the Linux kernel [@android_platform].
+:::
+
+## You have met the OS twice already
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/os-layers-os.webp){fig-alt="The same five layers, with only the Operating system layer and the arrows into and out of it lit. You, Apps, Drivers, and Hardware are dimmed."}
+:::
+
+::: {.column width="52%"}
+- **Lecture 4:** when you press the power button, the firmware wakes the computer and hands over to the OS.
+- **Lecture 6:** when you plugged in a mouse, the OS picked a driver for it.
+- **Today:** everything the OS does after that.
+:::
+::::
+
+# Part 2: The Manager's Jobs
+
+## The OS shares, translates, organizes, and guards
+
+| Verb | The job (Tech+ 3.2) | For example |
+|:--|:--|:--|
+| **Shares** | Task and process management | gives each running program its turn on the central processing unit (CPU) and its own part of random access memory (RAM) |
+| **Translates** | Device management | talks to the printer through its driver |
+| **Organizes** | Disk management | keeps track of which parts of the drive hold which file |
+| **Organizes** | Application management | installs, updates, starts, and removes apps |
+| **Guards** | Access control | decides who may sign in, and what each account may change |
+
+[The answer to "What is it doing for you?" Five jobs [@comptia2024techplus].]{.source-line}
+
+## Processes share the CPU and RAM
+
+:::: {.columns}
+::: {.column width="58%"}
+![The sizes, in gigabytes (GB), are made up, to show the idea.](../images/diagrams/process-share.webp){fig-alt="Top: a time line labeled CPU, made of colored blocks in turn: Music, Browser, Chat, Browser, Backup, and so on, never two at once. Bottom: a bar labeled RAM, 8 gigabytes (GB), split into blocks: OS 2 GB, Music 0.5 GB, Browser 2 GB, Chat 1 GB, Backup 1 GB, free 1.5 GB. A line reads: One process cannot change another's block of RAM."}
+:::
+
+::: {.column width="42%"}
+- A **process** is a program that is running [@ms_usermode].
+- Many run at once. Most have no window.
+- Each gets short turns on the CPU [@linux_cfs], and its own part of RAM [@ms_usermode].
+:::
+::::
+
+::: {.more}
+**Task and process management.** Open an app, and the OS makes a process for it [@ms_usermode]. One CPU core runs one process at a time, so the OS gives each a short turn, again and again. Each process also gets its own part of RAM, Lecture 4's workbench, which no other process can change [@ms_usermode].
+
+**Many at once, really?** A CPU with several cores (Lecture 4) can run one process on each core at the same moment. A laptop usually has far more processes than cores, so most of them still take turns. The turns are short enough that you do not notice them. The Linux kernel's documentation puts it plainly: "On real hardware, we can run only a single task at once" [@linux_cfs].
+:::
+
+## Check your understanding {.check .reading-only}
+
+A laptop with one CPU core plays music while you type an essay. How can it do both?
+
+A.  The music app and the word processor share one process
+B.  The OS switches between the two processes many times a second
+C.  The music plays from the drive, so it needs no CPU
+D.  The word processor waits until the song ends
+
+::: {.answer}
+**B.** The OS gives each process short turns on the CPU, so both seem to run at once. Each app has its own process (A). Playing music takes CPU time like anything else (C). And nothing waits for the song to end (D), because the turns are short.
+:::
+
+## When RAM fills, the OS borrows the drive, and everything slows
+
+:::: {.columns}
+::: {.column width="45%"}
+| Open at once | Memory |
+|:--|--:|
+| The OS itself | 3 GB |
+| Browser | 2.5 GB |
+| Game | 4 GB |
+| **Needed** | **9.5 GB** |
+| **Installed** | **8 GB** |
+
+[An example, with made-up numbers.]{.source-line}
+:::
+
+::: {.column width="55%"}
+- From Lecture 4: RAM must hold everything that is open at once. The OS needs its own share too.
+- **New:** when RAM runs low, the OS moves some data out to a file on the drive. It moves it back when an app needs it [@ms_vas; @ms_pagefile].
+- The drive is far slower than RAM (Lecture 4). Nothing crashes, but **everything slows down**.
+:::
+::::
+
+::: {.more}
+Windows calls the file on the drive the **page file** (or paging file): "an optional, hidden system file on a hard disk" [@ms_pagefile]. The OS moves memory in small blocks called pages, "typically 4 kilobytes in size" [@ms_vas]. The whole idea is often called **virtual memory**, and moving the pages is called **paging**. Tech+ does not ask for these names. A phone handles a full RAM differently; see Part 3.
+:::
+
+## Predict
+
+This laptop needs 9.5 GB and has 8 GB.
+
+Write down what the user will notice. Then write what you would do about it today, without buying anything.
+
+. . .
+
+**They notice:** switching between apps is slow, and the drive is busy.
+
+**Do today:** close what you are not using. Microsoft gives the same advice: find the program that uses the most memory, and close it if you are not using it [@ms_vs_unresp]. The next slide shows how to find it.
+
+## The task manager shows what is running
+
+![A drawn table, not a screenshot. Two of the rows belong to the OS itself.](../images/diagrams/task-table.webp){fig-alt="A table with four columns: Process, Status, CPU, Memory. Rows: Slide show, Not responding, 0%, 1.9 GB, with a warning triangle. Browser, Running, 4%, 2.4 GB. Word processor, Running, 1%, 0.8 GB. Music, Running, 2%, 0.4 GB. System (the OS itself), Running, 3%, 1.2 GB, in gray. Security service (part of the OS), Running, 1%, 0.6 GB, in gray. Last row: All processes, 11%, 7.3 of 8 GB." width="780px" fig-align="center"}
+
+- **Windows:** Task Manager. Press **Ctrl + Shift + Esc** [@ms_vs_unresp].
+- **macOS:** Activity Monitor [@apple_perftools]. **Linux:** a system monitor app, or the command `top`.
+
+::: {.more}
+All three tools list the running processes with their share of the CPU and their memory [@apple_perftools]. Windows Task Manager also has a **Startup** tab: the apps that start every time you sign in [@ms_speedup]. On a Mac, Activity Monitor is in the Utilities folder. On Linux, type `top` in a terminal; Lecture 8 shows how.
+:::
+
+## How to deal with an app that has stopped responding
+
+1. **Wait** a short time. Save your work in your other apps.
+2. **Open** the task manager.
+3. **Read** the list. Which app says "Not responding"? If none does, which app is using nearly all the CPU or the memory?
+4. **End** that one task. Never end a process that belongs to the OS.
+5. **Check what it cost.** Anything that app had not saved is lost.
+6. **If it happens again,** treat it as a problem to troubleshoot (Lecture 6).
+
+::: {.more}
+Windows marks an app "(Not Responding)" when it has not answered for five seconds and you try to use it [@ms_recovery]. Some apps are built to save your work before they close [@ms_recovery]; most of the time, you cannot count on it. Ending a task frees that app's memory, and RAM keeps nothing once it is freed (Lecture 4). That is why step 5 asks what you lose. Each app runs in its own process, so ending one app does not end the others [@ms_usermode].
+:::
+
+## Worked example: the frozen slide show
+
+:::: {.columns}
+::: {.column width="38%"}
+![](../images/diagrams/task-table-slide-show.webp){fig-alt="The same task-manager table. The Slide show row, Not responding, 0% CPU, 1.9 GB, is outlined in red."}
+:::
+
+::: {.column width="62%"}
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| Wait | still frozen after a minute; save the essay |
+| Open | Ctrl + Shift + Esc |
+| Read | the slide show: "Not responding" |
+| End | End task on the slide show only |
+| Cost | its changes since the last save are gone |
+| Again? | troubleshoot it: what changed? |
+:::
+:::
+::::
+
+. . .
+
+**A restart also works,** but it ends every app, and it does not tell you which app was the problem.
+
+::: {.more}
+Ending the slide show also frees its 1.9 GB of RAM. Leave the two rows that belong to the OS alone. A restart ends every process, so it fixes the freeze too. But it closes the essay as well, and it hides the cause. It is a fix, not a diagnosis (Lecture 6).
+:::
+
+## Disk management: organizing the drive
+
+:::: {.columns}
+::: {.column width="50%"}
+![The same 512 GB drive, a year apart. The numbers are made up.](../images/diagrams/disk-bar.webp){fig-alt="Two bars. Last year, a 512 GB drive: OS and apps 90 GB, your files 150 GB, free 272 GB. Now, the same drive: OS and apps 90 GB, your files 410 GB, free 12 GB. Below, a small red box with a cross: A 20 GB video will not fit: the save fails."}
+:::
+
+::: {.column width="50%"}
+- **Format:** put a **file system** on a drive, such as Lecture 6's exFAT [@ms_format].
+- **Volumes:** parts of a drive, such as C:. The OS reports each one's free space [@ms_diskmgmt].
+- A save **fails** if the file is bigger than the free space.
+- **To make room,** remove what nobody needs, or move it to another drive.
+:::
+::::
+
+::: {.more}
+When you clean up a drive, a file's owner and the date it was last opened help you decide what to keep. Formatting "can delete all data on the disk," so it is something you do to a new or empty drive [@ms_format]. Windows' Disk Management tool shows "each drive on your computer and all partitions in each drive," with "the amount of space allocated or used" [@ms_diskmgmt]. **Does a full drive slow a computer?** Many people say so. This course found no source to cite for it, so we do not claim it. One thing is certain: the page file lives on the drive [@ms_pagefile], so a full drive leaves the OS less room to borrow when RAM fills.
+:::
+
+## Device management: one driver per device
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/device-stack.webp){fig-alt="Three stacked layers: App, Operating system, Driver. On the left, cyan arrows go down from the app to a printer: print this page, then a print job, then the printer's own commands. On the right, gold arrows go up from a keyboard to the app: a code for the key, then key A pressed, then the letter A."}
+:::
+
+::: {.column width="52%"}
+- **Recap (Lecture 6):** the OS detects a device, loads its driver, and gives every app one way to use it.
+- **New:** the OS also decides who uses a device when two apps want it at once, such as two apps and one camera.
+:::
+::::
+
+## Application management: install, update, start, remove
+
+- The OS **installs** apps, often from an **application store**; keeps them **updated**; decides which **start** when you sign in; and **removes** them.
+- **Starting at sign-in has a cost.** Each app that starts at sign-in takes its share of RAM from then on, used or not. Turn it off, and the app still opens when you need it; it just takes a moment the first time [@ms_speedup].
+- **Updates** fix faults and often need a restart. You choose when, or the OS chooses for you.
+- **Permissions:** apps must ask before they use the camera or the microphone (Lecture 6) [@ms_camera_perm; @apple_camera].
+
+## Access control: who are you, and what may you do?
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/accounts.webp){fig-alt="A table with two columns, Standard and Administrator. Run apps and save your own work: a tick for both. Change the time zone: a tick for both. Change the computer's clock: a cross, asks an administrator, for Standard; a tick, after a Yes, for Administrator. Install software for everyone: the same as the clock."}
+:::
+
+::: {.column width="50%"}
+- You sign in to a **user account**. An **administrator** may change things for everyone; a **standard** account may not [@ms_uac].
+- **Use a standard account** every day. Microsoft recommends it [@ms_uac].
+- **Signing out** closes your apps. **Switching users** leaves them open, using RAM.
+:::
+::::
+
+::: {.more}
+When a standard account tries to install software, the OS stops and asks for an administrator's password [@ms_uac]. Even an administrator works with standard rights most of the time. When a task needs more, Windows shows a **consent prompt** (Yes or No) to an administrator and a **credential prompt** (an administrator's password) to a standard user [@ms_uac]. Microsoft says the prompt "ensures that no malicious software can be silently installed" [@ms_uac]. Lecture 8 shows permissions on single files, and Lecture 22 returns to proving who you are.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Which account should you use for everyday work, and why?
+
+A.  Administrator, so nothing ever stops to ask you
+B.  Standard, so that software cannot change the computer for everyone without an administrator's approval
+C.  Administrator, because a standard account cannot save files
+D.  Standard, because it makes apps run faster
+
+::: {.answer}
+**B.** A standard account can do everyday work. Changes for everyone, such as installing software, need an administrator to approve them first. A is exactly the risk: nothing stops a bad installer. A standard account can save your own files (C), and the account type does not change app speed (D).
+:::
+
+## Discuss {.prompt}
+
+[Have you used a computer where you were not allowed to install or change something: at school, at work, or at home? Who decided, and was it a fair limit?]{.prompt-question}
+
+## Linux began in 1991 and now runs inside every Android phone {.perspective}
+
+<!-- TODO image G2: a student's desk in 1991, a beige PC with a CRT monitor (images/sheets/s11-l07-scenes.md). No existing image fits, so the slide has no art for now. -->
+
+- **Unix** began at Bell Labs, about 1970 [@spinellis_unix]. Many later systems copied its design.
+- **Linux** is "a clone of the operating system Unix, written from scratch by Linus Torvalds" with help from people across the internet [@linux_readme]. His copyright in its code starts in **1991** [@linux_fork].
+- Anyone may use and change Linux's code. Today, "the foundation of the Android platform is the Linux kernel" [@android_platform].
+
+::: {.more}
+Linux's code is public. Anyone can read the kernel's source, and the oldest copyright lines in it still read "Copyright (C) 1991, 1992 Linus Torvalds" [@linux_fork]. A research project by Diomidis Spinellis has rebuilt Unix's history as one long record of changes: from 1970, when it was "a 2.5 thousand line kernel and 48 commands," to "a widely-used 41 million line system" in 2025 [@spinellis_unix]. macOS and Windows have their own histories; Lecture 8 looks at where windows and the mouse came from.
+:::
+
+# Part 3: Four Kinds of Operating System
+
+## The same jobs on four kinds of machine
+
+| Type | Built for | Examples |
+|:--|:--|:--|
+| **Mobile device** | one person, a touch screen, a battery | Android, iOS |
+| **Desktop / workstation** | one person at a desk: keyboard, mouse, many windows | Windows, macOS, Linux, ChromeOS |
+| **Server** | many people over a network, often with no screen | Windows Server |
+| **Embedded** | one fixed job inside a device | a cash machine, a kiosk, a car's dashboard |
+
+[Every type does the same five jobs. Sources: @android_platform; @ms_server; @ms_iot; @android_cars.]{.source-line}
+
+## Mobile and desktop: one person, one screen
+
+![](../images/diagrams/os-personal-devices.webp){fig-alt="A row of five devices, labeled: Smartphone, Tablet, Laptop, Desktop, and Console." width="1000px" fig-align="center"}
+
+- **Mobile:** apps usually come from an application store [@apple_review]. When memory runs low, Android ends apps you are not using [@android_process]. A desktop moves memory to the drive instead (slide 13).
+- **Desktop:** many windows at once, and apps from many sources. A game console and a smart television run an OS too.
+
+::: {.more}
+Android keeps recently used apps in memory as "cached" processes, so you can switch back quickly. When memory is needed elsewhere, "the system is free to kill" them [@android_process]. A well-written app saves its place first, so you may not notice. **Borderline cases:** the four types are a way to sort, not strict boxes. Where would you put a game console, or a smart television? Each has an OS of its own, built for one screen and one kind of use.
+:::
+
+## Server and embedded: no one is sitting at them
+
+![](../images/diagrams/os-unattended-devices.webp){fig-alt="A row of five devices, labeled: Server, Router, Thermostat, Smart lock, and Doorbell." width="1000px" fig-align="center"}
+
+- **Server:** runs services for many people across a network (Lecture 1). Often installed with no desktop at all, and managed from another computer [@ms_server].
+- **Embedded:** built into a device for one fixed job [@ms_iot]. Some cars have an Android system built into the dashboard [@android_cars], and a car has many small computers that talk over a network (Lecture 1's controller area network, or CAN).
+
+::: {.more}
+Windows Server's "Server Core" is a "minimal installation without graphical interface," managed "via PowerShell, SConfig, or remote tools" [@ms_server]. Windows also "powers many ... medical devices, digital signage, kiosks, and other fixed purpose devices" [@ms_iot]. Some embedded systems use a **real-time operating system (RTOS)**, built for "deeply embedded applications" [@threadx]. Real-time means the system must respond within a fixed time, every time: the brakes cannot wait for a turn on the CPU.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Match each device to the kind of OS it most likely runs.
+
+| Device | Kind of OS |
+|:--|:--|
+| 1. A tablet | A. Server |
+| 2. A machine that stores a company's shared files | B. Embedded |
+| 3. A coffee machine with a touch screen | C. Desktop / workstation |
+| 4. A designer's computer with two monitors | D. Mobile device |
+
+::: {.answer}
+**1-D, 2-A, 3-B, 4-C.** The tablet is one person's touch device. The file machine serves many people over a network. The coffee machine has one fixed job, even with a screen. The designer works at a desk with many windows.
+:::
+
+## Who decides which apps you may install? {.perspective}
+
+- In a **walled garden**, the maker of the OS runs the only app store and approves every app.
+- **For it,** in Apple's words: "every app is reviewed by experts," and "we also scan each app for malware" [@apple_review].
+- **Against it** (our summary): one company decides what runs on a device you own. It also takes a share of each sale: 15% from small developers, more from larger ones [@apple_sbp].
+- **The rules are changing by region.** In the European Union, Apple now allows other app stores [@apple_dma]. In the United States, a 2025 court decision changed its rules on links in apps [@apple_us_ruling].
+
+::: {.more}
+Apple says it made its European changes "to comply with the Digital Markets Act (DMA)," a European Union law. Since 2024, developers there can "distribute on alternative app marketplaces" and "distribute directly from their website" [@apple_dma]. In the United States, Apple updated its rules on May 1, 2025, "for compliance with a United States court decision regarding buttons, external links, and other calls to action in apps" [@apple_us_ruling]. Android has always allowed other sources: an app can come from a store, a website, or even an email, once you "opt in for installing unknown apps" [@android_altdist]. Installing from outside a store is often called **sideloading**. We could not open a source that states the other side's case in its own words, so the "against" point above is this course's summary.
+:::
+
+## Discuss {.prompt}
+
+[Should the company that makes your phone's OS decide which apps you can install? Is your answer the same for a child's phone, a work laptop, and a car?]{.prompt-question}
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "My laptop got very slow."
+
+Which step comes first, and what would you ask? What would you check?
+
+::: {.answer}
+**Identify the problem** first. Ask: when did it start? Did anything change, such as an update or a new app? Is it slow right after you sign in, or only later? Then **question the obvious** in the task manager: the CPU column, the memory column, the apps that start at sign-in, and the free space on the drive. And ask when the laptop was last restarted.
+:::
+
+## Play: Be the OS for a Day {.scrollable}
+
+Set up the office's shared computer, run the day, read the log, and try again. Start in class; finish at home and hand in the code for a clean day.
+
+::: {.game kind="osday"}
+:::
+
+## Career spotlight: software developers {.career}
+
+<!-- TODO image G3: a software developer at a desk with two monitors (images/sheets/s11-l07-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** design, build, and test the apps we use.
+- **How people start:** usually a bachelor's degree [@bls_software].
+- **Pay and outlook:** median pay of $134,040 (May 2025). Jobs are projected to grow 10% from 2025 to 2035, "much faster than average." These figures cover software developers, quality assurance analysts, and testers together [@bls_software].
+- **Why here:** every app is written to ask an operating system for what it needs.
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 8: Files, Processes, and the Command Line.** What really happens when you double-click a file?
+:::
+
+::: {.column width="45%"}
+![](../images/diagrams/files-devices-unlabeled.webp){fig-alt="A laptop, a flash drive with its cap off, and a solid-state drive."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Operating system (OS)
+: The software that manages a computer's hardware and runs its other programs.
+
+Application (app)
+: A program that does a job for the user, such as a browser or a game, by asking the OS for what it needs.
+
+Interface
+: The point where two parts meet and pass requests between them; the OS is the interface between apps and hardware.
+
+Kernel
+: The core of the operating system, which runs with full control of the hardware.
+
+Process
+: A program that is running, with its own share of memory and turns on the CPU.
+
+Task manager
+: A tool that lists the running processes with their CPU and memory use, and can end one.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Not responding
+: The status of an app that has stopped answering the OS, so it cannot be used.
+
+File system
+: The way a drive is organized so it can hold files, such as exFAT (Lecture 6).
+
+Format
+: To put a new file system on a drive, which can erase what was on it.
+
+Volume
+: A part of a drive that the OS uses as one unit, such as C:.
+
+Free space
+: The part of a drive that does not yet hold files.
+
+Access control
+: The OS's job of deciding who may sign in and what each account may do.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Standard account and administrator account
+: A standard account does everyday work; an administrator account may also change things for everyone.
+
+Mobile, desktop, server, and embedded OS
+: Operating systems built for a touch device, a desk, many users over a network, or one job inside a device.
+
+RTOS
+: Real-time operating system: an embedded OS built to respond within a fixed time.
+
+Application store and walled garden
+: A store where an OS maker offers approved apps; a walled garden allows apps only from there.
+
+CPU, RAM, GB, and CAN
+: Central processing unit, random access memory, gigabyte, and controller area network, from Lectures 1, 3, and 4.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the Steward (sheet s10).
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

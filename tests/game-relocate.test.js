@@ -58,7 +58,7 @@ test("prices for one job differ by at least 20%, so rounding never decides", () 
   const gap = (a, b) => Math.max(a, b) >= 1.2 * Math.min(a, b);
   games.forEach(({ scn }) => {
     const p = scn.prices;
-    assert.ok(gap(p.webIaas, p.webPaas) && gap(p.accIaas, p.accSaas) && gap(p.emailIaas, p.emailSaas * scn.people), scn.code);
+    assert.ok(gap(p.webIaas, p.webPaas) && gap(p.emailIaas, p.emailSaas * scn.people), scn.code);
     assert.ok(gap(p.nasS.price, p.nasL.price) && gap(scn.hosts.small.price, scn.hosts.medium.price) && gap(scn.hosts.medium.price, scn.hosts.large.price), scn.code);
     // The hire never brings the files within 10% of the small NAS's size.
     assert.ok(Math.abs(scn.filesAfter - p.nasS.cap) >= 0.1 * p.nasS.cap, scn.code);
@@ -79,11 +79,38 @@ test("every rule the log gives is traced to a slide, and every problem is explai
   });
 });
 
-test("the log runs in date order, from January to 31 December", () => {
+test("one copy is not a backup: data on premises with no second copy always costs a star", () => {
+  const prem = (s) => ["files", "email", "accounts"].some((w) => R.onPrem(s, w));
+  games.forEach(({ scn, best }) => {
+    // The best plan has a second copy exactly when it keeps something on premises.
+    assert.equal(best.setup.copy, prem(best.setup), scn.code);
+    if (!prem(best.setup)) return;
+    const run = R.play(scn, { ...best.setup, copy: false }, [], ideal);
+    assert.ok(run.totals.problems.length > 0, scn.code);
+    // The year's end says why (one copy is not a backup), unless a failed drive already lost it all.
+    assert.ok(run.log.some((l) => l.kind === "bad" && (l.text.includes(R.RULES.copy) || l.text.includes(R.RULES.drive))), scn.code);
+  });
+});
+
+test("a run over budget names the biggest lines of the bill; over the hours, where they went", () => {
+  games.slice(0, 30).forEach(({ scn }) => {
+    const big = R.play(scn, { files: "nasL", email: "guest", accounts: "guest", web: "paas", host: "large", copy: true }, [], ideal);
+    if (big.totals.overBudget) assert.ok(big.log.some((l) => /^The biggest lines of the bill: the large host bought once/.test(l.text)), scn.code);
+    const run = R.play(scn, R.firstSetup(scn), [], ideal);
+    if (run.totals.overHours) assert.ok(run.log.some((l) => /^Where most of the owner's hours went: /.test(l.text)), scn.code);
+  });
+});
+
+test("the brief is short: under 350 words", () => {
+  games.forEach(({ scn }) => assert.ok(R.brief(scn).split(/\s+/).length < 350, scn.code));
+});
+
+test("the log runs in date order, from January to 31 December, and each day's first line gives its date", () => {
   games.slice(0, 60).forEach(({ scn, best }) => {
     [R.firstSetup(scn), best.setup, ...spec.setups(scn, best)].forEach((setup) => {
       const log = R.play(scn, setup, [], ideal).log;
       log.forEach((l, i) => assert.ok(i === 0 || l.day >= log[i - 1].day, `${scn.code}: ${l.text}`));
+      log.forEach((l, i) => assert.ok(l.time === null && (i > 0 && l.day === log[i - 1].day || /^\d+ [A-Z][a-z]+\. /.test(l.text)), `${scn.code}: ${l.text}`));
       assert.ok(log[0].day < 200 && log[log.length - 1].day === 1231, scn.code);
     });
   });

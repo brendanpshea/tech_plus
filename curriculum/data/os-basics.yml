@@ -1,0 +1,269 @@
+# Operating system basics: what an OS is, processes, sharing the CPU, memory when RAM is full,
+#   disk management and formatting, and standard vs. administrator accounts
+#   for the lecture "What an Operating System Does" (Lecture 7): slides 8, 12, 13, 18, 21, and the
+#   reading-version .more blocks on the kernel, paging, a full drive, and multi-core CPUs.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file
+#   - Same conventions as curriculum/data/troubleshooting.yml. Every factual item carries source_urls (full
+#     records are in the `sources` list at the bottom, matched by url).
+#   - status: confirmed   = read in the cited source's text as the source's `read_via` describes
+#   - status: computed    = an inference made by the researcher (Claude) from confirmed items; the reasoning is shown
+#   - status: unverified  = could not be checked against a source opened in this session; do NOT state in the
+#                           lecture as fact. These are collected in the `unverified` list at the end.
+#   - Text in `quote` fields is copied from the source. Normalizations only: curly quotes and dashes converted
+#     to ASCII, extra whitespace collapsed, Markdown link syntax dropped.
+#   - read_via values:
+#       github_source = the Markdown or source file that a published page is built from, read from
+#                       raw.githubusercontent.com (Microsoft publishes Microsoft Learn's text in public
+#                       MicrosoftDocs repositories; the Linux kernel's documentation is in the kernel tree).
+#                       learn.microsoft.com itself could not be reached from this session, so each record's
+#                       `published_at` URL is inferred from the file's path and was NOT opened.
+#       raw_html      = the page's HTML, fetched with curl and read as text
+#       repo_file     = copied from a file in this repository
+#   - Network: this session could reach developer.android.com, developer.apple.com and
+#     raw.githubusercontent.com. learn.microsoft.com, support.microsoft.com, support.apple.com, bls.gov,
+#     kernel.org, computerhistory.org and Google Groups were refused by the session's network proxy.
+#     WebSearch result summaries were used only to find pages, never as a source.
+#   - Downloads are in build/downloads/l07/ (not tracked). No Wikipedia. No email address in any request.
+
+meta:
+  topic: "What an operating system is; processes; time sharing; memory when RAM is full; disk management and formatting; standard and administrator accounts"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    comptia2024techplus: "already in refs.bib - objective 3.2's wording ('Interface between applications and hardware')"
+    ms_usermode: "Microsoft, 'User Mode and Kernel Mode' (process, private address space, kernel mode)"
+    ms_vas: "Microsoft, 'Virtual Address Spaces' (pages saved to a disk file when physical memory is low)"
+    ms_pagefile: "Microsoft, 'Introduction to Page Files'"
+    linux_cfs: "Linux kernel documentation, 'CFS Scheduler' (a CPU runs one task at a time)"
+    ms_diskmgmt: "Microsoft, 'Overview of Disk Management'"
+    ms_format: "Microsoft, 'format' command reference"
+    ms_uac: "Microsoft, 'How User Account Control Works'"
+  headline_findings:
+    - "Microsoft: 'When you launch an application in user mode, Windows creates a *process* for it.' Each process gets a private virtual address space, so 'one application can't modify another application's data.'"
+    - "Microsoft: 'Applications operate in user mode. Core operating system components function in kernel mode.'"
+    - "Microsoft: 'When physical memory is low, the memory manager saves pages of physical memory (typically 4 kilobytes in size) to a disk file. The system moves pages of data or code between physical memory and the disk as needed.'"
+    - "Linux kernel documentation: 'On real hardware, we can run only a single task at once' (per CPU), so the scheduler gives each task timeslices."
+    - "Microsoft (UAC): 'The recommended and more secure method of running Windows Server 2012 is to make your primary user account a standard user account.' Standard users get a credential prompt, administrators a consent prompt, before a task that needs administrator access."
+    - "No source opened in this session says that a nearly full system drive slows a computer. The slide says only that a save fails when the file is larger than the free space (computed), and the .more block says why the course does not claim more."
+
+# ---------------------------------------------------------------------------
+# 1. THE OS AS THE INTERFACE; KERNEL MODE
+# ---------------------------------------------------------------------------
+os_interface:
+  claim: "CompTIA Tech+ objective 3.2 lists the purposes of an operating system, first among them 'Interface between applications and hardware'."
+  status: confirmed
+  read_via: repo_file
+  source_file: curriculum/objectives.yml
+  bib_key: comptia2024techplus
+  quote: "Interface between applications and hardware"
+  lecture_use: "Slide 8. The definition on the slide ('the software that manages the hardware and runs the other programs') is the course's own wording, built from this item and from ms_usermode below; it is not quoted from a source."
+
+kernel_mode:
+  claim: "Apps run in user mode; the core of the OS runs in kernel mode."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/gettingstarted/user-mode-and-kernel-mode.md
+  bib_key: ms_usermode
+  quote: "Applications operate in user mode. Core operating system components function in kernel mode. Although many drivers operate in kernel mode, some can function in user mode."
+  lecture_use: "Reading .more on slide 8 (the kernel named only)."
+
+# ---------------------------------------------------------------------------
+# 2. PROCESSES AND SHARING THE CPU
+# ---------------------------------------------------------------------------
+process:
+  claim: "Starting an app makes a process; each process has its own private memory, which other apps cannot change."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/gettingstarted/user-mode-and-kernel-mode.md
+  bib_key: ms_usermode
+  quotes:
+    - "When you launch an application in user mode, Windows creates a *process* for it. This process provides the application with a private *virtual address space* and a private *handle table*."
+    - "Since each application's virtual address space is private, one application can't modify another application's data. Each application runs in isolation. This approach ensures that if an application crashes, it doesn't affect other applications or the operating system."
+  lecture_use: "Slides 12 and 16 (ending one app does not end the others), D2's last line."
+
+time_sharing:
+  claim: "A CPU runs one task at a time; the OS's scheduler gives each task turns (timeslices) so that they seem to run together."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/torvalds/linux/master/Documentation/scheduler/sched-design-CFS.rst
+  bib_key: linux_cfs
+  quotes:
+    - "80% of CFS's design can be summed up in a single sentence: CFS basically models an 'ideal, precise multi-tasking CPU' on real hardware."
+    - "On real hardware, we can run only a single task at once, so we have to introduce the concept of 'virtual runtime.' The virtual runtime of a task specifies when its next timeslice would start execution on the ideal multi-tasking CPU described above."
+  lecture_use: "Slide 12 and D2. 'Many times a second' on the slide and in D2 is the researcher's plain-words gloss of timeslices; the document gives no rate. Kept as a gloss, see unverified."
+
+# ---------------------------------------------------------------------------
+# 3. WHEN RAM IS FULL
+# ---------------------------------------------------------------------------
+memory_full:
+  claim: "When physical memory (RAM) runs low, Windows saves pages of memory to a file on the disk and moves them back as needed."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/gettingstarted/virtual-address-spaces.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/introduction-to-the-page-file.md
+  bib_key: [ms_vas, ms_pagefile]
+  quotes:
+    - "A program can use a range of virtual addresses to access a memory buffer larger than the available physical memory. When physical memory is low, the memory manager saves pages of physical memory (typically 4 kilobytes in size) to a disk file. The system moves pages of data or code between physical memory and the disk as needed."
+    - "A page file (also known as a 'paging file') is an optional, hidden system file on a hard disk."
+    - "Page files enable the system to remove infrequently accessed modified pages from physical memory to let the system use physical memory more efficiently for more frequently accessed pages."
+  linux_note:
+    status: confirmed
+    read_via: github_source
+    source_urls: [https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/concepts.rst]
+    quote: "The pages that can be freed at any time, either because they cache the data available elsewhere, for instance, on a hard disk, or because they can be swapped out, again, to the hard disk, are called `reclaimable`."
+  slow_because_drive_is_slower:
+    status: computed
+    reasoning: "Lecture 4's memory ladder (diagrams/memory_ladder.py and the Lecture 4 slides) shows a drive is far slower than RAM. Data that has been moved to the drive must come back before an app can use it, so the computer slows. No source opened here measures the slowdown."
+  lecture_use: "Slide 13 (the OS borrows the drive and everything slows), .more on paging. 'Virtual memory' and 'paging' stay names in the reading only (plan, open question 1)."
+
+close_unused_apps:
+  claim: "Microsoft's advice for a computer that is out of memory: find the apps using the most memory in Task Manager and close those you are not using."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory.md
+  bib_key: ms_vs_unresp
+  quote: "If you notice a program that consumes a large memory and you aren't actively using it, close that program. When you close such programs, the system and Visual Studio can become more stable."
+  lecture_use: "Slide 14's reveal."
+
+# ---------------------------------------------------------------------------
+# 4. DISK MANAGEMENT AND FORMATTING
+# ---------------------------------------------------------------------------
+disk_management:
+  claim: "Windows' Disk Management shows each drive and its partitions with the space allocated or used, and can set up a new drive, extend or shrink a volume, and change a drive letter."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/storage/disk-management/overview-of-disk-management.md
+  bib_key: ms_diskmgmt
+  quotes:
+    - "Disk Management is a system utility in Windows for advanced storage operations. You can use the utility to see information about each drive on your computer and all partitions in each drive. The utility shows partition details, including statistics and the amount of space allocated or used."
+    - "Windows typically includes three partitions on your main drive, which is usually the *C:\\* drive"
+    - "Local Disk (C:) | Stores the Windows operating system installation. Common storage location for other apps and files."
+
+format:
+  claim: "Formatting creates a file system on a disk; a new disk must be formatted before use, and formatting can delete all data on it."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/format.md
+  bib_key: ms_format
+  quotes:
+    - "The **format** command creates a new root directory and file system for the disk. It can also check for bad areas on the disk, and it can delete all data on the disk. To be able to use a new disk, you must first use this command to format the disk."
+    - "Specifies the type of file system (FAT, FAT32, NTFS, exFAT, ReFS, or UDF)."
+  lecture_use: "Slide 18 (Lecture 6's exFAT was a disk-management choice)."
+
+save_fails_when_full:
+  claim: "A file cannot be saved to a drive whose free space is smaller than the file."
+  status: computed
+  reasoning: "Arithmetic on the drive's reported free space (ms_diskmgmt shows space allocated or used). D4's numbers (512 GB drive, 12 GB free, a 20 GB video) are illustrative."
+
+# ---------------------------------------------------------------------------
+# 5. ACCOUNTS: STANDARD AND ADMINISTRATOR
+# ---------------------------------------------------------------------------
+accounts:
+  claim: "A standard account and an administrator account differ in what they may change. Tasks that need administrator access make the OS stop and ask: a consent prompt for an administrator, a credential prompt (an administrator's password) for a standard user. Microsoft recommends a standard account for everyday use."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/security/user-account-control/how-user-account-control-works.md
+  bib_key: ms_uac
+  quotes:
+    - "With UAC, applications and tasks always run in the security context of a non-administrator account, unless an administrator specifically authorizes administrator-level access to the system."
+    - "The recommended and more secure method of running Windows Server 2012 is to make your primary user account a standard user account."
+    - "With UAC enabled, Windows Server 2012 prompts for consent or prompts for credentials of a valid local administrator account before starting a program or task that requires a full administrator access token. This prompt ensures that no malicious software can be silently installed."
+    - "The consent prompt is presented when a user attempts to perform a task that requires a user's administrative access token."
+    - "The credential prompt is presented when a standard user attempts to perform a task that requires a user's administrative access token."
+    - "Standard users can view the clock and change the time zone, but a full administrator access token is required to change the local system time."
+  note: "The page is written for Windows Server 2012; the same User Account Control appears in Windows client versions, but this file confirms it only for the page as written. D5's four rows come from these quotes: run apps (both), time zone (both), the system clock (administrator only), installing software (stops and asks)."
+  lecture_use: "Slide 21 and D5."
+
+sign_out_vs_switch:
+  claim: "Switching users leaves the first user's apps running (and holding RAM); signing out closes them."
+  status: unverified
+  note: "No Microsoft or Apple page on fast user switching could be opened. The slide states it as the rule the game uses, in plain words, without a citation; see unverified."
+
+# ---------------------------------------------------------------------------
+# UNVERIFIED (do not state as fact without a new source)
+# ---------------------------------------------------------------------------
+unverified:
+  - claim: "A nearly full system drive slows the whole computer."
+    why: "No source opened. Searched for a Microsoft page; the one found (speed up a Windows 8.1 computer) recommends Disk Cleanup but does not say a full drive slows the computer."
+    lecture_impact: "Cut from slide 18. The .more block says only that the page file lives on the drive (ms_pagefile), so the OS needs free space there to borrow."
+  - claim: "Switching users keeps the first person's apps open in RAM; signing out closes them."
+    why: "No vendor page opened."
+    lecture_impact: "Kept on slide 21 as a plain statement without a citation, because the game's judge uses it; flagged here for a source."
+  - claim: "The OS switches between processes 'many times a second'."
+    why: "The Linux CFS document describes timeslices but gives no rate in the passage read."
+    lecture_impact: "Kept as a gloss on slide 12 and in D2."
+  - claim: "Early computers ran one program at a time, written for one machine."
+    why: "No history source on batch processing or early operating systems could be opened."
+    lecture_impact: "Cut from slide 7; the slide is a thought experiment only."
+
+sources:
+  - file: curriculum/objectives.yml
+    publisher: "CompTIA (repository transcription of the FC0-U71 exam objectives)"
+    title: "CompTIA Tech+ Certification Exam Objectives, FC0-U71 (refs.bib: comptia2024techplus)"
+    accessed: "2026-12-21"
+    read_via: repo_file
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/gettingstarted/user-mode-and-kernel-mode.md
+    published_at: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+    publisher: Microsoft
+    title: "User Mode and Kernel Mode"
+    date_shown: "ms.date 10/28/2025"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/gettingstarted/virtual-address-spaces.md
+    published_at: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces
+    publisher: Microsoft
+    title: "Virtual Address Spaces"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/introduction-to-the-page-file.md
+    published_at: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file
+    publisher: Microsoft
+    title: "Introduction to Page Files"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/torvalds/linux/master/Documentation/scheduler/sched-design-CFS.rst
+    publisher: "The Linux kernel documentation (kernel source tree)"
+    title: "CFS Scheduler"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/mm/concepts.rst
+    publisher: "The Linux kernel documentation (kernel source tree)"
+    title: "Concepts overview (memory management)"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory.md
+    published_at: https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory
+    publisher: Microsoft
+    title: "Visual Studio might become unresponsive if the system runs out of memory"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/storage/disk-management/overview-of-disk-management.md
+    published_at: https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management
+    publisher: Microsoft
+    title: "Overview of Disk Management"
+    date_shown: "ms.date 06/24/2025"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/format.md
+    published_at: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/format
+    publisher: Microsoft
+    title: "format"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/security/user-account-control/how-user-account-control-works.md
+    published_at: https://learn.microsoft.com/en-us/windows-server/security/user-account-control/how-user-account-control-works
+    publisher: Microsoft
+    title: "How User Account Control Works"
+    accessed: "2026-12-21"
+    read_via: github_source

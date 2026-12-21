@@ -199,7 +199,8 @@
   function widgets(changed) {
     const el = Play.element;
     const done = changed || (() => {});
-    const panel = (title, tag, children) => el("section", { class: "run-panel" }, [
+    // A div, not a section: in the slides Reveal.js takes every section for a slide.
+    const panel = (title, tag, children) => el("div", { class: "run-panel", role: "group", "aria-label": title }, [
       el("h4", { class: "run-panel-title" }, [el("span", { text: title }), ...(tag ? [el("span", { class: "run-tag", text: tag })] : [])]),
       ...children]);
     const note = (text) => el("p", { class: "lab-muted run-note", text });

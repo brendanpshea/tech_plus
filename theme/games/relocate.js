@@ -17,6 +17,10 @@
 //     plans (everything in the cloud, everything on the biggest host, the cheapest of each,
 //     ...) never give a clean year, or give one on few codes.
 //   - People say what they noticed. The log gives causes only after the run.
+//   - One copy is not a backup: data on premises with no second copy is work at risk in
+//     every year, so it costs the no-work-lost star even when no drive fails.
+//   - The brief is under 350 words, and a log that ends over budget or over the hours
+//     names the biggest lines, never the fix.
 //
 // Money in dollars, memory and storage in GB (1 TB is 1,000 GB), hours in hours.
 // Pure logic is exported for Node tests (tests/game-relocate.test.js).
@@ -56,15 +60,15 @@
     models: "IaaS: you manage the OS and everything above it. PaaS and SaaS: the provider runs the OS.",
     cost: "On premises is bought once. The cloud is rented every month, at a price the provider sets.",
     where: "A data center stands in one country. On premises means your hardware, in your building.",
-    version: "A SaaS product is the version the provider runs, not the one you need.",
     when: "On premises and on IaaS, you choose when to move to a new version. With SaaS the provider moves you.",
     fixes: "An update fixes faults. A version that gets no more updates keeps its faults.",
     full: "A drive can hold only as much as its size.",
+    copy: "One copy is not a backup. A drive can fail on any day. Data on your own equipment needs a second copy kept somewhere else.",
   };
   // The slide (or earlier lecture) that states each rule, for the tests and the plan.
   const SLIDES = {
     fit: "17, 18", size: "28", down: "11, 28", away: "11, 28", drive: "10, 11", layers: "23",
-    models: "24", cost: "11, 28", where: "28, 29", version: "27", when: "24, 27",
+    models: "24", cost: "11, 28", where: "28, 29", when: "24, 27", copy: "10, 11",
     fixes: "Lecture 7", full: "Lecture 4",
   };
 
@@ -101,7 +105,6 @@
     const newcomer = names[4];
     const records = r.pick(["files", "accounts"]);
     const dataRule = r.chance(0.4);
-    const osRule = r.chance(0.25);
 
     // Sizes. The files grow with the people hired; so does the email server.
     const files = 50 * r.int(16, 40);
@@ -144,7 +147,6 @@
       cloudPer100: r.int(3, 6),      // cloud storage, a month for each 100 GB stored
       emailSaas: perPerson,          // a month for each person
       emailIaas,                     // a month
-      accSaas: 10 * r.int(6, 10),    // a month
       accIaas: 10 * r.int(4, 6),     // a month
       webIaas: 5 * r.int(5, 8),
       webPaas: 5 * r.int(10, 14),
@@ -156,7 +158,7 @@
     };
     // Options for one job differ by at least 20% in what they cost a month.
     const gap = (a, b) => Math.max(a, b) >= 1.2 * Math.min(a, b);
-    if (!gap(prices.webIaas, prices.webPaas) || !gap(prices.accIaas, prices.accSaas) || !gap(prices.emailIaas, prices.emailSaas * people)) return null;
+    if (!gap(prices.webIaas, prices.webPaas) || !gap(prices.emailIaas, prices.emailSaas * people)) return null;
     if (!gap(prices.nasS.price, prices.nasL.price)) return null;
 
     // The year. These events always happen (the maker's where the program is not the old
@@ -164,7 +166,7 @@
     const optional = ["drive", "home"];
     if (staffer) optional.push("leave");
     const extra = r.shuffle(optional).slice(0, r.int(1, 2));
-    const kinds = ["update", "busy", "client", "hire", "rise", ...(osRule ? [] : ["maker"]), ...(down ? ["down"] : []), ...extra];
+    const kinds = ["update", "busy", "client", "hire", "rise", "maker", ...(down ? ["down"] : []), ...extra];
     // Each event's month, inside the months where it makes sense. Two may share a month.
     const LAST = { busy: 9, hire: 10, rise: 10, maker: 9, leave: 10 };
     const months = Object.fromEntries(kinds.map((k) => [k, r.int(2, LAST[k] || 12)]));
@@ -182,7 +184,7 @@
     events.sort((a, b) => a.month - b.month || a.day - b.day);
 
     return {
-      code: Play.normalizeCode(code), people, keeper, staffer, home, homeNeed, newcomer, records, dataRule, osRule,
+      code: Play.normalizeCode(code), people, keeper, staffer, home, homeNeed, newcomer, records, dataRule,
       provider: r.pick(PROVIDERS), country: r.pick(COUNTRIES), maker: r.pick(MAKERS),
       ownerHours: r.pick([12, 15, 18, 24, 30]),
       files, filesAfter, guests, grown, hosts, prices, events, driveOn: r.pick(["host", "nas"]),
@@ -233,7 +235,6 @@
     if (setup.files === "cloud") items.push(["cloud storage", Math.ceil(state.files / 100) * p.cloudPer100]);
     if (setup.email === "saas") items.push(["email (SaaS)", state.seats * p.emailSaas]);
     if (setup.email === "iaas") items.push(["the email virtual machine (IaaS)", p.emailIaas]);
-    if (setup.accounts === "saas") items.push(["the accounts service (SaaS)", p.accSaas]);
     if (setup.accounts === "iaas") items.push(["the accounts virtual machine (IaaS)", p.accIaas]);
     items.push([setup.web === "paas" ? "the website platform (PaaS)" : "the website virtual machine (IaaS)", setup.web === "paas" ? p.webPaas : p.webIaas]);
     if (setup.copy) items.push(["the second copy", p.copy + Math.ceil(premGb(scn, setup, state) / 100) * p.copy100]);
@@ -262,10 +263,17 @@
   function play(scn, setup, choices, chooser) {
     const queue = choices.slice();
     const log = [];
-    const totals = { problems: [], cost: 0, ownerHours: 0, staffHours: 0, ran: true, overBudget: false, overHours: false };
+    const totals = { problems: [], cost: 0, ownerHours: 0, staffHours: 0, ran: true, overBudget: false, overHours: false, bill: {}, hoursBy: {} };
+    // Each line of the bill, and where the owner's hours went, for the log at the year's end.
+    const charge = (name, n) => { totals.cost += n; totals.bill[name] = (totals.bill[name] || 0) + n; };
     let at = null;
     const say = (text, kind) => log.push({ time: null, day: at.month * 100 + at.day, text: `${date(at)}. ${text}`, kind: kind || "info" });
-    const more = (text, kind) => log.push({ time: null, day: at.month * 100 + at.day, text, kind: kind || "info" });
+    // A line that follows another on the same day carries no date; the first line of a day
+    // always does, so the log reads in date order with no times (time is null).
+    const more = (text, kind) => {
+      const day = at.month * 100 + at.day;
+      log.push({ time: null, day, text: log.length && log[log.length - 1].day === day ? text : `${date(at)}. ${text}`, kind: kind || "info" });
+    };
     const ask = (pending) => {
       if (queue.length) {
         const pick = queue.shift();
@@ -281,12 +289,16 @@
     const nas = setup.files === "nasS" ? p.nasS : setup.files === "nasL" ? p.nasL : null;
     const leaveMonth = scn.events.some((e) => e.kind === "leave") ? scn.events.find((e) => e.kind === "leave").month : 13;
     const whose = (month) => (scn.staffer && month < leaveMonth ? "staff" : "owner");
-    const spend = (h, month) => { if (whose(month) === "owner") totals.ownerHours += h; else totals.staffHours += h; };
+    const spend = (h, month, name) => {
+      if (whose(month) !== "owner") { totals.staffHours += h; return; }
+      totals.ownerHours += h;
+      totals.hoursBy[name] = (totals.hoursBy[name] || 0) + h;
+    };
     const whoseWords = (month) => (whose(month) === "owner" ? "all the owner's" : `all ${scn.staffer}'s`);
 
     // The state of the year as it goes.
     const running = new Set(["files", "email", "accounts", "web"]);
-    const state = { seats: scn.people, files: scn.files, risen: false, grown: false, upgrade: null };
+    const state = { seats: scn.people, files: scn.files, risen: false, grown: false, upgrade: null, started: new Set(), lost: new Set() };
     const guestOrder = WORK.filter((w) => asGuest(setup, w));
     const where = (w) => (onPrem(setup, w) ? "in our building" : `in ${scn.provider}'s data center in ${scn.country}`);
     const thing = (w) => (w === "files" ? (nas ? "the NAS" : setup.files === "server" ? "the file server guest" : "cloud storage")
@@ -296,8 +308,8 @@
     let paidTo = 0;
     const payTo = (month) => {
       for (let m = paidTo + 1; m <= month; m++) {
-        totals.cost += monthly(rentals(scn, setup, state));
-        spend(hoursOf(managed(setup, running)), m);
+        rentals(scn, setup, state).forEach(([name, n]) => charge(name, n));
+        managed(setup, running).forEach(([name, h]) => spend(h, m, `looking after ${name}`));
       }
       paidTo = Math.max(paidTo, month);
     };
@@ -307,39 +319,34 @@
         const once = [];
         if (host) once.push(`the ${setup.host} host ${usd(host.price)}`);
         if (nas) once.push(`the NAS ${usd(nas.price)}`);
-        totals.cost += (host ? host.price : 0) + (nas ? nas.price : 0);
+        if (host) charge(`the ${setup.host} host bought once`, host.price);
+        if (nas) charge(`the ${setup.files === "nasS" ? "small" : "large"} NAS bought once`, nas.price);
         const rent = rentals(scn, setup, state);
         say(`The first bills. ${once.length ? `Bought once: ${list(once)}.` : "Nothing was bought."} Rented each month: ${usd(monthly(rent))} (${list(rent.map(([n, v]) => `${n} ${usd(v)}`))}).`, "cost");
         if (setup.copy && !premGb(scn, setup, state)) more("The second copy is for things kept on premises. Nothing is kept on premises.", "cost");
       },
       start() {
-        if (setup.accounts === "saas" && scn.osRule) {
-          running.delete("accounts");
-          problem("The accounts program could not be used all year");
-          totals.ran = false;
-          say(`${scn.keeper} says: "The online accounts service will not open our accounts. It is a different program."`, "bad");
-          more(`The office's accounts program is an old version made for one OS version. ${RULES.version}`, "bad");
-        }
         if (!guestOrder.length) {
           if (host) say("The host is switched on. No guest runs on it.", "info");
         } else if (!host) {
           guestOrder.forEach((w) => running.delete(w));
           totals.ran = false;
           guestOrder.forEach((w) => problem(`${JOB[w]} never ran`));
-          say(`${list(guestOrder.map((w) => `The ${GUEST[w]} guest`))} had nowhere to run: the office bought no host.`, "bad");
+          say(`${cap(list(guestOrder.map((w) => `the ${GUEST[w]} guest`)))} had nowhere to run: the office bought no host.`, "bad");
         } else {
           const { started, refused } = startGuests(host, scn.guests, guestOrder);
+          started.forEach((w) => state.started.add(w));
           const all = fits(host, guestOrder.map((w) => scn.guests[w]));
           if (!refused.length) {
             say(`The host is switched on. The guests ask for ${all.need.cpu} vCPUs, ${gbs(all.need.ram)} of vRAM, and ${gbs(all.need.disk)} of vHDD. After its own share the host has ${all.left.cpu} cores, ${gbs(all.left.ram)}, and ${gbs(all.left.disk)}. Every guest starts.`, "ok");
           } else {
-            say(`The host is switched on. ${list(started.map((w) => `The ${GUEST[w]} guest`)) || "No guest"} ${started.length === 1 ? "starts" : started.length ? "start" : "starts"}.`, "info");
+            say(`The host is switched on. ${cap(list(started.map((w) => `the ${GUEST[w]} guest`))) || "No guest"} ${started.length === 1 ? "starts" : started.length ? "start" : "starts"}.`, "info");
             refused.forEach((w) => {
               running.delete(w);
               totals.ran = false;
               problem(`${JOB[w]} never ran`);
               const short = ["ram", "disk", "cpu"].filter((k) => all.need[k] > all.left[k]);
-              const words = short.map((k) => (k === "cpu" ? `${all.need.cpu} vCPUs, and the host has ${all.left.cpu} cores` : k === "ram" ? `${gbs(all.need.ram)} of memory, and ${gbs(all.left.ram)} is left after the host's own share` : `${gbs(all.need.disk)} of storage, and ${gbs(all.left.disk)} is left after the host's own share`));
+              const words = short.map((k) => (k === "cpu" ? `${all.need.cpu} vCPUs (the host has ${all.left.cpu} cores)` : k === "ram" ? `${gbs(all.need.ram)} of memory (${gbs(all.left.ram)} is left after the host's own share)` : `${gbs(all.need.disk)} of storage (${gbs(all.left.disk)} is left after the host's own share)`));
               more(`${w === "email" ? scn.newcomer : scn.keeper} says: "I cannot open ${w === "files" ? "the shared folder" : w === "email" ? "my email" : "the accounts program"}."`, "bad");
               more(`The host would not start the ${GUEST[w]} guest. The guests ask for ${list(words)}. ${RULES.fit}`, "bad");
             });
@@ -355,7 +362,7 @@
         const items = managed(setup, running);
         const h = items.reduce((s, [n, v]) => s + (v === COST.nasMonth ? COST.nasUpdate : COST.osUpdate), 0);
         if (!items.length) { say("Update day. The provider updates everything you rent as PaaS or SaaS. The office had nothing to do.", "ok"); return; }
-        spend(h, e.month);
+        spend(h, e.month, "update day");
         say(`Update day for every operating system the office manages: ${list(items.map(([n]) => n))}. The updates took ${hrs(h)}, ${whoseWords(e.month)}. ${RULES.layers}`, "cost");
       },
       leave() {
@@ -411,8 +418,8 @@
           ],
           ideal: "week",
         });
-        if (pick === "week") { totals.cost += p.busyWeek; say(`The website was made larger for the week of the sale (${usd(p.busyWeek)}). It kept up. ${RULES.size}`, "ok"); }
-        else if (pick === "year") { totals.cost += p.busyMonth * left; say(`The website was made larger from now to December (${usd(p.busyMonth)} a month). It kept up, and it is larger than it needs to be after the sale.`, "cost"); }
+        if (pick === "week") { charge("the website made larger for the sale", p.busyWeek); say(`The website was made larger for the week of the sale (${usd(p.busyWeek)}). It kept up. ${RULES.size}`, "ok"); }
+        else if (pick === "year") { charge("the website made larger for the sale", p.busyMonth * left); say(`The website was made larger from now to December (${usd(p.busyMonth)} a month). It kept up, and it is larger than it needs to be after the sale.`, "cost"); }
         else {
           problem("Website orders lost in the busy week");
           say("Customers say the website would not load during the sale. Orders were lost.", "bad");
@@ -452,14 +459,15 @@
         // A drive that fails in the provider's data center is the provider's problem, with its
         // copies: nobody in the office notices, so the log says nothing.
         if (!on) return;
-        totals.cost += COST.drive;
+        charge("a new drive", COST.drive);
         const lost = on === "nas" ? ["files"] : guestOrder.filter((w) => running.has(w));
         const what = list(lost.map((w) => (w === "files" ? "the shared files" : w === "email" ? "the email" : "the accounts")));
         if (setup.copy) {
-          spend(COST.restore, e.month);
+          spend(COST.restore, e.month, "copying files back after the failed drive");
           say(`A drive in the ${on === "nas" ? "NAS" : "host"} failed. A new drive cost ${usd(COST.drive)}, and copying ${what} back from the second copy took ${hrs(COST.restore)}, ${whoseWords(e.month)}.`, "cost");
           return;
         }
+        lost.forEach((w) => state.lost.add(w));
         problem(`A failed drive lost ${what}`);
         say(`${scn.keeper} says: "${cap(what)} ${lost.length === 1 ? "is" : "are"} gone. The folder is empty."`, "bad");
         more(`A drive in the ${on === "nas" ? "NAS" : "host"} failed. A new drive cost ${usd(COST.drive)}, but there was no second copy to copy back. ${RULES.drive}`, "bad");
@@ -490,7 +498,6 @@
       },
       maker(e) {
         if (!running.has("accounts")) { say(`${scn.maker} ends the old version of the accounts program. The accounts program is not running, so there is nothing to move.`, "info"); return; }
-        if (setup.accounts === "saas") { say(`${scn.maker} ends the old version of the accounts program. ${scn.provider} moved every customer of the online service to the new version over a weekend. ${RULES.when}`, "ok"); return; }
         const quiet = MONTHS[e.month];
         const pick = ask({
           title: `${date(e)}. The accounts program's old version ends`,
@@ -505,7 +512,7 @@
         });
         state.upgrade = pick;
         if (pick === "now") {
-          spend(COST.upgrade, e.month);
+          spend(COST.upgrade, e.month, "moving the accounts program");
           problem("The accounts program was down in the busiest week");
           say(`You moved the accounts program to the new version (${hrs(COST.upgrade)}, ${whoseWords(e.month)}).`, "cost");
           more(`${scn.keeper} says: "The accounts program was down for two days while I was sending the invoices." ${RULES.when}`, "bad");
@@ -513,8 +520,8 @@
         else say("You keep the old version of the accounts program.", "info");
       },
       upgrade(e) {
-        if (state.upgrade !== "quiet") return;
-        spend(COST.upgrade, e.month);
+        if (state.upgrade !== "quiet" || !running.has("accounts")) return;
+        spend(COST.upgrade, e.month, "moving the accounts program");
         say(`You moved the accounts program to the new version (${hrs(COST.upgrade)}, ${whoseWords(e.month)}). Nobody was waiting on it.`, "cost");
       },
       fault() {
@@ -527,11 +534,22 @@
         payTo(12);
         totals.overBudget = totals.cost > scn.budget;
         totals.overHours = totals.ownerHours > scn.ownerHours;
-        say(`The year is over. The bills came to ${usd(totals.cost)}. The budget was ${Number.isFinite(scn.budget) ? usd(scn.budget) : "not set"}.`, totals.overBudget ? "bad" : "ok");
-        if (totals.overBudget) more(RULES.cost, "bad");
+        // Data on the office's own equipment with no second copy is work at risk, every year,
+        // whether or not a drive failed this year.
+        const kept = WORK.filter((w) => onPrem(setup, w) && !state.lost.has(w) && (w === "files" && nas ? true : state.started.has(w)));
+        if (!setup.copy && kept.length) {
+          const what = list(kept.map((w) => (w === "files" ? "the shared files" : w === "email" ? "the email" : "the accounts")));
+          problem(`${cap(what)} had no second copy (work at risk)`);
+          say(`The year is over. ${cap(what)} ${kept.length === 1 ? "is" : "are"} kept only on the office's own equipment, with no second copy. One failed drive would lose ${kept.length === 1 ? "it" : "them"}. ${RULES.copy}`, "bad");
+        }
+        const words = (o, f) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, v]) => `${n}, ${f(v)}`).join("; ");
+        const bills = `The bills came to ${usd(totals.cost)}. The budget was ${Number.isFinite(scn.budget) ? usd(scn.budget) : "not set"}.`;
+        if (log.length && /^31 December\. The year is over/.test(log[log.length - 1].text)) more(bills, totals.overBudget ? "bad" : "ok");
+        else say(`The year is over. ${bills}`, totals.overBudget ? "bad" : "ok");
+        if (totals.overBudget) more(`The biggest lines of the bill: ${words(totals.bill, usd)}. ${RULES.cost}`, "bad");
         if (totals.staffHours) more(`${scn.staffer} gave ${hrs(totals.staffHours)} to looking after what the office manages.`, "info");
         more(`The owner gave ${hrs(totals.ownerHours)} to looking after what the office manages. The owner had ${hrs(scn.ownerHours)}.`, totals.overHours ? "bad" : "ok");
-        if (totals.overHours) more(RULES.layers, "bad");
+        if (totals.overHours) more(`Where most of the owner's hours went: ${words(totals.hoursBy, (v) => hrs(Math.round(v * 10) / 10))}. ${RULES.layers}`, "bad");
       },
     };
 
@@ -565,13 +583,13 @@
 
   function allSetups() {
     const out = [];
-    ["nasS", "nasL", "server", "cloud"].forEach((files) => ["guest", "iaas", "saas"].forEach((email) => ["guest", "iaas", "saas"].forEach((accounts) =>
+    ["nasS", "nasL", "server", "cloud"].forEach((files) => ["guest", "iaas", "saas"].forEach((email) => ["guest", "iaas"].forEach((accounts) =>
       ["iaas", "paas"].forEach((web) => ["none", ...HOSTS].forEach((host) => [false, true].forEach((copy) => out.push({ files, email, accounts, web, host, copy })))))));
     return out;
   }
   const SETUPS = allSetups();
 
-  // The best run, by searching every plan (576 of them).
+  // The best run, by searching every plan (384 of them).
   function best(scn) {
     let top = null;
     SETUPS.forEach((setup) => {
@@ -601,7 +619,7 @@
 
   function summary(scn, t) {
     return [
-      { label: "Work lost", value: t.problems.length ? `${t.problems.length}: ${t.problems.join("; ")}` : "none", ok: t.problems.length === 0 },
+      { label: "Work lost or at risk", value: t.problems.length ? `${t.problems.length}: ${t.problems.join("; ")}` : "none", ok: t.problems.length === 0 },
       { label: "The year's bills", value: usd(t.cost), ok: t.ran && !t.overBudget, note: !t.ran && !t.overBudget ? `(within the budget of ${usd(scn.budget)}, but the star needs every job to run)` : `(the budget: ${usd(scn.budget)})` },
       { label: "The owner's hours", value: hrs(t.ownerHours), ok: t.ran && !t.overHours, note: !t.ran && !t.overHours ? `(within the ${scn.ownerHours}, but the star needs every job to run)` : `(the owner has ${scn.ownerHours})` },
     ];
@@ -610,62 +628,61 @@
   const describeScore = (n) => (n === MAX_STARS ? "3 of 3 stars, a plan that works all year" : `${n} of ${MAX_STARS} stars`);
 
   // ---- What the panels show, as text: the setting, the facts, and every option ----
+  // Kept short: a first-time reader takes in the brief before the first run in a few minutes.
 
   function facts(scn) {
     const needs = ["email", ...(scn.homeNeed ? [scn.homeNeed] : [])];
     return [
-      `${scn.people} people work in the office. ${scn.keeper} keeps the accounts.`,
-      `Some weeks, ${list(scn.home)} work from home. From home they use ${list(needs.map((w) => JOB[w].toLowerCase()))}.`,
-      scn.staffer ? `${scn.staffer} can look after a server. Those hours are ${scn.staffer}'s, not the owner's.` : "Nobody on the staff can look after a server. Any server the office manages takes the owner's hours.",
-      `The owner can give ${scn.ownerHours} hours this year to looking after computers.`,
-      `Client records are in ${scn.records === "files" ? "the shared files" : "the accounts program"}.${scn.dataRule ? " The office has promised its clients that their records stay in this building." : ""}`,
-      ...(scn.osRule ? ["The accounts program is an old version made for one OS version. No online service runs that version."] : []),
-      `Everything rented comes from one provider, ${scn.provider}. Its data center is in ${scn.country}.`,
-      `The budget for the year: ${usd(scn.budget)}.`,
+      `Client records are in ${scn.records === "files" ? "the shared files" : "the accounts program"}.${scn.dataRule ? " The office promised clients they stay in this building." : ""}`,
+      `${list(scn.home)} sometimes work from home, using ${list(needs.map((w) => JOB[w].toLowerCase()))}.`,
+      scn.staffer ? `${scn.staffer} can look after servers. Those hours are not the owner's.` : "Nobody on the staff can look after servers. That takes the owner's hours.",
+      `The owner can give ${scn.ownerHours} hours this year. The budget: ${usd(scn.budget)}.`,
     ];
   }
 
-  const DOWN = { prem: "works inside the building", cloud: "cannot be reached" };
-  // Every option for each job, with what slides 11, 23, 24, and 28 say about it.
+  // What slides 11, 23, 24, and 28 say about the places, once for every option.
+  const PLACES = (scn) => `On premises works when the internet is down but not from home, and keeps data in the building. Rented works from anywhere online, with data in ${scn.provider}'s data center in ${scn.country}.`;
+  const HOURS = `Hours a month: ${COST.osMonth} for each OS you manage (host, guests, IaaS machines), ${COST.nasMonth} for a NAS.`;
+
+  // Every option for each job: its price, and the hours a month it takes.
   function options(scn) {
     const p = scn.prices, g = scn.guests;
-    const guest = (w) => `a guest on your host: ${g[w].cpu} vCPUs, ${gbs(g[w].ram)} vRAM, ${gbs(g[w].disk)} vHDD`;
-    const prem = { down: DOWN.prem, away: "no", data: "in the building" };
-    const cloud = { down: DOWN.cloud, away: "yes", data: `${scn.provider}'s data center, ${scn.country}` };
+    const guest = (w) => `${g[w].cpu} vCPUs, ${gbs(g[w].ram)} vRAM, ${gbs(g[w].disk)} vHDD`;
+    const os = `${hrs(COST.osMonth)} a month`;
+    const vm = "IaaS virtual machine";
     return {
       files: [
-        { id: "nasS", name: `Small NAS (${gbs(p.nasS.cap)})`, cost: `${usd(p.nasS.price)} once`, hours: `${hrs(COST.nasMonth)} a month`, ...prem },
-        { id: "nasL", name: `Large NAS (${gbs(p.nasL.cap)})`, cost: `${usd(p.nasL.price)} once`, hours: `${hrs(COST.nasMonth)} a month`, ...prem },
-        { id: "server", name: "File server", cost: guest("files"), hours: `${hrs(COST.osMonth)} a month (its OS)`, ...prem },
-        { id: "cloud", name: "Cloud storage service", cost: `${usd(p.cloudPer100)} a month for each 100 GB stored`, hours: "none", ...cloud },
+        { id: "nasS", name: `Small NAS (${gbs(p.nasS.cap)})`, cost: `${usd(p.nasS.price)} once`, hours: `${hrs(COST.nasMonth)} a month` },
+        { id: "nasL", name: `Large NAS (${gbs(p.nasL.cap)})`, cost: `${usd(p.nasL.price)} once`, hours: `${hrs(COST.nasMonth)} a month` },
+        { id: "server", name: "File server guest", cost: `${g.files.cpu} vCPUs, ${gbs(g.files.ram)} vRAM. Its vHDD grows with the files (${gbs(g.files.disk)} now) and uses the host's storage`, hours: os },
+        { id: "cloud", name: "Cloud storage", cost: `${usd(p.cloudPer100)} a month per 100 GB`, hours: "none" },
       ],
       email: [
-        { id: "guest", name: "Email server", cost: guest("email"), hours: `${hrs(COST.osMonth)} a month (its OS)`, ...prem },
-        { id: "iaas", name: "IaaS: a rented virtual machine", cost: `${usd(p.emailIaas)} a month`, hours: `${hrs(COST.osMonth)} a month (its OS)`, ...cloud },
-        { id: "saas", name: "SaaS: an email service", cost: `${usd(p.emailSaas)} a month for each person`, hours: "none", ...cloud },
+        { id: "guest", name: "Email server guest", cost: guest("email"), hours: os },
+        { id: "iaas", name: vm, cost: `${usd(p.emailIaas)} a month`, hours: os },
+        { id: "saas", name: "SaaS email service", cost: `${usd(p.emailSaas)} a month per person`, hours: "none" },
       ],
       accounts: [
-        { id: "guest", name: "Accounts guest", cost: guest("accounts"), hours: `${hrs(COST.osMonth)} a month (its OS)`, ...prem },
-        { id: "iaas", name: "IaaS: a rented virtual machine", cost: `${usd(p.accIaas)} a month`, hours: `${hrs(COST.osMonth)} a month (its OS)`, ...cloud },
-        { id: "saas", name: `SaaS: ${scn.maker} online`, cost: `${usd(p.accSaas)} a month`, hours: "none", ...cloud },
+        { id: "guest", name: "Accounts guest", cost: guest("accounts"), hours: os },
+        { id: "iaas", name: vm, cost: `${usd(p.accIaas)} a month`, hours: os },
       ],
       web: [
-        { id: "iaas", name: "IaaS: a rented virtual machine", cost: `${usd(p.webIaas)} a month`, hours: `${hrs(COST.osMonth)} a month (its OS)`, ...cloud },
-        { id: "paas", name: "PaaS: a platform for the office's own web app", cost: `${usd(p.webPaas)} a month`, hours: "none", ...cloud },
+        { id: "iaas", name: vm, cost: `${usd(p.webIaas)} a month`, hours: os },
+        { id: "paas", name: "PaaS platform", cost: `${usd(p.webPaas)} a month`, hours: "none" },
       ],
     };
   }
 
   const ABOUT = {
-    files: (scn) => `${gbs(scn.files)} of files. Everyone uses them in the building every day.`,
+    files: (scn) => `${gbs(scn.files)}, used in the building.`,
     email: (scn) => `Used by all ${scn.people} people.`,
     accounts: (scn) => `Used by ${scn.keeper} and the owner.`,
-    web: () => "The office's own web app, where customers place orders. It runs on rented machines, as it does now.",
+    web: () => "The web app for orders. Always rented.",
   };
   const hostLine = (scn, h) => `${cap(h)} host: ${scn.hosts[h].cores} cores, ${gbs(scn.hosts[h].ram)} RAM, ${gbs(scn.hosts[h].disk)} storage, ${usd(scn.hosts[h].price)} once`;
-  const hostNote = `The host keeps ${gbs(COST.shareRam)} of memory and ${gbs(COST.shareDisk)} of storage for itself. A host is ${hrs(COST.osMonth)} a month to look after.`;
-  const copyNote = (scn) => `A second copy of everything kept on premises (on the NAS and the host), kept in another building: ${usd(scn.prices.copy)} a month, plus ${usd(scn.prices.copy100)} a month for each 100 GB it holds.`;
-  const INTRO = (scn) => `A small office runs everything on one old desktop under a desk. The owner wants it sorted out this year and has asked you for a plan. For each of four jobs, choose where it runs: on premises, or rented from a cloud provider. Then run the year and read what happened. A full score: no work lost all year, the bills within the budget, and the owner's hours within what the owner can give.`;
+  const hostNote = `Guests run on your host. It keeps ${gbs(COST.shareRam)} RAM and ${gbs(COST.shareDisk)} of storage for itself.`;
+  const copyNote = (scn) => `Everything on premises, copied to another building: ${usd(scn.prices.copy)} a month, plus ${usd(scn.prices.copy100)} per 100 GB.`;
+  const INTRO = () => "A small office runs everything on one old desktop. Plan where each job runs this year: on premises, or rented from a cloud provider. Then run the year. Stars: no work lost, bills within the budget, owner's hours within limit.";
 
   // What the current plan adds up to, before a run: shown under the panels.
   function tally(scn, setup) {
@@ -677,26 +694,24 @@
     const h = hoursOf(managed(setup, new Set(WORK)));
     return {
       guests: ask.length
-        ? `The guests ask for ${f.need.cpu} vCPUs, ${gbs(f.need.ram)} vRAM, and ${gbs(f.need.disk)} vHDD. ${host ? `After its own share, the host has ${f.left.cpu} cores, ${gbs(f.left.ram)}, and ${gbs(f.left.disk)}.` : "No host is chosen."}`
+        ? `The guests ask for ${f.need.cpu} vCPUs, ${gbs(f.need.ram)} vRAM, ${gbs(f.need.disk)} vHDD. ${host ? `After its own share, the host has ${f.left.cpu} cores, ${gbs(f.left.ram)}, ${gbs(f.left.disk)}.` : "No host is chosen."}`
         : "No guests on a host.",
-      money: `Bought once: ${usd(once)}. Rented: ${usd(rent)} a month now. Hours a month the office manages: ${hrs(h)}.`,
+      money: `Bought once: ${usd(once)}. Rented: ${usd(rent)} a month now. Hours a month: ${hrs(h)}.`,
     };
   }
 
   function brief(scn) {
     const o = options(scn);
     const block = (key, label) => [
-      "", `${label.toUpperCase()} (setup.${key}: ${o[key].map((x) => `"${x.id}"`).join(", ")}). ${ABOUT[key](scn)}`,
-      ...o[key].map((x) => `  ${x.id}: ${x.name}. ${cap(x.cost)}. Hours: ${x.hours}. Internet down: ${x.down}. Away from the building: ${x.away}. Data: ${x.data}.`),
+      `${label.toUpperCase()} (setup.${key}). ${ABOUT[key](scn)}`,
+      ...o[key].map((x) => `  ${x.id}: ${x.name}. ${cap(x.cost)}.`),
     ];
-    const t = tally(scn, firstSetup(scn));
     return [
-      INTRO(scn), "", "THE OFFICE", ...facts(scn).map((x) => `  ${x}`),
-      ...block("files", "Shared files"), ...block("email", "Email"), ...block("accounts", "The accounts program"), ...block("web", "The website"),
-      "", `THE OFFICE'S OWN EQUIPMENT (setup.host: "none", "small", "medium", or "large"; setup.copy: true or false). ${hostNote}`,
-      ...HOSTS.map((h) => `  ${h}: ${hostLine(scn, h)}`),
-      `  copy: ${copyNote(scn)}`,
-      "", `AS THE PLAN STANDS: ${t.guests} ${t.money}`,
+      INTRO(scn), "", ...facts(scn), PLACES(scn), HOURS, "",
+      ...block("files", "Shared files"), ...block("email", "Email"), ...block("accounts", "Accounts program"), ...block("web", "Website"),
+      `HOST (setup.host, or "none"). ${hostNote}`,
+      ...HOSTS.map((h) => `  ${h}: ${scn.hosts[h].cores} cores, ${gbs(scn.hosts[h].ram)} RAM, ${gbs(scn.hosts[h].disk)}, ${usd(scn.hosts[h].price)}.`),
+      `SECOND COPY (setup.copy: true or false). ${copyNote(scn)}`,
     ].join("\n");
   }
 
@@ -707,6 +722,7 @@
     box.append(
       el("p", { text: INTRO(scn) }),
       el("ul", { class: "relocate-facts" }, facts(scn).map((x) => el("li", { text: x }))),
+      el("p", { text: `${PLACES(scn)} ${HOURS}` }),
       el("p", { class: "run-facts", text: "The plan below is the owner's first idea: buy the middle host and run everything you can on it." }),
     );
   }
@@ -721,15 +737,15 @@
     refresh();
     const job = (key, title, tag) => w.panel(title, tag, [
       w.note(ABOUT[key](scn)),
-      w.table(["Option", "Cost", "Hours", "Internet down", "Away", "Data kept"], o[key].map((x) => [x.name, x.cost, x.hours, x.down, x.away, x.data])),
-      w.choice(o[key].map((x) => [x.id, x.name.split(":")[0].replace(/ \(.*\)$/, "")]), () => setup[key], (v) => { setup[key] = v; refresh(); }, title),
+      w.table(["Option", "Cost", "Hours"], o[key].map((x) => [x.name, x.cost, x.hours])),
+      w.choice(o[key].map((x) => [x.id, x.name.replace(/ \(.*\)$/, "")]), () => setup[key], (v) => { setup[key] = v; refresh(); }, title),
     ]);
     box.append(
-      job("files", "Shared files", "NAS, file server, or cloud"),
+      job("files", "Shared files", "NAS, file server, or rented"),
       job("email", "Email", "on premises, IaaS, or SaaS"),
-      job("accounts", "The accounts program", "on premises, IaaS, or SaaS"),
+      job("accounts", "The accounts program", "on premises or IaaS"),
       job("web", "The website", "IaaS or PaaS"),
-      w.panel("The office's own equipment", "host and second copy", [
+      w.panel("Your host and the second copy", "on premises", [
         w.note(hostNote),
         w.select([["none", "No host"], ...HOSTS.map((h) => [h, hostLine(scn, h)])], () => setup.host, (v) => { setup.host = v; refresh(); }, "Host"),
         w.note(copyNote(scn)),

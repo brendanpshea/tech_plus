@@ -52,9 +52,12 @@ module.exports = {
   seldom: {
     "one access point, in the middle of the front room": [set({ place: "front", second: "none" }), 0.4],
     "one access point, in the middle of the back room": [set({ place: "back", second: "none" }), 0.45],
-    "WPA3 only": [set({ mode: "wpa3" }), 0.7],
+    // Sound when the label printer gets the adapter; the printer that knows only WPA2 is the commoner kind.
+    "WPA3 only": [set({ mode: "wpa3" }), 0.45],
     "no parts at all": [set({ second: "none", adapter: false }), 0.3],
-    "always buy the second access point, at the far end": [(scn, s) => ({ ...s, adapter: false, second: farthest(scn, s.place) }), 0.2],
+    // Sound on days the budget pays for it and the label printer needs no adapter: one
+    // access point in each room is the lecture's own fix. It fails on the rest.
+    "always buy the second access point, at the far end": [(scn, s) => ({ ...s, adapter: false, second: farthest(scn, s.place) }), 0.3],
   },
   answers: {
     "the printer joins the network with the strongest signal": [at("office printer", strongest)],
