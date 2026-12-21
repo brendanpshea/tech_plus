@@ -102,15 +102,8 @@ What each must have:
 whose computers, software, network, and Wi-Fi the student looks after. Each game stands
 alone and explains its own setting; nothing is carried from one game to the next.
 
-**A shared shell.** `theme/games/run.js` holds what the build-run-revise games share:
-the game code controls, the setup box, the run button, the log, the questions a run
-stops to ask, the score, the run counter, the best run, and the completion code. A game
-supplies an object with its scenario, its first setup, a pure `play(scenario, setup,
-answers)` that returns the log, a `stars` judge, and the setup panels. `filters/codex.lua`
-loads the shell for the kinds listed in `GAME_SHELL`. `node tools/play_run.js <kind>
-<game code> [setup.json] [answers...]` plays any such game in a terminal, which is how
-the first-time playtests are run. "Be the OS for a Day" (`osday.js`, Lecture 7) is the
-first game on the shell and the model for the rest.
+**A shared shell.** `theme/games/run.js` holds what the build-run-revise games share,
+and "Building a run game" below says how a new game is written on it.
 
 ## The two rules
 
@@ -169,6 +162,85 @@ is right about half the time, and none finishes a game more than rarely.
 - guessing at fixes costs, on average, at least 4 minutes more than working the steps
   (a fix that misses costs its own time plus 3 minutes to undo it: change one thing at a
   time).
+
+## Building a run game
+
+A build-run-revise game is written as pure logic on the shared shell, checked by a
+shared test kit, and playtested in a terminal. "Be the OS for a Day" (`osday`,
+Lecture 7) is the model: copy its shape. The lecture's plan
+(`lectures/plans/NN-<id>.md`, "Interactive pieces") is the design; build what it says.
+
+**What is shared, and is not written again.**
+
+| File | What it does |
+|---|---|
+| `theme/games/run.js`, `run.css` | The game code controls, the setup box, the run button, the log, the questions a run stops to ask, the stars, the run counter, the best run, and the completion code. `Run.widgets()` gives the parts of a setup panel: `panel`, `note`, `choice`, `select`, `ticks`, `table`, `rows` |
+| `tests/run-kit.js` | The standard checks: a full score exists on every code, the first setup never earns one, random setups never beat the search, shortcuts fail, no answer beats the ideal answer, a run is repeatable, the log only grows |
+| `tools/measure_run.js` | Prints the share of game codes on which each shortcut gives a full score |
+| `tools/play_run.js` | Plays a game in a terminal, for playtests |
+
+**What a game is.** Four files, and one line in `filters/codex.lua` (add the kind to
+`GAME_SHELL`).
+
+| File | Holds | Size in `osday` |
+|---|---|---|
+| `theme/games/<kind>.js` | The game object: see the contract at the top of `run.js` and of `run-kit.js` | about 670 lines |
+| `theme/games/<kind>.css` | Only what the shell's parts do not cover. It may be nearly empty | 18 lines |
+| `tests/game-<kind>.spec.js` | The shortcuts that must fail, and a random setup | 55 lines |
+| `tests/game-<kind>.test.js` | Two lines that call the kit, then the checks only this game has | 96 lines |
+
+The game file has these parts, in this order:
+
+1. `COST` and `RULES`: every number the judge uses, and every reason the log gives, in
+   the lecture's words. Tuning changes `COST` and nothing else.
+2. `draft(code, attempt)`: everything drawn for one game code, with `Play.rng`.
+3. `firstSetup(scenario)`: the setup the student first sees. It must be a bad one.
+4. `play(scenario, setup, choices, chooser)`: one run, as a pure function. It walks a
+   list of timed events, adds lines to the log, and stops at a question when `choices`
+   has run out. Each question carries `ideal`, the id of its best option. With a
+   `chooser` it never stops, which is what the search and the tests use.
+5. `worse(a, b)`, `clean(scenario, totals)`, `stars`, `summary`, `describeScore`.
+6. `best(scenario)`: a search for the best run. Search each independent part of the
+   setup exactly, and keep one code under about 200 ms.
+7. `newScenario(code)`: the first draft whose best run is clean. It sets the target
+   (`par`) from the best run plus slack.
+8. `brief(scenario)`: the setting and every choice as plain text, for terminal play.
+9. `renderIntro` and `renderSetup`, built from `Run.widgets()`. No other interface code.
+
+**The order of work.**
+
+1. Read the plan's game section, `osday.js`, and the two contracts.
+2. Write the game file up to `best`, and the spec file. Leave the panels for last.
+3. Run `node tools/measure_run.js <kind> 40`. Change `COST` and the target's slack until
+   every shortcut is at or under its limit, and the first setup earns close to no stars.
+   A `never` shortcut must be at 0. A `seldom` shortcut needs a limit you can defend:
+   the idea is sound on some days, and the game should show that it is not always.
+4. Write the test file and run `node --test tests/game-<kind>.test.js`. Add tests for
+   what only this game promises (its sums follow the lecture's rules; a person's words
+   never name the answer).
+5. Write `brief`, then play three or four codes yourself with `tools/play_run.js`. Read
+   every log line: does it give a cause the lecture states, and only after the run?
+6. Write the panels and the `.game` block on `prototypes.qmd`. Render it and play one
+   run in a browser at 1100 and 390 pixels wide: no console errors, nothing wider than
+   the screen.
+7. Playtest (below), fix what the reports find, and write the results in the plan.
+
+**Playtests.** At least three first-time players, each on a different game code, with
+this brief. Simulated readers are fine; the number of runs they need is more reliable
+than their guess at the minutes.
+
+> You are a first-year college student who has just heard the lecture on [topic]. Do
+> not read any source code. In the repository, run `node tools/play_run.js <kind>
+> <code>`. It prints the setting, the setup, and how to pass your setup and answers.
+> Play as a student would: change the setup, run, read the log, revise, and run again,
+> until you earn every star or have done six runs. Report in under 250 words: the stars
+> on each run; what each log taught you; anything unclear, unfair, or out of order; and
+> how many minutes a student would need in a browser, where the setup is ticked, not
+> typed.
+
+A game is ready when most players reach a full score in three or four runs, no report
+finds a wrong answer that scores better than the right one, and the time is 5 to 15
+minutes. If it runs long, cut a decision; do not make the decisions easier.
 
 ## Writing a Help Desk ticket
 

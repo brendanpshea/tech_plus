@@ -182,7 +182,58 @@
     start(Play.randomCode());
   }
 
-  const api = { runAll, newProgress, record, clock, mount };
+  // ---- Parts for a game's setup panels ----
+  // widgets(changed) gives a game the pieces its renderSetup is built from, so a game
+  // describes its choices and writes no interface code of its own. Each piece changes the
+  // game's setup through the get and set functions it is given, then calls changed().
+  //   panel(title, tag, children)             a titled box; tag is a short label, or ""
+  //   note(text)                              a line of small print
+  //   choice(options, get, set, label)        a row of buttons, one pressed
+  //   select(options, get, set, label)        a drop-down list
+  //   ticks(items, values)                    tick boxes; values[item.id] is true or false
+  //   table(columns, rows)                    cells are text or DOM nodes
+  //   rows(items)                             a list of { text: [bold, rest], control }
+  // options are [value, text] pairs.
+  let widgetCount = 0;
+  function widgets(changed) {
+    const el = Play.element;
+    const done = changed || (() => {});
+    const panel = (title, tag, children) => el("section", { class: "run-panel" }, [
+      el("h4", { class: "run-panel-title" }, [el("span", { text: title }), ...(tag ? [el("span", { class: "run-tag", text: tag })] : [])]),
+      ...children]);
+    const note = (text) => el("p", { class: "lab-muted run-note", text });
+    const choice = (options, get, set, label) => {
+      const group = el("div", { class: "run-choice", role: "group", "aria-label": label });
+      const draw = () => group.replaceChildren(...options.map(([value, text]) => {
+        const b = el("button", { type: "button", "aria-pressed": String(get() === value), text });
+        b.addEventListener("click", () => { set(value); draw(); done(); });
+        return b;
+      }));
+      draw();
+      return group;
+    };
+    const select = (options, get, set, label) => {
+      const list = el("select", { "aria-label": label }, options.map(([value, text]) => el("option", { value: String(value), text })));
+      list.value = String(get());
+      list.addEventListener("change", () => { set(options.find(([value]) => String(value) === list.value)[0]); done(); });
+      return list;
+    };
+    const ticks = (items, values) => el("ul", { class: "run-ticks" }, items.map((item) => {
+      const box = el("input", { type: "checkbox", id: `run-tick-${++widgetCount}` });
+      box.checked = Boolean(values[item.id]);
+      box.addEventListener("change", () => { values[item.id] = box.checked; done(); });
+      return el("li", { class: "run-tick" }, [box, el("label", { for: box.id, text: item.label })]);
+    }));
+    const cell = (value) => (typeof value === "string" || typeof value === "number" ? el("td", { text: String(value) }) : el("td", {}, [value]));
+    const table = (columns, rows) => el("div", { class: "run-scroll" }, [el("table", { class: "run-table run-plain" }, [
+      el("thead", {}, [el("tr", {}, columns.map((c) => el("th", { scope: "col", text: c })))]),
+      el("tbody", {}, rows.map((row) => el("tr", {}, row.map(cell))))])]);
+    const rows = (items) => el("ul", { class: "run-rows" }, items.map((item) => el("li", { class: "run-row" }, [
+      el("p", {}, [el("strong", { text: `${item.text[0]} ` }), el("span", { text: item.text[1] || "" })]), item.control])));
+    return { el, panel, note, choice, select, ticks, table, rows };
+  }
+
+  const api = { runAll, newProgress, record, clock, mount, widgets };
   if (inNode) module.exports = api;
   else window.CourseRun = window.CourseRun || api;
 })();

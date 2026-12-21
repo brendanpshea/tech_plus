@@ -617,83 +617,44 @@
   }
 
   function renderSetup(scn, setup, box, changed) {
-    const el = Play.element;
-    const panel = (title, job, children) => el("section", { class: "os-panel" }, [
-      el("h4", { class: "os-panel-title" }, [el("span", { text: title }), el("span", { class: "os-job", text: job })]), ...children]);
-    const choice = (options, get, set, label) => {
-      const group = el("div", { class: "os-choice", role: "group", "aria-label": label });
-      const draw = () => group.replaceChildren(...options.map(([value, text]) => {
-        const b = el("button", { type: "button", "aria-pressed": String(get() === value), text });
-        b.addEventListener("click", () => { set(value); draw(); changed(); });
-        return b;
-      }));
-      draw();
-      return group;
-    };
+    const w = Run.widgets(changed);
+    const el = w.el;
 
-    // People and their accounts.
-    const people = scn.people.map((p, i) => el("li", { class: "os-person" }, [
-      el("p", {}, [el("strong", { text: `${p.name}, ${Run.clock(p.shift[0])} to ${Run.clock(p.shift[1])}. ` }), el("span", { text: p.about })]),
-      choice([[false, "Standard account"], [true, "Administrator"]], () => setup.admin[i], (v) => { setup.admin[i] = v; }, `${p.name}'s account`),
-    ]));
-
-    // What starts at sign-in.
-    const apps = scn.apps.map((a) => {
-      const box2 = el("input", { type: "checkbox", id: `os-${scn.code}-${a.id}` });
-      box2.checked = setup.startup[a.id];
-      box2.addEventListener("change", () => { setup.startup[a.id] = box2.checked; changed(); });
-      return el("li", { class: "os-app" }, [box2, el("label", { for: box2.id, text: `${a.name}, ${gb(a.gb)} GB` })]);
-    });
-
-    // The drive.
     const freeLine = el("p", { class: "os-free" });
     const showFree = () => {
       const free = scn.drive.free + scn.drive.items.reduce((s, item, i) => s + (setup.drive[i] === "keep" ? 0 : item.gb), 0);
       const moves = setup.drive.filter((d) => d === "move").length;
       freeLine.textContent = `Free space after your changes: ${free} GB.${moves ? ` Moving ${moves} ${moves === 1 ? "item" : "items"} takes ${moves * COST.move} minutes before opening. Fetching one back later takes ${COST.fetch}.` : ""}`;
     };
-    const rows = scn.drive.items.map((item, i) => {
-      const select = el("select", { "aria-label": `What to do with ${item.name}` }, [["keep", "Keep"], ["remove", "Remove"], ["move", "Move to the external drive"]]
-        .map(([value, text]) => el("option", { value, text })));
-      select.value = setup.drive[i];
-      select.addEventListener("change", () => { setup.drive[i] = select.value; showFree(); changed(); });
-      return el("tr", {}, [
-        el("td", { text: item.name }), el("td", { text: `${item.gb} GB` }),
-        el("td", { text: item.owner === null ? `${scn.drive.gone} (left the office)` : scn.people[item.owner].name }),
-        el("td", { text: item.last }), el("td", {}, [select]),
-      ]);
-    });
     showFree();
-
-    // The update and the diary.
     const diary = el("ol", { class: "os-diary" }, HOURS.map((h) => el("li", { class: `os-hour os-${scn.diary[h]}` }, [
       el("span", { class: "os-hour-time", text: `${h}:00` }), el("span", { text: scn.diary[h] })])));
-    const when = el("select", { "aria-label": "When to install the update" }, [
-      el("option", { value: "off", text: "Put it off" }),
-      el("option", { value: "before", text: `Before opening (${COST.update} minutes; you have ${COST.beforeOpening})` }),
-      ...HOURS.map((h) => el("option", { value: String(h), text: `At ${h}:00` })),
-    ]);
-    when.value = String(setup.update);
-    when.addEventListener("change", () => { setup.update = /^\d+$/.test(when.value) ? Number(when.value) : when.value; changed(); });
 
     box.append(
-      panel("People and accounts", "access control", [
-        el("p", { class: "lab-muted", text: "You hold the administrator password. If someone with a standard account needs it, the OS asks and you walk over." }),
-        el("ul", { class: "os-people" }, people)]),
-      panel("When the next person takes the desk", "access control and RAM", [
-        choice([["out", "Sign out"], ["switch", "Switch users"]], () => setup.handover, (v) => { setup.handover = v; }, "Hand-over"),
-        el("p", { class: "lab-muted", text: `Signing out closes everything and takes ${COST.signOut} minutes. Switching users is instant and leaves the last person's apps open.` })]),
-      panel("Start at sign-in", "application management", [
-        el("p", { class: "lab-muted", text: `A ticked app starts for every person at sign-in (${COST.signInPerApp} minute each). An app that is not ticked takes ${COST.firstOpen} minutes the first time a person opens it.` }),
-        el("ul", { class: "os-apps" }, apps)]),
-      panel("The drive", "disk management", [
-        el("div", { class: "os-scroll" }, [el("table", { class: "run-table os-drive" }, [
-          el("thead", {}, [el("tr", {}, ["Item", "Size", "Owner", "Last opened", "Do"].map((c) => el("th", { scope: "col", text: c })))]),
-          el("tbody", {}, rows)])]),
+      w.panel("People and accounts", "access control", [
+        w.note("You hold the administrator password. If someone with a standard account needs it, the OS asks and you walk over."),
+        w.rows(scn.people.map((p, i) => ({
+          text: [`${p.name}, ${Run.clock(p.shift[0])} to ${Run.clock(p.shift[1])}.`, p.about],
+          control: w.choice([[false, "Standard account"], [true, "Administrator"]], () => setup.admin[i], (v) => { setup.admin[i] = v; }, `${p.name}'s account`),
+        })))]),
+      w.panel("When the next person takes the desk", "access control and RAM", [
+        w.choice([["out", "Sign out"], ["switch", "Switch users"]], () => setup.handover, (v) => { setup.handover = v; }, "Hand-over"),
+        w.note(`Signing out closes everything and takes ${COST.signOut} minutes. Switching users is instant and leaves the last person's apps open.`)]),
+      w.panel("Start at sign-in", "application management", [
+        w.note(`A ticked app starts for every person at sign-in (${COST.signInPerApp} minute each). An app that is not ticked takes ${COST.firstOpen} minutes the first time a person opens it.`),
+        w.ticks(scn.apps.map((a) => ({ id: a.id, label: `${a.name}, ${gb(a.gb)} GB` })), setup.startup)]),
+      w.panel("The drive", "disk management", [
+        w.table(["Item", "Size", "Owner", "Last opened", "Do"], scn.drive.items.map((item, i) => [
+          item.name, `${item.gb} GB`, item.owner === null ? `${scn.drive.gone} (left the office)` : scn.people[item.owner].name, item.last,
+          w.select([["keep", "Keep"], ["remove", "Remove"], ["move", "Move to the external drive"]],
+            () => setup.drive[i], (v) => { setup.drive[i] = v; showFree(); }, `What to do with ${item.name}`)])),
         freeLine]),
-      panel("The waiting update", "application management", [
-        el("p", { class: "lab-muted", text: "One update is waiting. It needs a restart. Today's diary:" }),
-        diary, el("label", { class: "os-when" }, [el("span", { text: "Install it: " }), when])]),
+      w.panel("The waiting update", "application management", [
+        w.note("One update is waiting. It needs a restart. Today's diary:"),
+        diary,
+        el("label", { class: "os-when" }, [el("span", { text: "Install it: " }), w.select(
+          [["off", "Put it off"], ["before", `Before opening (${COST.update} minutes; you have ${COST.beforeOpening})`], ...HOURS.map((h) => [h, `At ${h}:00`])],
+          () => setup.update, (v) => { setup.update = v; }, "When to install the update")])]),
     );
   }
 
