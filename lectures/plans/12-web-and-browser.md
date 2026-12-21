@@ -224,6 +224,15 @@ are number systems, units, and bandwidth), so it stays.
 `setup.css`, `tests/game-setup.test.js`; a build, run, revise game on the shared shell
 `theme/games/run.js`). It replaces the first draft's `urls` game.
 
+*Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
+playtests by simulated readers: every star on the second and third setup, 5 to 12 minutes,
+"about right, slightly easy". Ticking every accessibility setting costs nothing, which
+skips one of the hidden needs; give each a cost or a clash to make it harder. Cut from the
+design: the default search engine, bookmarks, the stale-cache call. The week became one
+day. Not on a slide yet: that ads cost reading time, and that an extension belongs to one
+browser. The browser and site names are invented. Not yet timed with a real student.
+
 *The setting.* The small office that the games of Lectures 7 to 14 share. The student
 looks after its computers. One person there asks for help: "Can you set up my browser
 so it just works?" The game explains this itself; nothing is carried over from another

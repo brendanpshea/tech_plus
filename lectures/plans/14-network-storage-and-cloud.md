@@ -195,6 +195,18 @@ revise game on the shared shell `theme/games/run.js` (setup, seeded events, log,
 run counter, completion code). It replaces the first draft's `hostfit` packing game and
 its "who manages what" sorter lab.
 
+*Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
+playtests by simulated readers: every star on the fourth plan for one; the other never got
+the budget star in six plans (a full score did exist: the shared files as a guest on the
+office's own host). Both estimated 15 to 20 minutes, so it runs long. One fault in what it
+teaches: on about half the game codes the best plan has no second copy, because no drive
+fails that year, so the game rewards skipping the backup. Fix before use: count data with
+no second copy as work at risk in every year. Cut from the design: the design workstation
+store, the IaaS size choice. Not on a slide yet: the host's own share (8 GB, 200 GB), the
+hours for updates and restores, per-person and per-100 GB prices. Not yet timed with a
+real student.
+
 - *The setting.* The small office of the Lecture 7 to 14 games. Everything the office
   runs is on one old desktop under a desk, and the owner wants it sorted out this year.
   The student is the person the owner asked for a plan. The game explains its own

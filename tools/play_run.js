@@ -27,7 +27,15 @@ if (!setupFile) {
 }
 
 const setup = JSON.parse(fs.readFileSync(setupFile, "utf8"));
-const result = game.play(scenario, setup, choices);
+// Play the answers one at a time, so a wrong id is named and not passed to the game.
+let result = game.play(scenario, setup, []);
+for (let i = 0; i < choices.length && result.pending; i++) {
+  if (!result.pending.options.some((o) => o.id === choices[i])) {
+    console.error(`"${choices[i]}" is not an answer to question ${i + 1} ("${result.pending.title}"). Its answers: ${result.pending.options.map((o) => o.id).join(", ")}`);
+    process.exit(2);
+  }
+  result = game.play(scenario, setup, choices.slice(0, i + 1));
+}
 result.log.forEach((line) => console.log(`${(line.time === null || line.time === undefined ? "" : Run.clock(line.time)).padStart(5)}  ${line.text}`));
 if (result.pending) {
   const p = result.pending;

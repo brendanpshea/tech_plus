@@ -214,6 +214,14 @@ smaller one fits. It replaces a fixed "Your turn".
 `wireup.css`, `tests/game-wireup.test.js`; a build, run, revise game on the shared shell
 `theme/games/run.js`). It replaces the first draft's `lastmile` game and `homenet` lab.
 
+*Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
+playtests by simulated readers: every star on the second setup for one (8 to 10 minutes)
+and on the fifth for the other (10 to 15 minutes). Cut from the design: where each box
+goes, the second-router trap, the visitor. The month became one working day. Not on a
+slide yet: the Mbps each activity needs, the plans' speeds, delays and prices, and
+satellite's delay. Not yet timed with a real student.
+
 *The setting.* The small office that the games of Lectures 7 to 14 share has moved to
 new rooms. Nothing is connected. The student is the person the owner asked to get the
 office online, with a budget. The game explains this itself; nothing is carried over

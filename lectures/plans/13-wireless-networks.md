@@ -202,6 +202,15 @@ code). It is the lecture's one interactive piece: it holds the mock settings pag
 the first draft had as a `router` lab, and the band and placement choices that the first
 draft had as a six-round `wifi` game.
 
+*Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
+playtests by simulated readers: every star on the second setup for one (8 to 12 minutes)
+and the third for the other (15 to 20 minutes). There are 600 to 700 words to read before
+the first run; cut them. Cut from the design: bands on and off, typed SSID and passphrase
+(they are choices), the printer's own password, three-room plans. The week became one day.
+Not on a slide yet: that a long video call needs 5 or 6 GHz, that WPA can be read, that a
+device knowing a newer mode knows the older ones. Not yet timed with a real student.
+
 - *The setting.* The small office of the Lecture 7 to 14 games. The owner has rented two
   or three rooms and bought a wireless router. The student is the person the owner asked
   to set it up before Monday, and who hears about it all week. The game explains its own

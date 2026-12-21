@@ -194,6 +194,16 @@ number of years. No game code, as with every practice problem.
 for the event list, the log, the score, the run counter, and the completion code). One
 per lecture, on slide 31, after all three procedures.
 
+*Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
+playtests by simulated readers: every star on the third plan for one (10 to 15 minutes);
+the other never found the last star, the lean plan, in seven tries (15 to 20 minutes). The
+catalog is 11 products with 10 facts each, which is too much to read before a first run.
+Before use: cut the catalog to about 6 products and say what the lean star needs. Cut from
+the design: instant messaging, the short-budget renewal, yearly billing. Not on a slide
+yet: the file extensions .vsdx, .odg and .svg; support plans priced per person; one suite
+seat covering several kinds of work. Not yet timed with a real student.
+
 - **The setting.** The small office of Lectures 7 to 14. The owner has asked the student,
   who looks after the office's computers, for a software plan that lasts three years and
   stays inside a budget. The game explains this in three sentences; it needs nothing from
