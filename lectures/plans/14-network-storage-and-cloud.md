@@ -14,7 +14,7 @@ Engineers/Architects). Backups to the cloud wait for Lecture 18; cloud vs. local
 databases wait for Lecture 19.
 
 The driving question, "When you save to the cloud, whose computer is your file actually
-on?", is posed on slide 5 and answered on slide 21. The lecture's spine: **the cloud is
+on?", is posed on slide 5 and answered on slide 20. The lecture's spine: **the cloud is
 someone else's computers, shared by virtualization and rented by the layer.** Part 1
 moves storage off your own computer and onto the network. Part 2 shows how one physical
 computer becomes many. Part 3 shows what is rented, and who looks after each layer.
@@ -22,11 +22,17 @@ computer becomes many. Part 3 shows what is rented, and who looks after each lay
 Two procedures get the method → worked example → practice treatment:
 1. **Do these virtual machines fit on this host?** (add up each resource the guests
    need; leave room for the host; compare with what the host has): three guests on one
-   server worked; `practice` problem `vmfit` gives each student their own numbers; the
-   `hostfit` game extends it to two hosts.
+   server worked; `practice` problem `vmfit` gives each student their own numbers.
 2. **Which service model fits this need?** (ask what the client wants to look after
    themselves: nothing but their data, their application, or the whole operating
-   system): three clients worked; the "who manages what" lab is the practice.
+   system): three clients worked.
+
+Both come together in the game "Move the Office to the Cloud, or Not" (slide 31): each
+student decides, for a small office's five or six workloads, what stays on premises (on
+a host they must size by procedure 1) and what is rented (by procedure 2), then watches
+a year of events test the plan. It replaces the first draft's packing game, "Fit the
+Guests", and its "who manages what" sorter lab, which were each one rule applied over
+and over (`docs/games.md`, "A game takes 5 to 15 minutes and leaves room to explore").
 
 Two threads add depth without new procedures: **it is still client/server** (Lecture
 10: your device asks, a server somewhere answers; only the owner of the server changed),
@@ -45,50 +51,49 @@ text-only.
 | 2 | Bell ringer | "Name one thing you used today that is stored on a computer you have never seen. How do you know it is still there?" | - |
 | 3 | Where we left off | Recap of Lecture 13: four decisions for a small wireless network. Quick check: which do you change first on a new router, and why? Which band reaches farthest? (the default password, because it is public and controls everything; 2.4 GHz) | - |
 | 4 | Learning outcomes | Compare a NAS, a file server, and a cloud storage service (2.3); explain what a hypervisor and a guest OS are (2.6); work out whether virtual machines fit on a host (2.6); compare SaaS, PaaS, and IaaS by who manages what (2.6); compare on-premises, cloud, and hybrid deployment (2.6) | - |
-| 5 | Think about it | You save a photo "to the cloud". Write down where you think it is now, and who could switch that computer off. Answered on slide 21 | E prop `smartphone` |
+| 5 | Think about it | You save a photo "to the cloud". Write down where you think it is now, and who could switch that computer off. Answered on slide 20 | E prop `smartphone` |
 | 6 | **Part 1: Storage on the Network** | Section slide | - |
 | 7 | Local storage belongs to one computer; network storage is shared | Recap of Lecture 4: HDD, SSD, flash drive, each inside or plugged into one computer. Network storage is a drive that many computers reach over the network (Lecture 10's client/server: the laptop asks, the storage answers) | D1 `storage_places.py` |
 | 8 | A NAS is a small box of drives that plugs into the network | Network-attached storage (NAS): one or more drives, a small computer, and an Ethernet port, built only to share files. It joins the router or switch (Lecture 11) and appears on each computer as a shared folder. Common in homes and small offices | P38 a small NAS with its drive bays |
 | 9 | A file server is a full server that shares files, among other jobs | A file server is a server computer (Lecture 1) with a server OS (Lecture 7) that shares folders and controls who may open them (Lecture 8's permissions). It can do other jobs too, and it needs someone to look after it | E prop `server-rack` |
 | 10 | A cloud storage service keeps your files in a provider's data center | You reach it over the internet, through an app or a browser. The provider owns the drives, keeps copies, and charges by the month or by the amount stored. Examples named from the research file | D1 highlighted (cloud) |
-| 11 | Three places for shared files | Table: NAS · file server · cloud storage service, by where it sits, who looks after it, what it costs (once, or every month), whether it works when the internet is down, and whether it works away from the building | T |
+| 11 | Three places for shared files | Table: NAS · file server · cloud storage service, by where it sits, who looks after it, what it costs (once, or every month), whether it works when the internet is down, whether it works away from the building, and what happens when a drive fails (yours to replace, and the files are gone unless a second copy exists; or the provider's problem, with its copies) | T |
 | 12 | Discuss | "Where are your most important files right now: on a device you own, or on someone else's? If you had to move them all tomorrow, could you?" | - |
 | 13 | **Part 2: Virtualization** | Section slide | - |
 | 14 | Most servers sit mostly idle | One job per server was the old habit, and each one used a small share of its processor (figure only if the research supports one). Virtualization runs several computers on one set of hardware, so less is wasted | - |
-| 15 | A hypervisor shares one computer among several virtual machines | The hypervisor is software that divides the host's real hardware and gives each virtual machine a share. Each virtual machine behaves like a separate computer and cannot see into the others. (Lecture 7: an OS shares hardware among apps; a hypervisor shares it among operating systems) | D2 `vm_stack.py` |
-| 16 | Each virtual machine runs its own guest operating system | The guest OS is installed inside the virtual machine and believes it has a computer to itself. One host can run Windows and Linux guests side by side. The host is the real computer underneath | D2 `--highlight guest` |
-| 17 | A virtual machine's parts are virtual, too | vCPU: a share of the host's processor. vRAM: a share of its memory. vHDD: a file on the host's storage that the guest sees as a drive. vNIC: a network card made of software, with its own MAC address (Lecture 10). Lecture 4's parts, one layer up | D3 `vm_parts.py` |
-| 18 | How to check that virtual machines fit on a host | 1. Add up the guests' vRAM. 2. Add up their vHDD. 3. Add up their vCPUs. 4. Keep some of the host's memory and storage for the host itself (the course's rule, stated on the slide). 5. Every total must be no more than what is left | - |
-| 19 | Worked example: three guests on one server | `.steps` table: a host with stated cores, RAM, and storage; a web server, a file server, and a test machine as guests; the totals fit for memory and processors but not for storage; the fix is a smaller vHDD or a second host | T `.steps` |
-| 20 | Your turn: your own numbers | `::: {.game kind="practice" problem="vmfit"}` | practice |
-| 21 | The cloud is someone else's computers | A cloud provider runs data centers full of hosts, divides them with hypervisors, and rents the pieces over the internet. Your photo is a file on a provider's storage, in one or more of its buildings, and usually in more than one copy. Answers slide 5 | P3 data center (existing photo) |
-| 22 | Computing as a utility is a 1961 idea *(history)* | 1960s: one mainframe, many users at terminals, each given a slice of time (time-sharing). John McCarthy, 1961: computing might one day be sold like a public utility, as electricity is. 1980s: the PC puts the computer on your desk. 2000s: fast networks and virtualization send it back to a shared building (quote, date, and place to be confirmed in the research file) | G2 a 1960s mainframe room with terminals, no people |
-| 23 | **Part 3: Renting the Cloud** | Section slide | - |
-| 24 | Every service is a stack of layers, and someone manages each one | Bottom to top: the building and hardware; virtualization; the operating system; the platform (the tools an application runs on); the application; your data. On premises, you manage all of them | D4 `who_manages.py --model onprem` |
-| 25 | IaaS, PaaS, SaaS: how many layers you rent | Infrastructure as a Service (IaaS): you rent virtual machines and manage the OS and everything above. Platform as a Service (PaaS): you bring your application; the provider runs the OS and the platform. Software as a Service (SaaS): you use a finished application and manage only your data and settings | D4 `who_manages.py` (all four columns) |
-| 26 | You have used all three, mostly SaaS | Examples for each model from the research file (web mail and online office suites as SaaS; a virtual server as IaaS; a service that runs your code as PaaS). Desktop as a Service (DaaS): a whole desktop, rented and reached over the network; one more thing sold "as a service" | T |
-| 27 | How to choose a service model | Ask what the client wants to look after. Only their data: SaaS. Their own application, but no servers: PaaS. Their own operating system and software: IaaS. The hardware too: on premises | - |
-| 28 | Worked examples: three clients | `.steps` tables: a dentist's office that needs email and calendars (SaaS); a student team with a web app and no wish to patch servers (PaaS); a company that must run an old program on a particular OS version (IaaS) | T `.steps` |
-| 29 | Try it: who manages what? | `::: {.lab kind="sorter" set="cloud"}` (or a new kind; see Interactive pieces): drag each layer to "you" or "the provider" for a named model | lab |
-| 30 | On premises, cloud, or hybrid | Deployment models: on premises (your hardware, your building); cloud (the provider's); hybrid (some of each, working together, for example patient records kept on premises and email in the cloud). Trade-offs: cost up front vs. every month, control, who fixes it, what happens when the internet is down | D5 `deployment.py` |
-| 31 | The cloud is a building *(ethics)* | Data centers use electricity and, for cooling, water; the figures and their sources come from the research file. A data center stands in one country, so that country's laws reach the data in it, whatever country the customer is in. Renting a layer hands over control of it | P a data center's cooling plant (optional) |
-| 32 | Discuss | "A data center is planned near your town. It brings some jobs and uses a lot of power and water. Who should decide whether it is built, and what would you want to know first?" | - |
-| 33 | Play: Fit the Guests | `::: {.game kind="hostfit"}` | game |
-| 34 | Career spotlight: cloud roles | There is no single "cloud" occupation in the BLS handbook; O*NET's Computer Systems Engineers/Architects is the nearest. Tasks, education, pay, and outlook, with that scope stated (research file) | G3 cloud engineer at a console in a data hall |
-| 35 | Exit ticket | One thing learned; one thing still muddy | - |
-| 36 | Coming up next | Lecture 15: Talking to Computers: Programming Languages. "Why are there hundreds of programming languages instead of one?" | E prop `laptop` |
-| 37 | **Review** | Section slide | - |
-| 38–39 | Glossary | Network storage, NAS, file server, cloud storage service, data center · virtualization, host, hypervisor, virtual machine, guest OS, vCPU, vRAM, vHDD, vNIC · cloud, IaaS, PaaS, SaaS, DaaS, on premises, hybrid, time-sharing | - |
-| 40 | References | | - |
-| 41 | Image credits | | - |
+| 15 | A hypervisor shares one computer among several guests | The hypervisor is software that divides the host's real hardware and gives each virtual machine a share. The host is the real computer underneath. Each virtual machine runs its own guest operating system, which believes it has a computer to itself and cannot see into the others; one host can run Windows and Linux guests side by side. (Lecture 7: an OS shares hardware among apps; a hypervisor shares it among operating systems) | D2 `vm_stack.py`, built in two steps: hypervisor, then guests |
+| 16 | A virtual machine's parts are virtual, too | vCPU: a share of the host's processor. vRAM: a share of its memory. vHDD: a file on the host's storage that the guest sees as a drive. vNIC: a network card made of software, with its own MAC address (Lecture 10). Lecture 4's parts, one layer up | D3 `vm_parts.py` |
+| 17 | How to check that virtual machines fit on a host | 1. Add up the guests' vRAM. 2. Add up their vHDD. 3. Add up their vCPUs. 4. Keep some of the host's memory and storage for the host itself (the course's rule, stated on the slide). 5. Every total must be no more than what is left | - |
+| 18 | Worked example: three guests on one server | `.steps` table: a host with stated cores, RAM, and storage; a web server, a file server, and a test machine as guests; the totals fit for memory and processors but not for storage; the fix is a smaller vHDD or a second host | T `.steps` |
+| 19 | Your turn: your own numbers | `::: {.game kind="practice" problem="vmfit"}` | practice |
+| 20 | The cloud is someone else's computers | A cloud provider runs data centers full of hosts, divides them with hypervisors, and rents the pieces over the internet. Your photo is a file on a provider's storage, in one or more of its buildings, and usually in more than one copy. Answers slide 5 | P3 data center (existing photo) |
+| 21 | Computing as a utility is a 1961 idea *(history)* | 1960s: one mainframe, many users at terminals, each given a slice of time (time-sharing). John McCarthy, 1961: computing might one day be sold like a public utility, as electricity is. 1980s: the PC puts the computer on your desk. 2000s: fast networks and virtualization send it back to a shared building (quote, date, and place to be confirmed in the research file) | G2 a 1960s mainframe room with terminals, no people |
+| 22 | **Part 3: Renting the Cloud** | Section slide | - |
+| 23 | Every service is a stack of layers, and someone manages each one | Bottom to top: the building and hardware; virtualization; the operating system; the platform (the tools an application runs on); the application; your data. On premises, you manage all of them. Managing a layer means the hours are yours: installing it, updating it, fixing it when it stops | D4 `who_manages.py --model onprem` |
+| 24 | IaaS, PaaS, SaaS: how many layers you rent | Infrastructure as a Service (IaaS): you rent virtual machines and manage the OS and everything above. Platform as a Service (PaaS): you bring your application; the provider runs the OS and the platform. Software as a Service (SaaS): you use a finished application and manage only your data and settings | D4 `who_manages.py` (all four columns) |
+| 25 | You have used all three, mostly SaaS | Examples for each model from the research file (web mail and online office suites as SaaS; a virtual server as IaaS; a service that runs your code as PaaS). Desktop as a Service (DaaS): a whole desktop, rented and reached over the network; one more thing sold "as a service" | T |
+| 26 | How to choose a service model | Ask what the client wants to look after. Only their data: SaaS. Their own application, but no servers: PaaS. Their own operating system and software: IaaS. The hardware too: on premises | - |
+| 27 | Worked examples: three clients | `.steps` tables: a dentist's office that needs email and calendars (SaaS); a student team with a web app and no wish to patch servers (PaaS); a company that must run an old program on a particular OS version (IaaS, or on premises: a SaaS product is the version the provider runs, not the one you need) | T `.steps` |
+| 28 | On premises, cloud, or hybrid | Deployment models: on premises (your hardware, your building); cloud (the provider's); hybrid (some of each, working together, for example patient records kept on premises and email in the cloud). Table of trade-offs: cost (bought once, or rented every month at a price the provider sets); control; whose hours; the day the internet is down (cloud services cannot be reached; on-premises ones work inside the building); working away from the building; growth (rented capacity can be made larger or smaller in minutes; your own host is the size you bought); and where the data is kept, which some rules and some clients fix | D5 `deployment.py` |
+| 29 | The cloud is a building *(ethics)* | Data centers use electricity and, for cooling, water; the figures and their sources come from the research file. A data center stands in one country, so that country's laws reach the data in it, whatever country the customer is in. Renting a layer hands over control of it | P a data center's cooling plant (optional) |
+| 30 | Discuss | "A data center is planned near your town. It brings some jobs and uses a lot of power and water. Who should decide whether it is built, and what would you want to know first?" | - |
+| 31 | Play: Move the Office to the Cloud, or Not | `::: {.game kind="relocate"}`. In class: about 5 minutes to read the office and place the first two or three workloads; pairs may share a screen and one game code. Homework: finish the plan, run the year, revise, and hand in the completion code of the best run | game |
+| 32 | Career spotlight: cloud roles | There is no single "cloud" occupation in the BLS handbook; O*NET's Computer Systems Engineers/Architects is the nearest. Tasks, education, pay, and outlook, with that scope stated (research file) | G3 cloud engineer at a console in a data hall |
+| 33 | Exit ticket | One thing learned; one thing still muddy | - |
+| 34 | Coming up next | Lecture 15: Talking to Computers: Programming Languages. "Why are there hundreds of programming languages instead of one?" | E prop `laptop` |
+| 35 | **Review** | Section slide | - |
+| 36–37 | Glossary | Network storage, NAS, file server, cloud storage service, data center · virtualization, host, hypervisor, virtual machine, guest OS, vCPU, vRAM, vHDD, vNIC · cloud, IaaS, PaaS, SaaS, DaaS, on premises, hybrid, time-sharing | - |
+| 38 | References | | - |
+| 39 | Image credits | | - |
 
-41 slides as numbered. To reach 40, slides 15 and 16 can merge (one diagram, built in
-two steps).
+39 slides. The first draft had 41: the hypervisor and guest OS slides are now one
+(slide 15, one diagram built in two steps), and the "who manages what" lab's slide is
+gone (D4 stays on slides 23 and 24, and the game's log speaks in its terms).
 
 Reading-only checks (`{.check .reading-only}`), not in the table: after slide 11, "The
 internet is down. Which of the three can the office still reach?" (the NAS and the file
-server); after slide 17, "A guest's vHDD is 200 GB. Where is it really?" (a file on the
-host's storage); after slide 28, "You use a web mail site. Who updates the mail
+server); after slide 16, "A guest's vHDD is 200 GB. Where is it really?" (a file on the
+host's storage); after slide 27, "You use a web mail site. Who updates the mail
 software?" (the provider: SaaS).
 
 Reading-version `.more` blocks: a NAS is not a backup by itself (points to Lecture 18);
@@ -104,27 +109,27 @@ and the "Go further" note in the CyberLab section below.
 
 | Objective item | Slides |
 |---|---|
-| 2.3 local network storage: network-attached storage (NAS) | 7, 8, 11 |
-| 2.3 local network storage: file server | 7, 9, 11 |
-| 2.3 local network storage: cloud storage service | 10, 11, 21 |
-| 2.6 virtualization: hypervisor | 15, 17, 18, 21 |
-| 2.6 virtualization: guest operating system (OS) | 16, 17, 19 |
-| 2.6 cloud concepts: Platform as a Service (PaaS) | 25–29 |
-| 2.6 cloud concepts: Infrastructure as a Service (IaaS) | 25–29 |
-| 2.6 cloud concepts: Software as a Service (SaaS) | 25–29 |
-| 2.6 deployment models: on premises | 24, 27, 30 |
-| 2.6 deployment models: cloud | 21, 30 |
-| 2.6 deployment models: hybrid | 30 |
-| Reinforces 2.3 local storage · 2.8 client/server · 3.2 server OS type · 2.1 servers | 7, 17 · 7, 21 · 9, 16 · 9, 14 |
+| 2.3 local network storage: network-attached storage (NAS) | 7, 8, 11, 31 |
+| 2.3 local network storage: file server | 7, 9, 11, 31 |
+| 2.3 local network storage: cloud storage service | 10, 11, 20, 31 |
+| 2.6 virtualization: hypervisor | 15, 16, 17, 20 |
+| 2.6 virtualization: guest operating system (OS) | 15, 16, 18, 31 |
+| 2.6 cloud concepts: Platform as a Service (PaaS) | 24–27, 31 |
+| 2.6 cloud concepts: Infrastructure as a Service (IaaS) | 24–27, 31 |
+| 2.6 cloud concepts: Software as a Service (SaaS) | 24–27, 31 |
+| 2.6 deployment models: on premises | 23, 26, 28, 31 |
+| 2.6 deployment models: cloud | 20, 28, 31 |
+| 2.6 deployment models: hybrid | 28, 31 |
+| Reinforces 2.3 local storage · 2.8 client/server · 3.2 server OS type · 2.1 servers | 7, 16 · 7, 20 · 9, 15 · 9, 14 |
 
-Acronyms by slide: NAS 8 · vCPU 17 · vRAM 17 · vHDD 17 · vNIC 17 · IaaS 25 · PaaS 25 ·
-SaaS 25 · DaaS 26. (VM, for virtual machine, isn't on CompTIA's list; the slides write
+Acronyms by slide: NAS 8 · vCPU 16 · vRAM 16 · vHDD 16 · vNIC 16 · IaaS 24 · PaaS 24 ·
+SaaS 24 · DaaS 25. (VM, for virtual machine, isn't on CompTIA's list; the slides write
 "virtual machine" in full.)
 
 ## Image work
 
 **Existing (E):** props `server-rack`, `smartphone`, `laptop`, `ssd`, `router`,
-`desktop-tower`; photo `P3-data-center` (slide 21).
+`desktop-tower`; photo `P3-data-center` (slide 20).
 
 **Drawn in code (D):**
 
@@ -137,7 +142,7 @@ SaaS 25 · DaaS 26. (VM, for virtual machine, isn't on CompTIA's list; the slide
 | D5 | Three deployment models: a building, a cloud provider, and both linked | new `deployment.py` |
 
 **Photos (P):** **P38**, a small NAS with its drive bays open or visible (free license,
-credit file). Optional: a data center's cooling equipment for slide 31. P3 already
+credit file). Optional: a data center's cooling equipment for slide 29. P3 already
 exists.
 
 **Generated (G):** **G1**, a data hall with rows of racks, literal, no text, no people.
@@ -168,7 +173,7 @@ D2 with no metaphor.
 
 ## Interactive pieces
 
-**Practice `vmfit`** (slide 20): an entry in `PROBLEMS` in `theme/games/practice.js`;
+**Practice `vmfit`** (slide 19): an entry in `PROBLEMS` in `theme/games/practice.js`;
 tests in `tests/game-practice-l14.test.js`.
 - *Generated:* a host (cores, RAM in GB, storage in GB or TB) and three or four guests,
   each with vCPUs, vRAM, and vHDD. Units mix GB and TB so Lecture 3's conversion is
@@ -176,38 +181,133 @@ tests in `tests/game-practice-l14.test.js`.
 - *Question:* "How many GB of the host's memory are left after these guests and the
   host's own share?" or, in the second form, "Which resource runs out first?" answered
   by typing the shortfall in GB. The student types a number, so nothing is picked from.
-- *Computed* from the generated values by slide 18's steps, including the host's own
+- *Computed* from the generated values by slide 17's steps, including the host's own
   share. The steps shown are the slide's Step | Work rows.
 - *Mistakes with notes:* forgot the host's share; added vHDD in TB to GB without
   converting; counted only the largest guest; subtracted in the wrong direction.
+- *Not a repeat:* Lecture 3's "How many fit?" divides one space by one size, and Lecture
+  4's "Build It for the Client" matches RAM to one client. `vmfit` sums three resources
+  over several guests and keeps a share back for the host; no existing problem does that.
 
-**Game `hostfit`, "Fit the Guests"** (slide 33): `theme/games/hostfit.js`,
-`hostfit.css`, `tests/game-hostfit.test.js`.
-- *Generated per play:* two hosts of different sizes and six to eight guests, each with
-  vCPU, vRAM, and vHDD, drawn from the game code. The student places guests on host A or
-  host B, or leaves one out when not all can fit. Meters for each host fill as guests
-  are placed.
-- *How the answer is computed:* a placement is valid when every total on each host is
-  within slide 18's rule. The game searches all placements (the sets are small) to find
-  the most guests that can be placed, so the target is computed, never written by hand.
-- *Rule 1:* each puzzle is generated so that the best count is reachable and the tight
-  resource differs between hosts (memory on one, storage on the other). Totals miss or
-  meet a limit by a clear margin, so rounding never decides.
-- *Rule 2:* the student commits a whole placement with "Power on". A host that is over
-  on any resource fails to start its last guest, which costs a star; trying placements
-  one by one is not free. The shortcuts "fill the bigger host first" and "sort by memory
-  only" are recorded as `traps` and must reach the best count in only about half of the
-  generated puzzles. The explanation (which resource ran out, and the sum) comes after
-  "Power on".
-- *Mastery:* three puzzles, at least seven of nine stars.
+**Game `relocate`, "Move the Office to the Cloud, or Not"** (slide 31):
+`theme/games/relocate.js`, `relocate.css`, `tests/game-relocate.test.js`. A build, run,
+revise game on the shared shell `theme/games/run.js` (setup, seeded events, log, score,
+run counter, completion code). It replaces the first draft's `hostfit` packing game and
+its "who manages what" sorter lab.
 
-**Lab, "Who manages what?"** (slide 29). Preferred: extend the existing `sorter` lab
-(`theme/labs/sorter.js`, `tests/lab-sorter.test.js`) with a data set, used as
-`::: {.lab kind="sorter" set="cloud" model="paas"}`. The student drags the six layers of
-slide 24 into "you manage" or "the provider manages" for the named model, and can switch
-model to watch the line move. The key is D4's table, which is slide 25. If the sorter's
-code is tied to Lecture 1's four IPOS bins, a new kind `layers` (`theme/labs/layers.js`,
-`tests/lab-layers.test.js`) does the same job. A lab is for exploring: no score, no code.
+- *The setting.* The small office of the Lecture 7 to 14 games. Everything the office
+  runs is on one old desktop under a desk, and the owner wants it sorted out this year.
+  The student is the person the owner asked for a plan. The game explains its own
+  setting; nothing is carried over from another game.
+
+- *What the student sets up.* For each of five or six workloads, one place:
+  - **On premises, as a guest on the office's own host.** The student also buys the
+    host: one of three on a shelf, each with cores, RAM, storage, and a price. The
+    guests must fit by slide 17's rule, with the host's own share kept back; meters show
+    the totals as guests are added.
+  - **IaaS:** a rented virtual machine of a chosen size. The office still manages the
+    OS and everything above it (slide 24).
+  - **PaaS:** offered only for workloads that are the office's own application (the
+    website), as slide 26 says.
+  - **SaaS:** offered where a finished product does the job (email, the accounts
+    program in most codes).
+  - For workloads that are files (shared files, the backup copies): a **NAS**, a **file
+    server** (a guest on the host), or a **cloud storage service** (slides 8 to 11).
+  Each choice shows what slides 11, 23, 24, and 28 say about it: the price once, the
+  price each month, the hours a month it takes and whose they are, whether it works when
+  the internet is down, whether it works away from the building, and where the data is
+  kept. One more switch, for anything on premises: pay for a second copy kept somewhere
+  else, or not (slide 11's last row).
+
+- *Generated per game code:* the workloads (five or six from: shared files, email, the
+  accounts program, the website, a design workstation's project store, the backup
+  copies), each with its size (vCPU, vRAM, vHDD if run as a guest; GB if stored), how
+  many people use it and from where, and sometimes a rule (client records must stay in
+  the building; the accounts program must run on one particular OS version, which rules
+  out SaaS, as on slide 27); the office's facts (people, how many work from home some
+  weeks, how many hours a month the owner can give, whether one staff member can look
+  after a server); the year's budget; the three hosts and all prices, drawn so that
+  options differ by at least 20%; and the year's event list.
+
+- *The year: events,* ten per run, drawn from this pool. Each is traced to a slide.
+
+  | Event | What decides it | Slide |
+  |---|---|---|
+  | January: the first bills | Bought once or rented every month; the host's price | 11, 28 |
+  | The host is switched on | Do the guests fit, with the host's share kept back | 17, 18 |
+  | A drive fails | Yours to replace, and files lost unless a second copy exists; or the provider's problem | 10, 11 |
+  | Update day for every operating system you manage | Hours for each OS on premises and on IaaS; none for PaaS and SaaS | 23, 24 |
+  | The staff member who looks after the server leaves | Every layer you manage now needs the owner's hours | 9, 23 |
+  | The internet is down for a day | Cloud services cannot be reached; on-premises ones work in the building | 11, 28 |
+  | Two people work from home for a month | What can be reached away from the building | 11, 28 |
+  | A busy week for the website | Rented capacity can grow; your own host is the size you bought | 28 |
+  | The office hires three people | More seats, more storage, a larger guest: does it still fit | 17, 28 |
+  | The provider raises its price | Everything rented by the month costs more | 28 |
+  | A client asks where their records are kept | On premises, or a provider's data center in a stated country; the rule, if the code has one | 20, 28, 29 |
+  | The accounts program's maker ends the old version | SaaS customers are moved to the new one; on premises and IaaS choose when | 24, 27 |
+
+- *The judge.* `judge(plan, events)` is a pure function that adds up three things over
+  the year, each event giving its share: **work lost** (person-days when someone could
+  not do their job, and any files gone), **the owner's hours** against the hours the
+  owner has, and **cost** against the budget. A broken rule about where data is kept is
+  work lost in full for that workload. The score is out of 12: one point for each of the
+  ten events that passes with no work lost, one for ending within the budget, one for
+  ending within the owner's hours. Every reason in the log is a sentence from a slide.
+
+- *Trade-offs.*
+  - **Control against effort** (slides 23, 24): on premises and IaaS let the office
+    choose versions, places, and timing, and each layer managed costs hours every month
+    and more on update day and when the staff member leaves.
+  - **Monthly cost against buying hardware** (slides 11, 28): the host is one large
+    bill and then little; rented services start small, and grow with people and with the
+    price rise.
+  - **The cloud against the day the internet is down** (slides 11, 28), and its mirror,
+    on premises against the month people work from home.
+  So no extreme scores best. "Everything SaaS" loses the internet-down day, breaks the
+  data rule or the OS-version rule where the code has one, and goes over budget after
+  the hire and the price rise. "Everything on the biggest host" passes the fit, then
+  runs out of the owner's hours and fails the work-from-home month and the busy week.
+  "The cheapest of each" leaves no second copy when the drive fails. A hybrid plan is
+  best in most codes, but the generator also makes codes where the best plan is nearly
+  all cloud (no data rule, nobody to look after a server) or nearly all on premises (a
+  strict data rule, poor internet), so "hybrid" is not a rule of thumb either.
+
+- *What the first run usually gets wrong,* and what the log says. Most first plans send
+  everything to the cloud, or buy the middle host without adding up the guests. The log
+  reports what happened in the lecture's words and does not name the change: "March 4.
+  The host would not start the file server guest. The guests ask for 40 GB of memory,
+  and 28 GB is left after the host's own share." "June 12. The internet was down all
+  day. Shared files, email, and the accounts program could not be reached. Six people
+  lost a day." "September. Nobody in the office manages the operating system on the
+  rented virtual machine now. Its updates took nine of the owner's hours."
+
+- *Length.* Reading the office and its workloads: 2 to 3 minutes. First plan: 5 minutes
+  (six workloads, a host to size). First run and its log: 2 minutes. Two revisions with
+  reruns: 2 minutes each. About 13 minutes for a first play, inside 5 to 15; five
+  workloads in the first version if timing with first-time players shows it runs over.
+  *Mastery handed in:* the completion code of a run scoring at least 11 of 12. The code
+  carries the best run and the number of runs.
+
+- *Tests.* (1) For every game code in a large sample, a search over all plans (at most
+  a few thousand: five places per workload, three hosts, the second-copy switch) finds
+  one that scores 12. (2) Shortcut plans are played over thousands of codes and must
+  average clearly below full: everything SaaS where offered; everything on the biggest
+  host; the cheapest option for each workload; the same plan as the worked examples on
+  slide 27; "half and half" by list order. None may reach 11 in more than a small share
+  of codes. (3) The best plan is hybrid in most codes but not all, checked as a share.
+  (4) Prices and sizes keep the 20% gap, so rounding never decides the fit, the budget,
+  or the hours. (5) Every log sentence maps to a slide number in a table the test reads.
+  (6) `fits()`, `hours()`, `cost()`, and `judge()` are pure and tested directly; `fits()`
+  shares its code with the `vmfit` practice problem.
+
+- *How it keeps the two rules.* One clearly correct judge: every outcome is computed
+  from the generated values and the slides' statements, with margins, and a full score
+  is proved to exist. Not given away: people in the log say what they could not do,
+  never which choice caused it; the event list is not shown before the first run, only
+  the office's facts, from which a careful reader can foresee most of it; the log comes
+  after the student commits a whole plan with "Run the year"; each run is counted in the
+  completion code, and the first run's score is recorded beside the best, so trying one
+  change at a time is visible.
 
 **Help Desk ticket:** none. This lecture does not list 1.4 under `reinforces`.
 
@@ -230,26 +330,47 @@ Matching pairs vCPU, vRAM, vHDD, and vNIC with the real parts, and each service 
 with what the customer manages; ordering puts the layers of the stack from bottom to
 top, and the models from most to least managed by the customer; multiple choice covers
 NAS vs. file server vs. cloud storage scenarios, host vs. guest vs. hypervisor, "which
-service model?" clients, and on premises vs. cloud vs. hybrid; a numeric fit question
-reuses `vmfit` with fixed numbers and Lecture 3's units; cloze covers the definitions.
-Scenes: (1) Ada finds an office keeping its only copy of everything on one desktop, and
-weighs a NAS against a cloud storage service, before a paired comparison question;
-(2) Ada opens a host's console and sees three guests running on it, before a "which is
-the host, which is the guest?" question.
+service model?" clients, on premises vs. cloud vs. hybrid, and "what happens to this
+service when the internet is down?"; a numeric fit question reuses `vmfit` with fixed
+numbers and Lecture 3's units; cloze covers the definitions.
+Scenes, both set in the game's small office: (1) Ada finds the office keeping its only
+copy of everything on one desktop, and weighs a NAS against a cloud storage service,
+before a paired comparison question; (2) the staff member who looked after the server
+has left, and Ada lists which layers the office now manages for each service, before a
+paired "who manages this layer?" question.
 
 ## Open questions
 
 1. **The host's own share in the fit rule.** Real hypervisors can promise more vCPUs
    and memory than the host has; our rule forbids it. Recommended: a simple course rule
    ("keep a stated amount for the host; never promise more than is left"), marked as the
-   course's own, with overcommitting explained in a `.more` block.
-2. **Sorter or new lab kind?** Recommended: read `sorter.js` when the lecture is built
-   and extend it only if that is a data change; otherwise write `layers`.
-3. **DaaS.** It is on the acronym list but not in 2.6. Recommended: one line on slide
-   26 and a glossary entry, and no place in the game or the lab.
-4. **Named examples of SaaS, PaaS, and IaaS.** Products change and some blur the lines.
+   course's own, with overcommitting explained in a `.more` block. The practice problem
+   and the game share the rule and its code.
+2. **A second copy, before backups are taught.** The game's drive-failure event needs
+   one switch ("pay for a second copy kept somewhere else"), and slide 11 gains one row
+   for it. Backups are Lecture 18's (5.4). Recommended: keep the switch and the row as a
+   plain statement with no method, and add `5.4` to this lecture's `previews` in
+   `outline.yml` so the forward reference is recorded. The alternative is to drop the
+   event, which removes the main cost of "the cheapest of each".
+3. **Prices and hours in the game are invented.** They decide the score, and real ones
+   date quickly. Recommended: generated, illustrative figures, said to be so on the
+   game's first screen (as the UPS lab does), with ratios checked against one dated real
+   example in the research file so they are not misleading in direction.
+4. **Scope of the first version of the game.** Recommended: five workloads, eight
+   events, and no PaaS branch beyond the website, then add the sixth workload and the
+   remaining events after timing it with first-time players. The shared shell `run.js`
+   is written with Lecture 7's game and is assumed here.
+5. **No "who manages what" lab.** The first draft had a sorter for the layers.
+   Recommended: leave it out; D4 on slides 23 and 24 shows the table, the reading-only
+   check after slide 27 asks it once, and the game's hours come straight from it. If a
+   quick class activity is wanted, a `practice`-style "which layers are yours?" can be
+   added later from D4's data.
+6. **DaaS.** It is on the acronym list but not in 2.6. Recommended: one line on slide
+   25 and a glossary entry, and no place in the game.
+7. **Named examples of SaaS, PaaS, and IaaS.** Products change and some blur the lines.
    Recommended: two examples per model at most, chosen from the research file, dated,
-   and kept out of the problem set's answers.
-5. **Footprint figures on the ethics slide.** They vary widely by source and year.
+   and kept out of the problem set's answers and out of the game (which names kinds,
+   not brands).
+8. **Footprint figures on the ethics slide.** They vary widely by source and year.
    Recommended: at most two figures, each with its year and scope on the slide, and none
    if only secondary sources can be opened.

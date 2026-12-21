@@ -33,7 +33,7 @@ the first student who says it. Lecture 3 is the first lecture rebuilt this way.
 | Worked example | Not a question | Keep: a game practices a method, it doesn't teach it |
 | Your turn (one fixed problem) | No | Replace with `practice`: each student gets their own numbers, types an answer, then sees the steps |
 | Check your understanding (multiple choice) | No | Mark it `{.check .reading-only}`: off the slides, kept in the reading, where a student studying alone has no one to answer first. Exam-style practice is the problem sets' job (`docs/problem-sets.md`) |
-| Game | Yes: each play is its own instance | One per lecture, near the end, once the methods are taught |
+| Game | Yes: each play is its own instance | One per lecture, near the end, once the methods are taught. 5 to 15 minutes, with room to explore (see below) |
 
 A lecture then has fewer, larger things to do: a practice problem after each method, one
 game, and two discussions. When a check comes off the slides, make sure its best line of
@@ -62,11 +62,60 @@ page.
 Grade on mastery, not the first try: "finish all 12 rounds" or "close a shift with 7
 stars." Replaying is the expected route, and new numbers each time keep it honest.
 
+## A game takes 5 to 15 minutes and leaves room to explore
+
+Added 2026-12-21, for Lecture 7 onward. A game is not a set of quiz rounds. **The test:
+if a student can finish by applying one rule once per round, it is a practice problem,
+not a game.** Make it a `practice` problem, or put it in the problem set.
+
+A game has one of two shapes:
+
+- **Build, run, revise.** The student sets something up (a computer, a software plan, a
+  network, a browser), then runs it. The game plays a list of events against the setup
+  and shows a log of what happened: what worked, what broke, what it cost. The student
+  changes the setup and runs it again. "Build It for the Client" (Lecture 4) is the
+  small form of this.
+- **Investigate.** Something is wrong or unknown. The student has tools that each show
+  one thing and each cost time, and must work out what is true. "Help Desk" (Lecture 6)
+  is the model.
+
+What each must have:
+
+- **Many routes, one judge.** There can be many good solutions. The game does not hold
+  one answer; it holds a judge: code that takes any setup, or any end state, and
+  computes whether it works and how good it is. Two students with the same game code
+  can reach the same score by different routes.
+- **Trade-offs with no free choice.** At least two things pull against each other
+  (cost and speed, safety and convenience, time and certainty), so "turn everything on"
+  or "buy the biggest" never scores best.
+- **Something to find out.** Part of what matters is not on the first screen. The
+  student learns it by trying a setup, reading the log, or using a tool.
+- **A first run that teaches.** The first try should usually fall short, and the log
+  should say what went wrong in the lecture's words, without saying what to change.
+- **Honest length.** A first play takes 5 to 15 minutes; aim for about 8. Before a game
+  goes into a lecture, have at least three first-time players (simulated readers are
+  fine) play it with only the lecture to go on, and record the times.
+- **Mastery, not luck.** The score a student hands in is their best run. A full score
+  must be reachable on every game code, and the tests prove it by search.
+
+**One office.** From Lecture 7 to Lecture 14 the games share a setting: a small office
+whose computers, software, network, and Wi-Fi the student looks after. Each game stands
+alone and explains its own setting; nothing is carried from one game to the next.
+
+**A shared shell.** `theme/games/run.js` (to be written with Lecture 7's game) holds
+what the build-run-revise games share: a setup the game defines, a seeded list of
+events, a log, a score, the run counter, and the completion code. Each game supplies
+its setup choices, its events, and its judge.
+
 ## The two rules
 
-Every question a game asks has to pass both.
+Every question a game asks, and every judgment a game makes, has to pass both.
 
-### 1. One clearly correct answer
+### 1. One clearly correct answer, or one clearly correct judge
+
+In a game with many routes, read "answer" below as "judgment": the game must never call
+a working setup broken, or a broken one working, and every reason the log gives must be
+a rule the lecture states.
 
 - **Compute it.** Where the content is numbers, the game works the answer out from the
   values it generated. No one writes an answer key by hand.

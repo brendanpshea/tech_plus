@@ -27,8 +27,14 @@ cut because Lecture 4's game, "Build It for the Client", already has each studen
 RAM to what a client keeps open at once. Slides 13 and 14 build on that game and add
 only what is new here: what the OS does when RAM runs out.)
 1. **What to do when an app stops responding:** open the task manager, read the list,
-   end one task, check what it cost. The game "End Task" practices it; the
-   troubleshooting ticket (a slow laptop) reuses it inside Lecture 6's six steps.
+   end one task, check what it cost. The game "Be the OS for a Day" puts it inside a
+   working day, twice; the troubleshooting ticket (a slow laptop) reuses it inside
+   Lecture 6's six steps.
+
+The game (slide 31) is the lecture's main practice and uses all five jobs at once: the
+student sets up the office's shared front-desk computer, runs a day on it, reads what
+went wrong, and sets it up again. Four slides (18, 20, 21, and 16 as it stands) state
+the rules its judge uses, so three of them gained a line each; see Interactive pieces.
 
 Two threads add depth without new procedures: **you have met the OS already** (Lecture
 4's firmware hands over to it at startup; Lecture 6's drivers are how it talks to
@@ -64,10 +70,10 @@ means text-only.
 | 15 | The task manager shows what is running | A list: each process, its share of the CPU, its memory, and its status. Windows: Task Manager (Ctrl + Shift + Esc). macOS: Activity Monitor. Linux: a system monitor, or `top`. Shown as a drawn table, not a screenshot | D3 `task_table.py` |
 | 16 | How to deal with an app that has stopped responding | 1. Wait a short time, and try to save work in other apps. 2. Open the task manager. 3. Read the list: which app says "Not responding"? If none, what is using nearly all the CPU or the memory? 4. End that one task, and no system process. 5. Check what it cost: unsaved work in that app is lost. 6. If it happens again, treat it as a problem to troubleshoot (Lecture 6) | - |
 | 17 | Worked example: the frozen slide show | `.steps` table through the six actions with D3's table: one app marked "Not responding"; ending it frees its memory; the last unsaved changes are gone. Why restarting also works, and why it is not a diagnosis (Lecture 6) | T `.steps` · D3 highlighted |
-| 18 | Disk management: organizing the drive | The OS prepares a drive (formats it with a file system), divides it into volumes, tracks which blocks belong to which file, and reports free space. Lecture 6's exFAT was a disk-management choice. A nearly full system drive slows the whole computer (as far as the research supports) | D4 `disk_bar.py` |
+| 18 | Disk management: organizing the drive | The OS prepares a drive (formats it with a file system), divides it into volumes, tracks which blocks belong to which file, and reports free space. Lecture 6's exFAT was a disk-management choice. A save fails when the file is larger than the free space. To make room: remove what nobody needs, or move it to another drive (Lecture 6's external drive); a file's owner and the date it was last opened help you judge. A nearly full system drive slows the whole computer (as far as the research supports) | D4 `disk_bar.py` |
 | 19 | Device management: one driver per device | Recap in two lines: the OS detects a device, loads its driver, and gives apps one common way to use it (Lecture 6). New here: the OS also settles who uses a device when two apps want it, such as two apps and one camera | E `device-stack` |
-| 20 | Application management: install, update, start, remove | The OS installs apps, often from an application store; keeps them updated; decides which start when you sign in; and removes them cleanly. Apps ask the OS for permission to use the camera, the microphone, or your location (Lecture 6's camera setting) | - |
-| 21 | Access control: who are you, and what may you do? | User accounts and signing in. A standard account and an administrator account differ in what they may change: installing software, changing settings for everyone, seeing other users' files. Work in a standard account. Lecture 8 shows permissions on single files; Lecture 22 returns to proving who you are | D5 `accounts.py` |
+| 20 | Application management: install, update, start, remove | The OS installs apps, often from an application store; keeps them updated; decides which start when you sign in; and removes them cleanly. Two rules to remember. Every app that starts at sign-in takes its RAM from then on, whether or not anyone uses it; an app that does not start at sign-in takes a moment to open the first time. Updates fix faults and often need a restart; you choose when, or the OS chooses for you. Apps ask the OS for permission to use the camera, the microphone, or your location (Lecture 6's camera setting) | - |
+| 21 | Access control: who are you, and what may you do? | User accounts and signing in. A standard account and an administrator account differ in what they may change: installing software, changing settings for everyone, seeing other users' files. When a standard account tries to install something, the OS stops and asks for an administrator. Work in a standard account. On a shared computer: signing out closes your apps; switching users leaves them open, still holding their RAM. Lecture 8 shows permissions on single files; Lecture 22 returns to proving who you are | D5 `accounts.py` |
 | 22 | Discuss | "Have you used a computer where you were not allowed to install or change something, at school, at work, or on a family computer? Who decided, and was it a fair limit?" | - |
 | 23 | A student's hobby project now runs most of the world's computers *(history)* | Unix at Bell Labs (1969); the Macintosh (1984) and Windows (1985) bring windows and a mouse to home computers; in 1991 Linus Torvalds, a student in Helsinki, posts that he is writing a free operating system as "just a hobby." Linux now runs Android phones, most web servers, and many embedded devices (dates, the quotation, and the present-day claims from the research file) | G2 a 1991 student desk with a beige PC, no people |
 | 24 | **Part 3: Four Kinds of Operating System** | Section slide | - |
@@ -77,7 +83,7 @@ means text-only.
 | 28 | Who decides which apps you may install? *(ethics)* | A "walled garden": the maker of the OS approves every app and takes a share of sales. For: review catches some malicious apps, and one store is simple. Against: one company decides what you may run on a device you own, and sets the price for reaching you. Recent court cases and laws (Epic Games v. Apple; the EU's Digital Markets Act) have forced changes, which differ by region (every specific from the research file) | - |
 | 29 | Discuss | "Should the company that makes your phone's OS decide which apps you can install? Is your answer the same for a child's phone, a work laptop, and a car?" | - |
 | 30 | Troubleshooting ticket | "My laptop got very slow." Which step first, and what would you ask? (identify the problem: what changed, an update, a new app, or nothing; then question the obvious in the task manager: CPU, memory, and free disk space) | - |
-| 31 | Play: End Task | `::: {.game kind="taskmgr"}` | - |
+| 31 | Play: Be the OS for a Day | `::: {.game kind="osday"}`. Start it in class: about 5 minutes, and pairs may share a screen; everyone sees the first day go badly. Finish as homework and hand in the completion code for a clean day | - |
 | 32 | Career spotlight: software developers | BLS: what they do; education; median pay and outlook from the research file. "Why here": every app is written to ask an operating system for what it needs | G3 a developer at a desk with two monitors |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
 | 34 | Coming up next | Lecture 8: Files, Processes, and the Command Line. "What really happens when you double-click a file?" | D8 `sprite_row.py`: laptop, flash-drive, ssd |
@@ -109,11 +115,11 @@ and what changed after the court cases.
 | Objective item | Slides |
 |---|---|
 | 3.2 interface between applications and hardware | 7–9, 11 |
-| 3.2 disk management | 11, 18, 30 |
+| 3.2 disk management | 11, 18, 30, 31 |
 | 3.2 task and process management | 11–17, 30, 31 |
-| 3.2 application management | 11, 20, 28, 30 |
-| 3.2 device management | 9, 11, 19 |
-| 3.2 access control | 11, 21, 22 |
+| 3.2 application management | 11, 20, 28, 30, 31 |
+| 3.2 device management | 9, 11, 19, 31 |
+| 3.2 access control | 11, 21, 22, 31 |
 | 3.2 OS types: mobile device | 25, 26 |
 | 3.2 OS types: desktop/workstation | 25, 26 |
 | 3.2 OS types: server | 25, 27 |
@@ -138,7 +144,7 @@ props `smartphone`, `tablet`, `laptop`, `desktop-tower`, `game-console`, `server
 |---|---|---|
 | D1 | The OS in the middle: a person, apps, the OS, drivers, and hardware as layers, with one request ("save this file") going down and the result coming back; `--highlight os` for slide 9 | new `os_layers.py`, built on `device_talk.py --part stack` |
 | D2 | Sharing the CPU: one CPU and four processes taking short turns along a time line, each with its own block of RAM beside it | new `process_share.py` |
-| D3 | A task-manager table: process name, CPU %, memory, status, with one row "Not responding"; values passed in so the worked example and the game's help text match | new `task_table.py` |
+| D3 | A task-manager table: process name, CPU %, memory, status, with one row "Not responding"; values passed in so the worked example matches the tables the game draws in the page | new `task_table.py` |
 | D4 | A drive as one bar: the space the OS and apps use, the user's files, and free space, with a second bar nearly full | new `disk_bar.py` (may reuse `drive_capacity.py`) |
 | D5 | Two accounts and what each may do: a standard account and an administrator, with ticks and crosses against four actions | new `accounts.py` |
 | D6 | Devices with mobile and desktop systems | existing `sprite_row.py` |
@@ -181,25 +187,140 @@ early Unix terminal room for slide 23, if G2 is not wanted.
 
 **No practice problem.** Fitting apps into RAM is already practiced, with each
 student's own numbers, in Lecture 4's "Build It for the Client"; this lecture does not
-repeat it. "End Task" below is the lecture's practice.
+repeat it. The game below is the lecture's practice. (The first draft's game, "End
+Task", asked the student to pick one process per round. That is one rule applied once a
+round, which `docs/games.md` now calls a practice problem. Its task-manager table
+survives as one kind of decision inside the day.)
 
-**Game `taskmgr`, "End Task"** (slide 31; `theme/games/taskmgr.js`, `taskmgr.css`,
-`tests/game-taskmgr.test.js`). Each round shows a user's words, the machine's RAM, and
-a generated process table: name, CPU %, memory, status, and whether the app has unsaved
-work. The student picks the one process to end, or "end nothing: ask the user to save
-first."
-- *One clearly correct answer:* computed from the rules on slide 16, in order: an app
-  marked "Not responding"; if none, and memory in use is at least 90% of RAM, the app
-  using the most memory; if none, and the CPU is at least 90% busy, the app using the
-  most CPU; never a system process; if the target has unsaved work and still responds,
-  ask the user to save first. The top value beats the next by at least 20%.
-- *Not given away:* the user states a symptom ("everything takes a long time") that
-  fits a CPU cause and a memory cause; only the table settles it. Wrong options are
-  real mistakes: the largest memory user when the CPU is the problem, a system process
-  with a large number, an app that looks idle. "Pick the biggest number" is right about
-  half the time, and a test plays that shortcut through thousands of games. A wrong end
-  costs: lost work (a star), or a restart (time on the clock) for a system process.
-- Game code and completion code as in `theme/games/play.js`.
+**Game `osday`, "Be the OS for a Day"** (slide 31; build, run, revise; uses the shared
+shell `theme/games/run.js`, which is written with this game; `theme/games/osday.js`,
+`osday.css`, `tests/game-osday.test.js`, `tests/game-run.test.js`).
+
+*The setting.* The small office has one shared computer at the front desk. Three people
+use it through the day. The student looks after it: they decide how it is set up
+before the office opens, and they are called over when something goes wrong. The
+opening screen says this in four sentences and states the computer's RAM and drive.
+
+*What the student sets up* (one panel per job, in the lecture's words):
+- **Accounts** (access control): for each of the three people, standard or
+  administrator.
+- **Handover** (access control and RAM): when the next person takes the desk, the last
+  one signs out, or the computer switches users.
+- **Start at sign-in** (application management): a tick beside each of five or six
+  apps.
+- **The drive** (disk management): eight items with size, owner, and date last opened.
+  For each: keep, remove, or move to the external drive (moving takes minutes before
+  opening time).
+- **Updates** (application management): one update is waiting. Install it before
+  opening, at an hour the student picks from the day's diary, or put it off.
+
+During the run the day stops two or three times and asks the student to act: twice at
+a task-manager table (wait, end one named process, or restart the computer), and once
+when the OS asks for an administrator to approve an installer (approve or refuse).
+
+*What is generated per game code.* The RAM (8 or 16 GB) and the drive's size and free
+space; the three people, the apps each uses, and how often; each app's memory; the
+eight drive items, of which two or three will be asked for during the day; the diary
+(when the desk is busy and when it is empty); which app has the fault that the waiting
+update fixes; where the downloaded installer came from; the task tables; and the order
+and times of the events. The setup the student first sees is "how the last person left
+it": everyone an administrator, most apps starting at sign-in, the drive nearly full,
+the update put off.
+
+*The events of one day* (ten or eleven are drawn; each is judged by a rule on the slide
+named):
+
+| Event | What decides how it goes | Slide |
+|---|---|---|
+| Opening: the first person signs in | The apps that start at sign-in load and take their RAM | 12, 20 |
+| First use of an app that did not start at sign-in | A short wait, once | 20 |
+| The second person takes the desk | Sign out, or switch users and keep the first person's apps in RAM | 21 |
+| Memory in use passes the installed RAM | The OS borrows the drive and everything slows until something is closed | 13 |
+| A new printer is plugged in | Plug and play: the OS loads a driver and it prints. Its scanning app must be installed, which needs an administrator | 19, 20, 21 |
+| A large file must be saved | It fits in the free space, or the save fails | 18 |
+| An app stops responding while another holds unsaved work | The student acts at the task table | 15, 16, 17 |
+| Someone runs an installer they downloaded | An administrator's account lets it through; a standard account makes the OS ask, and the student approves or refuses after reading where it came from | 20, 21; Lecture 6, slide 9 |
+| The update wants its restart | It comes at the time the student chose, or at a time the OS chooses | 20 |
+| Someone asks for a file from the drive | It is there, on the external drive, or gone | 18 |
+| The afternoon: the computer is slow and nothing says "Not responding" | The student acts at a second task table | 13, 16 |
+| Closing: everyone signs out | Anything still unsaved at a forced restart is lost | 16, 20 |
+
+Two events are things the OS simply does (the driver for the printer, turns on the CPU
+while two people's apps run). They have no decision; the log reports them so that all
+five jobs appear in every day.
+
+*The judge.* Any setup and any choices in the run produce three totals, each from the
+rules above:
+- **work lost**: unsaved work in a task that was ended or caught by a restart; a file
+  that was removed and then asked for; a save that failed;
+- **minutes waited**: slow sign-ins, time with memory over the installed RAM, first
+  opens, waiting for an administrator who is out, fetching a file from the external
+  drive, moving files before opening, the update's own minutes;
+- **unwanted software**: an installer from an unknown download site that was allowed
+  to run. It then starts at sign-in on later runs of the same day and takes RAM.
+
+A **clean day** is no work lost, no unwanted software, and minutes waited within par.
+Par is the fewest minutes any setup can reach for that game code, found by search, plus
+a fifth. Every amount that decides an outcome differs from its limit by at least 20%
+(the memory total against the RAM, the file against the free space), so rounding never
+decides. The task tables follow slide 16's order: an app marked "Not responding"; if
+none, the app using the most memory when memory is nearly full; never a system process;
+and if the app still responds and holds unsaved work, wait and let the person save.
+
+*Trade-offs.* Three pulls, so no extreme scores best:
+- **Convenience against protection.** With everyone an administrator, the scanning app
+  installs at once and so does the unwanted installer. With no administrator at the
+  desk, the unwanted installer is stopped and the scanning app waits until the owner is
+  back.
+- **Ready against roomy.** Every app at sign-in means no first-open waits and a full
+  RAM by mid-morning. No app at sign-in means a wait at each first open, which is small
+  for an app used once and large for the booking app everyone opens all day.
+- **Safe against interrupted.** The update before opening delays the first customer on
+  a busy morning; at a quiet hour it costs little, and the diary shows which hour that
+  is; put off, the fault it fixes stops an app in the afternoon and the OS restarts the
+  computer at a time of its own.
+The drive has the same shape: remove everything old and a file someone needs is gone;
+remove nothing and the save fails; moving is safe but costs minutes.
+
+*What the first run usually gets wrong.* Most students run the day as it was left, or
+change one thing. The log is a list of times, in the lecture's words, and it reports
+causes without naming the change to make:
+- "9:40. Memory in use: 9.6 of 8 GB. The OS moved data to the drive. Everything slowed.
+  12 minutes lost."
+- "11:15. Sam ran an installer from a download site. Sam's account is an administrator,
+  so the OS let it change the computer for everyone."
+- "14:05. The drive had 1.2 GB free. The 3 GB video could not be saved."
+The first screen does not show who will ask for which file, how often each app is
+used, or which hour is quiet. The student finds these in the people's descriptions, the
+drive items' owners and dates, the diary, and the first day's log.
+
+*Length.* A first play, by parts: reading the setting and looking over the setup as it
+was left, about 2 minutes; the first run with its three decisions, 2 minutes; reading
+the log and changing the setup, 3 minutes; a second run, 2 minutes; one more change and
+a third run, 2 to 3 minutes. About 11 minutes to a clean day, inside the 5 to 15 the
+rules ask for. The completion code carries the game code and the student's best day;
+the target to hand in is one clean day. The three first-time play-throughs that
+`docs/games.md` asks for are run before the game goes into the lecture.
+
+*Tests.*
+- A search over setups and in-run choices finds a clean day for every game code (the
+  three totals depend on mostly separate parts of the setup, so the search is small),
+  and the tests run it over thousands of codes.
+- Shortcut strategies are played over thousands of codes and must fall clearly short
+  of a clean day: everyone an administrator; no administrator; every app at sign-in;
+  none; remove every old item; keep every item; always end the process with the biggest
+  number; always restart; always approve; always refuse; put the update off.
+- The setup as it was left never gives a clean day.
+- For each event, the log's reason is checked against the slide rule it cites, and the
+  same setup and choices always give the same day.
+
+*The two rules.* One judge: every total is computed, and each log line cites a rule
+from slides 13 to 21. Symptoms, not diagnoses: people say what they noticed ("it has
+been spinning for a while"), and the log gives causes only after the student has
+committed to a run. No free guessing: a run can be repeated, but the two or three
+decisions inside it must be made again each time, and the people's needs stay the same
+within a game code, so trying setups at random is slower than reading the log. New
+game codes change who needs what, so only the method carries over.
 
 **Troubleshooting ticket** (slide 30) and **Help Desk ticket** "My laptop got very
 slow" (a new object in `theme/games/helpdesk-tickets.js`; `node tools/check_tickets.js`).
@@ -217,10 +338,9 @@ task manager's CPU column and memory column (12–16), the list of apps that sta
 sign-in and the update page (20), free space on the drive (18), and how long since the
 last restart (17). The slow fix (freeing disk space, about 15 minutes) makes guessing
 expensive. The game sits on the reading page (`{.reading-only}`) with this ticket
-selected, since "End Task" is the lecture's one game on the slides.
+selected, since "Be the OS for a Day" is the lecture's one game on the slides.
 
-No lab widget is planned. If time allows, D2 could become one (`kind="scheduler"`:
-start and stop processes and watch the turns change), but nothing depends on it.
+No lab widget is planned: the game's setup panels do that job.
 
 ## CyberLab companion (optional, outside the lecture)
 
@@ -240,9 +360,11 @@ each management job with an example of it, and each OS type with a device; multi
 choice covers the interface idea, what a process is, what happens when RAM is full,
 standard vs. administrator accounts, and "which job is this?" scenarios; ordering puts
 the steps for an app that has stopped responding in order; one numeric question reuses
-slide 13's example with other numbers; cloze covers the definitions. Scenes: Ada reads a
-task-manager table before a paired "which task would you end?" question, and sets up a
-shared family computer with two accounts before an access-control question.
+slide 13's example with other numbers; cloze covers the definitions. Scenes draw on the game's setting, the office's shared
+front-desk computer: Ada is called over to a slow computer and reads its task-manager
+table before a paired "which task would you end, and what would it cost?" question;
+and Ada sets up accounts for the three people at the desk before a question on what a
+standard account may not do.
 
 ## Open questions
 
@@ -250,13 +372,24 @@ shared family computer with two accounts before an access-control question.
    drive and slows the computer. Recommended: keep "virtual memory" and "paging" as
    names in the reading only; Tech+ 3.2 does not list them.
 2. **Where the Help Desk ticket is played.** One game per lecture on the slides is the
-   rule in `docs/games.md`. Recommended: "End Task" on the slides, Help Desk with the
-   new ticket on the reading page, and the ticket slide (30) for the class discussion.
+   rule in `docs/games.md`. Recommended: "Be the OS for a Day" on the slides, Help Desk
+   with the new ticket on the reading page, and the ticket slide (30) for the class
+   discussion.
 3. **The car in the driving question.** The outline says "your car"; Lecture 6's
    closing slide said "your game console." Recommended: keep the outline's wording here
    and show both on slide 25; no change to Lecture 6.
 4. **Present-day Linux claims on slide 23.** "Most web servers" and "Android" need a
    current, citable source each. Recommended: keep only the claims the research file
    can source, and date them on the slide.
-5. **A scheduler lab widget.** Recommended: not for the first version; D2 as a picture
-   is enough, and "End Task" already gives each student their own table.
+5. **Scope of the game's first version.** This game is built first, and the shared
+   shell `run.js` with it. Recommended: a first version with eight events, two
+   decisions in the run (one task table and the installer), and six drive items; add
+   the second task table and the remaining events once three first-time players have
+   finished inside 15 minutes.
+6. **Decisions inside a run.** The other build-run-revise games may not need them.
+   Recommended: build "an event that stops and asks" into `run.js` now, since this game
+   needs it and retrofitting a shell is costly.
+7. **The unwanted installer.** Malicious software is Lecture 23's. Recommended: the
+   game calls it "software nobody asked for" from "a download site," shows only what
+   slide 21 and Lecture 6 state (who may install, and where software should come from),
+   and leaves the word "malware" for later.

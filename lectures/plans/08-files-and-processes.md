@@ -33,6 +33,11 @@ wording for known ideas), and **built on Lectures 6 and 7** (drivers were taught
 Lecture 6 and processes in Lecture 7; slides 21 and 22 place them among the OS's
 components and add only services and utilities).
 
+The game (slide 30), "Clean Up the Shared Drive", uses all four parts at once: the
+student is given a messy shared folder and five goals, and may reach them by any
+commands in any order. Five slides (13, 14, 23, 27, and 28) gained a line each to state
+facts its judge uses; see Interactive pieces.
+
 Terminal output appears as text in code blocks (slides 26 and 28), which is not a
 screenshot. File Explorer, Properties, and permission dialogs are described in words or
 drawn in code.
@@ -57,8 +62,8 @@ means text-only.
 | 10 | Your turn: your own tree | `::: {.game kind="practice" problem="path"}` | - |
 | 11 | The extension says what kind of file it is | Table: extension · kind · opens with. `.txt` text; `.docx` document; `.xlsx` spreadsheet; `.pdf` page layout; `.jpg`, `.png` picture; `.mp3` sound (MP3, Moving Picture Experts Group Layer 3 Audio); `.mp4` video (MP4, Moving Picture Experts Group Layer 4); `.zip` compressed folder; `.exe` a program (Windows). The OS keeps a list of which app opens each extension. Renaming the extension does not change the contents | T |
 | 12 | File names have rules | Naming restrictions on Windows: these characters are not allowed: `\ / : * ? " < > |`; some names are reserved; paths have a length limit. macOS and Linux forbid fewer characters, and Linux treats `Report.txt` and `report.txt` as two files. A safe habit: letters, digits, hyphens, underscores, one dot (exact rules from the research file) | T |
-| 13 | Every file carries attributes and properties | Properties: size, type, where it is, when it was made and changed. Attributes: read-only and hidden (Windows). Right-click and choose Properties (Windows) or Get Info (macOS). Sizes use Lecture 3's units | D1 `--part facts` |
-| 14 | Compression makes files smaller | A compressed (zipped) folder packs many files into one smaller file; extract it to use them. Lossless compression gives back every bit (`.zip`, `.png`). Lossy compression throws away detail you are unlikely to notice (`.jpg`, `.mp3`, `.mp4`), which ties back to Lecture 2's analog and digital | D3 `compress_bar.py` |
+| 13 | Every file carries attributes and properties | Properties: size, type, where it is, when it was made and changed. Attributes: read-only and hidden (Windows). A hidden file is left out of a normal listing; the file manager has a "show hidden items" switch, and `dir /a` (`ls -a`) lists them. Right-click and choose Properties (Windows) or Get Info (macOS). Sizes use Lecture 3's units | D1 `--part facts` |
+| 14 | Compression makes files smaller | A compressed (zipped) folder packs many files into one smaller file; extract it to use them. Lossless compression gives back every bit (`.zip`, `.png`). Lossy compression throws away detail you are unlikely to notice (`.jpg`, `.mp3`, `.mp4`), which ties back to Lecture 2's analog and digital. A file that is already compressed (`.jpg`, `.mp4`, `.zip`) hardly shrinks when you zip it; text, documents, and spreadsheets shrink a lot (to be confirmed in the research file) | D3 `compress_bar.py` |
 | 15 | Encryption scrambles a file so only a key holder can read it | Plain text is readable; cipher text is the scrambled form. A file system can encrypt single files or a whole drive, so a lost laptop does not give up its files. A preview: Lecture 24 explains how. Compression saves space; encryption keeps secrets | D4 `plain_cipher.py` |
 | 16 | **Part 2: Who May Open It** | Section slide | - |
 | 17 | Permissions say who may do what with a file | Each file and folder has a list: a user or a group, and what they may do. Read: open and copy. Write (modify): change or delete. Execute: run it as a program. This is Lecture 7's access control, applied to one file. Windows identifies each account by a Security Identifier (SID), a long number, so renaming an account keeps its permissions (CompTIA's list prints SID as "System Identifier," an Oracle database term) | D5 `perm_list.py` |
@@ -67,14 +72,14 @@ means text-only.
 | 20 | **Part 3: What Is Running** | Section slide | - |
 | 21 | Processes you start; services start themselves | A process is a running program (Lecture 7). A service is a process that runs in the background with no window, usually from startup, and waits to be needed: the print spooler that holds Lecture 6's print jobs, the update service, the service that keeps the clock right. Services can be stopped, started, and restarted | D6 `process_service.py` |
 | 22 | Drivers and utilities complete the set | Drivers: the translators for devices (Lecture 6), loaded by the OS. System applications and utilities: the tools that come with the OS to manage it: a file manager, a task manager, settings, disk cleanup, backup, and a terminal. Table: component · what it is · an example | T |
-| 23 | What happens when you double-click a file | Five steps on one picture: 1. The OS reads the extension. 2. It finds the app for that extension. 3. It checks that you have permission to read the file. 4. It starts a process for the app. 5. The app opens the file by its path. Answers slide 5; each step is one part of this lecture | D7 `double_click.py` |
+| 23 | What happens when you double-click a file | Five steps on one picture: 1. The OS reads the extension. 2. It finds the app for that extension. 3. It checks that you have permission to read the file. 4. It starts a process for the app. 5. The app opens the file by its path. Answers slide 5; each step is one part of this lecture. One consequence: while a process has a file open, Windows may refuse to move, rename, or delete it, and says the file is in use (to be confirmed in the research file) | D7 `double_click.py` |
 | 24 | **Part 4: Two Ways to Ask** | Section slide | - |
 | 25 | The mouse and the window were shown in 1968 *(history)* | 9 December 1968: Douglas Engelbart's team demonstrates a mouse, windows, hypertext, and shared editing in one 90-minute session, later called the "Mother of All Demos." Xerox PARC builds the Alto (1973) with a graphical user interface (GUI): windows, icons, menus, a pointer. Apple's team visits PARC in 1979; the Macintosh follows in 1984 and Windows in 1985. Who borrowed from whom is still argued (dates and claims from the research file) | P23 Engelbart's first mouse (object, not a person) |
 | 26 | At a command line, you type what you want | A command-line interface (CLI), also called a console or terminal: a prompt shows the folder you are in; you type a command, often with options and a name, and read the answer as text. Windows: Command Prompt or PowerShell. macOS: Terminal. Linux: a terminal. One annotated line as text: the prompt, the command, the argument | D8 `command_parts.py` |
-| 27 | The same job, two ways | Table: job · in the GUI · Windows command · macOS/Linux command. List a folder: open it · `dir` · `ls`. Change folder: double-click · `cd` · `cd`. Make a folder: New folder · `mkdir` · `mkdir`. Copy: copy and paste · `copy` · `cp`. Move or rename: drag, or Rename · `move`, `ren` · `mv`. Delete: Delete key · `del` · `rm`. See what is running: task manager · `tasklist` · `ps` | T |
-| 28 | Worked example: tidy a folder from the command line | A short session as text in a code block, Windows commands: `dir`, `mkdir Archive`, `move report-old.docx Archive`, `cd Archive`, `dir`. Each line is read aloud: what was asked, what came back. Why bother: commands can be repeated, saved, and sent to a computer with no screen (Lecture 7's servers). Deleting at a command line usually skips the recycle bin | T `.steps` with code |
+| 27 | The same job, two ways | Table: job · in the GUI · Windows command · macOS/Linux command. List a folder: open it · `dir` · `ls`. Change folder: double-click · `cd` · `cd`. Make a folder: New folder · `mkdir` · `mkdir`. Copy: copy and paste · `copy` · `cp`. Move or rename: drag, or Rename · `move`, `ren` · `mv`. Delete: Delete key · `del` · `rm`. See what is running: task manager · `tasklist` · `ps`. Stop a process: End task · `taskkill` · `kill`. Some jobs are easier in the GUI: Properties, compressing, and the permissions list (slides 13, 14, 18) | T |
+| 28 | Worked example: tidy a folder from the command line | A short session as text in a code block, Windows commands: `dir`, `mkdir Archive`, `move report-old.docx Archive`, `cd Archive`, `dir`. Each line is read aloud: what was asked, what came back. A `dir` listing shows each file's date and size, so you can find the oldest and the largest without opening anything. Why bother: commands can be repeated, saved, and sent to a computer with no screen (Lecture 7's servers). Deleting at a command line usually skips the recycle bin | T `.steps` with code |
 | 29 | Troubleshooting ticket | "I can't open the file my teacher sent." Which step first, and what is the obvious thing to check? (identify the problem: what exactly happens, and what is the file's full name; then question the obvious: the extension and whether an app for it is installed, whether it is a compressed folder, and whether you have permission) | - |
-| 30 | Play: Find the File | `::: {.game kind="terminal"}` | - |
+| 30 | Play: Clean Up the Shared Drive | `::: {.game kind="tidy"}`. Start it in class: about 5 minutes to read the goals and look around the drive, and pairs may share a screen. Finish as homework and hand in the completion code | - |
 | 31 | Career spotlight: network and computer systems administrators | BLS: what they do; education; median pay and outlook from the research file. "Why here": accounts, permissions, services, and the command line are their daily tools | G2 an administrator at a server rack with a laptop |
 | 32 | Discuss | "The GUI is easier to learn and the command line is faster to repeat. Think of a task you do often on a computer. Would you rather click through it or type it, and why?" | - |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
@@ -99,8 +104,8 @@ folder"; why Windows hides extensions by default and how to show them; reserved 
 and the path length limit in full; what "hidden" does and does not protect; a table of
 compressed sizes for the same picture and song, only with sourced or measured figures;
 file-level and drive-level encryption by product name (BitLocker, FileVault), as names
-only; Linux's `rwx` letters for owner, group, and others, read from one line of `ls -l`
-shown as text; where services are listed on each OS; `taskkill` and `kill` beside
+only; how to zip from a command line (`tar` on Windows, `zip` elsewhere), if sourced; Linux's `rwx` letters for owner, group, and others, read from one line of `ls -l`
+shown as text; where services are listed on each OS; `taskkill`'s and `kill`'s options beside
 Lecture 7's task manager; PowerShell and Command Prompt, and why PowerShell also
 accepts `ls`; the fuller PARC story and what Apple and Microsoft each said about it.
 The reading's "Go further" block links to the CyberLab lab below.
@@ -109,19 +114,19 @@ The reading's "Go further" block links to the CyberLab lab below.
 
 | Objective item | Slides |
 |---|---|
-| 3.1 filesystem characteristics: compression | 14, 29 |
+| 3.1 filesystem characteristics: compression | 14, 29, 30 |
 | 3.1 filesystem characteristics: encryption | 15 |
-| 3.1 filesystem characteristics: types and extensions | 7, 9, 11, 23, 29 |
+| 3.1 filesystem characteristics: types and extensions | 7, 9, 11, 23, 29, 30 |
 | 3.1 file management: folders/directories | 7–10, 27, 28, 30 |
-| 3.1 file management: permissions | 17, 18, 23, 29 |
-| 3.1 file management: naming restrictions | 12 |
+| 3.1 file management: permissions | 17, 18, 23, 29, 30 |
+| 3.1 file management: naming restrictions | 12, 30 |
 | 3.1 system applications and utilities | 22 |
 | 3.1 services | 21, 22 |
-| 3.1 processes | 21–23, 27 |
+| 3.1 processes | 21–23, 27, 30 |
 | 3.1 drivers | 22 |
 | 3.1 interfaces: console/command line | 26–28, 30 |
-| 3.1 interfaces: graphical user interface (GUI) | 25, 27 |
-| 3.1 interfaces: file attributes and properties | 7, 13 |
+| 3.1 interfaces: graphical user interface (GUI) | 25, 27, 30 |
+| 3.1 interfaces: file attributes and properties | 7, 13, 30 |
 | Reinforces 3.2 access control, task and process management, disk management, device management; 1.4 | 3, 7, 17, 21, 22, 29 |
 | Previews 6.4 plain text vs. cipher text | 15 |
 
@@ -170,7 +175,8 @@ planned.
   (Microsoft, Apple, and a Linux source).
 - `curriculum/data/file-types.yml`: the common extensions on slide 11 and what each
   holds; how an OS associates an extension with an app; hidden extensions on Windows;
-  which formats are lossless or lossy; CompTIA's expansions of MP3 and MP4 checked
+  which formats are lossless or lossy; a source for "already compressed files hardly
+  shrink again"; CompTIA's expansions of MP3 and MP4 checked
   against the standards' own names.
 - `curriculum/data/permissions.yml`: read, write/modify, and execute on Windows and on
   Linux; how group membership combines; "deny" on Windows; the SID (what it is, an
@@ -180,7 +186,8 @@ planned.
   each OS calls them.
 - `curriculum/data/command-line.yml`: the commands on slide 27 with their documented
   behavior (Microsoft's command reference, POSIX or GNU pages), whether `del` and `rm`
-  skip the recycle bin, and the exact text a Windows session prints for slide 28
+  skip the recycle bin, `taskkill` and `kill`, `dir /a` and `ls -a`, what Windows
+  says when a file is in use by another process, and the exact text a Windows session prints for slide 28
   (typed on a real machine, or the slide's output is cut to what the documentation
   shows).
 - `curriculum/data/gui-history.yml`: the date, length, and contents of Engelbart's
@@ -208,25 +215,115 @@ slide 18. Typing the names, not choosing yes or no, removes the coin-flip. Named
 mistakes: group membership ignored; read taken for write; a "deny" entry ignored (on
 harder draws only).
 
-**Game `terminal`, "Find the File"** (slide 30; `theme/games/terminal.js`,
-`terminal.css`, `tests/game-terminal.test.js`). A small simulated command line in the
-slide. It is not a real operating system: it knows `dir`, `cd`, `mkdir`, `copy`,
-`move`, `ren`, and `del`, accepts the macOS/Linux names from slide 27 for the same
-jobs, and says so on its first line. Each play generates a folder tree and a run of
-jobs in a user's words ("Put last term's report in a folder called Archive").
-- *One clearly correct answer:* the game checks the end state of the tree, not the
-  commands typed, so any correct route counts. The shortest route is computed, and the
-  score is the number of commands against that par.
-- *Not given away:* a job names a file by a fact about it (the newest report, the
-  largest video), so the student must list folders and read sizes and dates, as on
-  slide 13. Files with similar names sit in sibling folders. Every command counts
-  toward the score, so trying everything is not free, and deleting a needed file costs
-  a life. Feedback names the mistake after the command runs: a wrong path, a missing
-  extension, a folder that does not exist yet.
-- Game code and completion code as in `theme/games/play.js`. The tests play generated
-  games with the computed route and with random commands.
-- Keyboard note: the game needs typing, so on a phone it shows the commands as buttons
-  that fill the line.
+**Game `tidy`, "Clean Up the Shared Drive"** (slide 30; build to an end state;
+`theme/games/tidy.js`, `tidy.css`, `tests/game-tidy.test.js`; game code and completion
+code from `theme/games/play.js`. It does not use `run.js`: nothing is run against a
+list of events. The student works on the drive directly and the judge reads the end
+state.) It replaces the first draft's "Find the File", which gave one job at a time
+with one shortest route.
+
+*The setting.* The small office keeps its work in one shared folder, and nobody has
+tidied it for two years. The office manager has left a note with five things that must
+be true by the end of the day. The student is the person who looks after the
+computers. The opening screen says this in four sentences.
+
+*The tools.* Two panes on the same drive, which is Part 4's "two ways to ask":
+- **A simulated command line.** It is not a real operating system and says so on its
+  first line. It knows slide 27's commands: `dir` (and `dir /a`), `cd`, `mkdir`,
+  `copy`, `move`, `ren`, `del`, `tasklist`, `taskkill`, and accepts the macOS/Linux
+  names for the same jobs. On a phone the commands are buttons that fill the line.
+- **A file pane** for the jobs slide 27 calls easier in the GUI: Properties for the
+  selected file (size, type, dates, read-only, hidden: slide 13), "Compress" (slide
+  14), "Show hidden items" (slide 13), and the permissions list of a folder, with a
+  tick for read and for write beside each user and group (slides 17 and 18).
+Every action in either pane counts as one step.
+
+*What is generated per game code.* A folder tree of four levels with 40 to 60 files:
+names, extensions, sizes, dates, owners, attributes; three or four groups and who
+belongs to each; four or five running processes, each with a user, a status, the file
+it has open, and whether it holds unsaved work; and **five goals drawn from a pool of
+seven**, written in the office manager's words:
+
+| Goal in the pool | What the student must find out | Slides |
+|---|---|---|
+| Archive: everything last changed before this year goes into a folder called Archive | Dates, in `dir` or Properties; a name such as `plan-2025.docx` may have been changed last week | 13, 27, 28 |
+| "Kim renamed the team photo and now it opens as scrambled text" | Which file: a picture-sized file with a text extension, among the camera's `.jpg` files | 11, 13 |
+| Make room: free a stated amount of space without losing anything anyone needs | Which files shrink when compressed and which hardly do; which files are true copies (same size and date) | 13, 14 |
+| Only the Accounts group may change the Invoices folder; everyone may still read it | Who is in which group, and what the list allows now | 17, 18 |
+| "Two files will not open on the office's Windows computers" | Names that break Windows's naming restrictions, and two names that differ only in capital letters | 12 |
+| "There should be a settings file in Templates, but I cannot see one" | A hidden file, and its hidden attribute | 13 |
+| "The old price list will not move. It says it is in use" | Which process has it open, and whether that process is someone's unsaved work or a background process that has stopped responding | 21, 23; Lecture 7, slide 16 |
+
+*The hidden truth, and where goals collide.* Nothing the goals depend on is on the
+first screen; the student must list, open Properties, and read `tasklist`. The
+generator plants collisions, at least two per game:
+- a file that belongs in Archive is open in a process, so it will not move until the
+  process is dealt with;
+- the largest files are videos and pictures, which hardly shrink; the room is in the
+  documents and in the copies;
+- a "copy" by name is not a copy: `budget-copy.xlsx` differs in size and date from
+  `budget.xlsx`, and someone needs both;
+- the photo with the wrong extension is among the largest "text" files;
+- compressing a file that a process has open fails;
+- one process holding a file open belongs to a person with unsaved work. Ending it
+  loses that work; the other is marked "Not responding" and has no user.
+
+*The judge.* The student presses "Hand it to the office manager" and the judge reads
+the end state of the drive, not the commands:
+- **goals met**, out of five, each by a computed test (every file older than the date
+  is under Archive and no newer file is; the photo has a picture extension and its
+  contents are unchanged; free space is at or above the target; the Invoices list
+  gives write to Accounts only and read to everyone; and so on);
+- **damage**: a file someone needed is gone or overwritten; a person's process was
+  ended with unsaved work; a file was left unreadable by the people who use it;
+- **steps taken**, against a par computed by a solver, as a tie-breaker only.
+The score is goals met minus damage. A full score is five goals and no damage, by any
+route. Every reason the judge gives is a rule on the slide named in the table.
+
+*Trade-offs.* Space against safety: deleting frees the most room and is the only
+action that can do damage that cannot be undone (slide 28: no recycle bin). Time
+against certainty: looking at Properties and `tasklist` costs steps, and acting
+without looking is how a needed file is lost. Finishing against other people's work:
+ending the process frees the file now; the careful route leaves that person's file for
+last. "Delete the biggest files", "move everything old-looking into Archive",
+"compress everything", and "end every process" each miss goals or do damage.
+
+*What a first hand-in usually gets wrong.* The office manager's reply lists what is
+still not right, in a user's words, and does not say what to do:
+- "Archive has a file in it that Dana changed last week."
+- "There is not enough room yet. The videos are the same size as before."
+- "Kim still cannot open the team photo."
+- "Lee had the price list open and has lost an hour's changes."
+The first hand-in is free. Each later one costs a step from the tie-breaker, and
+damage stays on the score, so handing in to see what happens is not a way to solve it.
+
+*Length.* A first play, by parts: reading the note and its five goals, 1 minute;
+looking around the drive in both panes, 3 minutes; working through the goals, about 6
+minutes; the first hand-in, reading the reply, and repairs, 2 to 3 minutes. About 12
+to 13 minutes, inside the 5 to 15 the rules ask for and near the top of it; if the
+three first-time play-throughs run over, the fix is four goals, not five. The target
+to hand in is five goals with no damage, shown in the completion code.
+
+*Tests.*
+- A solver finds a full score for every game code, and its route sets par; the tests
+  run it over thousands of codes.
+- The four shortcut strategies above, and random commands, are played over thousands
+  of codes and must score clearly below full.
+- Different correct routes to the same end state (goals in another order, GUI or
+  command line) get the same score.
+- No generated drive contains a judgment that turns on a gap of less than 20% (a
+  compressed size against the space target, a "largest" file against the next).
+- The simulated command line never accepts a command slide 27 does not list, and
+  refuses, with a plain message, the cases the slides describe: a forbidden name, a
+  file in use, a folder that does not exist.
+
+*The two rules.* One judge: the end state is tested by code, and each test is a
+slide's rule. Symptoms, not diagnoses: the goals name what a person cannot do, and
+name files by facts about them, never by path. No free guessing: steps count, damage
+stays, and the reply comes only after the student hands the drive in. Every wrong
+route is a real mistake with a name (a date read from the file's name, a lossy file
+compressed, a copy assumed, a person's process ended), and the reply's wording follows
+from it.
 
 **Troubleshooting ticket** (slide 29) and **Help Desk ticket** "I can't open the file
 my teacher sent" (a new object in `theme/games/helpdesk-tickets.js`;
@@ -248,7 +345,7 @@ the "open with" list for that extension; the permissions list for the student's
 account; whether the path in the shortcut exists. The slow fix is installing an app for
 the file type. The game sits on the reading page with this ticket selected.
 
-No lab widget is planned: the simulated command line in "Find the File" does that job.
+No lab widget is planned: the two panes of "Clean Up the Shared Drive" do that job.
 
 ## CyberLab companion (optional, outside the lecture)
 
@@ -258,7 +355,9 @@ machine in the browser, the student moves around folders (`pwd`, `ls`, `cd`), re
 file's extension and its permissions (`ls -l`), and finds and stops a runaway process
 (`ps`, `kill`). It uses the macOS/Linux column of slide 27's table, and the lab text
 must teach each command itself, since this lecture shows the Windows names first.
-Nothing in the lecture, the game, or the problem set depends on the lab. If the lab
+Nothing in the lecture, the game, or the problem set depends on the lab. The game's
+command line is simulated and uses the Windows names; the lab is where a student meets
+a real one. If the lab
 exists when the lecture is written, the reading's `ls -l` example can be text captured
 from its machine.
 
@@ -273,8 +372,9 @@ SID is; ordering puts the five steps of a double-click in order, and the parts o
 path from the root down; cloze covers command names for a stated job; questions with a
 drawn tree ask for a path, and questions with a drawn permissions list ask who can
 change a file. Scenes: Ada helps a classmate who renamed a file's extension and now
-cannot open it, before a paired question on extensions; and Ada tidies a shared folder
-from the command line, before a "which command?" question.
+cannot open it, before a paired question on extensions; and, in the game's setting, Ada tidies the office's shared folder from the command
+line and finds a file that will not move, before a paired question on why (a process
+has it open) and what to check before ending that process.
 
 ## Open questions
 
@@ -286,11 +386,26 @@ from the command line, before a "which command?" question.
    words on the slides; the letters and one `ls -l` line in the reading only. The
    CyberLab lab then has something new to teach.
 3. **Two practice problems or one.** `path` and `perms` both pass the "own answer to
-   find" test. Recommended: build `path` first; add `perms` if the lecture runs short
-   of time to practice Part 2, otherwise keep it for the reading page.
-4. **A typing game on phones.** Recommended: keep the typed command line, with the
-   command buttons as a fallback, and test it on a phone before the lecture is built
-   around it.
+   find" test, and neither repeats an existing practice problem or game. The game now
+   uses both skills, so both are worth having before it. Recommended: build `path`
+   first, then `perms`.
+4. **A typing game on phones.** Two panes and a 50-file tree are a lot for a small
+   screen. Recommended: keep the typed command line, with the command buttons as a
+   fallback; stack the panes on a phone; and test it on one before the lecture is
+   built around it.
 5. **Where the session text on slide 28 comes from.** Recommended: type it on a real
    Windows machine and record the exact output in `command-line.yml`; do not write
    command output from memory.
+6. **Scope of the game's first version.** Seven kinds of goal, two panes, and a
+   process list are a large build. Recommended: a first version with four kinds of
+   goal (archive by date, the wrong extension, make room, the file in use) and three
+   drawn per game; add permissions, naming, and the hidden file once the judge and the
+   solver are tested.
+7. **A file in use.** Windows refuses to move or delete a file that a process has
+   open; macOS and Linux often allow it. Recommended: the game's office uses Windows
+   computers and says so, slide 23 says "Windows may refuse," and the research file
+   records the exact behavior and message.
+8. **Compressing in the GUI only.** Slide 27 gives no command for zipping, because the
+   Windows command (`tar`) needs a source and an explanation. Recommended: keep
+   "Compress" in the file pane, as in File Explorer, and put the commands in the
+   reading if the research file can cite them.
