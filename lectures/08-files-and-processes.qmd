@@ -63,7 +63,7 @@ You double-click a file, and a second later it is open.
 :::
 
 ::: {.column width="45%"}
-- A **file** is a named block of data on a drive (Lecture 4).
+- A **file** is a named block of data kept in storage.
 - **Name:** `budget.xlsx`. **Place:** the folder it is in.
 - **Facts:** its size, its dates, who may open it.
 - The **file system** keeps all three (Lecture 7's disk management).
@@ -128,7 +128,7 @@ Pick a file you made or saved this week, on your own laptop, phone, or school ac
 
 | Extension | Kind of file | Opens with |
 |:--|:--|:--|
-| `.txt` | plain text | a text editor |
+| `.txt`, `.log`, `.csv` | plain text (`.csv` holds a table) | a text editor; for `.csv`, a spreadsheet app |
 | `.docx` | document | a word processor |
 | `.xlsx` | spreadsheet | a spreadsheet app |
 | `.pdf` | pages laid out to print | a document reader |
@@ -149,7 +149,7 @@ Pick a file you made or saved this week, on your own laptop, phone, or school ac
 
 | Rule | Windows | macOS and Linux |
 |:--|:--|:--|
-| Characters not allowed | `\ / : * ? " < > |` | Linux: only `/` |
+| Characters not allowed | `\ / : * ? " < > |` | Linux: almost only `/` |
 | Reserved names | `CON`, `PRN`, `AUX`, `NUL`, `COM1`, `LPT1`, and others | Linux: none |
 | Capital letters | `Report.txt` = `report.txt` | macOS: the same, by default. Linux: two files |
 | Length | a path has a length limit | |
@@ -159,7 +159,7 @@ Pick a file you made or saved this week, on your own laptop, phone, or school ac
 ::: {.more}
 **Windows in full.** The nine characters are forbidden because they have jobs: `\` separates folders, `:` follows a drive letter, and `*` and `?` stand for "any characters" in commands. The reserved names are old names for devices. They are reserved "even with an extension": `NUL.txt` counts as `NUL` [@ms_naming]. Do not end a name with a space or a dot, either [@ms_naming]. Before Windows 10 version 1607, a full path could be at most 260 characters; newer versions can lift the limit with a setting [@ms_naming].
 
-**Capital letters.** Windows treats `OSCAR`, `Oscar`, and `oscar` as the same name [@ms_naming]. A Mac's file system also ignores capitals by default, though it can be set up not to [@apple_apfs_faq]. On Linux, a name may hold any character except `/` [@linux_pathlookup], and when we tried it on a Linux computer, `Report.txt` and `report.txt` were two separate files. So a folder copied from Linux to Windows can lose a file.
+**Capital letters.** Windows treats `OSCAR`, `Oscar`, and `oscar` as the same name [@ms_naming]. A Mac's file system also ignores capitals by default, though it can be set up not to [@apple_apfs_faq]. On Linux, a name may hold almost any character except `/` [@linux_pathlookup], and when we tried it on a Linux computer, `Report.txt` and `report.txt` were two separate files. So a folder copied from Linux to Windows can lose a file.
 :::
 
 ## Check your understanding {.check .reading-only}
@@ -217,7 +217,7 @@ Microsoft's definitions: a read-only file is one that "Applications can read ...
 
 **The surprise: Office files.** A `.docx` or `.xlsx` file "is stored in a ZIP archive for packaging and compression" [@ms_openxml]. It is already zipped, which is why it saved only 1 to 5% in our test. The same table saved as plain text (`.csv`) was larger to start with, and shrank by 73%.
 
-**How we measured.** We made each file on a Linux computer and zipped it alone, on 21 December 2026: this lecture's notes as `.txt` and `.docx`; 3,000 rows of made-up sales as `.csv` and `.xlsx`; one picture as `.png` and `.jpg`; 20 seconds of sound as `.mp3`; 10 seconds of video as `.mp4`. Your own files will give different numbers, but the same pattern.
+**How we measured.** We made each file on a Linux computer and zipped it alone, on 21 December 2026: the text of Lecture 7 as `.txt` and `.docx`; 3,000 rows of made-up sales as `.csv` and `.xlsx`; one picture as `.png` and `.jpg`; 20 seconds of sound as `.mp3`; 10 seconds of video as `.mp4`. Your own files will give different numbers, but the same pattern.
 :::
 
 ## Encryption scrambles a file so only a key holder can read it
@@ -235,20 +235,20 @@ Microsoft's definitions: a read-only file is one that "Applications can read ...
 ::::
 
 ::: {.more}
-Windows' feature for this is the Encrypted File System (EFS): "cryptographic protection of individual files" [@ms_efs]. Microsoft gives the reason plainly: "if a laptop that contains sensitive data is lost or stolen, the security protection of that data may be compromised. Encrypting the files increases security" [@ms_efs]. Permissions (Part 2) work only while the OS is in charge; someone who takes out the drive can skip them. Encryption still protects the file then. One more link to compression: EFS cannot encrypt a file that is compressed [@ms_efs].
+Windows' feature for this is the Encrypted File System (EFS): "cryptographic protection of individual files" [@ms_efs]. Microsoft gives the reason plainly: "if a laptop that contains sensitive data is lost or stolen, the security protection of that data may be compromised. Encrypting the files increases security" [@ms_efs]. Permissions (Part 2) work only while the OS is in charge; someone who takes out the drive can skip them. Encryption still protects the file then. One catch: EFS cannot encrypt a file that Windows itself is set to keep compressed on the drive [@ms_efs]. That is a drive setting, not a `.zip` or a `.jpg` file.
 :::
 
 ## Check your understanding {.check .reading-only}
 
-A folder of holiday photos is too big to email, and a tax form must stay private. Which needs compression, and which needs encryption?
+A folder of plain-text records is too big to email, and a tax form must stay private. Which needs compression, and which needs encryption?
 
 A.  Both need compression
-B.  The photos need compression; the tax form needs encryption
-C.  The photos need encryption; the tax form needs compression
+B.  The records need compression; the tax form needs encryption
+C.  The records need encryption; the tax form needs compression
 D.  Both need encryption
 
 ::: {.answer}
-**B,** with one warning. Encryption keeps the tax form private; compression does nothing to hide it. But photos are `.jpg` files, already compressed, so zipping them will hardly shrink them. To make the email smaller, send fewer photos or a link to a shared folder instead.
+**B.** Plain text shrinks a lot when it is zipped. Encryption keeps the tax form private; compression does nothing to hide it. If the folder held `.jpg` photos, zipping would hardly help: they are already compressed.
 :::
 
 # Part 2: Who May Open It
@@ -262,7 +262,7 @@ D.  Both need encryption
 
 ::: {.column width="50%"}
 - Each file has a **list**: a user or a **group**, and what each may do.
-- **Read:** open, copy. **Write:** change, delete. **Execute:** run it.
+- **Read:** open, copy. **Write:** change what is in it. **Execute:** run it.
 - Windows knows each account by its **Security Identifier (SID)**, a unique number. (CompTIA prints "System Identifier.")
 
 [Lecture 7's access control, for one file. Sources: @ms_dacl; @ms_sid.]{.source-line}
@@ -281,7 +281,7 @@ Microsoft defines a SID as "a unique value of variable length used to identify a
 ::: {.column width="44%"}
 1. **Find** the person's own entry.
 2. **Add** every group they belong to.
-3. **Read** what they allow. Not listed: no access. **A deny wins.**
+3. **Read** what they allow. Not listed: no access. **On Windows, a deny wins.**
 
 ![](../images/diagrams/perm-list-class.webp){fig-alt="Permissions for the class project folder. Ms. Okafor (user): read and write ticks. Students (group): read tick, write dash. Team 3 (group): read and write ticks. Sam (user): read dash, write Deny with a red cross."}
 :::
@@ -393,7 +393,7 @@ Windows' own error text is: "The process cannot access the file because it is be
 
 - **The story usually told:** in 1968, Douglas Engelbart's team showed a mouse, windows, and links in one live demonstration. A Xerox research center then built a computer with a **graphical user interface (GUI)**: windows, icons, menus, and a pointer. Apple and then Microsoft brought the idea to home computers.
 - **What we could check:** Apple's MacPaint, a Macintosh program that took "mouse and keyboard requests," is dated 1984 [@chm_macpaint].
-- **Your job:** find two sources that agree on the date of Engelbart's demonstration. Who borrowed from whom is still argued.
+- **Your job:** find two sources that agree on the date of Engelbart's demonstration. Look, too, for who is said to have borrowed from whom.
 
 ::: {.more}
 This course could not open a source for the demonstration's date, its length, the Xerox computer, or Apple's visit to Xerox, so the first point is the story as it is usually told, not a checked fact. The Computer History Museum has published MacPaint's source code; its notes say the program "interacts with the user, interprets mouse and keyboard requests, and decides what is to be drawn where," and the code is "Copyright ©1984 Apple Inc." [@chm_macpaint]. When you check the story, look for a museum or an archive, and note where two sources disagree.
@@ -414,7 +414,7 @@ This course could not open a source for the demonstration's date, its length, th
 ::::
 
 ::: {.more}
-Windows has "two command-line shells: the Command shell and PowerShell" [@ms_wincommands]. The Command shell is the one you open as Command Prompt, and it understands the commands on the next slide. PowerShell understands them too, and it also accepts `ls`: Microsoft lists "`ls` and `dir` on Windows" as built-in names for the same PowerShell command [@ps_aliases]. On a Mac, "most users interact with a command-line environment using the Terminal application" [@apple_cmdprimer].
+Windows has "two command-line shells: the Command shell and PowerShell" [@ms_wincommands]. The Command shell is the one you open as Command Prompt, and it understands the commands on the next slide. PowerShell has commands with the same names, but it writes options differently: `dir /a` is for Command Prompt. PowerShell also accepts `ls`: Microsoft lists "`ls` and `dir` on Windows" as built-in names for the same PowerShell command [@ps_aliases]. On a Mac, "most users interact with a command-line environment using the Terminal application" [@apple_cmdprimer].
 :::
 
 ## The same job, two ways
@@ -430,7 +430,7 @@ Windows has "two command-line shells: the Command shell and PowerShell" [@ms_win
 | See what is running | Task Manager | `tasklist` | `ps` |
 | Stop a process | End task | `taskkill` | `kill` |
 
-[Some jobs are easier in the GUI: Properties, compressing, and the permissions list. Sources: @ms_wincommands; @gnu_coreutils.]{.source-line}
+[Some jobs are easier in the GUI: Properties, compressing, and the permissions list. Sources: @ms_wincommands; @gnu_coreutils for the file commands. We checked `ps` on a Linux computer.]{.source-line}
 
 ::: {.more}
 **Ending a process by name or number.** `tasklist` lists the running processes, each with its process ID (PID), a number. `taskkill /pid 1230` ends the process with that number, and `taskkill /im notepad.exe` ends it by its program's name. Adding `/f` ends it by force [@ms_cmd_taskkill; @ms_cmd_tasklist]. On macOS and Linux, `ps` lists processes and `kill` followed by a PID ends one. These do what Task Manager's End task does (Lecture 7), with the same cost: unsaved work is lost.
@@ -456,6 +456,14 @@ Windows has "two command-line shells: the Command shell and PowerShell" [@ms_win
 Microsoft's description of `dir`: it lists "the date and time each was last modified," "the size in bytes," and at the end "the free space (in bytes) remaining on the disk" [@ms_cmd_dir]. So one `dir` finds the oldest and the largest files without opening anything. **Why type at all?** Commands can be repeated, saved, and sent to a computer with no screen (Lecture 7's servers). And there is no recycle bin for `del`: Microsoft warns, "If you use **del** to delete a file from your disk, you can't retrieve it" [@ms_cmd_del]. This course had no Windows computer to run the session on, so the slide says what comes back rather than printing it. The other commands, in Microsoft's words: `mkdir` "creates a directory," `move` "moves one or more files from one directory to another," and `cd` "changes the current directory" [@ms_cmd_mkdir; @ms_cmd_move; @ms_cmd_cd].
 :::
 
+## Your turn: write the commands {.check .reading-only}
+
+You are in `Documents`. Write the commands that make a folder named `Old`, copy `essay.docx` into it, and show that the copy is there. Use Windows or macOS and Linux. Then do the same job by clicking, on a computer you use.
+
+::: {.answer}
+**Windows:** `mkdir Old`, `copy essay.docx Old`, `dir Old`. **macOS and Linux:** `mkdir Old`, `cp essay.docx Old`, `ls Old`. **By clicking:** choose New folder and name it `Old`, copy and paste the file into it, and open the folder to look.
+:::
+
 ## Check your understanding {.check .reading-only}
 
 Which command lists the files in the folder you are in, on Windows?
@@ -466,7 +474,7 @@ C.  `ls -l`
 D.  `tasklist`
 
 ::: {.answer}
-**B.** `cd` changes the folder (A). `ls -l` is the macOS and Linux command, and Command Prompt does not know it (C), though PowerShell does. `tasklist` lists running processes, not files (D).
+**B.** `cd` changes the folder (A). `ls -l` is the macOS and Linux command, and Command Prompt does not know it (C). PowerShell knows the name `ls`, but not that option. `tasklist` lists running processes, not files (D).
 :::
 
 ## Troubleshooting ticket {.ticket}

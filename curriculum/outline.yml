@@ -225,7 +225,7 @@ lectures:
     unit: networks
     title: "The Web and Your Browser"
     question: "What does the padlock in the address bar promise, and what doesn't it?"
-    primary: [3.4, 6.2/safe-browsing]
+    primary: [3.4, 6.2/safe-browsing, 6.1/privacy/cookie-consent]
     reinforces: [2.8/services/web, 3.3/web-browsing, 1.4]
     acronyms: [URL]
     perspectives:
@@ -405,7 +405,8 @@ lectures:
     unit: security
     title: "Threats and Defenses: Social Engineering, Malware, and Safe Software"
     question: "Why do attackers target people instead of computers?"
-    primary: [6.2/awareness, 6.2/securing, 6.2/device-use/sources, 6.2/device-use/removal]
+    primary: [6.2/awareness, 6.2/securing, 6.2/device-use/sources, 6.2/device-use/removal,
+              6.4/at-rest/disk, 6.4/at-rest/mobile]
     reinforces: [6.1/aaa/authentication, 2.8/devices/firewall, 6.2/device-use/licensing,
                  6.2/safe-browsing, 5.4, 1.4]
     acronyms: [OEM]
@@ -421,9 +422,12 @@ lectures:
     unit: security
     title: "Privacy and Encryption"
     question: "Who can see your data, on your phone and on its way across the internet?"
-    primary: [6.1/privacy, 6.2/privacy/social-networking, 6.2/privacy/email,
-              6.2/privacy/file-sharing, 6.2/privacy/instant-messaging, 6.4]
-    reinforces: [6.1/cia, 3.1/filesystem/encryption, 6.5/encryption, 2.8/services/web,
+    primary: [6.1/privacy/social-networking, 6.1/privacy/email, 6.1/privacy/file-sharing,
+              6.1/privacy/instant-messaging, 6.1/privacy/pii, 6.1/privacy/regulations,
+              6.2/privacy/social-networking, 6.2/privacy/email,
+              6.2/privacy/file-sharing, 6.2/privacy/instant-messaging,
+              6.4/plain-vs-cipher, 6.4/at-rest/file, 6.4/in-transit]
+    reinforces: [6.1/cia, 6.1/privacy/cookie-consent, 6.4/at-rest/disk, 6.4/at-rest/mobile, 3.1/filesystem/encryption, 6.5/encryption, 2.8/services/web,
                  2.8/services/email, 3.3/instant-messaging, 6.2/privacy/ai, 6.2/safe-browsing]
     acronyms: [GDPR, PII, PHI, VPN, SSL]
     perspectives:
@@ -436,5 +440,8 @@ lectures:
       verified: false
     notes: >
       CompTIA lists privacy twice (6.1 and 6.2) with nearly the same items; both are
-      taught here once. Ends with a course wrap-up: certification pathways (Tech+,
-      then A+, Network+, Security+) and a look back at the careers featured.
+      taught here once. To fit one class, whole-drive and phone encryption are taught in
+      Lecture 23 as ways to protect a lost device, and cookie consent in Lecture 12 with
+      cookies. "Nothing to hide" is the opening discussion, not a slide of its own, and
+      Enigma is one slide. The course wrap-up is one slide; certification pathways (Tech+,
+      then A+, Network+, Security+) and the careers featured go in the reading.

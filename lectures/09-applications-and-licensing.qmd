@@ -70,7 +70,7 @@ Write *yes*, *no*, or *it depends*, and one reason. We answer this near the end.
 ::: {.more}
 **Applications do your work; the OS runs them.** Lecture 7 called this the OS's application management: it installs, updates, starts, and removes apps. **Three ways the same software reaches you:** a *local app* installed on the computer, which works offline; a *web app* that runs in the browser; and a *mobile app* from a phone's store. One maker describes its one-time suite as "installed locally," with internet access "required only for activation, updates, and support" [@ms_ohb2024].
 
-**File types.** Lecture 8 showed that the extension tells the OS which app opens a file. The ones ending in *od-* are OpenDocument types (.odt text, .ods spreadsheet, .odp presentation, .odg drawing), and .vsdx is a Microsoft Visio drawing [@lo_visio]. .svg is Scalable Vector Graphics, a drawing format that web pages use [@lo_visio]. A program opens only the types it was built to read, which is why step 4 on the next slide matters.
+**File types.** Lecture 8 showed that the extension tells the OS which app opens a file. The ones beginning with *od* are OpenDocument types (.odt text, .ods spreadsheet, .odp presentation, .odg drawing), and .vsdx is a Microsoft Visio drawing [@lo_visio]. .svg is Scalable Vector Graphics, a drawing format that web pages use [@lo_visio]. A program opens only the types it was built to read, which is why step 4 on the next slide matters.
 
 **Why a typed table is not a spreadsheet.** In a spreadsheet, a cell can hold a formula such as `=SUM(B2:B9)`, which adds up the cells B2 to B9. Change one number, and every total that depends on it changes with it. A table typed in a word processor holds only the numbers you typed; change one, and you must redo the sums by hand.
 :::
@@ -181,7 +181,7 @@ Microsoft describes its one-time suite this way: "Real-time collaboration and au
 
 - **Instant messaging** delivers short messages to a person or a group at once [@matrix_im].
 - **Presence** shows who is online now [@matrix_im]. Use email for anything you need to find again later.
-- **Web-browsing software** fetches and shows web pages, such as Chrome, Firefox, Edge, or Safari [@chromium_readme]. Many apps, even conferencing, now run inside it [@jitsi_meet].
+- **Web-browsing software** fetches and shows web pages. Chrome, Firefox, Edge, and Safari are examples. Many apps, even conferencing, now run inside it [@jitsi_meet].
 - Lecture 12 teaches the browser's settings.
 
 ::: {.more}
@@ -206,6 +206,18 @@ The Matrix messaging standard defines presence as "whether the user is currently
 The full warning in RustDesk, an open source remote support app, reads: "If you are on the phone with someone you DON'T know AND TRUST who has asked you to use RustDesk and start the service, do not proceed and hang up immediately. They are likely a scammer trying to steal your money or other private information" [@rustdesk_scam]. The safe habit follows from that warning: you start the contact, with a helper you know, and only then let them in.
 :::
 
+## Check your understanding {.check .reading-only}
+
+Which kind of software fits each job best?
+
+1. Ask a teammate who is online a quick question.
+2. Let a technician in another building fix your laptop.
+3. Read a train company's timetable page.
+
+::: {.answer}
+**1: instant messaging,** because presence shows the teammate is online and the message arrives at once. **2: remote support software,** because the technician can see and control your screen, with your permission. **3: web-browsing software,** because the timetable is a web page.
+:::
+
 ## Discuss {.prompt}
 
 [Think of a group project that went badly because of the tools: lost files, two versions, messages no one saw. Which kind of software would have helped? What would it *not* have fixed?]{.prompt-question}
@@ -215,7 +227,7 @@ The full warning in RustDesk, an open source remote support app, reads: "If you 
 ## You buy a license, not the software
 
 - A **license** is permission to use software, on stated terms.
-- Software is under **copyright**. Without a license, "no one may reproduce, distribute, or create derivative works" from it [@gh_licensing].
+- Software is under **copyright**, the law that lets its maker control copying. Without a license, "no one may reproduce, distribute, or create derivative works" from it [@gh_licensing].
 - The **End User License Agreement (EULA)** is the contract you accept when you click "I agree," or by installing [@tecplot_eula].
 - The maker still owns the software. One real EULA says: "This Software is licensed, not sold" [@tecplot_eula].
 
@@ -227,7 +239,7 @@ That EULA also says: "By installing, copying or otherwise using the software, yo
 
 | | **Proprietary** | **Open source** |
 |:--|:--|:--|
-| Source code | kept by the maker | published |
+| **Source code** (the program as people write it) | kept by the maker | published |
 | The license lets you | use it, on the maker's terms | use, study, change, and share it |
 | Examples | Windows, Microsoft Office | Linux (Lecture 7), LibreOffice, Chromium |
 | Help comes from | the maker, included or for a fee | its community, or a company you pay for a **support plan** |
@@ -240,20 +252,31 @@ That EULA also says: "By installing, copying or otherwise using the software, yo
 **Copyleft** licenses, such as the GNU General Public License (GPL), make every copy and every changed version carry the same terms, and "require making source code available" [@gnu_categories].
 
 **Support.** A proprietary maker may tie support to a plan: one EULA offers technical support only to holders of "a current ... subscription" [@tecplot_eula]. For open source, the FSF says "paid, professional support for free software fills an important need" [@gnu_freesw], and Nextcloud's server is used free at home and by "large enterprises ... supported by the Nextcloud Enterprise Subscription" [@nextcloud_manual]. Without a plan, you ask the community and spend your own time. **Freeware and shareware** are not on CompTIA's list. *Freeware* usually lets you share a program but not change it, with no source code; *shareware* lets you share copies, but anyone who keeps using it "is required to pay a license fee" [@gnu_categories]. A **trial** lets you use a program for a set time before you pay.
+:::
 
-**CyberLab.** The course's CyberLab machines run entirely on open source software.
+## Check your understanding {.check .reading-only}
+
+A program's license lets you read its source code, change it, and share your version. A company sells copies of it, with support. Which kind of software is it?
+
+A.  Proprietary, because it is sold
+B.  Open source, because of what the license lets you do
+C.  Proprietary, because a company supports it
+D.  Neither: software with a license can't be open source
+
+::: {.answer}
+**B.** The license decides, not the price. Open source software may be sold (A) and supported by a company (C), and it always has a license, which is what gives you those rights (D).
 :::
 
 ## Should software be paid for, or shared? {.perspective}
 
 <!-- TODO image P25: an Altair 8800 photo with a clear free license (plan, Draft notes, "Photos needed"). No existing image fits, so the slide has no art for now. -->
 
-- **1976.** Bill Gates writes "An Open Letter to Hobbyists." Fewer than 10% of the people using his Altair BASIC had bought it. He calls copying it theft, and asks: "Who can afford to do professional work for nothing?" [@gates_letter]
+- **1976.** Bill Gates writes "An Open Letter to Hobbyists." Most people using his Altair BASIC had not bought it. He calls copying it theft, and asks: "Who can afford to do professional work for nothing?" [@gates_letter]
 - **1983 to 1989.** Richard Stallman's free software movement starts in 1983. GNU, a free operating system, is begun in 1984 [@gnu_osmisses], and the GNU General Public License (GPL) follows in 1989 [@gpl1]. Users should be free to run, study, change, and share programs [@gnu_freesw].
 - Both ideas still shape the software you use.
 
 ::: {.more}
-The letter is dated February 3, 1976. Gates writes that he, Paul Allen, and Monte Davidoff "developed Altair BASIC," and that "the value of the computer time we have used exceeds \$40,000." Then: "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?" The middle sentence describes the hobbyists' view, which he is arguing against. He ends: "Nothing would please me more than being able to hire ten programmers and deluge the hobby market with good software" [@gates_letter]. This course read the letter from two transcriptions that agree, not from a scan of the newsletter it was printed in.
+The letter is dated February 3, 1976. Gates writes that he, Paul Allen, and Monte Davidoff "developed Altair BASIC," and that "the value of the computer time we have used exceeds \$40,000." Then: "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?" The middle sentence describes the hobbyists' view, which he is arguing against. He ends: "Nothing would please me more than being able to hire ten programmers and deluge the hobby market with good software" [@gates_letter]. This course read the letter from two transcriptions that agree, not from a scan of the letter as printed. His figure is that fewer than 10% of all Altair owners had bought BASIC.
 
 Stallman's side starts from the user. The first GPL says that "the license agreements of most software companies try to keep users at the mercy of those companies," and that its own aim is "to guarantee your freedom to share and change free software" [@gpl1]. Notice what the two sides share: both care who decides what happens to a program after it is written. Gates wanted payment so that good software would be written. Stallman wanted freedom so that users stay in control.
 :::
@@ -263,9 +286,9 @@ Stallman's side starts from the user. The first GPL says that "the license agree
 | | Subscription | One-time purchase | Perpetual license |
 |:--|:--|:--|:--|
 | **You pay** | each month or year | once | (says how long, not how you pay) |
-| **The right to use** | ends when you stop paying | usually perpetual | never ends |
-| **Later major versions** | included | not included | not included |
-| **Updates and support** | included | may end | may end |
+| **The right to use** | ends when you stop paying | usually perpetual | does not expire |
+| **Later major versions** | usually included | usually not | usually not |
+| **Updates and support** | usually included | may end | may end |
 
 [One product can be both a one-time purchase and a perpetual license. Sources: @ms_ohb2024; @play_subs; @tecplot_eula.]{.source-line}
 
@@ -291,7 +314,7 @@ C.  The perpetual one keeps working; the subscription stops
 D.  The subscription keeps working until its next major version
 
 ::: {.answer}
-**C.** A perpetual license never ends, even when its support plan does; you just lose help and new versions. A subscription's right to use ends when you stop paying. A forgets that a lapsed subscription stops, and B forgets that a perpetual license does not end with its support plan.
+**C.** A perpetual license does not expire, even when its support plan does; you just lose help and new versions. A subscription's right to use ends when you stop paying. A forgets that a lapsed subscription stops, and B forgets that a perpetual license does not end with its support plan.
 :::
 
 ## How to work out the break-even point
@@ -352,7 +375,7 @@ D.  Month 494
 **B.** 99 ÷ 4.99 = 19.8, so round up to month 20: 20 × \$4.99 = \$99.80. A rounds down (19 × \$4.99 = \$94.81, still less). D multiplies instead of dividing.
 :::
 
-## Product keys and serial numbers prove a license
+## Product keys and serial numbers identify a copy
 
 - A **product key** is a code that **activates** the software. Activation checks that the key is valid and links it to that installation [@ms_activation].
 - A **serial number** is a code that identifies one copy or one device. Microsoft names it beside the product key as what activation checks [@ms_activation].
@@ -386,6 +409,8 @@ Four people work in an office. Two of them share one computer; the other two eac
 
 ## Worked example: the friend's copy
 
+**It depends on the license.** Suppose the EULA says: one named user, on up to two computers, perpetual, and not to be lent or passed on.
+
 ::: {.steps}
 | Question | The program from the start of the lecture |
 |:----|:--------------------|
@@ -402,7 +427,7 @@ Four people work in an office. Two of them share one computer; the other two eac
 
 ## Software piracy is using or sharing software without a license
 
-- It includes installing on more devices than the license allows, sharing keys, and downloading cracked copies.
+- It includes installing on more devices than the license allows, sharing keys, and downloading copies altered to skip activation ("cracked" copies).
 - **Risks beyond the law:** "Malware embedded in installers can compromise security," and pirated copies get no updates or support [@ms_ohb2024].
 - **Audits:** a EULA can let the maker "audit the records and inspect the facilities" of a licensee [@tecplot_eula]. The auditor counts installed copies and keys in use against the seats owned.
 - What happens next depends on the agreement. In this course's game, the office pays for each missing seat plus a charge.
@@ -417,7 +442,7 @@ Microsoft's training for IT staff says counterfeit copies "may introduce serious
 - **But the maker may lose a sale,** and the people who wrote the program are paid from sales. Gates called it theft [@gates_letter].
 - **The user who cannot afford it** has a real need too.
 - **The open source answer:** write it together and share it, under a license that says so [@gnu_freesw].
-- **The law is plain:** using software without a license is not allowed. Whether to call it "stealing" is the question for you.
+- **The law:** without a license, you generally have no permission to use, copy, or share it [@choosealicense_nolicense]. Whether to call it "stealing" is the question for you.
 
 ## Discuss {.prompt}
 
@@ -509,7 +534,7 @@ Subscription
 : A license paid each month or year; the right to use it ends when the payments stop.
 
 One-time purchase and perpetual license
-: Paying once for a version; a right to use that version that never ends.
+: Paying once for a version; a right to use that version that does not expire.
 
 Seat
 : Each person or device that a license covers.

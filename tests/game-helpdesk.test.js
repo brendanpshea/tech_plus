@@ -47,15 +47,31 @@ test("giveaway: an answer that fits only one cause is refused", () => {
 test("giveaway: answers that together fit only one cause are refused", () => {
   const problems = changed((t) => {
     t.asks[1].answers = [
-      { causes: ["port", "input"], text: "This morning." },
-      { causes: ["mode", "plug"], text: "Yesterday." },
+      { causes: ["port", "input", "cable"], text: "This morning." },
+      { causes: ["mode", "plug", "driver"], text: "Yesterday." },
     ];
   });
   assert.ok(mentions(problems, "taken together, fit only cause"));
 });
 
+test("two questions that sort the causes the same way are refused", () => {
+  const problems = changed((t) => {
+    t.asks[1].answers = [
+      { causes: ["input", "plug", "port", "mode"], text: "Yesterday." },
+      { causes: ["cable", "driver"], text: "Before the update." },
+    ];
+  });
+  assert.ok(mentions(problems, "the same way"));
+  // In every ticket, both questions together narrow the causes further than either alone.
+  TICKETS.forEach((ticket) => {
+    const groups = (key) => new Set(ticket.causes.map((c) => key(c.id))).size;
+    const both = groups((id) => ticket.asks.map((a) => H.answerFor(ticket, a.id, id)).join("|"));
+    ticket.asks.forEach((a) => assert.ok(both > groups((id) => H.answerFor(ticket, a.id, id)), `${ticket.id}/${a.id}`));
+  });
+});
+
 test("giveaway: the user may not say a cause's giveaway words", () => {
-  const problems = changed((t) => { t.asks[0].answers[1].text = "Someone bumped the desk last night."; });
+  const problems = changed((t) => { t.asks[1].answers[0].text = "Someone bumped the desk last night."; });
   assert.ok(mentions(problems, 'the user says the giveaway "bumped"'));
   assert.ok(mentions(changed((t) => { t.opening = "My monitor says no signal since I used the projector."; }), "giveaway"));
 });
@@ -72,12 +88,12 @@ test("one answer: every cause needs a check whose finding is its own", () => {
 });
 
 test("a question that tells nothing, and a check that confirms nothing, are refused", () => {
-  assert.ok(mentions(changed((t) => { t.asks[0].answers = [{ causes: ["input", "plug", "port", "mode"], text: "No idea." }]; }), "tells the student nothing"));
+  assert.ok(mentions(changed((t) => { t.asks[0].answers = [{ causes: ["input", "plug", "port", "mode", "cable", "driver"], text: "No idea." }]; }), "tells the student nothing"));
   assert.ok(mentions(changed((t) => { t.causes[3].confirm = "menu"; }), "it is filler"));
 });
 
 test("guessing must cost more than working the steps", () => {
-  const problems = changed((t) => { t.asks.forEach((a) => { a.minutes = 6; }); });
+  const problems = changed((t) => { t.asks.forEach((a) => { a.minutes = 25; }); });
   assert.ok(mentions(problems, "Guessing must cost at least 4 minutes more"));
   TICKETS.forEach((ticket) => ticket.causes.forEach((c) => {
     assert.ok(H.guessMinutes(ticket, c.id) > H.par(ticket, c.id, false) - ticket.verify.minutes);
@@ -156,8 +172,8 @@ test("working the six steps closes a call at par, with three stars", () => {
 });
 
 test("the user's answer and the check's result depend on the true cause", () => {
-  const a = play("plug", [["ask", "changed"], ["check", "cable"], ["check", "menu"]]);
-  const b = play("mode", [["ask", "changed"], ["check", "cable"], ["check", "menu"]]);
+  const a = play("plug", [["ask", "moved"], ["check", "cable"], ["check", "menu"]]);
+  const b = play("mode", [["ask", "moved"], ["check", "cable"], ["check", "menu"]]);
   assert.notEqual(a.log[0].text, b.log[0].text);
   assert.match(a.log[1].text, /half out/);
   assert.equal(b.log[1].text, monitor.checks[1].normal);
@@ -193,7 +209,7 @@ test("a lucky first guess is quick but loses a star, and the report still says t
 });
 
 test("checking something other than your theory doesn't count as testing it", () => {
-  const r = H.report(play("plug", [["ask", "when"], ["check", "menu"], ["fix", "plug"], "verify", ["note", "plug"]]), monitor);
+  const r = H.report(play("plug", [["ask", "moved"], ["check", "menu"], ["fix", "plug"], "verify", ["note", "plug"]]), monitor);
   assert.deepEqual([r.steps.identify, r.steps.tested, r.steps.firstTry], [true, false, true]);
 });
 

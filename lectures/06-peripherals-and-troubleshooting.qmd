@@ -253,7 +253,7 @@ To find the smallest rating that works, go the other way: 245 ÷ 0.8 = about **3
 :::
 
 ::: {.column width="52%"}
-- **Question the obvious:** is it on, plugged in, set to the right input, out of paper?
+- **Question the obvious:** is it on, plugged in, turned up, set to the right input, out of paper?
 - **Research it:** the maker's knowledge base, or the error code, often in hex (Lecture 2) [@comptia2024techplus].
 - **Test the theory.** Confirmed: plan the fix. Not confirmed: back to step 2 with a new theory, or escalate it to someone who can help.
 :::

@@ -90,6 +90,19 @@ Imagine a game with no operating system to help it.
 :::
 ::::
 
+## Check your understanding {.check .reading-only}
+
+A game saves your progress. Which describes what happens?
+
+A.  The game sends commands straight to the drive
+B.  The game asks the OS, and the OS tells the drive through a driver
+C.  The driver asks the game, and the game tells the OS
+D.  The drive asks the OS to run the game
+
+::: {.answer}
+**B.** The OS is the interface between the app and the hardware. The game never needs to know which drive you have, so it doesn't send the drive commands (A). The request starts with the app, not with the driver (C) or the drive (D).
+:::
+
 ::: {.more}
 The core of the OS is called the **kernel**. In Windows, apps run in "user mode," and the "core operating system components function in kernel mode" [@ms_usermode]. An app that crashes in user mode does not take the OS down with it. Android's kernel is the Linux kernel [@android_platform].
 :::
@@ -173,7 +186,7 @@ D.  The word processor waits until the song ends
 ::: {.column width="55%"}
 - From Lecture 4: RAM must hold everything that is open at once. The OS needs its own share too.
 - **New:** when RAM runs low, the OS moves some data out to a file on the drive. It moves it back when an app needs it [@ms_vas; @ms_pagefile].
-- The drive is far slower than RAM (Lecture 4). Nothing crashes, but **everything slows down**.
+- The drive is far slower than RAM (Lecture 4). So **everything slows down**.
 :::
 ::::
 
@@ -201,15 +214,15 @@ Write down what the user will notice. Then write what you would do about it toda
 - **macOS:** Activity Monitor [@apple_perftools]. **Linux:** a system monitor app, or the command `top`.
 
 ::: {.more}
-All three tools list the running processes with their share of the CPU and their memory [@apple_perftools]. Windows Task Manager also has a **Startup** tab: the apps that start every time you sign in [@ms_speedup]. On a Mac, Activity Monitor is in the Utilities folder. On Linux, type `top` in a terminal; Lecture 8 shows how.
+Activity Monitor shows how much memory and CPU each running process uses [@apple_perftools]; Task Manager and `top` do the same job on their systems. Windows Task Manager also has a **Startup** tab: the apps that start every time you sign in [@ms_speedup]. On Linux, type `top` in a terminal; Lecture 8 introduces the terminal.
 :::
 
 ## How to deal with an app that has stopped responding
 
 1. **Wait** a short time. Save your work in your other apps.
 2. **Open** the task manager.
-3. **Read** the list. Which app says "Not responding"? If none does, which app is using nearly all the CPU or the memory?
-4. **End** that one task. Never end a process that belongs to the OS.
+3. **Read** the list. Which app says "Not responding"? If none does, which app is using nearly all the CPU or the memory? If you just asked it for something big, such as saving a large file, it is only busy: wait.
+4. **End** that one task. If the app still responds, save its work first. Never end a process that belongs to the OS.
 5. **Check what it cost.** Anything that app had not saved is lost.
 6. **If it happens again,** treat it as a problem to troubleshoot (Lecture 6).
 
@@ -274,16 +287,17 @@ When you clean up a drive, a file's owner and the date it was last opened help y
 
 ::: {.column width="52%"}
 - **Recap (Lecture 6):** the OS detects a device, loads its driver, and gives every app one way to use it.
-- **New:** the OS also decides who uses a device when two apps want it at once, such as two apps and one camera.
+- **New:** when two apps want the same device, both ask the OS, and the OS controls what each one gets.
 :::
 ::::
 
 ## Application management: install, update, start, remove
 
-- The OS **installs** apps, often from an **application store**; keeps them **updated**; decides which **start** when you sign in; and **removes** them.
-- **Starting at sign-in has a cost.** Each app that starts at sign-in takes its share of RAM from then on, used or not. Turn it off, and the app still opens when you need it; it just takes a moment the first time [@ms_speedup].
+- The OS **installs**, **updates**, **starts**, and **removes** apps.
+- **Get apps from their maker or an application store,** never from a download site you do not know.
+- **Starting at sign-in has a cost.** Each app that starts at sign-in takes its share of RAM from then on, used or not. Turn it off, and the app still opens when you need it [@ms_speedup].
 - **Updates** fix faults and often need a restart. You choose when, or the OS chooses for you.
-- **Permissions:** apps must ask before they use the camera or the microphone (Lecture 6) [@ms_camera_perm; @apple_camera].
+- **Permissions:** privacy settings control which apps may use the camera or the microphone (Lecture 6) [@ms_camera_perm; @apple_camera].
 
 ## Access control: who are you, and what may you do?
 
@@ -329,7 +343,7 @@ D.  Standard, because it makes apps run faster
 - Anyone may use and change Linux's code. Today, "the foundation of the Android platform is the Linux kernel" [@android_platform].
 
 ::: {.more}
-Linux's code is public. Anyone can read the kernel's source, and the oldest copyright lines in it still read "Copyright (C) 1991, 1992 Linus Torvalds" [@linux_fork]. A research project by Diomidis Spinellis has rebuilt Unix's history as one long record of changes: from 1970, when it was "a 2.5 thousand line kernel and 48 commands," to "a widely-used 41 million line system" in 2025 [@spinellis_unix]. macOS and Windows have their own histories; Lecture 8 looks at where windows and the mouse came from.
+Linux's code is public. Anyone can read the kernel's source, and the copyright line in one of its core files still reads "Copyright (C) 1991, 1992 Linus Torvalds" [@linux_fork]. A research project by Diomidis Spinellis has rebuilt Unix's history as one long record of changes: from 1970, when it was "a 2.5 thousand line kernel and 48 commands," to "a widely-used 41 million line system" in 2025 [@spinellis_unix]. macOS and Windows have their own histories; Lecture 8 looks at where windows and the mouse came from.
 :::
 
 # Part 3: Four Kinds of Operating System
@@ -343,7 +357,7 @@ Linux's code is public. Anyone can read the kernel's source, and the oldest copy
 | **Server** | many people over a network, often with no screen | Windows Server |
 | **Embedded** | one fixed job inside a device | a cash machine, a kiosk, a car's dashboard |
 
-[Every type does the same five jobs. Sources: @android_platform; @ms_server; @ms_iot; @android_cars.]{.source-line}
+[Every type does the same kinds of job, as far as its device needs them. Sources: @android_platform; @ms_server; @ms_iot; @android_cars.]{.source-line}
 
 ## Mobile and desktop: one person, one screen
 
@@ -386,7 +400,7 @@ Match each device to the kind of OS it most likely runs.
 
 - In a **walled garden**, the maker of the OS runs the only app store and approves every app.
 - **For it,** in Apple's words: "every app is reviewed by experts," and "we also scan each app for malware" [@apple_review].
-- **Against it** (our summary): one company decides what runs on a device you own. It also takes a share of each sale: 15% from small developers, more from larger ones [@apple_sbp].
+- **Against it** (our summary): one company decides what runs on a device you own. It also takes a share of paid apps and in-app purchases: 15% from small developers, more from larger ones [@apple_sbp].
 - **The rules are changing by region.** In the European Union, Apple now allows other app stores [@apple_dma]. In the United States, a 2025 court decision changed its rules on links in apps [@apple_us_ruling].
 
 ::: {.more}
@@ -404,7 +418,7 @@ Apple says it made its European changes "to comply with the Digital Markets Act 
 Which step comes first, and what would you ask? What would you check?
 
 ::: {.answer}
-**Identify the problem** first. Ask: when did it start? Did anything change, such as an update or a new app? Is it slow right after you sign in, or only later? Then **question the obvious** in the task manager: the CPU column, the memory column, the apps that start at sign-in, and the free space on the drive. And ask when the laptop was last restarted.
+**Identify the problem** first. Ask: when did it start? Did anything change, such as an update or a new app? Is it slow right after you sign in, or only later? Then **question the obvious** in the task manager: the CPU column, the memory column, and the apps that start at sign-in.
 :::
 
 ## Play: Be the OS for a Day {.scrollable}

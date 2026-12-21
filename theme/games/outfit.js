@@ -74,7 +74,7 @@
     once: "A one-time purchase pays once for this version. You may use it for good, but a later major version is not included.",
     seats: "Read whether seats can be added, dropped, or passed to another person when the team changes.",
     seat: "Each person or device a license covers is a seat.",
-    oss: "Open source software is free to use and share. Help comes from its community, unless you pay a company for support.",
+    oss: "Open source software may be used, changed, and shared under its license. Help comes from its community, unless you pay a company for support.",
     maker: "A proprietary maker sells or includes support.",
     key: "A key that works is not proof of a license. Copies without a license get no updates.",
     audit: "An audit counts the installed copies and keys in use against the seats the licenses cover. The office pays for any shortfall.",

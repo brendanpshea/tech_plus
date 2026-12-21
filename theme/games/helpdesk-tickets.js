@@ -20,17 +20,18 @@
       fixed: "The desktop appears on the second monitor.",
       notFixed: "The monitor still says 'No signal.'",
 
-      // Step 1. What the user can tell you. No answer points at one cause alone.
+      // Step 1. What the user can tell you. No answer points at one cause alone, and each
+      // question sorts the causes differently, so the second one is worth its minute.
       asks: [
         { id: "changed", label: "What changed since it last worked?", minutes: 1,
           answers: [
-            { causes: ["port", "mode"], text: "I took the laptop to a study room this morning, then plugged it back in here." },
-            { causes: ["input", "plug"], text: "Nothing on my side. Someone else used this desk last night." },
+            { causes: ["input", "plug", "port", "mode"], text: "Nothing that I know of. It is the same laptop and the same cable as always." },
+            { causes: ["cable", "driver"], text: "The laptop updated overnight. I also left my cable at home, so I brought another one." },
           ] },
-        { id: "when", label: "When did you last see it working?", minutes: 1,
+        { id: "moved", label: "Has the laptop left this desk since it last worked?", minutes: 1,
           answers: [
-            { causes: ["port", "mode"], text: "Early this morning, before I went to the study room." },
-            { causes: ["input", "plug"], text: "Yesterday afternoon. It was like this when I sat down today." },
+            { causes: ["input", "plug"], text: "No. I left it here last night, and someone else used this desk." },
+            { causes: ["port", "mode", "cable", "driver"], text: "Yes. I took it with me yesterday, and I plugged it in here again this morning." },
           ] },
       ],
 
@@ -47,7 +48,16 @@
           findings: [{ causes: ["port"], text: "The cable is in a USB-C port with no display symbol. The port next to it has one." }] },
         { id: "project", label: "Press the Windows key + P on the laptop", minutes: 2,
           normal: "The list opens with Extend selected.",
-          findings: [{ causes: ["mode"], text: "The list opens with PC screen only selected." }] },
+          findings: [
+            { causes: ["mode"], text: "The list opens with PC screen only selected." },
+            { causes: ["driver"], text: "The list opens, but choosing Extend changes nothing." },
+          ] },
+        { id: "label", label: "Read the label on the cable", minutes: 2,
+          normal: "The cable's label says 40Gbps and 240W.",
+          findings: [{ causes: ["cable"], text: "The cable's label says 60W, for charging. It names no speed for data or video." }] },
+        { id: "devman", label: "Find the graphics card in Device Manager", minutes: 2,
+          normal: "The graphics card is listed with no problem.",
+          findings: [{ causes: ["driver"], text: "The graphics card is listed with a warning mark. Its status says the driver has a problem." }] },
       ],
 
       // Steps 2 and 4. Each theory, the fix that follows from it, and the note for the ticket.
@@ -64,6 +74,12 @@
         { id: "mode", theory: "The laptop is set to use only its own screen", fix: "Choose Extend with the Windows key + P",
           minutes: 2, confirm: "project", note: "Laptop was set to PC screen only; set it back to Extend.",
           giveaways: ["projector", "presented", "screen only", "extend"] },
+        { id: "cable", theory: "The cable can't carry a video signal", fix: "Swap in a cable labeled for high-speed data",
+          minutes: 3, confirm: "label", note: "Cable was made for charging only; swapped in one labeled 40Gbps.",
+          giveaways: ["charging", "charger", "label", "slow"] },
+        { id: "driver", theory: "The graphics card's driver has stopped working", fix: "Install a new driver from the maker's website",
+          minutes: 15, confirm: "devman", note: "Graphics driver had a problem after the update; installed the maker's driver.",
+          giveaways: ["driver", "install", "graphics", "warning"] },
       ],
 
       // Step 5. The fix works, but does the user's own work?
@@ -95,15 +111,13 @@
       asks: [
         { id: "changed", label: "What changed since it last worked?", minutes: 1,
           answers: [
-            { causes: ["cable", "power"], text: "We moved the desks yesterday. I have not printed since." },
             { causes: ["default", "driver"], text: "The laptop updated overnight. It was fine before that." },
-            { causes: ["tray", "ink"], text: "Nothing changed. I printed a lot yesterday." },
+            { causes: ["cable", "power", "tray", "ink"], text: "Nothing on the laptop. It has not updated or asked me anything." },
           ] },
-        { id: "when", label: "When did you last print something?", minutes: 1,
+        { id: "printer", label: "What has happened to the printer since then?", minutes: 1,
           answers: [
-            { causes: ["cable", "power"], text: "Yesterday morning, before the desks were moved." },
-            { causes: ["default", "driver"], text: "Yesterday evening, before the laptop updated." },
-            { causes: ["tray", "ink"], text: "Yesterday afternoon. It was a big job, and I left after it." },
+            { causes: ["cable", "power"], text: "We moved the desks yesterday, and the printer went with them." },
+            { causes: ["default", "driver", "tray", "ink"], text: "Nothing. It has not moved, and it was busy all day yesterday." },
           ] },
       ],
 
@@ -147,7 +161,7 @@
         { id: "default", theory: "Another printer is the default printer", fix: "Set this printer as the default printer",
           minutes: 3, confirm: "printers", note: "A different printer had become the default after the update; set this one as the default.",
           giveaways: ["default", "another printer", "other printer", "different printer", "wrong printer"] },
-        { id: "driver", theory: "The printer's driver has stopped working", fix: "Install the maker's driver from the maker's website",
+        { id: "driver", theory: "The printer's driver has stopped working", fix: "Install a new driver from the maker's website",
           minutes: 15, confirm: "devman", note: "Printer's driver had a problem after the update; installed the maker's driver.",
           giveaways: ["driver", "install", "maker", "reinstall", "software"] },
         { id: "tray", theory: "The paper tray has run empty", fix: "Load paper into the tray",
@@ -186,35 +200,47 @@
       asks: [
         { id: "changed", label: "What changed since it last worked?", minutes: 1,
           answers: [
-            { causes: ["off", "unpaired"], text: "Nothing on the laptop. I put the headset in my bag on Friday, and I took it out today." },
             { causes: ["output", "driver"], text: "The laptop updated overnight. It was fine before that." },
+            { causes: ["off", "unpaired", "phone", "volume"], text: "Nothing on the laptop. I have not touched it since Friday." },
           ] },
-        { id: "when", label: "When did you last hear sound in it?", minutes: 1,
+        { id: "where", label: "Where has the headset been since then?", minutes: 1,
           answers: [
-            { causes: ["off", "unpaired"], text: "Friday, just before I put it in my bag." },
-            { causes: ["output", "driver"], text: "Last night, before the laptop updated." },
+            { causes: ["phone", "volume"], text: "On my head. I listened to music on my phone on the way here." },
+            { causes: ["off", "unpaired", "output", "driver"], text: "In my bag. I took it out just now." },
           ] },
       ],
 
       checks: [
         { id: "light", label: "Look at the headset's power light", minutes: 2,
           normal: "The light on the headset is on.",
-          findings: [{ causes: ["off"], text: "The light on the headset is off. Nothing happens when you touch it." }] },
+          findings: [{ causes: ["off"], text: "The light on the headset is off." }] },
         { id: "btlist", label: "Open the laptop's list of Bluetooth devices", minutes: 2,
           normal: "The headset is in the list, and it shows as connected.",
           findings: [
             { causes: ["unpaired"], text: "The headset is not in the list at all." },
-            { causes: ["off"], text: "The headset is in the list, but it shows as not connected." },
+            { causes: ["off", "phone"], text: "The headset is in the list, but it shows as not connected." },
           ] },
         { id: "outputs", label: "Open the laptop's sound settings and read the output", minutes: 2,
           normal: "The headset is the chosen sound output.",
           findings: [
             { causes: ["output"], text: "The laptop's own speakers are the chosen sound output. The headset is in the list." },
-            { causes: ["off", "unpaired"], text: "The laptop's own speakers are the chosen sound output. The headset is not in the list." },
+            { causes: ["off", "unpaired", "phone"], text: "The laptop's own speakers are the chosen sound output. The headset is not in the list." },
           ] },
         { id: "devman", label: "Find the headset in Device Manager", minutes: 2,
           normal: "The headset is listed with its maker's name and no problem.",
-          findings: [{ causes: ["driver"], text: "The headset is listed with a warning mark. Its status says the driver has a problem." }] },
+          findings: [
+            { causes: ["driver"], text: "The headset is listed with a warning mark. Its status says the driver has a problem." },
+            { causes: ["unpaired"], text: "The headset is not in the list." },
+          ] },
+        { id: "phone", label: "Open the Bluetooth list on the user's phone", minutes: 2,
+          normal: "The headset is not connected to the phone.",
+          findings: [{ causes: ["phone"], text: "The headset is in the phone's list, and it shows as connected." }] },
+        { id: "level", label: "Read the headset's volume level on the laptop", minutes: 2,
+          normal: "The volume is set to more than half.",
+          findings: [
+            { causes: ["volume"], text: "The headset is the chosen output, and its volume is at zero." },
+            { causes: ["off", "unpaired", "phone"], text: "The laptop shows the volume of its own speakers, not the headset's." },
+          ] },
       ],
 
       causes: [
@@ -227,9 +253,15 @@
         { id: "output", theory: "The sound is going to the laptop's speakers", fix: "Choose the headset as the sound output",
           minutes: 2, confirm: "outputs", note: "Sound output had changed to the laptop's speakers after the update; chose the headset.",
           giveaways: ["speaker", "speakers", "output", "choose", "chosen"] },
-        { id: "driver", theory: "The headset's driver has stopped working", fix: "Install the maker's driver from the maker's website",
+        { id: "driver", theory: "The headset's driver has stopped working", fix: "Install a new driver from the maker's website",
           minutes: 15, confirm: "devman", note: "Headset's driver had a problem after the update; installed the maker's driver.",
           giveaways: ["driver", "install", "maker", "software", "warning"] },
+        { id: "phone", theory: "The headset is connected to another device", fix: "Connect the headset to the laptop instead",
+          minutes: 2, confirm: "phone", note: "Headset was still connected to the user's phone; connected it to the laptop.",
+          giveaways: ["connected", "connect", "paired", "still"] },
+        { id: "volume", theory: "The headset's volume is all the way down", fix: "Turn the headset's volume up",
+          minutes: 2, confirm: "level", note: "Headset's volume was at zero; turned it up.",
+          giveaways: ["volume", "quiet", "turned", "loud"] },
       ],
 
       verify: {

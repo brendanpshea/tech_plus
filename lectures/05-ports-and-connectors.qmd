@@ -196,7 +196,7 @@ HDMI and DisplayPort keep getting faster. HDMI 2.1 carries up to 48 Gbps, and HD
 ![](../images/diagrams/usb-c-jobs-video.webp){fig-alt="The USB-C diagram with the video branch lit: a cyan line from the laptop's USB-C port to a monitor, labeled Video, DisplayPort over USB-C; the power and data branches are dimmed." width="800px" fig-align="center"}
 
 - **DisplayPort Alt Mode** sends a DisplayPort signal through a USB-C cable, so one cable can run a monitor and, with USB Power Delivery, charge the laptop too.
-- Not every USB-C port supports video: check the device's specs, or look for a DisplayPort or Thunderbolt icon by the port.
+- Not every USB-C port or cable carries video: check the specs, the cable's label, or for a DisplayPort or Thunderbolt icon by the port.
 
 ## How to choose a display connection
 

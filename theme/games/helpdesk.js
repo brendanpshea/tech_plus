@@ -122,6 +122,14 @@
       need((ask.answers || []).length >= 2, `Question "${ask.id}" gets the same answer for every cause, so it tells the student nothing.`);
     });
 
+    // Each question has to be worth its minute: two that sort the causes into the same
+    // groups are one question asked twice.
+    const sorts = asks.map((ask) => ids.map((id) => ids.findIndex((other) => answerFor(ticket, ask.id, other) === answerFor(ticket, ask.id, id))).join());
+    asks.forEach((ask, i) => {
+      const twin = sorts.indexOf(sorts[i]);
+      need(twin === i, `Questions "${asks[twin].id}" and "${ask.id}" sort the causes the same way, so the second tells the student nothing new.`);
+    });
+
     // All the questions together still leave at least two causes standing.
     const testimony = (id) => asks.map((ask) => answerFor(ticket, ask.id, id)).join(" | ");
     ids.forEach((id) => {
@@ -424,7 +432,7 @@
           const cause = ticket.causes.find((c) => c.id === id);
           const tried = did(call, "fix", id);
           return actionButton({ type: "fix", id }, cause.theory, cost(cause.minutes),
-            { second: `Fix: ${cause.fix}`, done: tried ? "✗ didn't fix it" : "", tone: tried ? "lab-bad" : "" });
+            { second: `Fix: ${cause.fix}`, done: tried ? "✗ not it" : "", tone: tried ? "lab-bad" : "" });
         }), "hd-fixes"),
       ];
     }

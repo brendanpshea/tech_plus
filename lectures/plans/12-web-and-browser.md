@@ -5,7 +5,8 @@ browser features (private browsing; browser add-ons/extensions: add, remove,
 enable/disable; caching/clearing cache; pop-up blockers; compatible browser for
 application(s); profile synchronization; organizing features: bookmarks; default
 search engine; password management; accessibility; appearance), and **6.2** safe
-browsing practices (certificates: valid, invalid) · reinforces 2.8 secure web browsing
+browsing practices (certificates: valid, invalid), and the cookie-consent part of **6.1**
+privacy · reinforces 2.8 secure web browsing
 (Lecture 10), 3.3 web-browsing software (Lecture 9), and 1.4 · acronym URL · history:
 Tim Berners-Lee invents the Web at CERN (1989), CERN gives it away, and the browser
 wars begin · ethics: if it's free, are you the product? Ads, tracking, and extensions
@@ -85,7 +86,7 @@ text-only.
 | 26 | Choose your default search engine, and the browser the application supports | Default search engine: what the address bar uses when you type words and not an address; it is a setting, and software you install sometimes changes it. Compatible browser for an application: some web applications (school systems, older business tools) list the browsers and versions they support. If a page misbehaves, read that list and keep a second browser installed | - |
 | 27 | Accessibility and appearance fit the browser to the person | Accessibility: zoom, a minimum text size, reader view, read aloud, captions, keyboard navigation, high contrast. Appearance: light or dark theme, the toolbar, the start page, the bookmarks bar. Zoom is kept per site, so one site can look "too big" while the rest look right | - |
 | 28 | Try it in your own browser | A checklist on the student's own device: open a private window; find where to clear the cache; list your extensions and disable one; find the pop-up setting; name your default search engine; set zoom to 125% and back; switch to dark and back; find the password manager; add a bookmark to a folder; find whether you are signed in to synchronize. Write where you found each one | - |
-| 29 | If it's free, are you the product? *(ethics)* | Most browsers, search engines, and sites cost nothing because advertising pays. Tracking: a site and its partners record what you view so that ads can follow you; cookies are one tool. Some free extensions have sold their users' browsing history (cases from the research file). Questions to weigh: what do you get, what do you give, and were you told? | G2 optional metaphor: a shop where the price tag is a mirror |
+| 29 | If it's free, are you the product? *(ethics)* | Most browsers, search engines, and sites cost nothing because advertising pays. Tracking: a site and its partners record what you view so that ads can follow you; cookies are one tool, and a consent banner is the site asking permission to use them: find the button that refuses the optional ones. Some free extensions have sold their users' browsing history (cases from the research file). Questions to weigh: what do you get, what do you give, and were you told? | G2 optional metaphor: a shop where the price tag is a mirror |
 | 30 | Troubleshooting ticket | "The school site looks wrong since this morning." Which step first, and what is the obvious theory? (identify: what changed, and does it look wrong in another browser or a private window? The obvious theories: a stale cache, an extension, the pop-up blocker, a browser the site does not support) | - |
 | 31 | Play: Set Up Their Browser | `::: {.game kind="setup"}`. One person from the office, a mock settings page, and their week. The student sets the browser up, runs the week, reads the log, and revises. Class time: start it in class (about 5 minutes; pairs may share a screen), finish it as homework, and hand in the completion code. Help Desk (Lecture 6) gains this lecture's ticket, on the reading page | game |
 | 32 | Career spotlight: web developers and digital designers | BLS: what they do, how people enter the work, median pay, and the projected change, all from the research file with its access date. "Why here": they build the pages, test them in each browser, and make them accessible | G3 a web developer testing one page on two screens |
@@ -143,6 +144,7 @@ slides 8 to 15, the method and its practice problem, whole. In a 75-minute class
 | 3.4 appearance | 27, 28, 31 |
 | 6.2 safe browsing practices, certificates: valid | 12–14, 31 |
 | 6.2 safe browsing practices, certificates: invalid | 14, 15, 31 |
+| 6.1 privacy considerations, cookie consent | 29 |
 | Reinforces 2.8 secure web browsing (7, 12, 13), 3.3 web-browsing software (7), 1.4 (30, 31) | |
 
 Acronyms by slide: URL 8. (HTTP, HTTPS, DNS, and IP are Lecture 10's and are used, not

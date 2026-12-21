@@ -285,8 +285,12 @@ themselves is a check, and belongs in `checks`. "Is it switched on?" is a check.
 
 **Group the causes by story.** Decide first which causes share a history: "we moved the
 desks" fits a loose cable and a power strip switched off; "it updated last night" fits two
-software causes. Each group is two or three causes, and every question's answers follow
-the same groups. The questions narrow the field; a check picks within the group.
+software causes. Six causes in three pairs works well. Then give each question one split:
+one tells the software pair from the other four, another tells the moved-desks pair from
+the rest. Each question alone narrows the field, both together leave one pair, and a check
+picks within the pair. No two questions may sort the causes the same way (the checker
+refuses it), because the second would cost a minute and tell the student nothing. With
+only four causes there is no way to do this, so write six.
 
 **Fix times are honest.** A fix's minutes cover doing it and running the quick test.
 Most are 2 to 5 minutes. One slow fix (reinstalling something, 15 minutes) is welcome: it

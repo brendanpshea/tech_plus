@@ -11,7 +11,7 @@
 /* Actions on the left, the notes on the right. Narrow: stacked, notes last. */
 .hd-main { display: grid; grid-template-columns: 1fr; gap: 0.5em; margin-top: 0.45em; }
 @media (min-width: 700px) { .hd-main { grid-template-columns: 1.55fr 1fr; align-items: start; } }
-.reveal .hd-main { grid-template-columns: 1.7fr 1fr; align-items: start; }
+.reveal .hd-main { grid-template-columns: 2.2fr 1fr; align-items: start; }
 
 .hd-actions { display: grid; gap: 0.4em; min-width: 0; }
 .hd-group-title { font-size: 0.75em; font-weight: 700; color: var(--calc-muted); text-transform: uppercase; letter-spacing: 0.06em; }
