@@ -163,7 +163,9 @@ is right about half the time, and none finishes a game more than rarely.
 - the theories are alike in length;
 - guessing at fixes costs, on average, at least 4 minutes more than working the steps
   (a fix that misses costs its own time plus 3 minutes to undo it: change one thing at a
-  time).
+  time);
+- three stars takes at least one check before the first fix, so a lucky guess earns two at
+  most.
 
 ## Writing a Help Desk ticket
 

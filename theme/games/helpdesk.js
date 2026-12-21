@@ -311,7 +311,8 @@
     return {
       minutes: call.minutes,
       par: target,
-      stars: over <= STAR_SLACK[0] ? 3 : over <= STAR_SLACK[1] ? 2 : 1,
+      // Three stars takes a check before the first fix: a lucky guess is quick, but isn't the method.
+      stars: over <= STAR_SLACK[0] && before.some((e) => e.type === "check") ? 3 : over <= STAR_SLACK[1] ? 2 : 1,
       steps: {
         identify: before.some((e) => e.type === "ask"),
         // Before the first fix, did the student check the thing their theory was about?
@@ -373,7 +374,7 @@
     const live = element("p", { class: "hd-live", "aria-live": "polite" });
     const main = element("div", { class: "hd-main" }, [actions, notes]);
     const note = element("p", { class: "lab-muted game-note",
-      text: `Every action costs minutes. A fix that misses costs its own time plus ${UNDO_MINUTES} minutes to undo it.` });
+      text: `Every action costs minutes. A fix that misses costs its own time plus ${UNDO_MINUTES} minutes to undo it. Three stars takes at least one check before your first fix.` });
 
     const ticketNow = () => tickets.find((t) => t.id === shift.call.ticket);
 

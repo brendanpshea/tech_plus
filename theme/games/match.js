@@ -127,7 +127,8 @@
     };
 
     check.addEventListener("click", submit);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+    // preventDefault: submit() moves focus to a button, which this same Enter would then press.
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     again.addEventListener("click", () => { start(); input.focus(); });
 
     box.append(

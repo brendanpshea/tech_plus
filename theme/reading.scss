@@ -89,6 +89,16 @@ details.answer summary { cursor: pointer; font-weight: 700; color: $codex-green;
   height: auto !important;
 }
 
+// Fit a phone: long web addresses wrap, wide tables scroll in their own box
+// (filters/codex.lua adds .table-scroll), and side-by-side columns stack.
+main { overflow-wrap: break-word; }
+#refs { overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 767px) {
+  .columns > .column { display: block; width: 100% !important; }
+  img.figure-img, figure img, p > img { max-width: 100%; height: auto !important; }
+}
+
 // Tables of binary and hex digits line up in the monospaced face (see slides.scss).
 .numbers td:not(:first-child) { font-family: $font-family-monospace; }
 

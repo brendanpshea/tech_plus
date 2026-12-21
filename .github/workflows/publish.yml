@@ -19,10 +19,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.js
+      - run: node tools/check_tickets.js
+
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the full history, for the dates below
+
+      # A checkout gives every file today's date, and `date: last-modified` would print it.
+      - name: Date each lecture by its last commit
+        run: |
+          git ls-files 'lectures/*.qmd' | while read -r f; do
+            touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
 
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
@@ -36,7 +55,7 @@ jobs:
           path: _site
 
   deploy:
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -217,6 +217,7 @@
       state.selected = state.selected === partId ? null : partId;
       const part = state.selected && partById(state.device, state.selected);
       render();
+      focusPart(partId);
       say(part ? [element("strong", { text: part.name }), `. Where does it belong?`] : intro());
     }
 
@@ -235,6 +236,7 @@
           msg.push(element("br"), element("strong", { text: "All four jobs are covered." }), ` A ${deviceById(state.device).short} is a computer. Try another device.`);
         }
         say(msg);
+        focusPart();
       } else {
         const chip = tray.querySelector(`[data-part="${partId}"]`);
         if (chip) {
@@ -243,6 +245,13 @@
         }
         say([element("span", { class: "lab-warn", text: "Not yet. " }), result.message]);
       }
+    }
+
+    // Rendering rebuilds the tray, which drops the keyboard focus: put it back on the part,
+    // or on the first one left (or on Reset, when the tray is empty).
+    function focusPart(partId) {
+      const target = tray.querySelector(`[data-part="${partId}"]`) || tray.querySelector("[data-part]") || reset;
+      target.focus();
     }
 
     function render() {

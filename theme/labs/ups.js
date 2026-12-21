@@ -220,6 +220,8 @@
         "aria-pressed": String(selected === d.id),
         "data-id": d.id,
       }, children);
+      // Nothing moves during an outage: a PC that lost power can't be plugged in and saved.
+      button.disabled = cut;
       button.addEventListener("click", () => {
         selected = selected === d.id ? null : d.id;
         message = selected ? `${d.name} (${d.watts} W) selected. Choose where to plug it in.` : "";
@@ -236,6 +238,7 @@
       power.textContent = cut ? "✗ Wall power: off" : "✓ Wall power: on";
       power.className = "ups-power " + (cut ? "lab-bad" : "lab-ok");
       cutButton.textContent = cut ? "Restore power" : "Cut the wall power";
+      usbButton.disabled = cut;
       usbButton.setAttribute("aria-pressed", String(usb));
       usbButton.textContent = `USB cable to the PC: ${usb ? "on" : "off"}`;
 
@@ -274,7 +277,7 @@
       const parts = [];
       if (message) parts.push(element("span", { text: message + " " }));
       if (cut) {
-        if (!message) parts.push(element("span", { text: [PC_OUTCOMES[result.pc], ...result.notes.map((n) => NOTES[n])].join(" ") }));
+        parts.push(element("span", { text: [PC_OUTCOMES[result.pc], ...result.notes.map((n) => NOTES[n]), "Restore the power to change the setup."].join(" ") }));
       } else {
         if (!message && ev.warnings.length === 0) parts.push(element("span", { text: PROMPT }));
         ev.warnings.forEach((w) => parts.push(element("span", { class: "lab-warn", text: `! ${w.text} ` })));
@@ -294,7 +297,7 @@
       }
       assignments = moved.assignments;
       selected = null;
-      message = cut ? "" : `${d.name} is on ${zone === "wall" ? "the wall, not the UPS" : "the " + ZONE_NAMES[zone]}.`;
+      message = `${d.name} is on ${zone === "wall" ? "the wall, not the UPS" : "the " + ZONE_NAMES[zone]}.`;
       render(id);
     }
 
@@ -307,7 +310,6 @@
     usbButton.addEventListener("click", () => {
       usb = !usb;
       message = usb ? "USB cable connected. Software on the PC can now shut it down before the battery runs out." : "USB cable removed.";
-      if (cut) message = "";
       render();
     });
     resetButton.addEventListener("click", () => {

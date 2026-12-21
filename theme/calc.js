@@ -578,6 +578,8 @@
         element("tr", {}, [element("td", { text: step }), element("td", { text: work })])));
     }
 
+    // Keep reveal.js from changing slides when a student presses an arrow key in a unit menu.
+    box.addEventListener("keydown", (e) => e.stopPropagation());
     const form = element("form", { class: "calc-inputs" }, fields);
     form.addEventListener("submit", (e) => e.preventDefault());
     form.addEventListener("input", update);

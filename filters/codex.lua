@@ -179,6 +179,13 @@ function Pandoc(doc)
   return doc
 end
 
+-- Reading pages: a table wider than a phone scrolls inside its own box, not the whole page.
+function Table(tbl)
+  if not is_slides() and quarto.doc.is_format("html") then
+    return pandoc.Div({ tbl }, pandoc.Attr("", { "table-scroll" }))
+  end
+end
+
 function Para(para)
   if not is_slides() and pandoc.utils.stringify(para) == ". . ." then
     return {}

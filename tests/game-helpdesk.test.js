@@ -186,9 +186,9 @@ test("guessing every fix closes the call, but slowly and with the steps marked",
   assert.deepEqual(r.steps, { identify: false, tested: false, firstTry: false, verified: false, documented: true });
 });
 
-test("a lucky first guess is quick, and the report still says the theory wasn't tested", () => {
+test("a lucky first guess is quick but loses a star, and the report still says the theory wasn't tested", () => {
   const r = H.report(play("mode", [["fix", "mode"], "verify", ["note", "mode"]]), monitor);
-  assert.equal(r.stars, 3);
+  assert.equal(r.stars, 2);
   assert.deepEqual([r.steps.identify, r.steps.tested, r.steps.firstTry], [false, false, true]);
 });
 

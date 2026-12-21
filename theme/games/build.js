@@ -110,11 +110,12 @@
     moves: ["It rides around in my bag and gets knocked about.", "It will bounce around in a van all day."],
     quiet: ["It sits right beside a microphone, so it must not hum or click.", "I work in a silent room, so nothing in it may whir."],
     quick: ["Opening and saving my files has to be quick. I can't sit and wait.", "I open huge files all day, and waiting for each one to load costs me."],
+    // The battery lines must not suggest travel: only `moves` may call for a tough SSD.
     calm: ["It will sit on one desk and never move.", "I don't mind waiting a moment for a file to open.", ""],
-    battery: ["I'm away from a plug all day, so it has to last from morning to night on one charge.", "I work on trains and in cafes, so battery life matters most."],
+    battery: ["There is no plug where I work, so it has to last from morning to night on one charge.", "I can't plug in while I work, so battery life matters most."],
     legacy: [
-      (y) => `Everything depends on one old program from ${y}. Its maker never made a new version.`,
-      (y) => `I still need a program from ${y} that was never updated.`,
+      (y) => `Everything depends on one old program from ${y}. Its maker never made a new version, and it fails in every translator.`,
+      (y) => `I still need a program from ${y} that was never updated. No translator can run it.`,
     ],
     backup: ["I also want a second copy of everything I have saved, to keep somewhere safe.", "And I want a spare copy of all my saved files, kept away from the computer."],
     covered: ["My files are already copied somewhere safe, so I don't need a spare copy.", ""],
@@ -180,8 +181,8 @@
     // Processor.
     if (req.family && build.cpu !== req.family) {
       add("Processor", "broken", req.family === "arm"
-        ? "This client is away from a plug all day, and this is the x86 processor."
-        : "This client depends on an old program, and this is the ARM processor.", req.family === "arm" ? "battery" : "legacy");
+        ? "This client can't plug in all day, and this is the x86 processor."
+        : "This client's old program has no new version and no translator can run it, and this is the ARM processor.", req.family === "arm" ? "battery" : "legacy");
     } else if (shelf.cpu[build.cpu] > shelf.cpu[best.cpu]) {
       add("Processor", "extra", `Either family works for this client, and the ${FAMILIES[best.cpu]} costs less: ${more(shelf.cpu[build.cpu], shelf.cpu[best.cpu])}.`);
     } else {
@@ -375,6 +376,7 @@
     const root = box.dataset.root || "";
     let game = null;
     let picks = null;
+    let started = false; // the first game starts itself, and must not take the focus
     box.addEventListener("keydown", (e) => e.stopPropagation());
 
     const controls = Play.codeControls(KIND, { onStart: start, describe: describeScore });
@@ -396,6 +398,13 @@
     const endBox = el("div", { class: "game-end" });
     box.append(bar, controls.form, stage, endBox);
 
+    // Rebuilding a part of the page drops the keyboard focus, and the next key would then
+    // change the slide. After each step, put the focus on the first of these that exists.
+    const focusOn = (where, ...selectors) => {
+      const target = selectors.map((s) => where.querySelector(s)).find(Boolean);
+      if (target) target.focus();
+    };
+
     const stars = (n) => "★".repeat(n) + "☆".repeat(STARS_EACH - n);
 
     function start(code) {
@@ -403,14 +412,16 @@
       picks = { cpu: null, ram: null, storage: null, card: null, copies: 0 };
       controls.show(game.code);
       render();
+      if (started) focusOn(shelfBox, ".build-option");
+      started = true;
     }
 
     function row(title, options, key) {
       const buttons = options.map(([value, label, price]) => {
-        const b = el("button", { type: "button", class: "build-option", "aria-pressed": String(picks[key] === value) }, [
+        const b = el("button", { type: "button", class: "build-option", "aria-pressed": String(picks[key] === value), "data-pick": `${key}:${value}` }, [
           el("span", { class: "build-label", text: label }), el("span", { class: "build-price", text: money(price) }),
         ]);
-        b.addEventListener("click", () => { picks[key] = value; renderShelf(); });
+        b.addEventListener("click", () => { picks[key] = value; renderShelf(); focusOn(shelfBox, `[data-pick="${key}:${value}"]`); });
         return b;
       });
       return el("div", { class: "build-row" }, [
@@ -440,7 +451,7 @@
         picks.copies = Number.isFinite(n) ? Math.min(MAX_COPIES, Math.max(0, n)) : 0;
         tally();
       });
-      hand.addEventListener("click", () => { game = handOver(game, { ...picks }); render(); });
+      hand.addEventListener("click", () => { game = handOver(game, { ...picks }); render(); focusOn(verdictBox, "button"); });
       shelfBox.replaceChildren(
         row("Processor", Object.keys(FAMILIES).map((f) => [f, FAMILIES[f], shelf.cpu[f]]), "cpu"),
         row("RAM", RAM.map((x) => [x.gb, `${x.gb} GB`, shelf.ram[x.gb]]), "ram"),
@@ -464,6 +475,7 @@
         game = advance(game);
         picks = { cpu: null, ram: null, storage: null, card: null, copies: 0 };
         render();
+        focusOn(game.over ? endBox : shelfBox, "button");
       });
       const marks = { ok: ["✓", "lab-ok"], broken: ["✗", "lab-bad"], extra: ["△", "lab-warn"] };
       const headline = !j.pass

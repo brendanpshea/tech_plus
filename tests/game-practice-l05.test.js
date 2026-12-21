@@ -94,3 +94,16 @@ test("the notes name the mistakes: the 24 bits, the frames, the prefix, the seco
   assert.match(P.grade(p, plain(p.answer * 1e9)).note, /bits per second/);
   assert.match(P.grade(p, plain(p.answer / 2)).note, /Two screens|one screen/);
 });
+
+test("at 24 Hz the two 24s share one note, which names both", () => {
+  let seen = 0;
+  for (let n = 0; n < 200; n++) {
+    const p = P.makeProblem("bandwidth", "K7QF", n);
+    if (!/at 24 Hz/.test(p.text)) continue;
+    seen += 1;
+    const note = P.grade(p, String(p.answer / 24)).note;
+    assert.match(note, /bits/);
+    assert.match(note, /frames/);
+  }
+  assert.ok(seen > 0);
+});

@@ -105,7 +105,7 @@ D.  Its speed, so it could pick a faster port
 | Scanner | install its scan app, or use the OS's |
 | Webcam | allow apps to use the camera, in the privacy settings |
 | Speakers, headset | choose it as the sound output (and microphone) |
-| External drive | format it for the computers that will use it; eject it before unplugging |
+| External drive | if a computer can't use it, format it (set up its file system). **Formatting erases everything: copy your files off first.** Eject it before unplugging |
 | Displays | next slide |
 
 [Steps from Microsoft and Apple support [@ms_scanner; @ms_default_printer; @ms_test_page; @ms_camera_perm; @ms_sound_output; @eject_ms; @apple_printers; @apple_camera; @apple_sound_output].]{.source-line}
@@ -154,7 +154,7 @@ A student's new external drive needs to work on their Windows laptop **and** on 
 |:----|:--------------------|
 | Fit and connect | USB-C or USB-A, with an adapter if needed; plug it in |
 | Driver | plug and play: the storage class |
-| Other steps | **the catch:** format it as **exFAT**, which both Windows and macOS can read and write; eject it before unplugging [@exfat; @eject_ms] |
+| Other steps | **the catch:** it must be formatted as **exFAT**, which both Windows and macOS can read and write. Formatting erases the drive, so do it before saving anything there; eject it before unplugging [@exfat; @eject_ms] |
 | Test | copy a file to it on each computer |
 :::
 

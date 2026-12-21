@@ -67,6 +67,10 @@
   // Two mistakes can land on the same value; the first one listed keeps its note.
   const distinct = (mistakes) => mistakes.filter(([v], i) => mistakes.findIndex(([w]) => w === v) === i);
 
+  // Commas only between groups of three digits. "1,5" is not 15: it is probably a decimal
+  // comma, so it is no number here, and the student is asked again instead of marked wrong.
+  const commasOk = (text) => !text.includes(",") || /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(text);
+
   // How an answer is typed. A problem with no `form` takes a decimal number and
   // allows rounding (TOLERANCE). The forms below are whole numbers, matched exactly;
   // spaces, leading zeros, capitals and the 0b / 0x prefixes do not matter.
@@ -75,7 +79,7 @@
     return pattern.test(tidy) ? parseInt(tidy, base) : null;
   };
   const FORMS = {
-    whole: { read: digits(/^\d+$/, 10, /^$/), hint: "Type a whole number, such as 22.", show: (n) => String(n) },
+    whole: { read: (text) => (commasOk(String(text || "").replace(/\s/g, "")) ? digits(/^\d+$/, 10, /^$/)(text) : null), hint: "Type a whole number, such as 22.", show: (n) => String(n) },
     binary: { read: digits(/^[01]+$/, 2, /^0b/), hint: "Type a binary number, using only 0s and 1s.", show: (n) => n.toString(2) },
     hex: { read: digits(/^[0-9a-f]+$/, 16, /^0x/), hint: "Type hex digits: 0 to 9 and A to F.", show: (n) => n.toString(16).toUpperCase() },
   };
@@ -462,8 +466,11 @@
           ["Bits per second", `${whole(perFrame)} × ${fps}${screens === 2 ? " × 2 screens" : ""} = ${whole(perSecond)}`],
           ["In Gbps", `${whole(perSecond)} ÷ 1,000,000,000 = ${round3(gbps)}`],
         ];
+        // At 24 Hz, forgetting the bits and forgetting the frames give the same number.
         const mistakes = [
-          [gbps / 24, "That counts pixels, not bits. Each pixel takes 24 bits: multiply by 24."],
+          [gbps / 24, fps === 24
+            ? "There are two 24s here: 24 bits for each pixel, and 24 frames every second. Multiply by both."
+            : "That counts pixels, not bits. Each pixel takes 24 bits: multiply by 24."],
           [gbps / 3, "Each pixel takes 24 bits, not 8: 8 bits for each of red, green, and blue."],
           [gbps / fps, `That is one frame. The screen shows ${fps} frames every second: multiply by ${fps}.`],
           [gbps * 1000, "That is in Mbps. Divide the bits per second by 1,000,000,000 to get Gbps."],
@@ -497,9 +504,12 @@
   const close = (a, b) => Math.abs(a - b) <= Math.abs(b) * TOLERANCE;
   const same = (problem, a, b) => (FORMS[problem.form] ? a === b : close(a, b));
 
-  // What the student typed, as a number: commas and spaces are fine. null if it isn't one.
+  // What the student typed, as a number: spaces and thousands commas are fine. null if it
+  // isn't one.
   function readNumber(text) {
-    const tidy = String(text || "").replace(/[,\s]/g, "");
+    const typed = String(text || "").replace(/\s/g, "");
+    if (!commasOk(typed)) return null;
+    const tidy = typed.replace(/,/g, "");
     if (!/^\d*\.?\d+$|^\d+\.$/.test(tidy)) return null;
     return Number(tidy);
   }
@@ -589,7 +599,8 @@
     }
 
     check.addEventListener("click", submit);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+    // preventDefault: submit() moves focus to a button, which this same Enter would then press.
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     fresh.addEventListener("click", next);
 
     box.replaceChildren(bar, ask, row, status);

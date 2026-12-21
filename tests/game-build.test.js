@@ -214,3 +214,8 @@ test("a game is three hand-overs, one each, and ends with a real completion code
   assert.equal(poor.judged.stars, 0);
   assert.equal(B.score(B.advance(poor)), 0);
 });
+
+test("a client's lines never contradict the judge: battery isn't travel, and old programs can't be translated", () => {
+  B.LINES.battery.forEach((line) => assert.doesNotMatch(line, /train|cafe|travel|away|bag/i));
+  B.LINES.legacy.forEach((line) => assert.match(line(2008), /translator/));
+});

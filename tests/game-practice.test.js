@@ -94,6 +94,11 @@ test("what isn't a number is turned away without being marked wrong", () => {
   });
   assert.equal(P.readNumber("2,500"), 2500);
   assert.equal(P.readNumber(".75"), 0.75);
+  assert.equal(P.readNumber("1,234,567.5"), 1234567.5);
+  // A decimal comma isn't read as a bigger number: the student is asked again.
+  ["1,5", "0,75", "2,00", "0,750", "1,5000"].forEach((t) => assert.equal(P.readNumber(t), null, t));
+  assert.equal(P.FORMS.whole.read("1,500"), 1500);
+  assert.equal(P.FORMS.whole.read("1,5"), null);
 });
 
 test("every named mistake gives a wrong answer of its own, with a note", () => {
