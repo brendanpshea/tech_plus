@@ -252,6 +252,8 @@ That EULA also says: "By installing, copying or otherwise using the software, yo
 **Copyleft** licenses, such as the GNU General Public License (GPL), make every copy and every changed version carry the same terms, and "require making source code available" [@gnu_categories].
 
 **Support.** A proprietary maker may tie support to a plan: one EULA offers technical support only to holders of "a current ... subscription" [@tecplot_eula]. For open source, the FSF says "paid, professional support for free software fills an important need" [@gnu_freesw], and Nextcloud's server is used free at home and by "large enterprises ... supported by the Nextcloud Enterprise Subscription" [@nextcloud_manual]. Without a plan, you ask the community and spend your own time. **Freeware and shareware** are not on CompTIA's list. *Freeware* usually lets you share a program but not change it, with no source code; *shareware* lets you share copies, but anyone who keeps using it "is required to pay a license fee" [@gnu_categories]. A **trial** lets you use a program for a set time before you pay.
+
+**CyberLab.** This course's CyberLab machines run Linux in your browser, using open source software such as the v86 emulator ([source code](https://github.com/brendanpshea/cyberlab)).
 :::
 
 ## Check your understanding {.check .reading-only}
