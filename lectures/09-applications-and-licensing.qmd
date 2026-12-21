@@ -1,0 +1,537 @@
+---
+title: "Software at Work"
+subtitle: "Computing Concepts · Lecture 9"
+date: last-modified
+lecture-id: applications-and-licensing
+tech-plus: ["3.3", "6.2"]
+title-slide-attributes:
+  data-background-image: ../images/cast/office-worker.webp
+  data-background-size: 20%
+  data-background-position: 88% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): an office desk with several screens (images/sheets/s13-l09-scenes.md).
+Until it exists, the title shows the office worker from the stock cast, from the office of the games. -->
+
+[List every app you used yesterday. Which one would be hardest to give up? Did you pay for it?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** a **file** is a name, a place, and a set of facts about it. A **process** is a program that is running. Many jobs can be done in the graphical user interface (**GUI**) or the command-line interface (**CLI**).
+:::
+
+[Quick check]{.kicker}
+
+[What does the operating system (OS) read to decide which app opens a file? Which interface do you type commands into?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The file's extension**, such as .xlsx
+- **The CLI**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Match** a task to word processing, spreadsheet, presentation, or visual diagramming software. [Tech+ 3.3]{.objective}
+2. **Explain** what collaboration, instant messaging, web-browsing, and remote support software are for. [Tech+ 3.3]{.objective}
+3. **Compare** open source and proprietary licenses. [Tech+ 6.2]{.objective}
+4. **Compare** subscription, one-time purchase, and perpetual licenses, and **work out** a break-even point. [Tech+ 6.2]{.objective}
+5. **Explain** product keys, serial numbers, and software piracy. [Tech+ 6.2]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for.
+:::
+
+## Think about it
+
+A friend sends you the installer for a program that costs \$200. It comes with a product key, and the key works.
+
+**Is it legal to install it? How would you find out?**
+
+Write *yes*, *no*, or *it depends*, and one reason. We answer this near the end.
+
+# Part 1: Software for the Job
+
+## Productivity software: four tools, four jobs
+
+| Kind | What it makes | Built for | Some file types |
+|:--|:--|:--|:--|
+| **Word processing** | pages of text | letters, reports, contracts | .docx, .odt |
+| **Spreadsheet** | a grid of numbers and formulas | budgets, totals that change | .xlsx, .ods, .csv |
+| **Presentation** | slides | a talk to an audience | .pptx, .odp |
+| **Visual diagramming** | shapes joined by connectors | flowcharts, floor plans, network diagrams | .vsdx, .odg, .svg |
+
+[An **office suite** puts several kinds in one product, under one license: Microsoft's Office, or LibreOffice. Sources: @ms_ohb2024; @libreoffice_readme; @lo_visio; @drawio_readme.]{.source-line}
+
+::: {.more}
+**Applications do your work; the OS runs them.** Lecture 7 called this the OS's application management: it installs, updates, starts, and removes apps. **Three ways the same software reaches you:** a *local app* installed on the computer, which works offline; a *web app* that runs in the browser; and a *mobile app* from a phone's store. One maker describes its one-time suite as "installed locally," with internet access "required only for activation, updates, and support" [@ms_ohb2024].
+
+**File types.** Lecture 8 showed that the extension tells the OS which app opens a file. The ones ending in *od-* are OpenDocument types (.odt text, .ods spreadsheet, .odp presentation, .odg drawing), and .vsdx is a Microsoft Visio drawing [@lo_visio]. .svg is Scalable Vector Graphics, a drawing format that web pages use [@lo_visio]. A program opens only the types it was built to read, which is why step 4 on the next slide matters.
+
+**Why a typed table is not a spreadsheet.** In a spreadsheet, a cell can hold a formula such as `=SUM(B2:B9)`, which adds up the cells B2 to B9. Change one number, and every total that depends on it changes with it. A table typed in a word processor holds only the numbers you typed; change one, and you must redo the sums by hand.
+:::
+
+## How to choose the tool for a task
+
+1. **Name what you must hand over:** a letter, a total, a talk, or a picture of how things connect.
+2. **Ask who works on it,** and whether they work at the same time.
+3. **Pick the kind of software** built for that output.
+4. **Check that the people receiving it can open the file.** Each program opens only certain file types.
+
+## Worked example: a club's budget
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| Hand over | totals that change as money comes in |
+| Who works | three officers edit it; the advisor only reads it |
+| Kind | a spreadsheet, not a table typed in a word processor |
+| Can they open it | share one copy online; give the advisor a view-only link (Part 2) |
+:::
+
+. . .
+
+**And the poster that shows how to sign up?** It is boxes and arrows, so it is a diagram: visual diagramming software.
+
+## Check your understanding {.check .reading-only}
+
+Match each task to the kind of software built for it.
+
+| Task | Kind |
+|:--|:--|
+| 1. A cover letter for a job | A. Spreadsheet |
+| 2. The team's travel costs, with a total | B. Presentation |
+| 3. A five-minute talk at a meeting | C. Word processing |
+| 4. A map of how the office's computers connect | D. Visual diagramming |
+| 5. Grades that average themselves | |
+| 6. A floor plan for new desks | |
+
+::: {.answer}
+**1-C, 2-A, 3-B, 4-D, 5-A, 6-D.** Anything with totals that must change is a spreadsheet (2 and 5). Anything that shows how things connect or where they sit is a diagram (4 and 6).
+:::
+
+# Part 2: Working Together
+
+## Collaboration software lets people work together {.nostretch}
+
+CompTIA names four kinds [@comptia2024techplus]:
+
+::: {.two-col}
+- **Email client:** sends, fetches, and files mail.
+- **Conferencing:** voice and video meetings.
+- **Document sharing:** one copy, many editors.
+- **Online workspace:** a team's files, chat, and calendar in one place.
+:::
+
+![The devices we collaborate from. A headset and a webcam turn a laptop into a meeting room.](../images/diagrams/collab-devices.webp){fig-alt="A row of four devices, labeled: Laptop, Smartphone, Headset, and Webcam." width="600px" fig-align="center"}
+
+## An email client sends, fetches, and files your mail
+
+- An **email client** is an app on your device, such as Outlook or Thunderbird. **Webmail** does the same job in a browser.
+- It stores and searches your mail. One app can hold several accounts [@thunderbird_android].
+- Email is slow talk: good for a record, poor for a quick answer.
+- How mail travels between servers is Lecture 10.
+
+::: {.more}
+Microsoft lists Outlook's job as "email and calendar management" [@ms_ohb2024]. Thunderbird for Android says it lets you "manage multiple email accounts from one app, with a Unified Inbox option" [@thunderbird_android]. **Synchronous and asynchronous.** Some tools work *at the same time* for everyone: a call, or two people typing in one document. These are called synchronous. Others let each person answer *when they can*: email, or a comment left on a file. These are called asynchronous. A team needs both kinds.
+:::
+
+## Conferencing software carries voice and video over the internet
+
+:::: {.columns}
+::: {.column width="40%"}
+![](../images/diagrams/call-devices.webp){fig-alt="A headset and a webcam, labeled."}
+:::
+
+::: {.column width="60%"}
+- **Voice over Internet Protocol (VoIP)** sends your voice across the internet as data [@acs_voip].
+- Conferencing adds video, screen sharing, and chat [@jitsi_meet].
+- **It needs** a microphone, a camera (Lecture 6), and enough bandwidth (Lecture 3). Call quality depends on the network [@acs_voip].
+:::
+::::
+
+::: {.more}
+Microsoft's guide to call quality names "four network parameters" that affect it: "available bandwidth, round-trip time (RTT), packet loss, and jitter" [@acs_voip]. Lecture 10 explains what each of these means. Many conferencing tools run in the browser with nothing to install; Jitsi Meet, an open source one, says it is "browser based" [@jitsi_meet].
+:::
+
+## A shared document is one copy with many editors
+
+:::: {.columns}
+::: {.column width="62%"}
+![Left: each attachment is a new copy, and the copies drift apart. Right: one copy, with a link setting for each person. The numbers are made up.](../images/diagrams/doc-sharing.webp){fig-alt="Left, titled Sent as attachments: one file, budget.xlsx with $400, has arrows to three copies, showing $412, $398, and $415 in red, each above a different person. Below: 3 copies, 3 totals. Right, titled One shared copy: one file, budget.xlsx with $412, joined by lines to the same three people, labeled can edit, can edit, and view only."}
+:::
+
+::: {.column width="38%"}
+- An **attachment** is a new copy each time.
+- **Document sharing** keeps one copy online [@ms_ohb2024].
+- A link lets each person **view** or **edit** [@nextcloud_manual], like Lecture 8's permissions.
+- An **online workspace** adds chat and a calendar.
+:::
+::::
+
+::: {.more}
+Microsoft describes its one-time suite this way: "Real-time collaboration and automatic file synchronization aren't supported," so files are "shared through traditional methods like email or local storage" [@ms_ohb2024]. Its subscription plans add "Real-time Collaboration" with Teams, SharePoint, and OneDrive [@ms_ohb2024]. **Version history.** A shared copy also keeps its past. Nextcloud, an open source workspace, keeps "the previous content as a version so you can restore it later" each time a file changes [@nextcloud_manual]. If someone deletes a paragraph by mistake, you roll back. Its share links can be "Read only" or "Allow upload and editing" [@nextcloud_manual].
+:::
+
+## Instant messaging is for now; the browser is for everything else
+
+- **Instant messaging** delivers short messages to a person or a group at once [@matrix_im].
+- **Presence** shows who is online now [@matrix_im]. Use email for anything you need to find again later.
+- **Web-browsing software** fetches and shows web pages, such as Chrome, Firefox, Edge, or Safari [@chromium_readme]. Many apps, even conferencing, now run inside it [@jitsi_meet].
+- Lecture 12 teaches the browser's settings.
+
+::: {.more}
+The Matrix messaging standard defines presence as "whether the user is currently online" and "how recently the user was last active" [@matrix_im]. Chromium describes itself as "an open-source browser project" [@chromium_readme].
+:::
+
+## Remote support software lets a helper see and control your screen
+
+:::: {.columns}
+::: {.column width="40%"}
+![](../images/scenes/s03-bl-support-specialist.webp){fig-alt="A smiling support specialist in a green cardigan and a headset holds an open laptop and gives a thumbs-up, with a toolkit beside her feet."}
+:::
+
+::: {.column width="60%"}
+- A technician connects over the network, sees your screen, and can use your mouse and keyboard, **with your permission**.
+- It is how Lecture 6's support specialists fix a computer in another building.
+- **The same tool is a common scam.** One maker's own warning: if someone on the phone you do not know and trust asks you to start it, "do not proceed and hang up immediately" [@rustdesk_scam].
+:::
+::::
+
+::: {.more}
+The full warning in RustDesk, an open source remote support app, reads: "If you are on the phone with someone you DON'T know AND TRUST who has asked you to use RustDesk and start the service, do not proceed and hang up immediately. They are likely a scammer trying to steal your money or other private information" [@rustdesk_scam]. The safe habit follows from that warning: you start the contact, with a helper you know, and only then let them in.
+:::
+
+## Discuss {.prompt}
+
+[Think of a group project that went badly because of the tools: lost files, two versions, messages no one saw. Which kind of software would have helped? What would it *not* have fixed?]{.prompt-question}
+
+# Part 3: The Right to Use It
+
+## You buy a license, not the software
+
+- A **license** is permission to use software, on stated terms.
+- Software is under **copyright**. Without a license, "no one may reproduce, distribute, or create derivative works" from it [@gh_licensing].
+- The **End User License Agreement (EULA)** is the contract you accept when you click "I agree," or by installing [@tecplot_eula].
+- The maker still owns the software. One real EULA says: "This Software is licensed, not sold" [@tecplot_eula].
+
+::: {.more}
+That EULA also says: "By installing, copying or otherwise using the software, you agree to be bound by the terms of this agreement," and that the user does not "acquire any right, title, or interest to the Software" [@tecplot_eula]. GitHub puts the default plainly: "If you find software that doesn't have a license, that generally means you have no permission from the creators of the software to use, modify, or share the software" [@choosealicense_nolicense]. Copyright law differs from country to country, so this course does not name a statute.
+:::
+
+## Open source or proprietary: can you see and change the code?
+
+| | **Proprietary** | **Open source** |
+|:--|:--|:--|
+| Source code | kept by the maker | published |
+| The license lets you | use it, on the maker's terms | use, study, change, and share it |
+| Examples | Windows, Microsoft Office | Linux (Lecture 7), LibreOffice, Chromium |
+| Help comes from | the maker, included or for a fee | its community, or a company you pay for a **support plan** |
+
+[Open source is not the same as free of charge: it may be sold, and its license still has conditions. Sources: @gh_licensing; @gnu_categories; @gnu_selling; @libreoffice_readme; @chromium_readme; @tecplot_eula; @nextcloud_manual.]{.source-line}
+
+::: {.more}
+**Free software and open source.** The Free Software Foundation (FSF) defines *free software* by four freedoms: to run the program "as you wish, for any purpose"; to "study how the program works, and change it"; to "redistribute copies so you can help others"; and to "distribute copies of your modified versions to others" [@gnu_freesw]. "Free" here is "a matter of liberty, not price": think of "free speech," not "free beer" [@gnu_freesw]. The FSF says open source "stands for criteria a little looser," and that "nearly all open source software is free software" [@gnu_osmisses].
+
+**Copyleft** licenses, such as the GNU General Public License (GPL), make every copy and every changed version carry the same terms, and "require making source code available" [@gnu_categories].
+
+**Support.** A proprietary maker may tie support to a plan: one EULA offers technical support only to holders of "a current ... subscription" [@tecplot_eula]. For open source, the FSF says "paid, professional support for free software fills an important need" [@gnu_freesw], and Nextcloud's server is used free at home and by "large enterprises ... supported by the Nextcloud Enterprise Subscription" [@nextcloud_manual]. Without a plan, you ask the community and spend your own time. **Freeware and shareware** are not on CompTIA's list. *Freeware* usually lets you share a program but not change it, with no source code; *shareware* lets you share copies, but anyone who keeps using it "is required to pay a license fee" [@gnu_categories]. A **trial** lets you use a program for a set time before you pay.
+
+**CyberLab.** The course's CyberLab machines run entirely on open source software.
+:::
+
+## Should software be paid for, or shared? {.perspective}
+
+<!-- TODO image P25: an Altair 8800 photo with a clear free license (plan, Draft notes, "Photos needed"). No existing image fits, so the slide has no art for now. -->
+
+- **1976.** Bill Gates writes "An Open Letter to Hobbyists." Fewer than 10% of the people using his Altair BASIC had bought it. He calls copying it theft, and asks: "Who can afford to do professional work for nothing?" [@gates_letter]
+- **1983 to 1989.** Richard Stallman's free software movement starts in 1983. GNU, a free operating system, is begun in 1984 [@gnu_osmisses], and the GNU General Public License (GPL) follows in 1989 [@gpl1]. Users should be free to run, study, change, and share programs [@gnu_freesw].
+- Both ideas still shape the software you use.
+
+::: {.more}
+The letter is dated February 3, 1976. Gates writes that he, Paul Allen, and Monte Davidoff "developed Altair BASIC," and that "the value of the computer time we have used exceeds \$40,000." Then: "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?" The middle sentence describes the hobbyists' view, which he is arguing against. He ends: "Nothing would please me more than being able to hire ten programmers and deluge the hobby market with good software" [@gates_letter]. This course read the letter from two transcriptions that agree, not from a scan of the newsletter it was printed in.
+
+Stallman's side starts from the user. The first GPL says that "the license agreements of most software companies try to keep users at the mercy of those companies," and that its own aim is "to guarantee your freedom to share and change free software" [@gpl1]. Notice what the two sides share: both care who decides what happens to a program after it is written. Gates wanted payment so that good software would be written. Stallman wanted freedom so that users stay in control.
+:::
+
+## Three ways to pay: subscription, one-time purchase, perpetual
+
+| | Subscription | One-time purchase | Perpetual license |
+|:--|:--|:--|:--|
+| **You pay** | each month or year | once | (says how long, not how you pay) |
+| **The right to use** | ends when you stop paying | usually perpetual | never ends |
+| **Later major versions** | included | not included | not included |
+| **Updates and support** | included | may end | may end |
+
+[One product can be both a one-time purchase and a perpetual license. Sources: @ms_ohb2024; @play_subs; @tecplot_eula.]{.source-line}
+
+**Also read:** can **seats** (people or devices) be added, dropped, or passed on?
+
+::: {.exam-tip}
+**Exam tip:** CompTIA lists one-time purchase and perpetual as two kinds. They answer two questions: how you pay, and how long the right lasts.
+:::
+
+::: {.more}
+Microsoft sells one suite as both: "One-time purchase: Pay once" and "Perpetual use: License does not expire, though updates follow Microsoft's support lifecycle" [@ms_ohb2024]. Google Play defines a subscription as "a recurring transaction that grants specific entitlements," which "users can access during a specified time period" [@play_subs]. A one-time product is "a single transaction that grants access to the purchased content permanently" [@play_onetime]. One EULA shows both kinds side by side. With an annual license, "the Software will stop operating unless Licensee pays the Annual License fee." With a perpetual one, the user may "Use the Software indefinitely," but the maintenance service "will terminate automatically one year after date of purchase" unless it is renewed [@tecplot_eula]. Microsoft's one-time suite "doesn't receive the continuous feature updates that Microsoft 365 does" [@ms_ohb2024].
+
+**Volume and site licenses.** An organization can buy many licenses under one agreement: "to become a volume licensing customer, an organization must set up a volume licensing agreement with Microsoft" [@ms_activation]. Some licenses cover a whole site or network, for a set number of people at once [@tecplot_eula].
+:::
+
+## Check your understanding {.check .reading-only}
+
+You stop paying for a subscription. You also stop paying for the support plan on a program you bought with a perpetual license. What still works?
+
+A.  Both programs keep working, with updates
+B.  Neither program works
+C.  The perpetual one keeps working; the subscription stops
+D.  The subscription keeps working until its next major version
+
+::: {.answer}
+**C.** A perpetual license never ends, even when its support plan does; you just lose help and new versions. A subscription's right to use ends when you stop paying. A forgets that a lapsed subscription stops, and B forgets that a perpetual license does not end with its support plan.
+:::
+
+## How to work out the break-even point
+
+:::: {.columns}
+::: {.column width="38%"}
+1. **Write both prices** in the same unit: months.
+2. **Divide** the one-time price by the monthly price.
+3. **Round up** to the next whole month: the subscription has now cost more.
+4. **Ask what it leaves out:** upgrades, support, storage.
+:::
+
+::: {.column width="62%"}
+![The prices are made up, to show the idea.](../images/diagrams/breakeven.webp){fig-alt="A graph of total cost in dollars against months, 0 to 30. A flat gold line at $180 is labeled One-time purchase: $180. A cyan staircase rises by $7.99 each month, labeled Subscription: $7.99 a month. It crosses the gold line at month 23, which is circled and labeled Month 23: $183.77."}
+:::
+::::
+
+## Worked example: \$180 once, or \$7.99 a month?
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| Same unit | \$180 once; \$7.99 each month |
+| Divide | 180 ÷ 7.99 = 22.5 months |
+| Round up | month 23: 23 × \$7.99 = \$183.77, more than \$180 |
+| Check the month before | month 22: 22 × \$7.99 = \$175.78, still less |
+| Left out | a new major version, support, cloud storage |
+:::
+
+. . .
+
+**So:** for a person who will use it for more than about two years, the one-time purchase costs less, unless a later version or support changes the sums.
+
+## Your turn
+
+<!-- TODO: the plan calls for ::: {.game kind="practice" problem="breakeven"} here, so that each
+student gets their own prices. PROBLEMS.breakeven does not exist yet in theme/games/practice.js,
+so this slide uses one fixed problem with its answer on a click. -->
+
+A program costs **\$150** once, or **\$6.49** a month.
+
+In which month has the subscription first cost more than the one-time price? Write your answer down first.
+
+. . .
+
+**Month 24.** 150 ÷ 6.49 = 23.1, so round up: 24 × \$6.49 = \$155.76. Month 23 gives \$149.27, still less than \$150; rounding *down* is the most common mistake.
+
+## Check your understanding {.check .reading-only}
+
+A diagram program costs \$99 once, or \$4.99 a month. In which month has the subscription first cost more?
+
+A.  Month 19
+B.  Month 20
+C.  Month 21
+D.  Month 494
+
+::: {.answer}
+**B.** 99 ÷ 4.99 = 19.8, so round up to month 20: 20 × \$4.99 = \$99.80. A rounds down (19 × \$4.99 = \$94.81, still less). D multiplies instead of dividing.
+:::
+
+## Product keys and serial numbers prove a license
+
+- A **product key** is a code that **activates** the software. Activation checks that the key is valid and links it to that installation [@ms_activation].
+- A **serial number** is a code that identifies one copy or one device. Microsoft names it beside the product key as what activation checks [@ms_activation].
+- **A key that works is not proof of a license.** A key can be shared or copied. Activation checks whether a key "has not been compromised or revoked" [@ms_activation].
+- Many licenses are now tied to a **sign-in** instead of a key [@ms_ohb2024].
+
+::: {.more}
+Microsoft: "Product activation is the process of validating software after it's installed on a specific computer. Activation confirms that the product is genuine (not a fraudulent copy) and that the product key or serial number is valid and has not been compromised or revoked. Activation also establishes a link or relationship between the product key and the installation" [@ms_activation]. For its one-time suite, a Microsoft account is "required for product activation and license management"; if the app says "Activation Required," you "re-enter the product key or sign in with the correct Microsoft Account associated with the purchase" [@ms_ohb2024].
+:::
+
+## How to read a license: four questions
+
+1. **Who may use it?** One named person, one device, or everyone at a site. Each person or device the license covers is a **seat**.
+2. **On how many devices?** A *per-person* seat may allow a few devices for one person. A *per-device* seat covers one computer, for everyone who uses it.
+3. **For how long?** Perpetual, a subscription, or a trial.
+4. **May I copy, share, pass on, or change it?** Can a seat move to a new person?
+
+Find the answers in the EULA or on the maker's license page, not on a forum.
+
+::: {.more}
+Two real examples. Microsoft's one-time suite "is licensed per device"; its subscription is "user-based" [@ms_ohb2024]. One EULA's single-user license lets "one (1) designated individual user, and only that individual" install it on a work computer, a home computer, and a portable one. It also allows one shared computer "operated only from that computer's console by one individual at any given time." And the user may not "rent, lease, sublicense, or lend the Software" [@tecplot_eula]. The word *seat* is the industry's everyday word for one of these, and the one this course and its game use.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Four people work in an office. Two of them share one computer; the other two each have their own. How many seats does the office need for all four people under a **per-person** license, and under a **per-device** license?
+
+::: {.answer}
+**Per person: 4 seats.** Each person needs their own. **Per device: 3 seats.** There are three computers, and one seat covers everyone who uses that computer. When a fifth person joins and uses the shared computer, a per-device license still needs 3 seats; a per-person license needs 5.
+:::
+
+## Worked example: the friend's copy
+
+::: {.steps}
+| Question | The program from the start of the lecture |
+|:----|:--------------------|
+| Who may use it? | one named person: your friend |
+| How many devices? | two, both your friend's |
+| For how long? | perpetual, for your friend |
+| Copy or share? | no: it may not be lent or passed on |
+| So | installing it is use without a license; the working key changes nothing |
+:::
+
+. . .
+
+**The legal routes:** a free trial, a student price, or an open source program that does the same job.
+
+## Software piracy is using or sharing software without a license
+
+- It includes installing on more devices than the license allows, sharing keys, and downloading cracked copies.
+- **Risks beyond the law:** "Malware embedded in installers can compromise security," and pirated copies get no updates or support [@ms_ohb2024].
+- **Audits:** a EULA can let the maker "audit the records and inspect the facilities" of a licensee [@tecplot_eula]. The auditor counts installed copies and keys in use against the seats owned.
+- What happens next depends on the agreement. In this course's game, the office pays for each missing seat plus a charge.
+
+::: {.more}
+Microsoft's training for IT staff says counterfeit copies "may introduce serious risks. Malware embedded in installers can compromise security, while broken saving or export functions may disrupt workflows. Without access to updates or support, users are left vulnerable" [@ms_ohb2024]. This course looked for figures on how often pirated software carries malware, and on audit penalties, and could not open a source for them, so it gives none.
+:::
+
+## Is copying software stealing? {.perspective}
+
+- **Copying is not like taking a thing.** The maker still has the original.
+- **But the maker may lose a sale,** and the people who wrote the program are paid from sales. Gates called it theft [@gates_letter].
+- **The user who cannot afford it** has a real need too.
+- **The open source answer:** write it together and share it, under a license that says so [@gnu_freesw].
+- **The law is plain:** using software without a license is not allowed. Whether to call it "stealing" is the question for you.
+
+## Discuss {.prompt}
+
+[A student cannot afford the software a class requires. A classmate offers a copy. What are the student's options? Who should carry the cost: the student, the school, or the maker?]{.prompt-question}
+
+## Play: Outfit the Office {.scrollable}
+
+Plan an office's software for three years, run it, read the log, and plan again. Read the team and the catalog, and make a first run in class; pairs may share a screen. Finish at home, and hand in the code for a run with three stars.
+
+::: {.game kind="outfit"}
+:::
+
+## Career spotlight: computer systems analysts {.career}
+
+<!-- TODO image G2: a systems analyst at a whiteboard of boxes and arrows (images/sheets/s13-l09-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** study how an organization uses its computers and software, and choose or design better systems.
+- **How people start:** usually a bachelor's degree [@bls_analysts].
+- **Pay and outlook:** median pay of \$105,850 (May 2025). Jobs are projected to grow 8% from 2025 to 2035, "much faster than average" [@bls_analysts].
+- **Why here:** choosing software for each job, and checking what its license costs, is a small version of this work.
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="60%"}
+**Lecture 10: How Networks Communicate: Addresses, Ports, and Protocols.** How does a message find exactly one phone among billions?
+:::
+
+::: {.column width="40%"}
+![](../images/props/smartphone.webp){fig-alt="A smartphone with a blank, glowing screen." width="140px" fig-align="center"}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Productivity software
+: Applications for a person's own work: documents, budgets, slides, and diagrams.
+
+Word processing and spreadsheet software
+: Software for pages of text; software for a grid of numbers and formulas that recalculates.
+
+Presentation and visual diagramming software
+: Software for slides shown to an audience; software for shapes joined by connectors.
+
+Collaboration software
+: Software for working on the same thing together: email, conferencing, document sharing, and workspaces.
+
+Email client
+: An app on your device that sends, fetches, stores, and searches email.
+
+Conferencing software and VoIP
+: Software for voice and video meetings; Voice over Internet Protocol sends voice as data.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Document sharing and online workspace
+: One copy of a file online for many editors; one place for a team's files, chat, and calendar.
+
+Instant messaging software and web browser
+: Software for short messages delivered at once; software that fetches and shows web pages.
+
+GUI, CLI, OS, and GPL
+: Graphical user interface, command-line interface, operating system, and GNU General Public License.
+
+Remote support software
+: Software that lets a helper see and control another computer, with the user's permission.
+
+License and EULA
+: Permission to use software on stated terms; the End User License Agreement states them.
+
+Open source and proprietary
+: Code published for anyone to use, change, and share; code the maker keeps, on the maker's terms.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Subscription
+: A license paid each month or year; the right to use it ends when the payments stop.
+
+One-time purchase and perpetual license
+: Paying once for a version; a right to use that version that never ends.
+
+Seat
+: Each person or device that a license covers.
+
+Product key and serial number
+: A code that activates software; a code that identifies one copy or device.
+
+Software piracy and audit
+: Using, copying, or sharing software in ways its license does not allow; a count of installed copies against the licenses owned.
+
+Break-even point
+: The first month in which a subscription has cost more than the one-time price.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the office worker from the stock cast (sheet s10); slide 16 shows the support specialist (sheet s03).
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

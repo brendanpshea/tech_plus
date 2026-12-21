@@ -1,0 +1,128 @@
+# The task manager: how to open it, what it shows, "Not responding", what ending a task costs,
+#   and apps that start at sign-in
+#   for the lecture "What an Operating System Does" (Lecture 7): slides 15, 16, 17, 20, 30, and the
+#   reading-version .more block on where each OS shows running processes.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions as curriculum/data/os-basics.yml (status values, quote
+# normalization, read_via values, and the note on which hosts this session could reach).
+# Extra read_via value:
+#   local_command = the researcher ran the command in this session's Linux container and read its output.
+
+meta:
+  topic: "Task Manager (Windows), Activity Monitor (macOS), top (Linux); 'Not responding'; ending a task; startup apps"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    ms_vs_unresp: "Microsoft, 'Visual Studio might become unresponsive if the system runs out of memory' (Ctrl+Shift+Esc opens Task Manager)"
+    ms_recovery: "Microsoft, 'Using Application Recovery and Restart' (when Windows marks an app Not Responding)"
+    apple_perftools: "Apple, 'Performance Tools' (Performance Overview, documentation archive): Activity Monitor"
+    ms_speedup: "Microsoft, 'Speed up a Windows 8.1 computer' (the Startup tab in Task Manager)"
+  headline_findings:
+    - "Microsoft: 'Select Ctrl+Shift+Esc keys to open **Task Manager**.'"
+    - "Microsoft: 'An application is considered unresponsive if it does not respond to Windows messages for five seconds and the user then tries to interact with the application; the user will see (Not Responding) in the title bar.'"
+    - "Apple: Activity Monitor 'Displays common usage statistics relating to memory and CPU usage for the currently running processes.' (an archived developer document)"
+    - "Microsoft: Task Manager's Startup tab lists 'applications that start automatically every time you turn on your device and sign in to Windows'; a program disabled there still starts and runs normally when you open it."
+    - "Not found in any source opened here: Task Manager's exact column names in Windows 11, and Microsoft's own statement that ending a task loses unsaved work. The loss is stated on the slides as a computed consequence (see end_task_cost)."
+
+open_task_manager:
+  claim: "Ctrl + Shift + Esc opens Task Manager in Windows."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory.md
+  bib_key: ms_vs_unresp
+  quote: "Select Ctrl+Shift+Esc keys to open **Task Manager**."
+  also: "The same article tells the reader to look for applications that 'consume a lot of memory and might not be in active use', and to close them (see os-basics.yml, close_unused_apps)."
+
+not_responding:
+  claim: "Windows marks an app '(Not Responding)' when it has not answered Windows' messages for five seconds and the user tries to use it."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Recovery/using-application-recovery-and-restart.md
+  bib_key: ms_recovery
+  quotes:
+    - "An application is considered unresponsive if it does not respond to Windows messages for five seconds and the user then tries to interact with the application; the user will see (Not Responding) in the title bar."
+    - "An application can use Application Recovery and Restart (ARR) to save data and state information before the application exits due to an unhandled exception or when the application stops responding."
+  lecture_use: "Slide 16, step 1 (wait a short time) and step 3 (read the status). The page says some apps can register to save their data first; slide 16 does not promise it."
+
+end_task_cost:
+  claim: "Ending a task loses any work that app had not saved."
+  status: computed
+  reasoning: "An app's unsaved work exists only in its own process's memory (ms_usermode: a process has a private address space). Ending the process ends that memory, and RAM keeps nothing it is not holding (Lecture 4). ms_recovery shows that saving before an app exits happens only if the app registered for it. No Microsoft or Apple page opened in this session states the loss in words."
+  lecture_use: "Slides 16 and 17 ('Check what it cost')."
+
+system_processes:
+  claim: "Some entries in the list belong to the OS itself; ending them can make the computer unstable."
+  status: unverified
+  note: "No Microsoft page on which processes are 'Windows processes' could be opened. Slide 16 says 'no process that belongs to the OS', as the rule the game's judge uses, and D3 labels its two OS rows plainly."
+
+activity_monitor:
+  claim: "On a Mac, Activity Monitor shows the memory and CPU use of the running processes."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://developer.apple.com/library/archive/documentation/Performance/Conceptual/PerformanceOverview/PerformanceTools/PerformanceTools.html
+  bib_key: apple_perftools
+  quote: "Activity Monitor Displays common usage statistics relating to memory and CPU usage for the currently running processes. You can also initiate the sampling of a process from this application."
+  note: "This is Apple's archived developer documentation (it says 'OS X'). Apple's current Activity Monitor user guide (support.apple.com) could not be reached. How to open Activity Monitor, and its Force Quit button, are not stated from a source; the slide names the app only."
+
+linux_top:
+  claim: "On Linux, the command top lists running processes."
+  status: confirmed
+  read_via: local_command
+  evidence: "In this session's Linux container, /usr/bin/top exists; 'top -h' prints 'Usage: top [options]', and 'ps --version' prints 'ps from procps-ng 4.0.4'."
+  note: "Shows only that the command exists on one Linux system. Slide 15 says 'a system monitor app, or the command top'."
+
+startup_apps:
+  claim: "Task Manager's Startup tab lists the apps that start every time you sign in; disabling one there does not stop you from opening it later, when it starts and runs normally."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/speed-up-your-computer.md
+  bib_key: ms_speedup
+  quotes:
+    - "If your device takes a long time to start up, one of the causes could be having a large number of startup apps or a few apps that have a high impact on startup time."
+    - "Under the **Startup** tab in **Task Manager**, you can view a list of applications that start automatically every time you turn on your device and sign in to Windows."
+    - "Disabling a program from running at startup doesn't stop the program from running if you need it. If you tap or select the program after startup, it will start and run normally."
+    - "Running four or more programs while leaving multiple browser windows and email messages open may be more than your device can handle."
+  note: "The article is written for Windows 8.1 (ms.date 02/12/2026). The steps to reach the Startup tab differ in Windows 11; the slide names the tab only."
+  lecture_use: "Slide 20 (every app that starts at sign-in takes its RAM from then on: computed from os-basics.yml process + this item), slide 30's ticket."
+
+unverified:
+  - claim: "Task Manager's Processes tab in Windows 11 has columns named Name, Status, CPU, Memory."
+    why: "support.microsoft.com could not be reached. D3's column names match the course's game, not a screenshot."
+    lecture_impact: "Slide 15 calls D3 'a drawn table', not a screenshot."
+  - claim: "Ending a task loses unsaved work (Microsoft's or Apple's own words)."
+    why: "No page found that says it. Stated as computed above."
+  - claim: "Entries that belong to the OS should not be ended."
+    why: "No page opened."
+    lecture_impact: "Kept on slide 16 as the course's rule, without a citation."
+
+sources:
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory.md
+    published_at: https://learn.microsoft.com/en-us/troubleshoot/developer/visualstudio/ide/visual-studio-unresponsive-resources-consuming-memory
+    publisher: Microsoft
+    title: "Visual Studio might become unresponsive if the system runs out of memory"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Recovery/using-application-recovery-and-restart.md
+    published_at: https://learn.microsoft.com/en-us/windows/win32/recovery/using-application-recovery-and-restart
+    publisher: Microsoft
+    title: "Using Application Recovery and Restart"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://developer.apple.com/library/archive/documentation/Performance/Conceptual/PerformanceOverview/PerformanceTools/PerformanceTools.html
+    publisher: Apple
+    title: "Performance Tools (Performance Overview, Documentation Archive)"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/windows-client/performance/speed-up-your-computer.md
+    published_at: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/speed-up-your-computer
+    publisher: Microsoft
+    title: "Speed up a Windows 8.1 computer"
+    date_shown: "ms.date 02/12/2026"
+    accessed: "2026-12-21"
+    read_via: github_source

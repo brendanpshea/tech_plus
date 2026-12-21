@@ -1,0 +1,243 @@
+# Software licensing in Tech+ 6.2: licenses and EULAs, open source vs. proprietary, subscription
+#   vs. one-time purchase vs. perpetual, product keys and serial numbers, and software piracy
+#   for the lecture "Software at Work: Productivity, Collaboration, and Licensing" (Lecture 9):
+#   slides 19 to 30, the game's catalog terms, and the reading-version .more blocks on
+#   freeware and shareware, copyleft, volume licenses, and activation.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions and network notes as
+#   curriculum/data/software-categories.yml. One more read_via value:
+#     repo_copy = a copy of a document kept in someone else's public repository (named in
+#                 `note`), read from raw.githubusercontent.com because the original host could
+#                 not be reached. The copy may differ from the current original.
+
+meta:
+  topic: "What a software license is; open source and proprietary; how software is paid for; product keys and activation; piracy and audits"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    gh_licensing: "GitHub Docs, 'Licensing a Repository'"
+    choosealicense_nolicense: "GitHub, choosealicense.com, 'No License'"
+    tecplot_eula: "Tecplot, Inc., 'License Agreement' (a real end user license agreement)"
+    gnu_freesw: "Free Software Foundation, 'What Is Free Software?'"
+    gnu_categories: "Free Software Foundation, 'Categories of Free and Nonfree Software'"
+    gnu_osmisses: "Richard Stallman, 'Why Open Source Misses the Point of Free Software'"
+    ms_ohb2024: "Microsoft Learn training module, 'Introduction to Office Home & Business 2024'"
+    play_onetime: "Android Developers, 'One-time products'"
+    play_subs: "Android Developers, 'Subscriptions overview'"
+    ms_activation: "Microsoft, 'Troubleshooting Windows Volume Activation'"
+    nextcloud_manual: "Nextcloud user manual (introduction): enterprise subscription for open source"
+  headline_findings:
+    - "Without a license, copyright applies: 'no one may reproduce, distribute, or create derivative works from your work' (GitHub Docs)."
+    - "A real EULA says: 'This Software is licensed, not sold' and 'By installing, copying or otherwise using the software, you agree to be bound by the terms of this agreement' (Tecplot)."
+    - "Microsoft describes one product as both: 'One-time purchase: Pay once' and 'Perpetual use: License does not expire, though updates follow Microsoft's support lifecycle.' So the two words answer different questions, as the plan's open question 1 recommends."
+    - "Tecplot's EULA: an annual license's software 'will stop operating' unless renewed; a perpetual license may be used 'indefinitely' while its maintenance service ends after a year unless renewed."
+    - "Activation 'confirms that the product is genuine (not a fraudulent copy) and that the product key or serial number is valid and has not been compromised or revoked' (Microsoft)."
+
+license_and_copyright:
+  claim: "Software is under copyright by default; others need a license to copy, change, or share it."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/github/docs/main/content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository.md
+    - https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/no-permission.md
+  bib_key: [gh_licensing, choosealicense_nolicense]
+  quotes:
+    - "without a license, the default copyright laws apply, meaning that you retain all rights to your source code and no one may reproduce, distribute, or create derivative works from your work."
+    - "When you make a creative work (which includes code), the work is under exclusive copyright by default."
+    - "If you find software that doesn't have a license, that generally means you have no permission from the creators of the software to use, modify, or share the software."
+  note: "Neither page names a statute. Copyright law differs by country; the lecture says 'copyright law' without a section number."
+
+eula:
+  claim: "An end user license agreement is a contract; using or installing the software accepts it; the software is licensed, not sold; the maker keeps title and copyright."
+  status: confirmed
+  read_via: repo_copy
+  source_urls: [https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA]
+  bib_key: tecplot_eula
+  quotes:
+    - "This is a legal agreement between you and Tecplot, Inc."
+    - "By installing, copying or otherwise using the software, you agree to be bound by the terms of this agreement."
+    - "This Software is protected by copyright laws and international copyright treaties, as well as other intellectual property laws and treaties. This Software is licensed, not sold."
+    - "Neither Licensee nor any unlicensed user shall receive or acquire any right, title, or interest to the Software"
+    - "Software may require a passcode or activation key issued from Tecplot, Inc. for activation."
+  note: "A copy kept in a Gentoo Linux package overlay (corrmaan-overlay), where license texts are stored so a package manager can show them. Undated. Used as one real example of a EULA, not as Tecplot's current terms."
+
+seat_rules:
+  claim: "A license states who may use it and on how many computers: for example one named user on up to three computers, or one shared computer used by one person at a time, or a set number of concurrent users on a network."
+  status: confirmed
+  read_via: repo_copy
+  source_urls: [https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA]
+  bib_key: tecplot_eula
+  quotes:
+    - "Single-User License. If Licensee has purchased a Single-User License, Tecplot, Inc. allows one (1) designated individual user, and only that individual, the right to Install and Use the Software on i) one (1) work computer, one (1) home computer, and one (1) portable computer"
+    - "Alternatively, Licensee may Install and Use the Software on a single designated, standalone computer, provided the Software is operated only from that computer's console by one individual at any given time. ... intended to accommodate a single computer shared by multiple users."
+    - "Licensee may Install and Use the Software on any compatible computer on Licensee's internal local-area network (LAN) for Use by the licensed number of concurrent users."
+    - "Neither Licensee nor any unlicensed user may rent, lease, sublicense, or lend the Software or documentation."
+  note: "The word 'seat' is not in this EULA. The lecture defines a seat as 'each person or device a license covers', the course's term (the game's); see unverified."
+
+per_device:
+  claim: "One maker's one-time product is licensed per device; its subscription product is licensed per user."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/3-how-microsoft-office-home-and-business-2024-works.md
+  bib_key: ms_ohb2024
+  quotes:
+    - "Office Home & Business 2024 is licensed per device and provides long-term value through a one-time purchase."
+    - "Device-based: License is tied to the specific device, unlike Microsoft 365 which is user-based."
+
+one_time_and_perpetual:
+  claim: "A one-time purchase is paid once; a perpetual license does not expire; one product can be both. Updates and support can still end."
+  status: confirmed
+  read_via: [github_source, repo_copy]
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/3-how-microsoft-office-home-and-business-2024-works.md
+    - https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA
+    - https://developer.android.com/google/play/billing/one-time-products
+  bib_key: [ms_ohb2024, tecplot_eula, play_onetime]
+  quotes:
+    - "One-time purchase: Pay once, install on a single PC or Mac."
+    - "Perpetual use: License does not expire, though updates follow Microsoft's support lifecycle."
+    - "Perpetual Licenses. Licensee shall have the right to Use the Software indefinitely, subject to the termination provisions in this Agreement. Licensee understands and agrees that the TecPLUS Maintenance Service for each Perpetual License will terminate automatically one year after date of purchase. Thereafter, the TecPLUS Maintenance Service may be renewed at the then-current price"
+    - "a one-time product is a single transaction that grants access to the purchased content permanently or for a specific, non-renewable use."
+    - "Non-consumable products - These products are purchased once and provide a permanent benefit."
+  note: "Answers the plan's open question 1: makers use 'one-time purchase' for how you pay and 'perpetual' for how long the right lasts, and one product can be both."
+
+later_versions:
+  claim: "A one-time-purchase edition does not get the subscription edition's continuing feature updates."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/3-how-microsoft-office-home-and-business-2024-works.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/4-when-to-use-microsoft-office-home-and-business-2024.md
+  bib_key: ms_ohb2024
+  quotes:
+    - "Even though this edition doesn't receive the continuous feature updates that Microsoft 365 does"
+    - "Is predictable, upfront licensing cost more important than access to the latest features?"
+  note: "No source opened states a price for a later major version. The game's 'version 2' prices are invented."
+
+subscription:
+  claim: "A subscription is a recurring payment for benefits during a set period; when it is not renewed, the right to use ends."
+  status: confirmed
+  read_via: [raw_html, repo_copy]
+  source_urls:
+    - https://developer.android.com/google/play/billing/subscriptions
+    - https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA
+  bib_key: [play_subs, tecplot_eula]
+  quotes:
+    - "A subscription is a recurring transaction that grants specific entitlements to users. The entitlements represent a set of benefits users can access during a specified time period."
+    - "Annual Licenses. Each Annual License will expire one year after date of purchase. ... Licensee understands that the Software will stop operating unless Licensee pays the Annual License fee and is provided new annual passcodes."
+    - "Prepaid plans do not automatically renew upon expiration."
+  note: "Tecplot calls it an 'annual license', not a subscription; it is the same idea paid yearly. That updates are included with a subscription rests on ms_ohb2024's 'continuous feature updates that Microsoft 365 does'."
+
+open_source:
+  claim: "Open source software is published under a license that lets others use, change, and share it. Free software (FSF) means four freedoms: run, study and change, redistribute, and distribute changed versions; it is about liberty, not price. Proprietary means nonfree."
+  status: confirmed
+  read_via: [github_source, repo_copy]
+  source_urls:
+    - https://raw.githubusercontent.com/github/docs/main/content/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository.md
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/free-sw.html
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/categories.html
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/open-source-misses-the-point.html
+  bib_key: [gh_licensing, gnu_freesw, gnu_categories, gnu_osmisses]
+  quotes:
+    - "For your repository to truly be open source, you'll need to license it so that others are free to use, change, and distribute the software."
+    - "Roughly, it means that the users have the freedom to run, copy, distribute, study, change and improve the software. Thus, 'free software' is a matter of liberty, not price. To understand the concept, you should think of 'free' as in 'free speech,' not as in 'free beer.'"
+    - "The freedom to run the program as you wish, for any purpose (freedom 0). The freedom to study how the program works, and change it so it does your computing as you wish (freedom 1). Access to the source code is a precondition for this. The freedom to redistribute copies so you can help others (freedom 2). The freedom to distribute copies of your modified versions to others (freedom 3)."
+    - "Proprietary software is another name for nonfree software."
+    - "In practice, open source stands for criteria a little looser than those of free software. As far as we know, all existing released free software source code would qualify as open source. Nearly all open source software is free software, but there are exceptions."
+  note: "The gnu.org pages were read from a copy in getsentry/fsf-philosophy (a snapshot of www.gnu.org/philosophy made for text analysis); free-sw.html carries '$Date: 2023/05/20'. The Open Source Initiative's Open Source Definition could not be opened (opensource.org refused); the lecture does not quote it."
+
+copyleft:
+  claim: "Copyleft licenses keep the same terms on all copies and changed versions, and require source code to be available."
+  status: confirmed
+  read_via: repo_copy
+  source_urls: [https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/categories.html]
+  bib_key: gnu_categories
+  quote: "Copylefted software is free software whose distribution terms ensure that all copies of all versions carry more or less the same distribution terms. This means, for instance, that copyleft licenses generally disallow others to add additional requirements to the software ... and require making source code available."
+
+open_source_not_free_of_charge:
+  claim: "Free software may be sold; 'free' is not about price."
+  status: confirmed
+  read_via: repo_copy
+  source_urls:
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/selling.html
+  bib_key: gnu_freesw
+  quote: "Actually, we encourage people who redistribute free software to charge as much as they wish or can. If a license does not permit users to make copies and sell them, it is a nonfree license."
+  note: "Cited in the lecture as gnu_freesw's companion page; refs.bib has a separate key gnu_selling."
+
+support:
+  claim: "Proprietary makers can sell or include support (a EULA ties support to a maintenance subscription). For open source, paid professional support exists from companies; otherwise help comes from the community."
+  status: confirmed
+  read_via: [repo_copy, github_source]
+  source_urls:
+    - https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/free-sw.html
+    - https://raw.githubusercontent.com/nextcloud/documentation/master/user_manual/index.rst
+    - https://raw.githubusercontent.com/thunderbird/thunderbird-android/main/README.md
+  bib_key: [tecplot_eula, gnu_freesw, nextcloud_manual]
+  quotes:
+    - "Technical support is offered to license holders who have a current TecPLUS(TM) subscription for software releases delivered in the current year and the past two calendar years."
+    - "Paid, professional support for free software fills an important need."
+    - "from individuals operating the free Nextcloud Server in the privacy of their own home, to large enterprises and service providers supported by the Nextcloud Enterprise Subscription."
+    - "supported by a dedicated team of developers alongside a global community of volunteers"
+  note: "'Help comes from its community unless you pay a company' is the course's summary of these; no single source says it."
+
+activation:
+  claim: "Activation checks the product key or serial number and links it to the installation; a license can also be tied to a sign-in account."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/get-started/activation-troubleshooting-guide.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/3-how-microsoft-office-home-and-business-2024-works.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/2-what-is-microsoft-office-home-and-business-2024.md
+  bib_key: [ms_activation, ms_ohb2024]
+  quotes:
+    - "Product activation is the process of validating software after it's installed on a specific computer. Activation confirms that the product is genuine (not a fraudulent copy) and that the product key or serial number is valid and has not been compromised or revoked. Activation also establishes a link or relationship between the product key and the installation."
+    - "Volume activation is the process of activating volume-licensed products. To become a volume licensing customer, an organization must set up a volume licensing agreement with Microsoft."
+    - "If you see messages such as 'Unlicensed Product' or 'Activation Required,' re-enter the product key or sign in with the correct Microsoft Account associated with the purchase."
+    - "Microsoft Account | Required for product activation and license management"
+  note: "No source opened separates a product key from a serial number. The lecture says what Microsoft says (activation checks 'the product key or serial number') and gives a serial number's usual job, identifying one copy, as a plain gloss (see unverified)."
+
+piracy_risks:
+  claim: "Counterfeit (pirated) copies can carry malware in the installer, can break, and get no updates or support."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/3-how-microsoft-office-home-and-business-2024-works.md
+  bib_key: ms_ohb2024
+  quotes:
+    - "Counterfeit versions may introduce serious risks. Malware embedded in installers can compromise security, while broken saving or export functions may disrupt workflows. Without access to updates or support, users are left vulnerable."
+    - "Using genuine software ensures access to updates, support, and full functionality."
+  note: "No figure on how often pirated software carries malware was found from a reachable source; none is given."
+
+audit:
+  claim: "A EULA can give the maker the right to audit the licensee's records and facilities to verify compliance."
+  status: confirmed
+  read_via: repo_copy
+  source_urls: [https://raw.githubusercontent.com/corrmaan/corrmaan-overlay/master/licenses/Tecplot-EULA]
+  bib_key: tecplot_eula
+  quotes:
+    - "Upon Tecplot, Inc.'s reasonable request, Licensee agrees to provide reports relating to the Licensee's Use of the Software as necessary to demonstrate compliance with the terms and conditions of this Agreement. Tecplot, Inc. has the right, upon reasonable prior notice, to audit the records and inspect the facilities of Licensee and any unlicensed user to verify compliance"
+  note: "How a shortfall is charged (pay for the missing licenses plus a penalty) is NOT stated in this EULA; BSA and Microsoft's audit terms could not be reached. The lecture says only that the maker may check, and that copies beyond the license must be paid for or removed; the game's 'seat plus a charge' is the game's rule, labeled as such."
+
+piracy_definition:
+  claim: "Software piracy is using, copying, or sharing software in ways its license does not allow."
+  status: computed
+  note: "Built from license_and_copyright (no permission without a license) and the EULA's terms. BSA's definition could not be reached."
+
+prices:
+  claim: "Real prices for slide 23."
+  status: unverified
+  note: "No reachable source gave a price. Slide 23's $180 and $7.99 a month are illustrative and labeled so (plan's open question 5). The reading records no real pair."
+
+unverified:
+  - "The word 'seat' as a license term: course and game vocabulary; not in any source opened."
+  - "A serial number 'identifies one copy': plain gloss; Microsoft names the serial number only beside the product key."
+  - "How audit shortfalls are charged, and any audit or penalty figures (BSA): not reached; cut."
+  - "Figures on malware in pirated software: not reached; cut."
+  - "Keys are 'resold, shared, and generated': softened on slide 25 to 'a key can be shared or copied', which follows from activation checking whether a key 'has been compromised or revoked'."
+  - "Real prices for the break-even example: none; numbers are illustrative."
+  - "The Open Source Definition's wording (OSI): not reached; not quoted."
+  - "Volume and site licenses beyond the two quoted lines: not described further."

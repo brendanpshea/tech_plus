@@ -1,0 +1,122 @@
+# Walled gardens: app store review, commissions, installing apps from elsewhere, and the rules that changed
+#   for the lecture "What an Operating System Does" (Lecture 7): slides 20 and 28 (ethics perspective),
+#   slide 29 (Discuss), and the reading-version .more block on app review, sideloading, and what changed.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions as curriculum/data/os-basics.yml.
+# The plan asked for: app store review and commission terms; Epic Games v. Apple (court, year, outcome);
+# the EU Digital Markets Act (what it requires, from when); each side's stated argument, quoted.
+# This session could open Apple's and Google's developer sites but not court records, the European
+# Commission's site, Epic's site, or news sites. So the 'against' side has no quotation, and the case is
+# described only as far as Apple's own notice describes it.
+
+meta:
+  topic: "App Store review, commission, alternative distribution on Android, the EU Digital Markets Act, and a 2025 U.S. court decision"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    apple_review: "Apple, 'App Review Guidelines' (Last Updated: October 16, 2026)"
+    apple_sbp: "Apple, 'App Store Small Business Program'"
+    apple_dma: "Apple, 'Changes for apps in the European Union'"
+    apple_us_ruling: "Apple Developer News, 'Updated guidelines now available', May 1, 2025"
+    android_altdist: "Android Developers, 'Alternative distribution options'"
+  headline_findings:
+    - "Apple's stated case for review: 'We do this by offering a highly curated App Store where every app is reviewed by experts and an editorial team helps users discover new apps every day. We also scan each app for malware and other software that may impact user safety, security, and privacy.'"
+    - "Commission: Apple's Small Business Program has 'a reduced commission rate of 15% on paid apps and Apple In-App Purchases' for developers with up to 1 million USD in proceeds. The standard rate is not stated on the pages opened; the slide says 'a larger share' for bigger developers."
+    - "EU: 'Since 2024, Apple has made updates to iOS, iPadOS, Safari, and the App Store in the European Union (EU) to comply with the Digital Markets Act (DMA)', including distribution 'on alternative app marketplaces' and 'directly from their website'."
+    - "U.S.: on May 1, 2025, Apple updated its App Review Guidelines 'for compliance with a United States court decision regarding buttons, external links, and other calls to action in apps', for 'apps distributed on the United States storefront'. Apple's notice does not name the case."
+    - "Android: apps can come from a marketplace, a website, or email; 'Users need to opt in for installing unknown apps'."
+
+apple_review:
+  claim: "Apple reviews every app in its App Store and scans each app for malware."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.apple.com/app-store/review/guidelines/]
+  bib_key: apple_review
+  quote: "We do this by offering a highly curated App Store where every app is reviewed by experts and an editorial team helps users discover new apps every day. We also scan each app for malware and other software that may impact user safety, security, and privacy."
+  date_shown: "Last Updated: October 16, 2026"
+  lecture_use: "Slide 28, the 'for' side, quoted as Apple's own argument."
+
+apple_commission:
+  claim: "Apple takes a commission on paid apps and in-app purchases: 15% for small developers (up to 1 million USD a year in proceeds)."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.apple.com/app-store/small-business-program/]
+  bib_key: apple_sbp
+  quotes:
+    - "It features a reduced commission rate of 15% on paid apps and Apple In-App Purchases, so you can invest more resources into your business to continue building quality apps that customers love."
+    - "Existing developers who made up to 1 million USD in proceeds in the prior calendar year for all their apps, as well as developers new to the App Store, can qualify for the program and the reduced commission."
+
+eu_dma:
+  claim: "Under the EU's Digital Markets Act, since 2024 Apple has let developers in the EU distribute apps through other app marketplaces and from their own websites, and take payment outside Apple's in-app purchase."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.apple.com/support/dma-and-apps-in-the-eu/]
+  bib_key: apple_dma
+  quote: "Since 2024, Apple has made updates to iOS, iPadOS, Safari, and the App Store in the European Union (EU) to comply with the Digital Markets Act (DMA), giving developers more options in the EU - including the ability to process payments for digital goods and services outside of Apple In-App Purchase, distribute on alternative app marketplaces, operate alternative app marketplaces, distribute directly from their website, and use alternative browser engines."
+  note: "This is Apple's description of its own changes, not the text of the law. What the DMA itself requires was not read (the European Commission's site was refused)."
+
+us_ruling:
+  claim: "In May 2025 Apple changed its App Review Guidelines for the U.S. storefront to comply with a U.S. court decision on buttons and links that point outside the app."
+  status: confirmed
+  read_via: raw_html
+  source_urls: ["https://developer.apple.com/news/?id=9txfddzf"]
+  bib_key: apple_us_ruling
+  quote: "The App Review Guidelines have been updated for compliance with a United States court decision regarding buttons, external links, and other calls to action in apps. These changes affect apps distributed on the United States storefront of the App Store, and are reflected in updates to Guidelines 3.1.1, 3.1.1(a), 3.1.3, and 3.1.3(a)."
+  date_shown: "May 1, 2025"
+
+android_other_sources:
+  claim: "Android apps can be installed from an app marketplace, a website, or an email; the user must first allow installing 'unknown apps'."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.android.com/distribute/marketing-tools/alternative-distribution]
+  bib_key: android_altdist
+  quotes:
+    - "From publishing in an app marketplace to serving your apps from a website or emailing them directly to users, you're never locked into any particular distribution platform."
+    - "Users need to opt in for installing unknown apps if they haven't already to proceed with the installation. Distributing apps through email is convenient if you're sending them to a few trusted users, as it provides few protections from piracy and unauthorized distribution."
+
+app_permissions:
+  claim: "Apps must ask before using the camera or microphone."
+  status: confirmed
+  note: "Already sourced for Lecture 6 (refs.bib ms_camera_perm and apple_camera; curriculum/data/peripheral-setup.yml). Not re-opened in this session."
+
+unverified:
+  - claim: "Epic Games v. Apple: the case that produced the 2025 U.S. ruling; its court and outcome."
+    why: "Court records and news sites were refused; Apple's notice does not name the case."
+    lecture_impact: "Slide 28 says 'a United States court decision (2025)' and does not name Epic Games."
+  - claim: "Apple's standard commission is 30%; Google Play's service fees."
+    why: "Not stated on any page opened."
+    lecture_impact: "Slide 28 says 'a share of sales: 15% for small developers, more for larger ones'."
+  - claim: "Quoted arguments from the other side (Epic Games, the European Commission, developers' groups)."
+    why: "None could be opened."
+    lecture_impact: "The 'against' side on slide 28 is written as the course's summary of the argument, not as a quotation, and says so."
+
+sources:
+  - url: https://developer.apple.com/app-store/review/guidelines/
+    publisher: Apple
+    title: "App Review Guidelines"
+    date_shown: "Last Updated: October 16, 2026"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: https://developer.apple.com/app-store/small-business-program/
+    publisher: Apple
+    title: "App Store Small Business Program"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: https://developer.apple.com/support/dma-and-apps-in-the-eu/
+    publisher: Apple
+    title: "Changes for apps in the European Union"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: "https://developer.apple.com/news/?id=9txfddzf"
+    publisher: "Apple Developer News"
+    title: "Updated guidelines now available"
+    date_shown: "May 1, 2025"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: https://developer.android.com/distribute/marketing-tools/alternative-distribution
+    publisher: "Google, Android Developers"
+    title: "Alternative distribution options"
+    accessed: "2026-12-21"
+    read_via: raw_html

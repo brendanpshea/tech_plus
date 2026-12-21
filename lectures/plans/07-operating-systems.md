@@ -193,8 +193,18 @@ round, which `docs/games.md` now calls a practice problem. Its task-manager tabl
 survives as one kind of decision inside the day.)
 
 **Game `osday`, "Be the OS for a Day"** (slide 31; build, run, revise; uses the shared
-shell `theme/games/run.js`, which is written with this game; `theme/games/osday.js`,
-`osday.css`, `tests/game-osday.test.js`, `tests/game-run.test.js`).
+shell `theme/games/run.js`; `theme/games/osday.js`, `osday.css`,
+`tests/game-osday.test.js`, `tests/game-run.test.js`).
+
+*Prototype, 2026-12-21.* Built, and on the unlinked page `prototypes.qmd`. It differs
+from the design below in small ways: the drive has six items, not more, and a run asks
+three or four questions. Six first-time playtests by simulated readers, in a terminal
+with `tools/play_run.js`: five reached a clean day, on run 3 or 4; one did not in five
+runs (before the minutes target was widened). Their own estimates of a student's time
+ran from 10 to 15 minutes up to 30 to 40, so the game sits at the top of the 5 to 15
+minute range or above it. It has not been timed with a real student in a browser; do
+that before it goes on slide 31, and cut a decision (the drive is the first candidate)
+if it runs long.
 
 *The setting.* The small office has one shared computer at the front desk. Three people
 use it through the day. The student looks after it: they decide how it is set up
@@ -365,6 +375,45 @@ front-desk computer: Ada is called over to a slow computer and reads its task-ma
 table before a paired "which task would you end, and what would it cost?" question;
 and Ada sets up accounts for the three people at the desk before a question on what a
 standard account may not do.
+
+## Draft notes (2026-12-21)
+
+The first draft is `lectures/07-operating-systems.qmd`: 40 slides (the plan's 39, with a
+third glossary slide). What changed from the table above, and why:
+
+- **Research reach.** The drafting session could open developer.android.com,
+  developer.apple.com, and raw.githubusercontent.com only. Microsoft Learn pages were read
+  from their source files in Microsoft's public MicrosoftDocs repositories, and refs.bib
+  points there. Every claim that could not be opened is listed under `unverified:` in its
+  research file (`os-basics`, `task-manager`, `os-history`, `os-types`, `walled-gardens`).
+- **Slide 7:** the history of one-program-at-a-time computers was cut (no source); the
+  slide is the thought experiment only.
+- **Slide 12:** retitled "Processes share the CPU and RAM" to fit one line; details moved
+  to `.more`.
+- **Slide 17:** step rows shortened; the restart discussion is one line plus `.more`.
+- **Slide 18:** "a nearly full system drive slows the whole computer" is not claimed (no
+  source); the `.more` block says so.
+- **Slide 21 and D5:** "seeing other users' files" became "changing the computer's clock",
+  which Microsoft's User Account Control page states. Signing out vs. switching users stays
+  on the slide without a citation (the game's rule; no vendor page opened).
+- **Slide 23:** retitled "Linux began in 1991 and now runs inside every Android phone". Cut:
+  the "just a hobby" quotation and its date, "a student in Helsinki", the Macintosh and
+  Windows release years, and "most web servers". Unix is dated "about 1970" (Spinellis).
+- **Slide 25:** the "what it gives up" column was dropped (no source); Linux is not listed
+  as a server example (no source opened).
+- **Slide 27:** "dozens of computers in a car" became "many small computers".
+- **Slide 28:** the U.S. ruling is described as Apple's notice describes it ("a United
+  States court decision", 2025); Epic Games is not named. The "against" side is the
+  course's summary, not a quotation, and the `.more` block says so.
+- **Slide 32:** the Bureau of Labor Statistics figures come from
+  `curriculum/data/bls-computer-it-occupations.yml` (accessed 2026-10-22); bls.gov could
+  not be reached to re-check them. "What they do" has no source.
+- **Not built:** the Help Desk ticket "My laptop got very slow" (it belongs in
+  `theme/games/helpdesk-tickets.js`, which was being edited by other work) and the
+  reading-only Help Desk game that would use it; problem set 4's first half (it lives in
+  the LotRD repository).
+- **Images:** G1 to G3 are prompts in `images/sheets/s11-l07-scenes.md`; the title slide
+  uses the Steward sprite meanwhile, and slides 23 and 32 have no art.
 
 ## Open questions
 

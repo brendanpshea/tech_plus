@@ -1,0 +1,109 @@
+# Operating system history: Unix, Linux, and Android
+#   for the lecture "What an Operating System Does" (Lecture 7): slide 23 (history perspective) and its
+#   reading-version .more block.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions as curriculum/data/os-basics.yml.
+# The plan asked for: Unix at Bell Labs and its year; the Macintosh and Windows 1.0 release years; the date
+# and exact words of Torvalds's 1991 post; and sourced present-day claims for Android, web servers, and
+# embedded use. Only some could be opened (see `unverified`). Apple's newsroom, Microsoft's news site,
+# Google Groups (the comp.os.minix archive), kernel.org, W3Techs and computerhistory.org were refused by
+# this session's network proxy.
+
+meta:
+  topic: "Unix at Bell Labs; Linux (1991, Torvalds); Linux as the foundation of Android"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    spinellis_unix: "Spinellis, 'Unix History Repository' README (inception in 1970; Bell Labs)"
+    linux_readme: "Linux kernel documentation, 'Linux kernel release 6.x' README (Linux is a clone of Unix, written from scratch by Linus Torvalds)"
+    linux_fork: "Linux kernel source, kernel/fork.c (copyright line 'Copyright (C) 1991, 1992 Linus Torvalds')"
+    android_platform: "Android Developers, 'Platform architecture' (the foundation of Android is the Linux kernel)"
+  headline_findings:
+    - "Unix: 'from its inception in 1970 as a 2.5 thousand line kernel and 48 commands, to 2025 as a widely-used 41 million line system'; the repository traces systems 'developed at Bell Labs, the University of California at Berkeley, ...' (Spinellis). The plan's 1969 is not confirmed; the slide says 'about 1970'."
+    - "Linux: 'Linux is a clone of the operating system Unix, written from scratch by Linus Torvalds with assistance from a loosely-knit team of hackers across the Net.' (the kernel's own README)"
+    - "1991: the oldest copyright line in the kernel's process code reads 'Copyright (C) 1991, 1992  Linus Torvalds' (kernel/fork.c)."
+    - "Android: 'The foundation of the Android platform is the Linux kernel.' (Android Developers)"
+    - "Not confirmed, so cut from the slide: the 1991 post's date and its words 'just a hobby'; that Torvalds was a student in Helsinki; the Macintosh (1984) and Windows (1985) release years; 'most web servers run Linux'."
+
+unix:
+  claim: "Unix began about 1970 at Bell Labs."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/dspinellis/unix-history-repo/main/README.md
+  bib_key: spinellis_unix
+  quotes:
+    - "The history and evolution of the Unix operating system is made available as a revision management repository, covering the period from its inception in 1970 as a 2.5 thousand line kernel and 48 commands, to 2025 as a widely-used 41 million line system."
+    - "systems developed at Bell Labs, the University of California at Berkeley,"
+  note: "A research repository by Diomidis Spinellis (Athens University of Economics and Business), not Bell Labs itself. It dates Unix from its first surviving code (1970). Many accounts say 1969 for the first work; not checked here, so the slide says 'about 1970'."
+
+linux_origin:
+  claim: "Linux is a Unix-like operating system kernel written from scratch by Linus Torvalds, with help from people across the internet."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/README.rst
+  bib_key: linux_readme
+  quote: "Linux is a clone of the operating system Unix, written from scratch by Linus Torvalds with assistance from a loosely-knit team of hackers across the Net. It aims towards POSIX and Single UNIX Specification compliance."
+
+linux_1991:
+  claim: "Torvalds's work on Linux dates from 1991."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/torvalds/linux/master/kernel/fork.c
+  bib_key: linux_fork
+  quote: " *  Copyright (C) 1991, 1992  Linus Torvalds"
+  note: "A copyright line in the source code, not a history. It supports '1991' and Torvalds as the author; it says nothing about the announcement or his being a student."
+
+android_linux:
+  claim: "Android is built on the Linux kernel."
+  status: confirmed
+  read_via: raw_html
+  source_urls:
+    - https://developer.android.com/guide/platform
+  bib_key: android_platform
+  quotes:
+    - "Android is an open source, Linux-based software stack created for a wide array of devices and form factors."
+    - "The foundation of the Android platform is the Linux kernel. For example, the Android Runtime (ART) relies on the Linux kernel for underlying functionalities such as threading and low-level memory management."
+
+unverified:
+  - claim: "Torvalds announced Linux on 25 August 1991 in the newsgroup comp.os.minix, calling it 'just a hobby, won't be big and professional like gnu'."
+    why: "Google Groups (the archive) was refused by the network proxy. Copies of the post exist on other sites, but none from a primary archive was opened."
+    lecture_impact: "Quote and date cut from slide 23 and from the .more block. The plan's title 'A student's hobby project' was changed for the same reason."
+  - claim: "Torvalds was then a student at the University of Helsinki."
+    why: "No source opened. (The kernel's CREDITS file lists his address today, not then.)"
+    lecture_impact: "Cut."
+  - claim: "The Macintosh was released in 1984 and Windows 1.0 in 1985, bringing windows and a mouse to home computers."
+    why: "Apple's and Microsoft's history pages could not be reached."
+    lecture_impact: "Cut from slide 23. Lecture 8's history (Engelbart and Xerox PARC) covers windows and the mouse."
+  - claim: "Linux runs most web servers and many embedded devices."
+    why: "W3Techs and similar survey sites were refused. No dated source opened."
+    lecture_impact: "Cut. Slide 23 keeps only Android (sourced) and the embedded example in os-types.yml (ThreadX is not Linux, so it is not used for this claim)."
+  - claim: "Unix began in 1969."
+    why: "Only the 1970 date in Spinellis was opened."
+    lecture_impact: "The slide says 'about 1970'."
+
+sources:
+  - url: https://raw.githubusercontent.com/dspinellis/unix-history-repo/main/README.md
+    publisher: "Diomidis Spinellis, Unix History Repository (GitHub)"
+    title: "Unix History Repository (README)"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/torvalds/linux/master/Documentation/admin-guide/README.rst
+    publisher: "The Linux kernel documentation (kernel source tree)"
+    title: "Linux kernel release README"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/torvalds/linux/master/kernel/fork.c
+    publisher: "The Linux kernel source tree"
+    title: "kernel/fork.c (file header)"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://developer.android.com/guide/platform
+    publisher: "Google, Android Developers"
+    title: "Platform architecture"
+    accessed: "2026-12-21"
+    read_via: raw_html

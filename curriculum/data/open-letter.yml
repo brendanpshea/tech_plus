@@ -1,0 +1,91 @@
+# Bill Gates's "Open Letter to Hobbyists" (1976) and the free software movement (GNU, the GPL)
+#   for the lecture "Software at Work" (Lecture 9): the history slide (21), the ethics slide (29),
+#   and the reading-version .more block on the letter and the free software movement.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions and network notes as
+#   curriculum/data/software-categories.yml and software-licensing.yml (read_via: repo_copy =
+#   a copy kept in someone else's public repository, named in `note`).
+#   The Computer History Museum, gnu.org, Wikimedia Commons and every archive host tried were
+#   refused by the network proxy, so no scan of the letter as printed was opened.
+
+meta:
+  topic: "The 1976 Open Letter to Hobbyists; the free software movement; GNU; the first GPL"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    gates_letter: "Gates, 'An Open Letter to Hobbyists' (1976), transcription in the textfiles.com archive"
+    gnu_osmisses: "Stallman, 'Why Open Source Misses the Point of Free Software' (dates of the movement and of GNU)"
+    gpl1: "Free Software Foundation, GNU General Public License, version 1 (February 1989), SPDX copy"
+
+letter_text:
+  claim: "Bill Gates's 'An Open Letter to Hobbyists' is dated February 3, 1976. It says most hobbyists using Altair BASIC never bought it, calls copying software theft, and asks who can afford to write software for nothing."
+  status: confirmed
+  read_via: repo_copy
+  source_urls:
+    - https://raw.githubusercontent.com/jbarke/textfiles.com/master/textfiles.com/piracy/gatesletter.txt
+    - https://raw.githubusercontent.com/kemitchell/writing.kemitchell.com/main/_drafts/Open-Letter-Hobbyists.md
+  bib_key: gates_letter
+  quotes:
+    - "AN OPEN LETTER TO HOBBYISTS By William Henry Gates III February 3, 1976"
+    - "Almost a year ago, Paul Allen and myself, expecting the hobby market to expand, hired Monte Davidoff and developed Altair BASIC."
+    - "Most of these 'users' never bought BASIC (less than 10% of all Altair owners have bought BASIC)"
+    - "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?"
+    - "Who can afford to do professional work for nothing?"
+    - "One thing you do do is prevent good software from being written."
+    - "Nothing would please me more than being able to hire ten programmers and deluge the hobby market with good software."
+  note: "Two independent transcriptions were compared and agree word for word on every quote above: the textfiles.com archive (mirrored in jbarke/textfiles.com, folder 'piracy') and a commented draft by the licensing lawyer Kyle Mitchell. Neither is a scan of the letter as printed. 'Hardware must be paid for, but software is something to share' is Gates describing the hobbyists' view, not his own; quote it only with that framing."
+
+where_printed:
+  claim: "The letter was printed in computer club newsletters and magazines."
+  status: unverified
+  source_urls: [https://raw.githubusercontent.com/kemitchell/writing.kemitchell.com/main/_drafts/Open-Letter-Hobbyists.md]
+  quote: "Published widely in magazines and computer club newsletters."
+  note: "Only a secondary commentary says so, and it names no newsletter. The Homebrew Computer Club newsletter is not named on the slide."
+
+replies:
+  claim: "The replies the letter drew."
+  status: unverified
+  note: "No source for the replies could be opened. The reading does not describe them."
+
+letter_image:
+  claim: "A scan of the letter as printed, with a clear license."
+  status: unverified
+  note: "None could be opened or checked. P26 is dropped; the history slide uses no image of the letter."
+
+free_software_movement:
+  claim: "The free software movement has campaigned for users' freedom since 1983; GNU development began in 1984; the GNU GPL was written in the 1980s to protect users' freedom."
+  status: confirmed
+  read_via: repo_copy
+  source_urls:
+    - https://raw.githubusercontent.com/getsentry/fsf-philosophy/main/www.gnu.org/philosophy/open-source-misses-the-point.html
+  bib_key: gnu_osmisses
+  quote: "The free software movement has campaigned for computer users' freedom since 1983. In 1984 we launched the development of the free operating system GNU, so that we could avoid the nonfree operating systems that deny freedom to their users. During the 1980s, we developed most of the essential components of the system and designed the GNU General Public License (GNU GPL) to release them under - a license designed specifically to protect freedom for all users of a program."
+  note: "The essay is by Richard Stallman (gnu.org). Read from the getsentry/fsf-philosophy snapshot of gnu.org. The 1983 announcement itself (gnu.org/gnu/initial-announcement.html) was not in the snapshot and could not be opened."
+
+gpl_v1:
+  claim: "The first GNU General Public License is version 1, February 1989."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-1.0-only.txt]
+  bib_key: gpl1
+  quotes:
+    - "GNU GENERAL PUBLIC LICENSE Version 1, February 1989"
+    - "The license agreements of most software companies try to keep users at the mercy of those companies. By contrast, our General Public License is intended to guarantee your freedom to share and change free software"
+    - "When we speak of free software, we are referring to freedom, not price."
+
+four_freedoms:
+  claim: "Free software means the freedoms to run, study and change, redistribute, and share changed versions."
+  status: confirmed
+  note: "See curriculum/data/software-licensing.yml, open_source (gnu_freesw)."
+
+altair_photo:
+  claim: "A freely licensed photo of an Altair 8800."
+  status: unverified
+  note: "Wikimedia Commons could not be reached. Listed as P25 under 'Photos needed' in the plan's Draft notes."
+
+unverified:
+  - "Where the letter was first printed (the Homebrew Computer Club newsletter, or MITS's Computer Notes): not named on the slide."
+  - "The replies to the letter: not described."
+  - "The date of Stallman's GNU announcement (September 1983): the slide says '1983', from gnu_osmisses, not a day."
+  - "Any image of the letter, and its copyright status."

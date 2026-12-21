@@ -1,0 +1,132 @@
+# The four kinds of operating system in Tech+ 3.2: mobile device, desktop/workstation, server, embedded
+#   for the lecture "What an Operating System Does" (Lecture 7): slides 25, 26, 27, and the
+#   reading-version .more blocks on real-time systems and borderline cases.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions as curriculum/data/os-basics.yml.
+
+meta:
+  topic: "Mobile, desktop/workstation, server, and embedded operating systems, with examples"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    android_process: "Android Developers, 'Processes and app lifecycle'"
+    ms_server: "Microsoft, 'What is Windows Server?'"
+    ms_iot: "Microsoft, 'What is Windows IoT Enterprise?'"
+    threadx: "Eclipse Foundation, 'Eclipse ThreadX RTOS' README"
+    android_cars: "Android Developers, 'Android for Cars overview'"
+  headline_findings:
+    - "Mobile (Android): to free memory, Android ends 'cached' processes the user is not using: 'A well-running system has multiple cached processes always available, for efficient switching between applications, and regularly kills the cached apps as needed.'"
+    - "Server (Windows Server): 'Server Core' is a 'Minimal installation without graphical interface. Managed via PowerShell, SConfig, or remote tools.'"
+    - "Embedded: Windows IoT Enterprise 'is intended for fixed purpose devices'; Windows 'powers many ATM machines, point-of-sale terminals, industrial automation systems, thin clients, medical devices, digital signage, kiosks, and other fixed purpose devices.'"
+    - "Real-time: Eclipse ThreadX is a 'real-time operating system (RTOS) ... designed specifically for deeply embedded applications.'"
+    - "Cars: 'Android Automotive OS is an Android-based infotainment system that's built into vehicles.' No source opened gives the number of computers in a modern car, so the slide says 'many'."
+
+mobile:
+  claim: "A mobile OS keeps apps the user is not using as cached processes and ends them when it needs their memory."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.android.com/guide/components/activities/process-lifecycle]
+  bib_key: android_process
+  quotes:
+    - "To determine which processes to kill when low on memory, Android places each process into an importance hierarchy based on the components running in them and the state of those components."
+    - "A cached process is one that is not currently needed, so the system is free to kill it as needed when resources like memory are needed elsewhere."
+    - "A well-running system has multiple cached processes always available, for efficient switching between applications, and regularly kills the cached apps as needed."
+  note: "Android ends background apps to free memory; Windows moves memory pages to the drive (os-basics.yml, memory_full). Slide 26 contrasts the two in plain words. iOS is named as an example without a source for its memory behavior."
+
+mobile_examples:
+  claim: "Android and iOS are mobile operating systems; Windows, macOS, Linux, and ChromeOS run desktops and laptops."
+  status: confirmed
+  read_via: raw_html
+  note: "Partly confirmed: developer.apple.com's navigation lists 'iOS iPadOS macOS tvOS visionOS watchOS' as Apple platforms (apple-guidelines.html, page header), and developer.android.com's navigation lists 'ChromeOS' and 'Android for Cars' among Android form factors (android-platform.html header). ChromeOS as a desktop system is the course's classification."
+  source_urls:
+    - https://developer.apple.com/app-store/review/guidelines/
+    - https://developer.android.com/guide/platform
+
+server:
+  claim: "A server OS runs services for many people across a network; it is often installed without a desktop and managed from another computer."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/get-started/overview.md
+  bib_key: ms_server
+  quotes:
+    - "Windows Server is Microsoft's enterprise server platform that enables organizations to run and secure applications, services, and workloads across on-premises, hybrid, and cloud environments."
+    - "powering everything from file servers and web applications to complex enterprise workloads and AI-driven solutions."
+    - "Server Core | Minimal installation without graphical interface. Managed via PowerShell, SConfig, or remote tools."
+    - "Most server workloads, especially when using remote management"
+  note: "The page's metadata says 'ai-usage: ai-generated'. Used only for the Server Core facts in the table, which are product facts."
+
+embedded:
+  claim: "An embedded OS runs a fixed-purpose device such as an ATM, a kiosk, or a medical device."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-iot-public/main/windows-iot/iot-enterprise/Overview.md
+  bib_key: ms_iot
+  quotes:
+    - "the Windows IoT Enterprise product line is intended for *fixed purpose devices*."
+    - "Windows also powers many ATM machines, point-of-sale terminals, industrial automation systems, thin clients, medical devices, digital signage, kiosks, and other fixed purpose devices."
+
+real_time:
+  claim: "A real-time operating system (RTOS) is built for deeply embedded devices."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/eclipse-threadx/threadx/master/README.md
+  bib_key: threadx
+  quote: "This advanced real-time operating system (RTOS) is designed specifically for deeply embedded applications. Among the multiple benefits it provides are advanced scheduling facilities, message passing, interrupt management, and messaging services."
+  note: "The README does not define 'real-time'. The .more block's 'must answer within a fixed time' is the researcher's plain-words gloss and is marked unverified."
+
+car:
+  claim: "Some cars have an Android-based system built in."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.android.com/training/cars]
+  bib_key: android_cars
+  quote: "Android Automotive OS is an Android-based infotainment system that's built into vehicles. The car's system is a standalone Android-powered device that's optimized for driving."
+
+unverified:
+  - claim: "A modern car has dozens of small computers."
+    why: "No source opened."
+    lecture_impact: "Softened to 'many small computers' on slide 27, which Lecture 1 already taught (its CAN slide)."
+  - claim: "A real-time OS must respond within a fixed time."
+    why: "The ThreadX README names the kind but does not define it."
+    lecture_impact: "Kept in the .more block as a plain gloss, without a citation."
+  - claim: "Game consoles and smart TVs run operating systems close to desktop and mobile ones."
+    why: "No source opened."
+    lecture_impact: "Slide 26 says only that a console and a smart TV also have an OS, which slide 5's question already assumes."
+  - claim: "Mobile systems show one or two apps at a time and pause apps in the background to save battery."
+    why: "Android's page speaks of memory, not battery."
+    lecture_impact: "Slide 26 says Android ends apps in the background when it needs memory (sourced); 'battery' is not claimed."
+
+sources:
+  - url: https://developer.android.com/guide/components/activities/process-lifecycle
+    publisher: "Google, Android Developers"
+    title: "Processes and app lifecycle"
+    accessed: "2026-12-21"
+    read_via: raw_html
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/get-started/overview.md
+    published_at: https://learn.microsoft.com/en-us/windows-server/get-started/overview
+    publisher: Microsoft
+    title: "What is Windows Server?"
+    date_shown: "ms.date 07/28/2025"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/MicrosoftDocs/windows-iot-public/main/windows-iot/iot-enterprise/Overview.md
+    published_at: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/overview
+    publisher: Microsoft
+    title: "What is Windows IoT Enterprise?"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://raw.githubusercontent.com/eclipse-threadx/threadx/master/README.md
+    publisher: "Eclipse Foundation (eclipse-threadx on GitHub)"
+    title: "Eclipse ThreadX RTOS (README)"
+    accessed: "2026-12-21"
+    read_via: github_source
+  - url: https://developer.android.com/training/cars
+    publisher: "Google, Android Developers"
+    title: "Android for Cars overview"
+    accessed: "2026-12-21"
+    read_via: raw_html

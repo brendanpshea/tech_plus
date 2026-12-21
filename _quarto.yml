@@ -21,6 +21,7 @@ project:
     - index.qmd
     - lectures/*.qmd
     - calculators.qmd
+    - prototypes.qmd     # games being tried out; not linked from the course pages
   resources:              # sprites the labs load from script (theme/labs/*.js)
     - images/props/*.webp
     - images/cast/*.webp

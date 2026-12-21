@@ -1,0 +1,6 @@
+/* Set Up Their Browser (theme/games/setup.js), inside the shell (run.css), whose panel
+   parts it uses. Only the device headings in the first panel are its own. Colors are the --calc-* variables only. */
+
+.lab p.setup-device, .reveal .lab p.setup-device { margin: 0.4em 0 0.1em; font-size: 0.92em; font-weight: 700; }
+
+.reveal .lab[data-kind="setup"] { font-size: 0.5em; margin: 0.2em 0; }

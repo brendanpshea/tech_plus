@@ -1,0 +1,37 @@
+# Where the mouse and the GUI came from: Engelbart's 1968 demonstration, Xerox PARC and the Alto,
+#   Apple's visit, the Macintosh and Windows
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slide 25 and its .more block.
+# Prepared 2026-12-21. Conventions and network: as curriculum/data/file-names.yml.
+#
+# RESULT: almost nothing here could be confirmed. dougengelbart.org, sri.com, stanford.edu,
+# computerhistory.org, folklore.org and apple.com were all refused by the session's network proxy, and
+# WebFetch hit the same wall. WebSearch result summaries were used only to find pages, never as a source.
+# Slide 25 therefore tells the usual story as "the story usually told", says the course could not check
+# it, and asks students to check two dates themselves. Nothing below may be stated as fact until a later
+# session opens a source.
+
+meta:
+  topic: "History of the mouse and the graphical user interface"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    chm_macpaint: "Computer History Museum, 'Historical Source Code: MacPaint' (GitHub repository README)"
+
+macpaint_1984:
+  claim: "Apple's MacPaint, a Macintosh drawing program that took 'mouse and keyboard requests', is copyright 1984; the Computer History Museum released its source code in 2010."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/computerhistory/Historical-Source-Code-MacPaint-Repository/main/README.md]
+  bib_key: chm_macpaint
+  quotes:
+    - "Copyright: This material is Copyright (c)1984 Apple Inc. and is made available only for non-commercial use."
+    - "It was originally released to the public on July 18, 2010."
+    - "MacPaint is the drawing program application which interacts with the user, interprets mouse and keyboard requests, and decides what is to be drawn where."
+  lecture_use: "Slide 25, the one sourced fact: a mouse-driven program existed on the Macintosh by 1984."
+
+unverified:
+  - "9 December 1968: Douglas Engelbart's team at SRI demonstrates the mouse, windows, hypertext and shared editing at a conference in San Francisco, about 90 minutes (some accounts say 100); later called 'the Mother of All Demos'. Search summaries agree on the date but disagree on the length; no source opened."
+  - "Xerox PARC's Alto (1973), with windows, icons, menus and a pointer."
+  - "Apple's visit to PARC in 1979, and what was shown."
+  - "The Macintosh released in 1984 and Windows 1.0 in 1985 (also unverified in os-history.yml)."
+  - "What Apple and Microsoft each later said about who borrowed from whom. Cut from the reading."

@@ -1,0 +1,605 @@
+---
+title: "Files, Processes, and the Command Line"
+subtitle: "Computing Concepts · Lecture 8"
+date: last-modified
+lecture-id: files-and-processes
+tech-plus: ["3.1"]
+title-slide-attributes:
+  data-background-image: ../images/cast/technician.webp
+  data-background-size: 20%
+  data-background-position: 88% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): the archive hall (images/sheets/s12-l08-scenes.md).
+Until it exists, the title shows the Technician, the course's sprite for the person who looks after the computers. -->
+
+[Think of a file you could not find when you needed it. Where did it turn out to be, and how did you find it?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** the operating system (OS) **shares**, **translates**, **organizes**, and **guards**. It runs each program as a process, and it decides what each account may do.
+:::
+
+[Quick check]{.kicker}
+
+[What do we call a program that is running? Which kind of account may install software for everyone?]{.prompt-question}
+
+::: {.answer .two-col}
+- **A process**
+- **An administrator account**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Read** a path, and **name** files within an OS's naming rules. [Tech+ 3.1]{.objective}
+2. **Tell** a file's type from its extension, and **read** its attributes and properties. [Tech+ 3.1]{.objective}
+3. **Explain** compression and file encryption. [Tech+ 3.1]{.objective}
+4. **Read** a permissions list. [Tech+ 3.1, 3.2]{.objective}
+5. **Identify** processes, services, drivers, and system utilities. [Tech+ 3.1]{.objective}
+6. **Do** one job in a graphical interface and at a command line. [Tech+ 3.1]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for.
+:::
+
+## Think about it
+
+You double-click a file, and a second later it is open.
+
+**What really happens in that second?** Write down the steps you think the computer takes. We answer this in Part 3.
+
+# Part 1: Files and Folders
+
+## A file is a name, a place, and a set of facts
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/file-card.webp){fig-alt="A card in three parts. 1. Name: budget.xlsx, with .xlsx marked as the extension. 2. Place, the folder it is in: C:\Users\Ada\Documents. 3. Facts about it: size 48 KB, last changed 3 Mar 2026, read-only no, hidden no, who may open it: Ada, Accounts."}
+:::
+
+::: {.column width="45%"}
+- A **file** is a named block of data on a drive (Lecture 4).
+- **Name:** `budget.xlsx`. **Place:** the folder it is in.
+- **Facts:** its size, its dates, who may open it.
+- The **file system** keeps all three (Lecture 7's disk management).
+:::
+::::
+
+## Folders nest, and a path is the route to a file
+
+:::: {.columns}
+::: {.column width="55%"}
+![The same file, written two ways.](../images/diagrams/folder-tree.webp){fig-alt="A folder tree. C:\ holds Users. Users holds Ada and Ben. Ada holds Documents and Pictures. Documents holds budget.xlsx, outlined in gold, and essay.docx. Below: Windows: C:\Users\Ada\Documents\budget.xlsx. macOS, Linux: /home/ada/Documents/budget.xlsx."}
+:::
+
+::: {.column width="45%"}
+- A **folder** (or **directory**) holds files and other folders, like a tree.
+- A **path** lists the folders from the top down to the file.
+- **Windows:** a drive letter, and backslashes `\` [@ms_naming].
+- **macOS and Linux:** one **root**, `/`, and forward slashes [@linux_pathlookup].
+:::
+::::
+
+## How to read a path
+
+:::: {.columns}
+::: {.column width="45%"}
+1. **Start** at the drive letter (`C:`) or the root (`/`).
+2. **Each separator** means "go into this folder."
+3. **The last part** is the file's name. What follows the last dot is its **extension**.
+:::
+
+::: {.column width="55%"}
+Read `C:\Users\Ada\Documents\budget.xlsx`:
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| Start | the drive `C:` |
+| Go in | `Users`, then `Ada`, then `Documents` |
+| Name | `budget.xlsx`, a spreadsheet |
+| Reverse | from a tree: start at the top, and write each folder on the way down |
+:::
+:::
+::::
+
+::: {.more}
+![The route, one step for each separator.](../images/diagrams/folder-tree-path.webp){fig-alt="The same folder tree with the route lit in gold and numbered: 1 C:\, 2 Users, 3 Ada, 4 Documents, 5 budget.xlsx. In the paths below, the separators are gold."}
+
+**Absolute and relative paths.** A path that starts at the drive or the root is **absolute**: it works from anywhere. A path that starts from the folder you are in is **relative** [@linux_pathlookup]. Two dots, `..`, mean "up one folder," for example `..\temp.txt`, and one dot means "this folder" [@ms_naming]. Windows treats a folder as a file with a special attribute that marks it as a folder [@ms_naming].
+:::
+
+## Your turn: your own tree
+
+Pick a file you made or saved this week, on your own laptop, phone, or school account.
+
+1. Write its **full path**, from the drive or root down to the name and extension.
+2. Swap with a partner. They read your path back as a route: "Start at ..., go into ..., the file is ..."
+3. Check together: did the route end at a name with an extension?
+
+<!-- TODO practice "path": a practice problem with a drawn tree per student (plan, Interactive pieces) is not built yet. It belongs in theme/games/practice.js. -->
+
+## The extension says what kind of file it is
+
+| Extension | Kind of file | Opens with |
+|:--|:--|:--|
+| `.txt` | plain text | a text editor |
+| `.docx` | document | a word processor |
+| `.xlsx` | spreadsheet | a spreadsheet app |
+| `.pdf` | pages laid out to print | a document reader |
+| `.jpg`, `.png` | picture | a photo viewer |
+| `.mp3` | sound (MP3, Moving Picture Experts Group Layer-3 Audio) | a music player |
+| `.mp4` | video (MP4, Moving Picture Experts Group Layer-4) | a video player |
+| `.zip` | compressed folder | the file manager |
+
+[The OS keeps a list of which app opens each extension [@ms_fa_types; @ms_fa_how]. **Renaming the extension does not change what is inside:** a 3-megabyte "text" file among a camera's `IMG_` photos is a renamed photo.]{.source-line}
+
+::: {.more}
+**Files with the same extension are the same type.** Microsoft puts it this way: "Files with a shared common file name extension (.doc, .html, and so on) are of the same *type*" [@ms_fa_types]. When you double-click a file, the OS opens it with the app that is associated with that type [@ms_fa_how]. A `.exe` file on Windows is a program itself.
+
+**Telling a file by its facts.** Suppose a listing shows `IMG_0101.jpg`, `IMG_0102.jpg`, and `IMG_0103.jpg`, each about 3 megabytes (MB), and then `IMG_0104.txt`, also 3 MB. A short text note is a few kilobytes (KB) (Lecture 3's units). The name follows the photos, and the size is a photo's size. That `.txt` file is almost certainly a photo whose extension was changed. Change it back to `.jpg`, and it opens as a picture again, because the contents never changed.
+:::
+
+## File names have rules
+
+| Rule | Windows | macOS and Linux |
+|:--|:--|:--|
+| Characters not allowed | `\ / : * ? " < > |` | Linux: only `/` |
+| Reserved names | `CON`, `PRN`, `AUX`, `NUL`, `COM1`, `LPT1`, and others | Linux: none |
+| Capital letters | `Report.txt` = `report.txt` | macOS: the same, by default. Linux: two files |
+| Length | a path has a length limit | |
+
+[**A safe habit:** letters, digits, hyphens, and underscores, with one dot before the extension. Sources: @ms_naming; @linux_pathlookup; @apple_apfs_faq.]{.source-line}
+
+::: {.more}
+**Windows in full.** The nine characters are forbidden because they have jobs: `\` separates folders, `:` follows a drive letter, and `*` and `?` stand for "any characters" in commands. The reserved names are old names for devices. They are reserved "even with an extension": `NUL.txt` counts as `NUL` [@ms_naming]. Do not end a name with a space or a dot, either [@ms_naming]. Before Windows 10 version 1607, a full path could be at most 260 characters; newer versions can lift the limit with a setting [@ms_naming].
+
+**Capital letters.** Windows treats `OSCAR`, `Oscar`, and `oscar` as the same name [@ms_naming]. A Mac's file system also ignores capitals by default, though it can be set up not to [@apple_apfs_faq]. On Linux, a name may hold any character except `/` [@linux_pathlookup], and when we tried it on a Linux computer, `Report.txt` and `report.txt` were two separate files. So a folder copied from Linux to Windows can lose a file.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Which of these names would Windows refuse?
+
+A.  `notes-2026.txt`
+B.  `Q&A summary.docx`
+C.  `budget?.xlsx`
+D.  `photo_01.jpg`
+
+::: {.answer}
+**C.** The question mark is one of the nine characters Windows forbids. `&` and spaces are allowed (B), though the safe habit avoids spaces. A and D follow the safe habit exactly.
+:::
+
+## Every file carries attributes and properties
+
+:::: {.columns}
+::: {.column width="48%"}
+![](../images/diagrams/file-card-facts.webp){fig-alt="A Properties panel for budget.xlsx: Type, Spreadsheet (.xlsx). Location, C:\Users\Ada\Documents. Size, 48 KB. Created, 12 Jan 2025. Last changed, 3 Mar 2026. Attributes: two empty boxes, Read-only and Hidden."}
+:::
+
+::: {.column width="52%"}
+- **Properties:** size, type, place, dates.
+- **A name can say any year.** The "last changed" date is the fact.
+- **Read-only:** apps can read it, not change or delete it.
+- **Hidden:** left out of a normal listing. "Show hidden items" or `dir /a` lists it.
+
+[Sources: @ms_fileattr; @ms_cmd_dir.]{.source-line}
+:::
+::::
+
+::: {.more}
+Microsoft's definitions: a read-only file is one that "Applications can read ... but cannot write to it or delete it," and a hidden file "is not included in an ordinary directory listing" [@ms_fileattr]. The `dir` command leaves out hidden files unless you add `/a` [@ms_cmd_dir]. On macOS and Linux, a name that starts with a dot, such as `.settings`, is hidden in the same way, and `ls -a` shows it [@gnu_coreutils]. **Hidden is not secret.** Anyone who asks for hidden items sees the file. To keep someone out, use permissions (Part 2) or encryption.
+:::
+
+## Compression makes some files much smaller
+
+:::: {.columns}
+::: {.column width="55%"}
+![Measured for this course: each file zipped on its own.](../images/diagrams/compress-bar.webp){fig-alt="Bars for seven files, showing size after zipping as a share of the size before. Text (.txt) saved 61%. Table as text (.csv) saved 73%. Document (.docx) saved 5%. Spreadsheet (.xlsx) 1%. Photo (.jpg) 3%. Song (.mp3) 2%. Video (.mp4) 0%."}
+:::
+
+::: {.column width="45%"}
+- A **zipped** folder packs files into one smaller file. **Extract** it before use.
+- **Lossless** gives back every bit (`.zip`). **Lossy** drops some detail (`.jpg`).
+- **Plain text shrinks a lot.** Files already compressed hardly shrink: `.jpg`, `.mp3`, `.mp4`, even `.docx` and `.xlsx`.
+
+[Sources: @ms_filecomp; @ms_openxml.]{.source-line}
+:::
+::::
+
+::: {.more}
+**Why text shrinks.** Compression "reduces the size of a file by minimizing redundant data": in a text file, that means spaces and common letters that repeat again and again [@ms_filecomp]. A photo saved as `.jpg` has already been squeezed, so zipping it again finds little to remove. Lossy means the lost detail is gone for good: the method behind `.jpg` photos is lossy, "where some data is lost" [@ms_filecomp]. Lecture 2's analog-to-digital step already left out detail, too.
+
+**The surprise: Office files.** A `.docx` or `.xlsx` file "is stored in a ZIP archive for packaging and compression" [@ms_openxml]. It is already zipped, which is why it saved only 1 to 5% in our test. The same table saved as plain text (`.csv`) was larger to start with, and shrank by 73%.
+
+**How we measured.** We made each file on a Linux computer and zipped it alone, on 21 December 2026: this lecture's notes as `.txt` and `.docx`; 3,000 rows of made-up sales as `.csv` and `.xlsx`; one picture as `.png` and `.jpg`; 20 seconds of sound as `.mp3`; 10 seconds of video as `.mp4`. Your own files will give different numbers, but the same pattern.
+:::
+
+## Encryption scrambles a file so only a key holder can read it
+
+:::: {.columns}
+::: {.column width="55%"}
+![The scrambled line is made up, to show the idea.](../images/diagrams/plain-cipher.webp){fig-alt="Top box, Plain text, anyone can read it: Meet at the library at 4. Bottom box, Cipher text, scrambled without the key: a line of random letters, digits, and symbols. Between them a gold key, an arrow down labeled encrypt with the key, and an arrow up labeled decrypt with the key."}
+:::
+
+::: {.column width="45%"}
+- **Plain text** is readable. **Cipher text** is the scrambled form.
+- A file system can **encrypt** single files, so a lost or stolen laptop does not give them up [@ms_efs].
+- **Compression saves space. Encryption keeps secrets.** Lecture 24 explains how.
+:::
+::::
+
+::: {.more}
+Windows' feature for this is the Encrypted File System (EFS): "cryptographic protection of individual files" [@ms_efs]. Microsoft gives the reason plainly: "if a laptop that contains sensitive data is lost or stolen, the security protection of that data may be compromised. Encrypting the files increases security" [@ms_efs]. Permissions (Part 2) work only while the OS is in charge; someone who takes out the drive can skip them. Encryption still protects the file then. One more link to compression: EFS cannot encrypt a file that is compressed [@ms_efs].
+:::
+
+## Check your understanding {.check .reading-only}
+
+A folder of holiday photos is too big to email, and a tax form must stay private. Which needs compression, and which needs encryption?
+
+A.  Both need compression
+B.  The photos need compression; the tax form needs encryption
+C.  The photos need encryption; the tax form needs compression
+D.  Both need encryption
+
+::: {.answer}
+**B,** with one warning. Encryption keeps the tax form private; compression does nothing to hide it. But photos are `.jpg` files, already compressed, so zipping them will hardly shrink them. To make the email smaller, send fewer photos or a link to a shared folder instead.
+:::
+
+# Part 2: Who May Open It
+
+## Permissions say who may do what with a file
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/perm-list.webp){fig-alt="A permissions list for budget.xlsx with columns Who, Read, Write. Ada (user): read tick, write tick. Accounts (group): read tick, write tick. Everyone (group): read tick, write a dash."}
+:::
+
+::: {.column width="50%"}
+- Each file has a **list**: a user or a **group**, and what each may do.
+- **Read:** open, copy. **Write:** change, delete. **Execute:** run it.
+- Windows knows each account by its **Security Identifier (SID)**, a unique number. (CompTIA prints "System Identifier.")
+
+[Lecture 7's access control, for one file. Sources: @ms_dacl; @ms_sid.]{.source-line}
+:::
+::::
+
+::: {.more}
+Microsoft defines a SID as "a unique value of variable length used to identify a trustee," a user or a group, and a SID once used "cannot ever be used again to identify another user or group" [@ms_sid]. The permissions list stores the SID, not the account's name [@ms_sid]. So if an account is renamed, the list still points at the same account.
+
+**Linux's letters.** On Linux, `ls -l` shows a file's permissions as ten characters, for example `-rw-r--r--`. After the first character, there are three sets of three: the **owner**, the file's **group**, and **others**. In each set, `r` is read, `w` is write, `x` is execute, and `-` means "not allowed" [@gnu_coreutils]. So `-rw-r--r--` means: the owner may read and write; the group and everyone else may only read. We captured this line on a Linux computer: `-rw-r--r-- 1 root root 0 Dec 21 18:09 Report.txt`.
+:::
+
+## How to read a permissions list
+
+:::: {.columns}
+::: {.column width="44%"}
+1. **Find** the person's own entry.
+2. **Add** every group they belong to.
+3. **Read** what they allow. Not listed: no access. **A deny wins.**
+
+![](../images/diagrams/perm-list-class.webp){fig-alt="Permissions for the class project folder. Ms. Okafor (user): read and write ticks. Students (group): read tick, write dash. Team 3 (group): read and write ticks. Sam (user): read dash, write Deny with a red cross."}
+:::
+
+::: {.column width="56%"}
+::: {.steps}
+| Step | Sam is in Students and Team 3 |
+|:----|:--------------------|
+| Find | Sam's entry: write **denied** |
+| Add | Students: read. Team 3: write |
+| Read | Sam's deny beats Team 3 |
+| Answer | Sam may **read**, not change |
+:::
+
+**Your turn:** Priya is in Students and Team 3; Leo only in Students. Who may change the folder?
+
+::: {.answer}
+**Priya** (Team 3) and **Ms. Okafor**. Leo may only read.
+:::
+:::
+::::
+
+<!-- TODO practice "perms": a practice problem with a new list per student (plan, Interactive pieces) is not built yet. It belongs in theme/games/practice.js. -->
+
+::: {.more}
+On Windows, a deny entry wins [@ms_aceorder]. Windows checks the entries one by one against "the user and the group accounts to which the user belongs" [@ms_dacl]. In its preferred order, deny entries come before allow entries, which "ensures that an access-denied ACE actually denies access" [@ms_aceorder]. (An ACE, access control entry, is one row of the list.) If no entry allows what you asked for, "access is implicitly denied" [@ms_dacl].
+:::
+
+## Discuss {.prompt}
+
+[Who should be able to read your files on a shared family or school computer: only you, an administrator, a parent? Does it change if the files are homework, photos, or messages?]{.prompt-question}
+
+# Part 3: What Is Running
+
+## Processes you start; services start themselves
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/process-service.webp){fig-alt="Top: Processes you started, each has a window: three windows labeled Browser, Word processor, Music. A gold line: what you see, what runs in the background. Below: Services, no window, started with the OS: two dashed boxes, Print spooler, holds the print jobs; Time service, keeps the clock right."}
+:::
+
+::: {.column width="45%"}
+- A **process** is a running program (Lecture 7).
+- A **service** runs in the background, with no window, often from startup.
+- The **print spooler**, which holds Lecture 6's print jobs, is a service.
+- Services can be stopped and started.
+
+[Sources: @ms_services; @ms_svc_interactive; @ms_spooler; @ms_w32time.]{.source-line}
+:::
+::::
+
+::: {.more}
+Microsoft describes services as "designed to run unattended without a graphical user interface (GUI)" [@ms_svc_interactive]. A service "can be started automatically at system boot," and "can execute even when no user is logged on" [@ms_services]. The print spooler's main program "is implemented as a service that is started when the operating system is started" [@ms_spooler]. On Windows, the services are listed in the Services panel, where each can be started or stopped [@ms_services]. Stopping the print spooler stops printing for everyone who uses that computer, which is why the rule from Lecture 7 stands: never end a process that belongs to the OS.
+:::
+
+## Drivers and utilities complete the set
+
+| Component | What it is | An example |
+|:--|:--|:--|
+| **Process** | a program that is running | your browser |
+| **Service** | a process with no window, waiting to be needed | the print spooler |
+| **Driver** | the translator between the OS and one device (Lecture 6) | the printer's driver |
+| **Utility** | a tool that comes with the OS, to manage it | File Explorer, Task Manager, Disk Cleanup, a command line |
+
+[Sources: @ms_services; @ms_spooler; @ms_cleanmgr; @ms_wincommands.]{.source-line}
+
+::: {.more}
+On a Mac, the file manager is the **Finder**, the task manager is **Activity Monitor** (Lecture 7), and the command line is the **Terminal** app [@apple_cmdprimer]. Windows' Disk Cleanup "clears unnecessary files from your computer's hard disk" [@ms_cleanmgr].
+:::
+
+## Check your understanding {.check .reading-only}
+
+A printer's jobs wait in a queue, even though no window is open for them. What is holding them?
+
+A.  A process with a window
+B.  A service
+C.  A driver
+D.  A utility
+
+::: {.answer}
+**B,** the print spooler, a service. It has no window and starts with the OS. The driver (C) translates each job for the printer, but it does not hold the queue. A utility (D) is a tool you open, such as Task Manager.
+:::
+
+## What happens when you double-click a file
+
+:::: {.columns}
+::: {.column width="55%"}
+![Each step is one part of this lecture.](../images/diagrams/double-click.webp){fig-alt="Five numbered steps. 1. Read the extension: budget.xlsx, a spreadsheet. 2. Find the app for it: .xlsx opens with Spreadsheets. 3. Check permission: may Ada read this file? 4. Start a process: Spreadsheets is now running. 5. Open the file by its path: C:\Users\Ada\Documents\budget.xlsx."}
+:::
+
+::: {.column width="45%"}
+- Steps 1, 2, 5: **Part 1**. Step 3: **Part 2**. Step 4: **Part 3**.
+- **While a process has a file open, Windows may refuse to move, rename, or delete it:** the file is "in use."
+- Ask the person to save and close it. End a task only if it is not responding.
+
+[Source: @ms_errcodes.]{.source-line}
+:::
+::::
+
+::: {.more}
+Windows' own error text is: "The process cannot access the file because it is being used by another process" [@ms_errcodes]. Whether Windows refuses depends on how the other app opened the file, so you will see this sometimes, not always. Ending the app's task frees the file, but anything that person had not saved is lost (Lecture 7).
+:::
+
+# Part 4: Two Ways to Ask
+
+## Did the mouse and windows come before the Macintosh? {.perspective}
+
+<!-- TODO image P23: a photo of Engelbart's first wooden mouse, freely licensed (plan, Draft notes, Photos needed). The spare tile in images/sheets/s12-l08-scenes.md can stand in. No existing image fits, so the slide has no art for now. -->
+
+- **The story usually told:** in 1968, Douglas Engelbart's team showed a mouse, windows, and links in one live demonstration. A Xerox research center then built a computer with a **graphical user interface (GUI)**: windows, icons, menus, and a pointer. Apple and then Microsoft brought the idea to home computers.
+- **What we could check:** Apple's MacPaint, a Macintosh program that took "mouse and keyboard requests," is dated 1984 [@chm_macpaint].
+- **Your job:** find two sources that agree on the date of Engelbart's demonstration. Who borrowed from whom is still argued.
+
+::: {.more}
+This course could not open a source for the demonstration's date, its length, the Xerox computer, or Apple's visit to Xerox, so the first point is the story as it is usually told, not a checked fact. The Computer History Museum has published MacPaint's source code; its notes say the program "interacts with the user, interprets mouse and keyboard requests, and decides what is to be drawn where," and the code is "Copyright ©1984 Apple Inc." [@chm_macpaint]. When you check the story, look for a museum or an archive, and note where two sources disagree.
+:::
+
+## At a command line, you type what you want
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/command-parts.webp){fig-alt="One command line: C:\Users\Ada> dir /a Documents. Brackets beneath label its parts. C:\Users\Ada> is the prompt, the folder you are in. dir is the command, what to do. /a is the option, how to do it. Documents is the argument, what to do it to."}
+:::
+
+::: {.column width="45%"}
+- A **command-line interface (CLI)**, also called a **console** or **terminal**.
+- The **prompt** shows the folder you are in. You type a **command**, and read the answer as text.
+- **Windows:** Command Prompt or PowerShell [@ms_wincommands]. **macOS:** Terminal [@apple_cmdprimer]. **Linux:** a terminal.
+:::
+::::
+
+::: {.more}
+Windows has "two command-line shells: the Command shell and PowerShell" [@ms_wincommands]. The Command shell is the one you open as Command Prompt, and it understands the commands on the next slide. PowerShell understands them too, and it also accepts `ls`: Microsoft lists "`ls` and `dir` on Windows" as built-in names for the same PowerShell command [@ps_aliases]. On a Mac, "most users interact with a command-line environment using the Terminal application" [@apple_cmdprimer].
+:::
+
+## The same job, two ways
+
+| Job | In the GUI | Windows | macOS, Linux |
+|:--|:--|:--|:--|
+| List a folder | open it | `dir` | `ls` |
+| Change folder | double-click it | `cd` | `cd` |
+| Make a folder | New folder | `mkdir` | `mkdir` |
+| Copy | copy and paste | `copy` | `cp` |
+| Move or rename | drag it, or Rename | `move`, `ren` | `mv` |
+| Delete | the Delete key | `del` | `rm` |
+| See what is running | Task Manager | `tasklist` | `ps` |
+| Stop a process | End task | `taskkill` | `kill` |
+
+[Some jobs are easier in the GUI: Properties, compressing, and the permissions list. Sources: @ms_wincommands; @gnu_coreutils.]{.source-line}
+
+::: {.more}
+**Ending a process by name or number.** `tasklist` lists the running processes, each with its process ID (PID), a number. `taskkill /pid 1230` ends the process with that number, and `taskkill /im notepad.exe` ends it by its program's name. Adding `/f` ends it by force [@ms_cmd_taskkill; @ms_cmd_tasklist]. On macOS and Linux, `ps` lists processes and `kill` followed by a PID ends one. These do what Task Manager's End task does (Lecture 7), with the same cost: unsaved work is lost.
+
+**Two small differences.** `ren` only renames; it "can't ... move files to a different directory" [@ms_cmd_ren]. On macOS and Linux, `mv` does both jobs: it "moves or renames files" [@gnu_coreutils].
+:::
+
+## Worked example: tidy a folder by typing
+
+::: {.steps}
+| You type | What comes back |
+|:------------------------|:-------------------------|
+| `dir` | each file's name, size, and date last changed |
+| `mkdir Archive` | a new folder, Archive |
+| `move old.docx Archive` | the file moves into it |
+| `cd Archive` | the prompt now ends in `Archive>` |
+| `dir` | Archive lists `old.docx` |
+:::
+
+**Careful:** a file removed with `del` cannot be retrieved [@ms_cmd_del].
+
+::: {.more}
+Microsoft's description of `dir`: it lists "the date and time each was last modified," "the size in bytes," and at the end "the free space (in bytes) remaining on the disk" [@ms_cmd_dir]. So one `dir` finds the oldest and the largest files without opening anything. **Why type at all?** Commands can be repeated, saved, and sent to a computer with no screen (Lecture 7's servers). And there is no recycle bin for `del`: Microsoft warns, "If you use **del** to delete a file from your disk, you can't retrieve it" [@ms_cmd_del]. This course had no Windows computer to run the session on, so the slide says what comes back rather than printing it. The other commands, in Microsoft's words: `mkdir` "creates a directory," `move` "moves one or more files from one directory to another," and `cd` "changes the current directory" [@ms_cmd_mkdir; @ms_cmd_move; @ms_cmd_cd].
+:::
+
+## Check your understanding {.check .reading-only}
+
+Which command lists the files in the folder you are in, on Windows?
+
+A.  `cd`
+B.  `dir`
+C.  `ls -l`
+D.  `tasklist`
+
+::: {.answer}
+**B.** `cd` changes the folder (A). `ls -l` is the macOS and Linux command, and Command Prompt does not know it (C), though PowerShell does. `tasklist` lists running processes, not files (D).
+:::
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "I can't open the file my teacher sent."
+
+Which step comes first, and what is the obvious thing to check?
+
+::: {.answer}
+**Identify the problem** first: what exactly happens when you double-click it, and what is the file's full name? Then **question the obvious:** the extension, and whether an app for it is installed; whether it is a compressed folder that must be extracted; whether its size is zero (the download did not finish); and whether you have permission to read it.
+:::
+
+## Play: Clean Up the Shared Drive {.scrollable}
+
+The office's shared folder needs a clean-up. Plan it, run it, read the log, and plan again. Start in class (pairs may share a screen); finish at home and hand in the code for a clean drive.
+
+::: {.game kind="tidy"}
+:::
+
+## Career spotlight: network and computer systems administrators {.career}
+
+:::: {.columns}
+::: {.column width="35%"}
+![](../images/props/server-rack.webp){fig-alt="A slate-gray server rack with rows of small cyan status lights."}
+
+<!-- TODO image G2: a systems administrator at a server rack with a laptop (images/sheets/s12-l08-scenes.md). The stock server rack stands in until it exists. -->
+:::
+
+::: {.column width="65%"}
+- **What they do:** look after an organization's computers, networks, and servers.
+- **How people start:** usually a bachelor's degree [@bls_sysadmin].
+- **Pay and outlook:** median pay of $99,130 (May 2025). Jobs are projected to fall 4% from 2025 to 2035 [@bls_sysadmin].
+- **Why here:** accounts, permissions, services, and the command line are their daily tools.
+:::
+::::
+
+## Discuss {.prompt}
+
+[The GUI is easier to learn, and the command line is faster to repeat. Think of a task you do often on a computer. Would you rather click through it or type it, and why?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 9: Software at Work: Productivity, Collaboration, and Licensing.** Is it legal to install the software a friend sent you? How would you know?
+:::
+
+::: {.column width="45%"}
+![](../images/diagrams/software-devices-unlabeled.webp){fig-alt="A laptop, a tablet, and a smartphone."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+File and folder (directory)
+: A file is a named block of data on a drive; a folder holds files and other folders.
+
+Path
+: The route to a file: the drive or root, each folder in turn, then the file's name.
+
+Root and drive letter
+: The top of the tree: `/` on macOS and Linux, a drive letter such as `C:` on Windows.
+
+Extension and file association
+: The end of a name after the last dot, which tells the type; the OS's list of which app opens each type.
+
+Naming restriction
+: A rule about which names the OS allows, such as Windows' nine forbidden characters.
+
+Attribute and property
+: Facts the file system keeps about a file: read-only and hidden; size, type, and dates.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Compression, lossless and lossy
+: Making a file smaller; lossless gives back every bit, lossy throws some detail away.
+
+Encryption, plain text, and cipher text
+: Scrambling data so only a key holder can read it; the readable form and the scrambled form.
+
+Permission
+: An entry that says what a user or group may do with a file: read, write, or execute.
+
+SID
+: Security Identifier: the unique number Windows uses for each account and group. CompTIA prints "System Identifier."
+
+Process and service
+: A program that is running; a process with no window that runs in the background.
+
+Driver and utility
+: Software that lets the OS use one device; a tool that comes with the OS to manage it.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+GUI
+: Graphical user interface: windows, icons, menus, and a pointer.
+
+CLI
+: Command-line interface: a console or terminal where you type commands and read text replies.
+
+Prompt and command
+: The text that shows the folder you are in; the word you type to ask for a job.
+
+MP3 and MP4
+: Moving Picture Experts Group Layer-3 Audio and Layer-4 (CompTIA's names): a sound file and a video file.
+
+KB, MB, and PID
+: Kilobyte and megabyte (Lecture 3); process ID, a running process's number.
+
+Hidden and read-only
+: A file left out of a normal listing; a file that apps may read but not change or delete.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the Technician (sheet s09); the career slide shows the stock server rack (sheet s02).
+- **Diagrams:** drawn in code for this course (`diagrams/`). The compression bars use sizes measured for this course (`curriculum/data/file-types.yml`).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

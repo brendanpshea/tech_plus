@@ -1,0 +1,8 @@
+/* Open the Office's Wi-Fi (theme/games/openwifi.js), inside the shell (run.css), whose panel
+   parts it uses. Only the money line is its own. Colors are the
+   --calc-* variables only. */
+
+.wifi-spent { font-size: 0.9em; font-weight: 700; }
+.lab .wifi-spent, .reveal .lab .wifi-spent { margin-top: 0.3em; }
+
+.reveal .lab[data-kind="openwifi"] { font-size: 0.5em; margin: 0.2em 0; }

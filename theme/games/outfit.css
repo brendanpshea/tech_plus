@@ -1,0 +1,15 @@
+/* Outfit the Office (theme/games/outfit.js), inside the shell (run.css), whose panel parts
+   it uses. Only the list of facts, the catalog list, and the cost line are its own.
+   Colors are the --calc-* variables only. */
+
+.lab ul.outfit-facts, .reveal .lab ul.outfit-facts { margin: 0.2em 0 0.4em 1.3em; padding: 0; list-style: disc outside; font-size: 0.92em; }
+.outfit-cost { font-size: 0.9em; font-weight: 700; }
+.lab .outfit-cost, .reveal .lab .outfit-cost { margin-top: 0.3em; }
+.lab ul.outfit-catalog, .reveal .lab ul.outfit-catalog { margin: 0.2em 0; padding: 0; list-style: none; display: grid; gap: 0.35em; font-size: 0.92em; }
+.lab[data-kind="outfit"] .run-row select { max-width: 100%; }
+
+/* Each log line starts with its month, so the shell's clock column is not used. */
+.lab[data-kind="outfit"] .run-line { grid-template-columns: 1fr; }
+.lab[data-kind="outfit"] .run-time { display: none; }
+
+.reveal .lab[data-kind="outfit"] { font-size: 0.5em; margin: 0.2em 0; }
