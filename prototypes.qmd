@@ -1,0 +1,18 @@
+---
+title: "Prototypes"
+subtitle: "Computing Concepts"
+date: last-modified
+format:
+  html:
+    output-ext: html
+    toc-title: "On this page"
+---
+
+Games that are being tried out before their lecture exists. They are not linked from the course pages, and they may change.
+
+## Be the OS for a Day (Lecture 7)
+
+A small office has one shared computer. Set it up, run the day, read the log, and set it up again. The target is one clean day: no work lost, no unwanted software, and waiting kept within the limit. Plan: `lectures/plans/07-operating-systems.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="osday"}
+:::

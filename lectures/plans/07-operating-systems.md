@@ -193,8 +193,18 @@ round, which `docs/games.md` now calls a practice problem. Its task-manager tabl
 survives as one kind of decision inside the day.)
 
 **Game `osday`, "Be the OS for a Day"** (slide 31; build, run, revise; uses the shared
-shell `theme/games/run.js`, which is written with this game; `theme/games/osday.js`,
-`osday.css`, `tests/game-osday.test.js`, `tests/game-run.test.js`).
+shell `theme/games/run.js`; `theme/games/osday.js`, `osday.css`,
+`tests/game-osday.test.js`, `tests/game-run.test.js`).
+
+*Prototype, 2026-12-21.* Built, and on the unlinked page `prototypes.qmd`. It differs
+from the design below in small ways: the drive has six items, not more, and a run asks
+three or four questions. Six first-time playtests by simulated readers, in a terminal
+with `tools/play_run.js`: five reached a clean day, on run 3 or 4; one did not in five
+runs (before the minutes target was widened). Their own estimates of a student's time
+ran from 10 to 15 minutes up to 30 to 40, so the game sits at the top of the 5 to 15
+minute range or above it. It has not been timed with a real student in a browser; do
+that before it goes on slide 31, and cut a decision (the drive is the first candidate)
+if it runs long.
 
 *The setting.* The small office has one shared computer at the front desk. Three people
 use it through the day. The student looks after it: they decide how it is set up

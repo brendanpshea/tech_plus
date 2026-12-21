@@ -102,10 +102,15 @@ What each must have:
 whose computers, software, network, and Wi-Fi the student looks after. Each game stands
 alone and explains its own setting; nothing is carried from one game to the next.
 
-**A shared shell.** `theme/games/run.js` (to be written with Lecture 7's game) holds
-what the build-run-revise games share: a setup the game defines, a seeded list of
-events, a log, a score, the run counter, and the completion code. Each game supplies
-its setup choices, its events, and its judge.
+**A shared shell.** `theme/games/run.js` holds what the build-run-revise games share:
+the game code controls, the setup box, the run button, the log, the questions a run
+stops to ask, the score, the run counter, the best run, and the completion code. A game
+supplies an object with its scenario, its first setup, a pure `play(scenario, setup,
+answers)` that returns the log, a `stars` judge, and the setup panels. `filters/codex.lua`
+loads the shell for the kinds listed in `GAME_SHELL`. `node tools/play_run.js <kind>
+<game code> [setup.json] [answers...]` plays any such game in a terminal, which is how
+the first-time playtests are run. "Be the OS for a Day" (`osday.js`, Lecture 7) is the
+first game on the shell and the model for the rest.
 
 ## The two rules
 

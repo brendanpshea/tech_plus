@@ -27,6 +27,9 @@ end
 -- Games whose content is a separate file, theme/games/<kind>-tickets.js.
 local GAME_DATA = { helpdesk = true }
 
+-- Games built on the build-run-revise shell, theme/games/run.js (docs/games.md).
+local GAME_SHELL = { osday = true }
+
 local function fragment(blocks)
   return pandoc.Div(blocks, pandoc.Attr("", { "fragment" }))
 end
@@ -121,6 +124,7 @@ function Div(div)
     -- A game is framed like a lab (theme/labs/lab.css), and adds theme/games/play.js
     -- (game codes and shared pieces), then theme/games/<kind>.js with its own styles.
     -- A game listed in GAME_DATA also loads theme/games/<kind>-tickets.js, its content.
+    -- A game listed in GAME_SHELL also loads the shell, theme/games/run.js and run.css.
     local kind = div.attributes.kind or ""
     quarto.doc.add_html_dependency({
       name = "course-lab",
@@ -131,12 +135,18 @@ function Div(div)
     if GAME_DATA[kind] then
       table.insert(scripts, { path = "../theme/games/" .. kind .. "-tickets.js", afterBody = true })
     end
+    local styles = { "../theme/games/game.css" }
+    if GAME_SHELL[kind] then
+      table.insert(scripts, { path = "../theme/games/run.js", afterBody = true })
+      table.insert(styles, "../theme/games/run.css")
+    end
     table.insert(scripts, { path = "../theme/games/" .. kind .. ".js", afterBody = true })
+    table.insert(styles, "../theme/games/" .. kind .. ".css")
     quarto.doc.add_html_dependency({
       name = "course-game-" .. kind,
       version = "1.0.0",
       scripts = scripts,
-      stylesheets = { "../theme/games/game.css", "../theme/games/" .. kind .. ".css" },
+      stylesheets = styles,
     })
     local input = quarto.doc.input_file or ""
     local in_lectures = input:match("[/\\]lectures[/\\][^/\\]+$") ~= nil
