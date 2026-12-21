@@ -280,6 +280,7 @@
           title: `${Run.clock(time)}. Task manager`,
           text: step === 0 ? text : "The task manager is still open. What now?",
           table: {
+            total: true,
             columns: ["Process", "Status", "CPU", "Memory"],
             rows: rows.filter((x) => !x.ended).map((x) => [x.name, x.status, `${x.cpu}%`, `${gb(x.gb)} GB`])
               .concat([["All processes", "", `${Math.min(100, rows.filter((x) => !x.ended).reduce((s, x) => s + x.cpu, 0))}%`, `${gb(inUse)} of ${gb(scn.ram)} GB`]]),

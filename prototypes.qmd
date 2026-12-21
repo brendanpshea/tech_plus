@@ -16,3 +16,10 @@ A small office has one shared computer. Set it up, run the day, read the log, an
 
 ::: {.game kind="osday"}
 :::
+
+## Clean Up the Shared Drive (Lecture 8)
+
+A small office keeps its work in one shared folder. Plan the clean-up (old files, a renamed photo, free space, who may change the invoices), run it, read the log, and plan again. The target is a clean drive: all four jobs done, no damage, and the work kept within the limit. Plan: `lectures/plans/08-files-and-processes.md`. Design rules: `docs/games.md`.
+
+::: {.game kind="tidy"}
+:::

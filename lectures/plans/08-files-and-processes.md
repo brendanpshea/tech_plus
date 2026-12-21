@@ -222,6 +222,19 @@ list of events. The student works on the drive directly and the judge reads the 
 state.) It replaces the first draft's "Find the File", which gave one job at a time
 with one shortest route.
 
+*Prototype, 2026-12-21.* Built on the shared shell and kit (`theme/games/run.js`,
+`tests/run-kit.js`) and on the unlinked page `prototypes.qmd`, so it is a build-run-revise
+game: plan the clean-up, run it, answer two "file in use" questions, revise. It is
+smaller than the design below. It has four jobs (Archive with one hidden old file, the
+renamed photo, free space by compression, Invoices permissions). Cut: the name and
+extension clash, the copies check, delete, and the command-line pane. Three first-time
+playtests by simulated readers, in a terminal: a full score on run 1, 2, and 2, and an
+estimate of 8 to 12 minutes each. That is on the easy side; the terminal shows the
+hidden file, which the browser does not, so students may need one more run. Not yet
+timed with a real student. Two things the game uses are not on a Lecture 8 slide and
+need a slide line or a cut: telling the renamed photo by its size and camera number,
+and the size of the saving from compression (the panel states 60% and 3%).
+
 *The setting.* The small office keeps its work in one shared folder, and nobody has
 tidied it for two years. The office manager has left a note with five things that must
 be true by the end of the day. The student is the person who looks after the

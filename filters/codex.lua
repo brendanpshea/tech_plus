@@ -28,7 +28,7 @@ end
 local GAME_DATA = { helpdesk = true }
 
 -- Games built on the build-run-revise shell, theme/games/run.js (docs/games.md).
-local GAME_SHELL = { osday = true }
+local GAME_SHELL = { osday = true, tidy = true }
 
 local function fragment(blocks)
   return pandoc.Div(blocks, pandoc.Attr("", { "fragment" }))

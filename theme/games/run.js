@@ -12,7 +12,8 @@
 //         { log, pending, done, totals }
 //       log      [{ time, text, kind }]   kind: "info", "ok", "cost", "bad"
 //       pending  the question the run has stopped at, or null:
-//                { title, text, table: { columns, rows } or null, options: [{ id, label }] }
+//                { title, text, table: { columns, rows, total } or null, options: [{ id, label }] }
+//                (total: true when the table's last row is a total, shown in bold)
 //       done     true when the run is over; totals is then the game's own summary
 //   stars(scenario, totals)       how many stars that run earned
 //   summary(scenario, totals)     [{ label, value, ok, note }] shown when a run ends
@@ -119,7 +120,7 @@
     function renderAsk(pending) {
       const parts = [el("p", { class: "run-ask-title", text: pending.title }), el("p", { class: "run-ask-text", text: pending.text })];
       if (pending.table) {
-        parts.push(el("table", { class: "run-table" }, [
+        parts.push(el("table", { class: pending.table.total ? "run-table run-total" : "run-table" }, [
           el("thead", {}, [el("tr", {}, pending.table.columns.map((c) => el("th", { scope: "col", text: c })))]),
           el("tbody", {}, pending.table.rows.map((row) => el("tr", {}, row.map((cell) => el("td", { text: cell }))))),
         ]));

@@ -225,6 +225,20 @@ The game file has these parts, in this order:
    the screen.
 7. Playtest (below), fix what the reports find, and write the results in the plan.
 
+**What the kit expects, that is easy to miss.**
+
+- The kit plays the first setup, the best setup, and the spec's `setups`. On each of
+  them a run must ask a number of questions inside the spec's `questions` range, and no
+  answer may beat the `ideal` one. So decide the ideal answer from the facts of the
+  question, not from the setup.
+- A setup panel does not redraw when a control changes. A line that depends on the
+  setup (a running total, say) is updated by the game in the control's `set` function,
+  as `osday.js` does for the drive's free space.
+- A question's table shows its last row in bold only when the table has `total: true`.
+- The terminal brief shows everything at once. A trap that the browser hides behind a
+  control (hidden files, say) is easier in a terminal playtest than it will be for
+  students.
+
 **Playtests.** At least three first-time players, each on a different game code, with
 this brief. Simulated readers are fine; the number of runs they need is more reliable
 than their guess at the minutes.
