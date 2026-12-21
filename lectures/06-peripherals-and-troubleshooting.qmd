@@ -51,7 +51,7 @@ Where do you start? Write down your first three moves; we'll work through it in 
 
 ![Each of these uses a driver already built into the operating system.](../images/diagrams/pnp-devices.webp){fig-alt="A row of five devices, labeled: a keyboard, a wired mouse, a webcam on a stand, a headset with a microphone, and a USB flash drive." width="1000px" fig-align="center"}
 
-- **Plug and play:** connect a device, and the operating system recognizes it and loads a driver for it, from the computer or from Windows Update [@ms_pnp; @ms_driver_rules].
+- **Plug and play:** connect a device, and the operating system recognizes it and loads a **driver** (the software that lets the two communicate) from the computer or from Windows Update [@ms_pnp; @ms_driver_rules].
 - Many devices belong to a standard **device class**: keyboards and mice (HID), storage, webcams (video), audio. One driver built into the OS works with every brand in the class [@ms_usb_classes; @ms_hid; @ms_uvc].
 
 ## Plugging in starts a conversation
@@ -71,6 +71,7 @@ Windows' Device Manager lists each device with its type, its status, and its mak
 
 - A **driver** is software that lets the operating system and a device communicate [@ms_driver].
 - Windows Update brings most drivers. Otherwise, get them from the maker's own website, never another download site [@ms_update_drivers].
+- **Device Manager** in Windows lists every device. A warning mark means a problem, often the driver [@ms_device_manager].
 
 ## Plug and play, or a driver to install?
 
@@ -105,6 +106,7 @@ D.  Its speed, so it could pick a faster port
 | Scanner | install its scan app, or use the OS's |
 | Webcam | allow apps to use the camera, in the privacy settings |
 | Speakers, headset | choose it as the sound output (and microphone) |
+| Anything Bluetooth | put it in pairing mode, then add it in the Bluetooth settings |
 | External drive | if a computer can't use it, format it (set up its file system). **Formatting erases everything: copy your files off first.** Eject it before unplugging |
 | Displays | next slide |
 
@@ -174,6 +176,27 @@ A student's new external drive needs to work on their Windows laptop **and** on 
 
 ::: {.more}
 A UPS carries two ratings, VA (volt-amperes) and watts. Add up your equipment's watts and compare them with the watt rating, and make sure the VA rating covers it too [@eaton_ups_faq]. A small UPS such as CyberPower's SX650U (650 VA, 360 W) runs for about nine minutes at half its load and two at full load [@cyberpower_sx650u]: enough to shut down, not to keep working. APC adds two cautions: don't plug a laser printer into either kind of outlet [@apc_laser_printer], and expect to replace the battery every three to five years [@apc_battery_life]. A Mac can be set to shut itself down when a USB-connected UPS runs low [@apple_mac_ups].
+:::
+
+## Worked example: how big a UPS?
+
+A desktop computer (200 W), a monitor (30 W), and a router (15 W) must keep running. Is a 360 W UPS big enough?
+
+::: {.steps}
+| Step | Work |
+|:-----|:-----|
+| Add the watts on the battery outlets | 200 + 30 + 15 = 245 W |
+| Take 80% of the rating | 0.8 × 360 = 288 W |
+| Compare | 245 is under 288: **yes** |
+:::
+
+. . .
+
+To find the smallest rating that works, go the other way: 245 ÷ 0.8 = about **306 W**, so buy the next size up.
+
+## Your turn: size a UPS {.check .reading-only}
+
+::: {.game kind="practice" problem="ups"}
 :::
 
 ## Try it: load the UPS
@@ -288,7 +311,7 @@ D.  Escalate the problem
 | 2. Theory | question the obvious: its USB cable came loose in the move |
 | 3. Test | the cable is half out at the printer: confirmed |
 | 4. Plan and fix | reseat the cable: nothing to back up, no side effects |
-| 5. Verify | print a test page, then a document from the user's own app |
+| 5. Verify, prevent | print a test page, then a document from the user's own app; run the cable where a move won't pull it out |
 | 6. Document | note the cause and the fix in the ticket: "cable loose after move" |
 :::
 

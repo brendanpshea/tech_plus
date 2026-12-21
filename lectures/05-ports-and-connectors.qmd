@@ -142,6 +142,18 @@ D.  The other laptop has less RAM
 
 - Bluetooth and many RF devices both use the 2.4 GHz radio band [@bluetooth_overview; @logitech_unifying]. An RF mouse comes matched to its receiver; a Bluetooth device pairs with the computer's built-in radio.
 
+## Check your understanding {.check .reading-only}
+
+Match each problem to the kind of wireless: Bluetooth, RF, or IR.
+
+1. A remote stops working when someone stands in front of the TV.
+2. A mouse stops working when its small USB receiver is left at home.
+3. New earbuds play nothing until they are paired with the phone.
+
+::: {.answer}
+**1 is IR:** infrared is light, so a person blocks it. **2 is RF:** the mouse talks only to its own receiver. **3 is Bluetooth:** it needs no receiver, but the two devices must pair first.
+:::
+
 ## Discuss {.prompt}
 
 [Think of a time when two things you owned wouldn't work together: a charger, a file, a controller. What did it cost you? Who gains when things don't fit together?]{.prompt-question}
@@ -174,7 +186,7 @@ HDMI and DisplayPort keep getting faster. HDMI 2.1 carries up to 48 Gbps, and HD
 
 ::: {.column width="45%"}
 - **VGA** (Video Graphics Array) sends each color as a changing voltage: analog.
-- **DVI**, **HDMI**, and **DisplayPort** send bits: digital.
+- **HDMI** and **DisplayPort** send bits: digital. **DVI** usually does too, though some versions also carry analog.
 - An analog picture can soften over long cables and through adapters; a digital one stays sharp or drops out.
 :::
 ::::
@@ -224,7 +236,7 @@ Why only a minimum? Between frames, a link also sends timing signals, and most l
 
 ## Try it: how much does a picture need? {.reading-only}
 
-**Predict, then check:** does it fit at 120 frames per second? 4K at 60?
+**Predict, then check:** the link is HDMI 1.4, at 10.2 Gbps. Does 1080p at 120 frames per second fit? Does 4K at 60?
 
 ::: {.calc kind="bandwidth" link="10.2"}
 :::
@@ -282,7 +294,7 @@ Your picture is your own. Work on paper, then check.
 **Laptop:** one HDMI 1.4 port, one Thunderbolt 4 port
 :::
 
-1. Will the HDMI cable in the box give the full 60 Hz?
+1. Will an HDMI cable from the laptop's HDMI port give the full 60 Hz?
 2. A second, identical monitor joins, both through a dock on the Thunderbolt port. Is that fast enough?
 :::
 
@@ -407,10 +419,10 @@ Six jobs, three lives, and a new drawer in every game. Read the labels.
 | Thunderbolt | fast data, video, and power, through USB-C | laptops, docks, fast drives |
 | Lightning | data and power | older iPhones |
 | VGA | analog video | older projectors and monitors |
-| DVI | digital video | older monitors |
+| DVI | digital video (some also analog) | older monitors |
 | HDMI | digital video and sound | TVs, game consoles, laptops |
 | DisplayPort | digital video | computer monitors |
-| eSATA | data, to external drives | older computers [@sataio_esata] |
+| eSATA (external SATA) | data, to external drives: Lecture 4's SATA, outside the case | older computers [@sataio_esata] |
 
 ## Exit ticket {.prompt}
 

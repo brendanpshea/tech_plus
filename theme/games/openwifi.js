@@ -59,6 +59,9 @@
   // The newest mode a device knows, as a rank; a device that knows a newer mode knows the older ones.
   const RANK = { open: 0, wep: 1, wpa: 2, wpa2: 3, wpa3: 4 };
   const NEEDS = { open: 0, wep: 1, wpa: 2, wpa2: 3, mixed: 3, wpa3: 4 };
+  // The modes a router can use on 6 GHz: the band does not allow WPA2 or anything older. A
+  // router in mixed mode uses WPA3 there and WPA2/WPA3 on its other bands.
+  const SIX = { mixed: true, wpa3: true };
   const T = { setup: 450, printer: 510, join: 540, print1: 580, call1: 600, lunch: 725, labels: 740, visitor: 810, power: 870, call2: 900, print2: 930, admin: 960, close: 1020, owner: 1110, listen: 1170, guess: 1200, back: 1240 };
 
   // Every reason the log gives, in the lecture's words, with the slides that state it.
@@ -133,6 +136,7 @@
     const mine = bandsOf(scn, setup, dev);
     for (const band of BANDS) {
       if (!mine.includes(band) || !scn.router.bands.includes(band)) continue;
+      if (band === "6" && !SIX[setup.mode]) continue;
       let top = null;
       (points || aps(scn, setup)).forEach((ap) => {
         const n = steps(scn, ap, dev, band);
@@ -477,7 +481,7 @@
       }
       if (["open", "wep", "wpa"].includes(setup.mode)) {
         say(T.listen, `Someone in a car outside had recorded the office's Wi-Fi all afternoon. ${open ? rule("open") : `The network used ${MODE_NAME[setup.mode]}. ${rule("old")}`}`, "bad");
-        expose("someone outside could read what the office sent");
+        expose(setup.mode === "wpa" ? "the office's Wi-Fi was open to attack, because WPA is outdated" : "someone outside could read what the office sent");
       } else say(T.listen, `Someone in a car outside had recorded the office's Wi-Fi all afternoon. ${rule("cipher")}`, "ok");
       if (open) {
         say(T.guess, `Someone outside joined "${ssid}" without a passphrase.`, "bad");
@@ -592,7 +596,7 @@
   const settingText = (scn) => `${scn.owner} has rented a small office: a front room and a back room, with ${WALLS[scn.wall].name} between. Set up the new router, run the first day, and read the log. A clean day exposes nothing to anyone outside, loses no one's work, and spends at most ${money(scn.prices.budget)} on parts.`;
   const modelText = () => "The radio model is simple: 2.4 GHz reaches farthest and 6 GHz least. Distance, the wall, a cupboard, and the floor weaken a signal, the faster bands most. A device joins the fastest band it shares with the router that reaches it. A long video call needs 5 or 6 GHz. A running microwave drowns out 2.4 GHz near it.";
   const routerText = (scn) => `The router: ${scn.router.name} (${scn.router.std.replace(/ \(.*\)/, "")}: ${list(scn.router.bands)} GHz). Its sign-in, ${scn.sticker.user} / ${scn.sticker.password}, is printed on its sticker.`;
-  const devicesNote = "Wi-Fi 5 and 6 laptops use 2.4 and 5 GHz; Wi-Fi 6E adds 6 GHz. The laptops, card reader, and office printer know WPA3. The label printer's manual is lost.";
+  const devicesNote = "Wi-Fi 5 and 6 laptops use 2.4 and 5 GHz; Wi-Fi 6E adds 6 GHz, which needs WPA3 or mixed mode. The laptops, card reader, and office printer know WPA3. The label printer's manual is lost.";
   const adapterText = (scn) => `A new adapter for the label printer costs ${money(scn.prices.adapter)}. With it, the label printer gets 5 GHz and knows every mode.`;
 
   // The setting and the setup choices as plain text, for tools/play_run.js (playtests

@@ -331,7 +331,7 @@
     number: "The bigger number isn't always the bigger amount. Read the unit first.",
     sameUnit: "A small b is bits and a big B is bytes: divide the bits by 8 before you compare.",
     count: "More things isn't more data when each one is much smaller.",
-    each: "One big thing can be outweighed by thousands of small ones.",
+    each: "One big thing can be outweighed by enough small ones.",
     size: "The bigger file was on a faster connection. Work out both times.",
     speed: "The faster connection had a bigger file to move. Work out both times.",
   };

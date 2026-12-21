@@ -45,7 +45,7 @@ By the end of this lecture, you should be able to:
 
 :::: {.columns}
 ::: {.column width="45%"}
-![NACA computers calculating wind-tunnel test data, 1943.](../images/photos/P1-human-computers.webp){fig-alt="A black-and-white photograph of four women seated at dark desks in a bright office with window blinds. In the foreground a woman seen from behind presses the keys of a large mechanical calculating machine, while two others hold long slide rules over printed tables of figures and a fourth works at a desk behind them."}
+![Computers at NACA's Ames laboratory in California, 1943.](../images/photos/P1-human-computers.webp){fig-alt="A black-and-white photograph of four women seated at dark desks in a bright office with window blinds. In the foreground a woman seen from behind presses the keys of a large mechanical calculating machine, while two others hold long slide rules over printed tables of figures and a fourth works at a desk behind them."}
 :::
 
 ::: {.column width="55%"}
@@ -143,7 +143,7 @@ The picture is this course's image for a computer, and we'll return to it: raw m
 
 **Predict first:** which job will be hardest to find in a car?
 
-::: {.lab kind="sorter" device="console"}
+::: {.lab kind="sorter" device="car"}
 :::
 
 ## Predict: which of these is a computer? {.reading-only}
@@ -154,7 +154,7 @@ The picture is this course's image for a computer, and we'll return to it: raw m
 4. A smart thermostat
 
 ::: {.answer}
-**Apply the four jobs.** A light switch only connects a circuit: no processing, no storage. An old dial thermostat reacts mechanically and follows no instructions. A calculator takes input, processes it, and shows output, and many can store a number, so it's a simple computer. A smart thermostat does all four jobs and runs a program that can be updated. "Computer" turns out to be a matter of degree.
+**Apply the four jobs.** A light switch only connects a circuit: no processing, no storage. An old dial thermostat reacts mechanically and follows no instructions. A calculator takes input, processes it, and shows output, and many can store a number, so it's a borderline case: it does the four jobs, but a basic one follows only its built-in instructions, so you can't give it a new job. A smart thermostat does all four jobs and runs a program that can be updated. "Computer" turns out to be a matter of degree.
 :::
 
 ## Check your understanding {.check .reading-only}
@@ -219,7 +219,7 @@ The question is older than the computers on your desk. In 1950, the mathematicia
 - **Smartphones:** a computer, camera, and phone in your pocket.
 - **Tablets:** bigger touchscreens for reading, drawing, and video.
 - **E-readers:** e-ink screens that look like paper and run for weeks on a charge.
-- All carry sensors, including a **GPS** (Global Positioning System) receiver that finds your location.
+- Most carry sensors. Phones and some tablets include a **GPS** (Global Positioning System) receiver that finds your location.
 :::
 ::::
 
@@ -274,7 +274,7 @@ The question is older than the computers on your desk. In 1950, the mathematicia
 :::
 
 ::: {.column width="55%"}
-- The **Internet of Things (IoT)** is the network of everyday objects with computers and internet connections built in.
+- The **Internet of Things (IoT)** is the network of everyday objects with computers and internet connections built in: not laptops or phones, but doorbells, lights, and appliances.
 - Each one senses (input), decides (processing), acts (output), and often remembers (storage).
 - Home appliances are joining in: refrigerators, washers, and ovens you can check from your phone.
 :::
@@ -341,12 +341,12 @@ The question is older than the computers on your desk. In 1950, the mathematicia
 Which of these is best described as an **Internet of Things (IoT)** device?
 
 A.  A laptop used for homework
-B.  A server that hosts a school's website
+B.  A microwave oven with a keypad and a timer
 C.  A refrigerator that tracks what's inside and alerts your phone
 D.  A desktop workstation used for video editing
 
 ::: {.answer}
-**C.** IoT devices are everyday objects with a computer and a network connection built in. Laptops, servers, and workstations are general-purpose computers.
+**C.** An IoT device is an everyday object with both a computer and a network connection built in. The microwave has a small computer but no connection (B). Laptops and workstations connect, but they are general-purpose computers, not everyday objects with a computer added (A, D).
 :::
 
 ## Play: Spot the Computers
@@ -368,7 +368,7 @@ Every lecture in this course spotlights one career, using the Bureau of Labor St
 
 ## Pay varies widely across tech jobs {.career}
 
-![Median annual pay, May 2025, for the occupations this course spotlights [@bls_ooh].](../images/diagrams/career-pay.webp){fig-alt="A bar chart of median annual pay in May 2025, from highest to lowest: computer and information systems managers $175,140; computer hardware engineers $161,740; computer and information research scientists $140,300; computer network architects $134,050; software developers, QA analysts, and testers $134,040; information security analysts $129,180; database administrators and architects $126,760; data scientists $120,230; computer systems analysts $105,850; computer programmers $100,390; web developers and digital designers $99,520; network and computer systems administrators $99,130; computer support specialists $62,890. A dashed line marks $50,980, the median for all U.S. occupations."}
+![Median annual pay, May 2025, for BLS's computer and IT occupations and computer hardware engineers [@bls_ooh].](../images/diagrams/career-pay.webp){fig-alt="A bar chart of median annual pay in May 2025, from highest to lowest: computer and information systems managers $175,140; computer hardware engineers $161,740; computer and information research scientists $140,300; computer network architects $134,050; software developers, QA analysts, and testers $134,040; information security analysts $129,180; database administrators and architects $126,760; data scientists $120,230; computer systems analysts $105,850; computer programmers $100,390; web developers and digital designers $99,520; network and computer systems administrators $99,130; computer support specialists $62,890. A dashed line marks $50,980, the median for all U.S. occupations."}
 
 ## Discuss {.prompt}
 
@@ -451,7 +451,7 @@ Wearable
 
 ::: {.glossary}
 Internet of Things (IoT)
-: The network of everyday objects that contain computers and connect to the internet.
+: The network of everyday objects, such as doorbells and refrigerators, that contain computers and connect to the internet.
 
 Controller area network (CAN)
 : A network that lets the computers inside a vehicle exchange messages.

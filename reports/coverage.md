@@ -249,6 +249,7 @@ Estimated lecture time splits each content lecture across domains in proportion 
   - `2.8/lan` Local area network (LAN)
   - `2.8/wan` Wide area network (WAN)
 - **Reinforces:** `1.2` Identify notational systems.; `2.2/nic` Network interface card (NIC); `3.3/collaboration/email-client` Collaboration software › Email client
+- **Previews:** `2.8/devices/router` Networking devices › Router
 - **Acronyms:** IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN, DHCP, DNS, HTTP, HTTPS, FTP, FTPS, SFTP, SSH, SMTP, SMTPS, POP, POP3, POP3S, IMAP, IMAPS
 - **History:** ARPANET's first message (1969) was 'LO': the system crashed before 'LOGIN' got through.
 - **Career spotlight:** Computer Network Architects (BLS Occupational Outlook Handbook; not yet verified)
@@ -315,6 +316,7 @@ Estimated lecture time splits each content lecture across domains in proportion 
   - `2.3/network` Local network storage
   - `2.6` Compare and contrast virtualization and cloud technologies.
 - **Reinforces:** `2.3/local` Local storage; `2.8/models/client-server` Networking models › Client/server; `3.2/types/server` OS types › Server; `2.1/servers` Servers
+- **Previews:** `5.4` Explain basic data backup concepts.
 - **Acronyms:** NAS, IaaS, PaaS, SaaS, DaaS, vCPU, vRAM, vHDD, vNIC
 - **History:** From time-shared mainframes to PCs and back again: John McCarthy's 1961 idea of computing as a utility.
 - **Ethics:** The cloud is a building: data center energy and water use, and whose laws apply to your data.
@@ -704,7 +706,7 @@ Estimated lecture time splits each content lecture across domains in proportion 
 | Basic network services › File transfer <br><small>`2.8/services/file-transfer`</small> | L10 | - | - |
 | Basic network services › Email <br><small>`2.8/services/email`</small> | L10 | L24 | - |
 | Networking devices › Modem <br><small>`2.8/devices/modem`</small> | L11 | L13 | - |
-| Networking devices › Router <br><small>`2.8/devices/router`</small> | L11 | L13 | - |
+| Networking devices › Router <br><small>`2.8/devices/router`</small> | L11 | L13 | L10 |
 | Networking devices › Switch <br><small>`2.8/devices/switch`</small> | L11 | L13 | - |
 | Networking devices › Access point <br><small>`2.8/devices/access-point`</small> | L11 | L13 | - |
 | Networking devices › Firewall <br><small>`2.8/devices/firewall`</small> | L11 | L13, L23 | - |
@@ -905,13 +907,13 @@ Estimated lecture time splits each content lecture across domains in proportion 
 
 | Item | Taught | Reinforced | Previewed |
 |---|---|---|---|
-| Data › File backups <br><small>`5.4/data/file`</small> | L18 | L23 | - |
-| Data › System backups <br><small>`5.4/data/system`</small> | L18 | L23 | - |
-| Data › Restoring data <br><small>`5.4/data/restore`</small> | L18 | L23 | - |
-| Location › Stored locally › Flash drive <br><small>`5.4/location/local/flash`</small> | L18 | L23 | - |
-| Location › Stored locally › External hard drive <br><small>`5.4/location/local/external-hdd`</small> | L18 | L23 | - |
-| Location › Stored locally › Secure digital (SD) card <br><small>`5.4/location/local/sd`</small> | L18 | L23 | - |
-| Location › Cloud storage <br><small>`5.4/location/cloud`</small> | L18 | L23 | - |
+| Data › File backups <br><small>`5.4/data/file`</small> | L18 | L23 | L14 |
+| Data › System backups <br><small>`5.4/data/system`</small> | L18 | L23 | L14 |
+| Data › Restoring data <br><small>`5.4/data/restore`</small> | L18 | L23 | L14 |
+| Location › Stored locally › Flash drive <br><small>`5.4/location/local/flash`</small> | L18 | L23 | L14 |
+| Location › Stored locally › External hard drive <br><small>`5.4/location/local/external-hdd`</small> | L18 | L23 | L14 |
+| Location › Stored locally › Secure digital (SD) card <br><small>`5.4/location/local/sd`</small> | L18 | L23 | L14 |
+| Location › Cloud storage <br><small>`5.4/location/cloud`</small> | L18 | L23 | L14 |
 
 </details>
 

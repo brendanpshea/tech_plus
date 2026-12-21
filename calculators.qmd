@@ -79,6 +79,11 @@ Each box makes a new problem every time. Work on paper, then check. Methods: [bi
 ::: {.game kind="practice" problem="oct2bin"}
 :::
 
+The last one gives you a labeled value: find [which system it's in](lectures/02-number-systems.notes.html#how-to-tell-which-number-system-youre-looking-at), then convert it.
+
+::: {.game kind="practice" problem="identify"}
+:::
+
 ### The Lantern Vault (game)
 
 Eight lanterns are the eight bits of one byte. Each lock gives a clue; set the lanterns and try the lock. Nine locks, three lives, and new locks in every game. Methods: [decimal to binary](lectures/02-number-systems.notes.html#how-to-convert-decimal-to-binary), [hex and binary](lectures/02-number-systems.notes.html#worked-examples-binary-to-hex-and-back), [octal](lectures/02-number-systems.notes.html#octal-is-base-8-three-bits-per-digit).
@@ -189,6 +194,13 @@ Six jobs, three lives, and a new drawer in every game. Pick a port, a cable, and
 Decide which devices get the battery outlets, watch the load, then cut the wall power. Background: [a UPS buys time to shut down safely](lectures/06-peripherals-and-troubleshooting.notes.html#a-ups-buys-time-to-shut-down-safely).
 
 ::: {.lab kind="ups"}
+:::
+
+### Practice with your own numbers
+
+How big a UPS does this equipment need? Method: [the worked example](lectures/06-peripherals-and-troubleshooting.notes.html#worked-example-how-big-a-ups).
+
+::: {.game kind="practice" problem="ups"}
 :::
 
 ### Help Desk (game)

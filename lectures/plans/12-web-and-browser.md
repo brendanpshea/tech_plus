@@ -117,6 +117,13 @@ research date); how to judge an extension before adding it (who made it, how man
 users, what it may access); browser engines, and why a site can work in one browser and
 not another; the browser wars in more detail.
 
+**If class is 50 minutes.** The settings checklist (slide 28) is homework: ten tasks on
+thirty different devices would take most of a class by themselves. In class, do two of
+them together (open a private window; find where to clear the cache). Also leave for the
+reading: slides 16 and 25 to 27, one of the two discussions (17 or 33), and 32. Keep
+slides 8 to 15, the method and its practice problem, whole. In a 75-minute class, keep
+25 to 27 and still send the checklist home.
+
 ## Tech+ coverage
 
 | Objective item | Slides |
@@ -420,9 +427,9 @@ and each certificate fault with its warning. Cloze covers the parts of a URL. Or
 puts the certificate-warning steps and the ticket's actions in order. Questions with a
 picture show an address (drawn like D1) and ask for the owner. "What does private
 browsing not hide?" and "what does the padlock not promise?" are asked directly, since
-both are common wrong beliefs. Scenes with Ada, the second in the game's small office: Ada receives
-a message with a link that has her bank's name in it and reads the host from the right,
-before a paired "whose site is it?" question; Ada sets up the browser on the office's
+both are common wrong beliefs. Scenes with Tariq, the second in the game's small office: Tariq receives
+a message with a link that has their bank's name in it and reads the host from the right,
+before a paired "whose site is it?" question; Tariq sets up the browser on the office's
 shared front-desk computer for a colleague, and weighs signing in to synchronize,
 before a paired "which setting fits a shared computer?" question. Questions do not
 depend on having played the game.

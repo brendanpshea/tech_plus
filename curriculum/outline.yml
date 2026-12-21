@@ -196,6 +196,7 @@ lectures:
     question: "How does a message find exactly one phone among billions?"
     primary: [2.8/communication, 2.8/identifiers, 2.8/services, 2.8/models, 2.8/lan, 2.8/wan]
     reinforces: [1.2, 2.2/nic, 3.3/collaboration/email-client]
+    previews: [2.8/devices/router]
     acronyms: [IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN, DHCP, DNS, HTTP, HTTPS, FTP, FTPS,
                SFTP, SSH, SMTP, SMTPS, POP, POP3, POP3S, IMAP, IMAPS]
     perspectives:
@@ -260,6 +261,7 @@ lectures:
     question: "When you save to the cloud, whose computer is your file actually on?"
     primary: [2.3/network, 2.6]
     reinforces: [2.3/local, 2.8/models/client-server, 3.2/types/server, 2.1/servers]
+    previews: [5.4]
     acronyms: [NAS, IaaS, PaaS, SaaS, DaaS, vCPU, vRAM, vHDD, vNIC]
     perspectives:
       history: "From time-shared mainframes to PCs and back again: John McCarthy's 1961 idea of computing as a utility."

@@ -61,7 +61,7 @@ text-only.
 | 7 | **Part 1: Radio** | Section slide | - |
 | 8 | A wireless router is three boxes, and one of them is an access point | Recap of Lecture 11: router, switch, access point in one case. The access point turns the wired network into radio. A network joined by Wi-Fi is a wireless local area network (WLAN) | E prop `router` |
 | 9 | Wi-Fi is the 802.11 family, and each generation is faster | 802.11 is the standard's number at the IEEE; "Wi-Fi" is the trade name. CompTIA writes the family as 802.11X. Table: standard · Wi-Fi name · bands · top speed on paper: 802.11n is Wi-Fi 4, 802.11ac is Wi-Fi 5, 802.11ax is Wi-Fi 6 (and 6E). Older vs. newer: a device and an access point use the newest standard both support, so old devices still connect. A real connection is slower than the number on the box: the speed is shared by every device, and it falls with distance (Lecture 3's Mbps) (names, dates, and rates to be confirmed in the research file) | T |
-| 10 | Three bands: farther, or faster | 2.4 GHz: reaches farthest, passes walls best, slowest, most crowded. 5 GHz: faster, shorter reach. 6 GHz: fastest and least crowded, shortest reach, and only for Wi-Fi 6E and newer devices. Which standard uses which band (research file) | D2 `wifi_bands.py` |
+| 10 | Three bands: farther, or faster | 2.4 GHz: reaches farthest, passes walls best, slowest, most crowded. 5 GHz: faster, shorter reach. 6 GHz: fastest and least crowded, shortest reach, and only for Wi-Fi 6E and newer devices using WPA3 (slide 23). Which standard uses which band (research file) | D2 `wifi_bands.py` |
 | 11 | Walls weaken the signal; other radios talk over it | Attenuation: the signal gets weaker with distance and through walls, floors, metal, and water. Interference: other signals on the same band, such as neighbors' networks, microwave ovens, and Bluetooth on 2.4 GHz (list to be confirmed in the research file) | D3 `office_plan.py --signal` |
 | 12 | Put the access point where the devices are | High, central, in the open; not in a cabinet, not beside the microwave, not at one end of the building. For a far room: move it, or add a second access point, which costs money | D1 with placements marked |
 | 13 | How to choose a band for a device | 1. List the bands the device and the access point both support. 2. Far away or behind walls? Prefer 2.4 GHz. 3. Close, and needs speed? Prefer 5 GHz, or 6 GHz if both support it. 4. Trouble on 2.4 GHz? Look for other radios nearby. (A device does this by itself: it joins the fastest band that reaches it. Your part is where the access point goes and which bands are on) | - |
@@ -74,7 +74,7 @@ text-only.
 | 20 | The router's settings are a web page at its own address | Web-based configuration: connect to the router, type its IP address (Lecture 10) in a browser, and sign in. The address and the default user name and password are printed on a sticker on the router | D6 `router_sticker.py` |
 | 21 | Change the default password first | The default sign-in is the same on every router of that model, and lists of them are public. Whoever signs in controls the network. This password protects the settings page; it is not the Wi-Fi password | - |
 | 22 | Change the SSID to a name that gives nothing away | The service set identifier (SSID) is the network's name, the one in the list on your phone. The default often names the maker or model. Choose a name that does not say the model, the address, or the owner, and that the staff will know as theirs: a nearby network can have a name that looks almost the same, and it is someone else's | - |
-| 23 | Choose the newest security mode every device supports | Table, oldest to newest: open (no encryption); WEP (broken, never use); WPA (outdated); WPA2 (acceptable); WPA3 (best). Home and small-office modes use a pre-shared key: one passphrase that everyone types. Long passphrases resist guessing. Everyone who was ever told the passphrase still knows it, so change it when one of them should no longer have it. An old device that knows only an outdated mode is a choice: lower the mode for everyone, or keep that device off the Wi-Fi (a cable, Lecture 11, or a newer adapter). CompTIA prints WPA as "Wireless Protected Access"; the name is Wi-Fi Protected Access (dates and status from the research file) | T |
+| 23 | Choose the newest security mode every device supports | Table, oldest to newest: open (no encryption); WEP (broken, never use); WPA (outdated); WPA2 (acceptable); WPA3 (best). WPA is outdated because attacks on it are known, so don't trust it with anything private. The 6 GHz band takes only WPA3 (confirm the exact rule, with its passwordless exception, in the research file): in mixed mode the router uses WPA3 there and allows WPA2 on its other bands. Home and small-office modes use a pre-shared key: one passphrase that everyone types. Long passphrases resist guessing. Everyone who was ever told the passphrase still knows it, so change it when one of them should no longer have it. An old device that knows only an outdated mode is a choice: lower the mode for everyone, or keep that device off the Wi-Fi (a cable, Lecture 11, or a newer adapter). CompTIA prints WPA as "Wireless Protected Access"; the name is Wi-Fi Protected Access (dates and status from the research file) | T |
 | 24 | How to secure a new router | 1. Connect, and open its address in a browser. 2. Sign in with the sticker's defaults, and change that password. 3. Change the SSID. 4. Choose WPA3, or WPA2/WPA3 mixed if an older device needs it. 5. Set a long passphrase. 6. Save, then reconnect with the new name and passphrase. For visitors: many routers offer a guest network, a second SSID with its own passphrase that reaches the internet but not the office's own devices | - |
 | 25 | Is it OK to use a neighbor's open Wi-Fi? *(ethics)* | An open network can be joined without a password. Does "no lock" mean "come in"? Arguments each way: no harm done and the owner could lock it; it uses what someone else pays for, the owner may not know it is open, and the owner can be blamed for what you do. Laws differ by place (only what the research file supports) | - |
 | 26 | Discuss | "Your neighbor's Wi-Fi has no password. Is using it more like reading by the light from their window, or like plugging into their outdoor socket? What would change your answer?" | - |
@@ -208,7 +208,7 @@ playtests by simulated readers: every star on the second setup for one (8 to 12 
 and the third for the other (15 to 20 minutes). There are 600 to 700 words to read before
 the first run; cut them. Cut from the design: bands on and off, typed SSID and passphrase
 (they are choices), the printer's own password, three-room plans. The week became one day.
-Not on a slide yet: that a long video call needs 5 or 6 GHz, that WPA can be read, that a
+Not on a slide yet: that a long video call needs 5 or 6 GHz, that a
 device knowing a newer mode knows the older ones. Not yet timed with a real student.
 
 - *The setting.* The small office of the Lecture 7 to 14 games. The owner has rented two
@@ -264,7 +264,7 @@ device knowing a newer mode knows the older ones. Not yet timed with a real stud
   | The old device tries to connect | The mode and bands that are on, or the new adapter, or left off Wi-Fi by plan | 10, 23 |
   | A visitor asks for the Wi-Fi | Guest network, or the office passphrase given out, or refused | 24 |
   | Someone in the car park opens the router's address | The admin password: default or changed | 20, 21 |
-  | Someone in the car park listens | Open, WEP, or WPA: what is sent can be read | 19, 23 |
+  | Someone in the car park listens | Open or WEP: what is sent can be read. WPA: outdated and open to attack | 19, 23 |
   | Someone outside tries short and obvious passphrases | Passphrase length; the SSID or the default used as the passphrase | 23, 24 |
   | A staff member joins the neighbor's lookalike network | SSID left at its default or too close to the neighbor's | 22 |
   | The router restarts and lends new addresses | The printer's address: reserved or not | 28, 29 |
@@ -370,16 +370,16 @@ hands-on job inside the lecture.
 ## Problem set
 
 These slides supply the first half of set 7, `techplus_07_wireless_and_cloud.json`:
-25 questions plus two scenes with Ada. Lecture 14 supplies the second half.
+25 questions plus two scenes with Tariq. Lecture 14 supplies the second half.
 Matching pairs standards with Wi-Fi names, and bands with their trade-offs; ordering
 puts the steps of securing a router in order, and the security modes from weakest to
 strongest; multiple choice covers "which band for this device?" scenarios, interference
 vs. attenuation, Bluetooth vs. NFC vs. Wi-Fi, the default password vs. the Wi-Fi
 passphrase, open vs. encrypted, what to do about one old device, and adding a printer by
 IP address; cloze covers SSID, WLAN, WPAN, and pre-shared key.
-Scenes, both set in the game's small office: (1) Ada unboxes the office's router and
+Scenes, both set in the game's small office: (1) Tariq unboxes the office's router and
 reads its sticker, before a paired question on what to change first; (2) a visitor asks
-Ada for the Wi-Fi on the day a temporary worker leaves, before a paired question on the
+Tariq for the Wi-Fi on the day a temporary worker leaves, before a paired question on the
 pre-shared key and the guest network.
 
 ## Open questions

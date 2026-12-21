@@ -250,7 +250,7 @@ real student.
   | A drive fails | Yours to replace, and files lost unless a second copy exists; or the provider's problem | 10, 11 |
   | Update day for every operating system you manage | Hours for each OS on premises and on IaaS; none for PaaS and SaaS | 23, 24 |
   | The staff member who looks after the server leaves | Every layer you manage now needs the owner's hours | 9, 23 |
-  | The internet is down for a day | Cloud services cannot be reached; on-premises ones work in the building | 11, 28 |
+  | The internet is down for a day | Cloud services cannot be reached; on-premises files and programs work in the building, though email to and from outside waits | 11, 28 |
   | Two people work from home for a month | What can be reached away from the building | 11, 28 |
   | A busy week for the website | Rented capacity can grow; your own host is the size you bought | 28 |
   | The office hires three people | More seats, more storage, a larger guest: does it still fit | 17, 28 |
@@ -336,7 +336,7 @@ no slide links to it.
 ## Problem set
 
 These slides supply the second half of set 7, `techplus_07_wireless_and_cloud.json`,
-after Lecture 13's half: 25 questions plus two scenes with Ada. Once both halves exist,
+after Lecture 13's half: 25 questions plus two scenes with Tariq. Once both halves exist,
 set 7 is complete (50).
 Matching pairs vCPU, vRAM, vHDD, and vNIC with the real parts, and each service model
 with what the customer manages; ordering puts the layers of the stack from bottom to
@@ -345,10 +345,10 @@ NAS vs. file server vs. cloud storage scenarios, host vs. guest vs. hypervisor, 
 service model?" clients, on premises vs. cloud vs. hybrid, and "what happens to this
 service when the internet is down?"; a numeric fit question reuses `vmfit` with fixed
 numbers and Lecture 3's units; cloze covers the definitions.
-Scenes, both set in the game's small office: (1) Ada finds the office keeping its only
+Scenes, both set in the game's small office: (1) Tariq finds the office keeping its only
 copy of everything on one desktop, and weighs a NAS against a cloud storage service,
 before a paired comparison question; (2) the staff member who looked after the server
-has left, and Ada lists which layers the office now manages for each service, before a
+has left, and Tariq lists which layers the office now manages for each service, before a
 paired "who manages this layer?" question.
 
 ## Open questions
@@ -361,8 +361,8 @@ paired "who manages this layer?" question.
 2. **A second copy, before backups are taught.** The game's drive-failure event needs
    one switch ("pay for a second copy kept somewhere else"), and slide 11 gains one row
    for it. Backups are Lecture 18's (5.4). Recommended: keep the switch and the row as a
-   plain statement with no method, and add `5.4` to this lecture's `previews` in
-   `outline.yml` so the forward reference is recorded. The alternative is to drop the
+   plain statement with no method. The forward reference is recorded: `5.4` is in this
+   lecture's `previews` in `outline.yml`. The alternative is to drop the
    event, which removes the main cost of "the cheapest of each".
 3. **Prices and hours in the game are invented.** They decide the score, and real ones
    date quickly. Recommended: generated, illustrative figures, said to be so on the

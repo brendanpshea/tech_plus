@@ -215,7 +215,7 @@
         buttons.push(button("Save", `save:${id}`, () => act({ type: "save", id }, [`save:${id}`, `change:${id}`]),
           { label: `Save ${item.name}`, disabled: work.unsaved === 0 }));
       }
-      buttons.push(button("Close", `close:${id}`, () => act({ type: "close", id }, ["power"]),
+      buttons.push(button("Close", `close:${id}`, () => act({ type: "close", id }, [`open:${id}`, "power"]),
         { label: `Close ${item.name}` }));
       const dirty = work && work.unsaved > 0;
       return element("div", { class: "plug-block" + (dirty ? " plug-dirty" : ""), style: `--gb: ${item.gb}` }, [

@@ -129,6 +129,29 @@ test("the Lecture 2 check slides' mistakes are the ones named here", () => {
   assert.match(P.grade(h, "20").note, /tens/);
 });
 
+test("identify: the label decides, and every other reading of the digits is a named mistake", () => {
+  const LABEL = { "0b": 2, "0o": 8, "0x": 16 };
+  const seen = new Set();
+  each("identify", (p) => {
+    const m = /^A program shows the value (0[box])([0-9]+)\. What is it in decimal\?$/.exec(p.text);
+    assert.ok(m, p.text);
+    const value = parseInt(m[2], LABEL[m[1]]);
+    seen.add(m[1]);
+    assert.equal(p.answer, value, p.text);
+    assert.equal(P.grade(p, String(value)).ok, true);
+    assert.ok(p.steps[2][1].endsWith(`= ${value}`), p.steps[2][1]);
+    // The digits must not give their base away: read as plain decimal, they are wrong.
+    assert.ok(p.mistakes.some(([v]) => v === Number(m[2])), p.text);
+    for (const [v, note] of p.mistakes) {
+      assert.notEqual(v, value);
+      assert.deepEqual(P.grade(p, String(v)), { ok: false, value: v, note });
+      const base = { binary: 2, octal: 8, decimal: 10, hex: 16 }[/as (\w+)\./.exec(note)[1]];
+      assert.equal(v, parseInt(m[2], base), note);
+    }
+  });
+  assert.equal(seen.size, 3);
+});
+
 test("no single shortcut reaches the answer", () => {
   each("bin2dec", (p) => {
     const bits = parse(p.text).digits;

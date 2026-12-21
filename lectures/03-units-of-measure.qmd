@@ -66,7 +66,7 @@ Write down your guess. We'll work it out in Part 2.
 | Petabyte | PB | 1,000,000,000,000,000 | 10^15^ |
 :::
 
-- Kilo means thousand, mega million, giga billion, tera trillion, and peta quadrillion.
+- A byte is 8 bits. From the byte up, each step is × 1,000: kilo means thousand, mega million, giga billion, tera trillion, and peta quadrillion.
 
 ::: {.more}
 You will also see 1 KB = 1,024 bytes. That's the binary way of counting, which this lecture returns to when a "1 TB" drive shows up as 931 GB. The two readings differ by 2.4% for kilobytes, and the gap grows with each step: about 10% for terabytes.
@@ -215,7 +215,7 @@ The international standards body IEC approved the binary prefixes in December 19
 ::::
 
 ::: {.more}
-Why bits and not bytes? A network sends data one bit at a time down a wire or through the air, so engineers count what the wire actually carries: bits.
+Why bits and not bytes? A file is stored in bytes, but a network carries it as a stream of bits, along with extra bits that manage the trip. Engineers count what the link actually carries: bits.
 :::
 
 ## Small b is bits; big B is bytes
@@ -353,11 +353,11 @@ Since the mid-2000s, everyday processors have stayed at roughly 3 to 5 GHz, beca
 
 ## Moore's law: double every two years {.perspective}
 
-![Transistors per chip, 1971 to 2024; each line up is ten times more. Moore made the prediction in 1965 and revised it in 1975, and it still nearly fits [@moore1965cramming; @moore1975progress].](../images/diagrams/moores-law.webp){fig-alt="A chart of transistors per chip from 1971 to 2024 on a scale where each gridline is ten times the one below. Fourteen dots rise in a nearly straight line from the Intel 4004 in 1971, with about 2,300 transistors, through the Intel Pentium in 1993 and the Intel Core 2 in 2006, to the iPhone 13's chip in 2021, with about 15 billion, and NVIDIA Blackwell in 2024, with about 208 billion. A dashed line, Moore's prediction of doubling every two years, runs almost exactly through the dots." width="950px" fig-align="center"}
+![Transistors per chip, 1971 to 2024; each line up is ten times more. Moore made the prediction in 1965 and revised it in 1975. The largest chips still keep up with it; recent laptop and phone chips have fallen below [@moore1965cramming; @moore1975progress].](../images/diagrams/moores-law.webp){fig-alt="A chart of transistors per chip from 1971 to 2024 on a scale where each gridline is ten times the one below. Fourteen dots rise in a nearly straight line from the Intel 4004 in 1971, with about 2,300 transistors, through the Intel Pentium in 1993 and the Intel Core 2 in 2006, to the iPhone 13's chip in 2021, with about 15 billion, and NVIDIA Blackwell in 2024, with about 208 billion. A dashed line, Moore's prediction of doubling every two years, runs close to the dots until about 2020. After that the NVIDIA chip stays on the line, while Apple's phone and laptop chips sit three to eight times below it." width="950px" fig-align="center"}
 
 
 ::: {.more}
-Moore's 1965 article was about cost: the number of components on the chip that was cheapest per component had doubled each year, and he expected about 65,000 per chip by 1975 [@moore1965cramming]. The dots on the chart are different kinds of chips: desktop processors from Intel, phone and laptop chips from Apple, and data-center graphics chips from NVIDIA, with transistor counts from the makers [@intel_quickref; @apple2020m1; @apple2021iphone13; @nvidia2024blackwell]. The 2024 NVIDIA chip is two pieces of silicon in one package, so read the trend, not the race. From the Intel 4004's 2,300 transistors to the iPhone 13 chip's nearly 15 billion is about 6.5 million times as many: roughly one doubling every 2.2 years.
+Moore's 1965 article was about cost: the number of components on the chip that was cheapest per component had doubled each year, and he expected about 65,000 per chip by 1975 [@moore1965cramming]. The dots on the chart are different kinds of chips: desktop processors from Intel, phone and laptop chips from Apple, and data-center graphics chips from NVIDIA, with transistor counts from the makers [@intel_quickref; @apple2020m1; @apple2021iphone13; @apple2024m4; @nvidia2017v100; @nvidia2024blackwell]. The 2024 NVIDIA chip is two pieces of silicon in one package, so read the trend, not the race. Apple's chips fall below the line partly because they are much smaller: a phone has no room, or power, for a data-center chip. From the Intel 4004's 2,300 transistors to the iPhone 13 chip's nearly 15 billion is about 6.5 million times as many: roughly one doubling every 2.2 years.
 :::
 
 ## In 1997, a teraflop filled a room {.perspective}

@@ -86,7 +86,7 @@ Some storage does squeeze more than two levels into one place. A cell in many fl
 ::::
 
 ::: {.more}
-Look near the bottom of the page. Leibniz points out that binary needs no memorized tables: in ordinary arithmetic you must know by heart that 6 and 7 make 13 and that 5 times 3 makes 15, but in binary, he writes, everything "is found and proved from the source" [@leibniz1703explication]. The cost is length: a binary number takes more than three times as many digits as the same number in decimal.
+Look near the bottom of the page. Leibniz points out that binary needs no memorized tables: in ordinary arithmetic you must know by heart that 6 and 7 make 13 and that 5 times 3 makes 15, but in binary, he writes, everything "is found and proved from the source" [@leibniz1703explication]. The cost is length: a binary number takes about three times as many digits as the same number in decimal.
 :::
 
 ## Switches can do logic
@@ -464,12 +464,13 @@ Your color is your own. Guess its code, then use the feedback on red, green, and
 
 ## Octal is base 8: three bits per digit
 
-![Octal 755 is 111 101 101 in binary.](../images/diagrams/byte-111101101-bits-group3.webp){fig-alt="Nine lanterns on a beam in three groups of three. The first group, all lit, has the bits 1 1 1 and is bracketed as 7. The second and third groups, lit, dark, lit, have the bits 1 0 1 and are each bracketed as 5." height="270px" fig-align="center"}
+![Octal 755 is 111 101 101 in binary.](../images/diagrams/byte-111101101-bits-group3.webp){fig-alt="Nine lanterns on a beam in three groups of three. The first group, all lit, has the bits 1 1 1 and is bracketed as 7. The second and third groups, lit, dark, lit, have the bits 1 0 1 and are each bracketed as 5." height="200px" fig-align="center"}
 
 :::: {.columns}
 ::: {.column width="48%"}
-- Digits 0 through 7, three bits each. Convert just like hex, but in groups of three.
-- Rare today, except in Linux file permissions (Lecture 8).
+- Digits 0 through 7, three bits each: 101101 is 101 101, or 55 in octal.
+- Places are worth 64, 8, and 1: octal 55 is 5 × 8 + 5 = 45.
+- Rare today, except in Linux permissions (Lecture 8).
 :::
 
 ::: {.column width="52%" .numbers}
@@ -531,13 +532,21 @@ D.  110
 
 ## How to tell which number system you're looking at
 
+- **Look for a label first:** 0b is **binary**, 0o is **octal**, 0x (or # on a color) is **hexadecimal**. The label settles it.
+- No label, but letters A–F: **hexadecimal**.
 - Only 0s and 1s, often in groups of four or eight: probably **binary**.
-- Letters A–F, or 0x or # in front: **hexadecimal**.
 - Digits only up to 7, as in Linux permissions: possibly **octal**. An 8 or 9 rules out octal and binary.
 - Plain digits with no label: usually **decimal**. But a bare "10" could be any base.
 
 ::: {.exam-tip}
 **Exam tip:** Tech+ asks you to *identify* notational systems. Look for the clues above, and when a value could fit more than one system, let the context decide.
+:::
+
+## Your turn: read the label {.check .reading-only}
+
+The same digits mean different numbers in different systems. Find the label, then convert.
+
+::: {.game kind="practice" problem="identify"}
 :::
 
 ## Career spotlight: digital forensics analyst {.career}
@@ -550,7 +559,7 @@ D.  110
 ::: {.column width="66%"}
 - **What they do:** copy and preserve digital evidence, investigate file systems, recover or decrypt seized data, and write up findings [@onet_forensics].
 - **How people start:** most hold a bachelor's degree.
-- **Outlook:** O\*NET flags it as new and emerging. Its pay figure covers a broader group, "computer occupations, all other": $116,580 median in 2025.
+- **Outlook:** new and emerging. Figures cover a broader group, "computer occupations, all other": $116,580 median pay in 2025, and faster-than-average growth.
 - **Why here:** forensic tools show a drive's raw bytes in hex.
 :::
 ::::

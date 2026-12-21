@@ -451,6 +451,8 @@
         picks.copies = Number.isFinite(n) ? Math.min(MAX_COPIES, Math.max(0, n)) : 0;
         tally();
       });
+      // Once the student leaves the box, show the number that is being charged for.
+      count.addEventListener("change", () => { count.value = String(picks.copies); });
       hand.addEventListener("click", () => { game = handOver(game, { ...picks }); render(); focusOn(verdictBox, "button"); });
       shelfBox.replaceChildren(
         row("Processor", Object.keys(FAMILIES).map((f) => [f, FAMILIES[f], shelf.cpu[f]]), "cpu"),

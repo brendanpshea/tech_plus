@@ -10,7 +10,18 @@ const kit = require("./run-kit.js");
 const spec = require("./game-openwifi.spec.js");
 
 const { games, day, share } = kit.check(W, spec);
-const bare = (place, second) => ({ place, second: second || "none", adapter: false });
+const bare = (place, second) => ({ place, second: second || "none", adapter: false, mode: "wpa3" });
+
+test("6 GHz works only with WPA3, alone or in mixed mode", () => {
+  let six = 0;
+  games.slice(0, 40).forEach(({ scn }) => scn.places.forEach((p) => scn.devices.forEach((d) => {
+    const at = (mode) => (W.link(scn, { ...bare(p.id), mode }, d) || {}).band;
+    assert.equal(at("mixed"), at("wpa3"));
+    ["open", "wep", "wpa", "wpa2"].forEach((mode) => assert.notEqual(at(mode), "6", `${scn.code}: ${d.id}, ${mode}`));
+    if (at("wpa3") === "6") six += 1; else assert.equal(at("wpa2"), at("wpa3"));
+  })));
+  assert.ok(six > 0, "some device joins 6 GHz");
+});
 
 test("the radio follows the stated model: steps, walls, the fastest band that reaches", () => {
   games.slice(0, 40).forEach(({ scn }) => {

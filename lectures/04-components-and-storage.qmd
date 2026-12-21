@@ -56,7 +56,7 @@ By the end of this lecture, you should be able to:
 :::
 
 ::: {.column width="40%"}
-![A real motherboard, turned to match.](../images/photos/P10-motherboard.webp){fig-alt="A desktop motherboard lying flat on a white background, seen from directly above, with no processor or memory installed. Near the top center is an empty square CPU socket with a grid of tiny pin holes inside a black frame; four long blue and black memory (DIMM) slots run down the right side; long expansion slots in blue, white, and black run across the lower half, with two short blue ones; a cluster of small SATA drive ports sits at the lower right, and the rear USB, network, and audio ports line the left edge." height="380px"}
+![A real motherboard, turned to match. It's an older one, with no M.2 slot.](../images/photos/P10-motherboard.webp){fig-alt="A desktop motherboard lying flat on a white background, seen from directly above, with no processor or memory installed. Near the top center is an empty square CPU socket with a grid of tiny pin holes inside a black frame; four long blue and black memory (DIMM) slots run down the right side; long expansion slots in blue, white, and black run across the lower half, with two short blue ones; a cluster of small SATA drive ports sits at the lower right, and the rear USB, network, and audio ports line the left edge." height="380px"}
 :::
 ::::
 
@@ -107,7 +107,7 @@ Most PCs made since the 2010s use UEFI (Unified Extensible Firmware Interface) r
 
 ## Two families of processors: x86 and ARM
 
-| | x86 | ARM |
+| | x86 | ARM (Advanced RISC Machines) |
 |:--|:--|:--|
 | Designed by | Intel and AMD | Arm, which licenses its designs to many chip makers |
 | Found in | most Windows desktops and laptops | phones, tablets, Apple's Macs, and many newer laptops |
@@ -117,7 +117,7 @@ Most PCs made since the 2010s use UEFI (Unified Extensible Firmware Interface) r
 - Software is built for one family. Running it on the other takes a new version, or a translator.
 
 ::: {.more}
-ARM originally stood for Acorn RISC Machine, after the British company that designed the first one in the 1980s; it now stands for Advanced RISC Machines. A RISC processor keeps each instruction simple, so it needs more of them for some jobs but can carry out each one quickly and with little power.
+ARM originally stood for Acorn RISC Machine, after the British company that designed the first one in the 1980s; the name later became Advanced RISC Machines. A RISC processor keeps each instruction simple, so it needs more of them for some jobs but can carry out each one quickly and with little power.
 :::
 
 ## The GPU does thousands of small jobs at once
@@ -149,6 +149,19 @@ ARM originally stood for Acorn RISC Machine, after the British company that desi
 |:--|:--|:--|
 | **Onboard:** built into the motherboard | the Ethernet port on the back of most desktops | the Wi-Fi in most laptops |
 | **Expansion card:** added in a slot | a PCIe card with extra or faster Ethernet ports | a PCIe card with Wi-Fi antennas |
+
+## Check your understanding {.check .reading-only}
+
+A desktop works well, but its motherboard has only an Ethernet port, and its new room has no cable. What is the simplest upgrade inside the case that gets it online?
+
+A.  A faster CPU
+B.  A PCIe card with Wi-Fi antennas
+C.  A PCIe card with a second Ethernet port
+D.  A new motherboard with a faster Ethernet port
+
+::: {.answer}
+**B.** A wireless NIC on an expansion card adds what the onboard NIC lacks. More or faster Ethernet still needs a cable (C, D), and the CPU doesn't connect to a network (A).
+:::
 
 ## Check your understanding {.check .reading-only}
 
@@ -256,11 +269,11 @@ Each new DDR generation moves data faster: DDR5 doubled DDR4's bandwidth [@jedec
 
 | Disc | Holds | Kinds |
 |:--|:--|:--|
-| CD | 700 MB | CD-ROM · CD-R · CD-RW |
-| DVD | 4.7 GB, or 8.5 GB with two layers | DVD-ROM · DVD-R · DVD-RW |
-| Blu-ray | 25 GB, or 50 GB with two layers | BD-ROM · BD-R · BD-RE |
+| CD (compact disc) | 700 MB | CD-ROM · CD-R · CD-RW |
+| DVD (digital versatile disc) | 4.7 GB, or 8.5 GB with two layers | DVD-ROM · DVD-R · DVD-RW |
+| BD (Blu-ray disc) | 25 GB, or 50 GB with two layers | BD-ROM · BD-R · BD-RE |
 
-[Capacities from the DVD standard and a Blu-ray maker [@ecma267; @panasonic_bd].]{.source-line}
+[Capacities from the DVD standard and two disc makers [@verbatim_cdr; @ecma267; @panasonic_bd].]{.source-line}
 
 - Discs are read and written by a laser: ROM discs come pre-recorded, R discs record once, RW (and Blu-ray's RE) can be erased and rewritten.
 - **USB flash drives** hold the same flash memory as an SSD in a pocket-sized stick.
@@ -325,6 +338,19 @@ D.  A DVD
 **A.** RAM loses its contents when the power goes off. ROM, SSDs, and DVDs are all non-volatile: they keep their data without power.
 :::
 
+## Check your understanding {.check .reading-only}
+
+A client edits large videos on a desktop with a free M.2 slot, and waiting for files to open is the main complaint. Which drive helps most?
+
+A.  A 7,200 rpm hard drive
+B.  A 2.5-inch SSD on a SATA cable
+C.  An NVMe SSD in the M.2 slot
+D.  A Blu-ray drive
+
+::: {.answer}
+**C.** NVMe runs over PCIe, so it isn't held to SATA's limit of about 600 MB/s. A SATA SSD (B) beats a hard drive (A) but stops at that limit, and discs (D) are for backups and sharing, not for work in progress.
+:::
+
 ## Who gets to fix your device? {.perspective}
 
 :::: {.columns}
@@ -334,13 +360,13 @@ D.  A DVD
 
 ::: {.column width="66%"}
 - **Right to repair** means owners and independent shops can get the parts, tools, manuals, and software needed to fix a device, on fair terms.
-- Eight U.S. states passed electronics repair laws from 2022 to 2025 [@ny2022repair]. Oregon's bans "parts pairing," which locks a phone to its original parts [@or2024repair].
+- Eight U.S. states, New York first, passed electronics repair laws from 2022 to 2025. Oregon's bans "parts pairing," which locks a phone to its original parts [@or2024repair].
 - The FTC found "scant evidence" for makers' repair limits [@ftc2021nixing]; makers cite battery safety, security, and fake parts.
 :::
 ::::
 
 ::: {.more}
-Apple, Samsung, and Google began selling parts and tools to the public in 2022 [@apple2021repair]. The European Union's right-to-repair directive requires its member countries to apply new repair rules from July 2026 [@ep2024repair]. The state laws differ in what they cover: several exclude video game consoles, some exclude appliances, and each applies only to devices sold after a certain date.
+Apple announced its self-service repair program in 2021 [@apple2021repair], and Google and Samsung announced theirs in 2022, all selling genuine parts to the public [@google2022repair; @petapixel2022repair]. The European Union's right-to-repair directive requires its member countries to apply new repair rules from July 2026 [@ep2024repair]. The eight states are New York [@ny2022repair], Minnesota [@mn2023repair], California [@ca2023repair], Oregon [@or2024repair], Colorado [@co2024repair], Washington [@wa2025repair], Connecticut [@ct2025repair], and Texas [@tx2025repair]. Their laws differ in what they cover: several exclude video game consoles, some exclude appliances, and each applies only to devices sold after a certain date.
 :::
 
 ## Career spotlight: computer hardware engineers {.career}

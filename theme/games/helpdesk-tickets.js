@@ -122,13 +122,19 @@
           ] },
         { id: "devman", label: "Find the printer in Device Manager", minutes: 2,
           normal: "The printer is listed with its maker's name and no problem.",
-          findings: [{ causes: ["driver"], text: "The printer is listed with a warning mark. Its status says the driver has a problem." }] },
+          findings: [
+            { causes: ["driver"], text: "The printer is listed with a warning mark. Its status says the driver has a problem." },
+            { causes: ["cable", "power"], text: "The printer is not in the list of connected devices." },
+          ] },
         { id: "tray", label: "Look in the paper tray", minutes: 2,
           normal: "The tray holds a stack of paper.",
           findings: [{ causes: ["tray"], text: "The tray has no paper in it." }] },
         { id: "levels", label: "Read the ink levels in the maker's app", minutes: 2,
           normal: "Every ink level is shown as more than half full.",
-          findings: [{ causes: ["ink"], text: "The black ink level is shown as empty." }] },
+          findings: [
+            { causes: ["ink"], text: "The black ink level is shown as empty." },
+            { causes: ["cable", "power"], text: "The app cannot reach the printer, so it shows no ink levels." },
+          ] },
       ],
 
       causes: [

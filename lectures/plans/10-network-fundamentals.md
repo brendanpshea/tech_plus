@@ -4,7 +4,7 @@ Outline entry: `network-fundamentals` · teaches Tech+ **2.8**: basics of networ
 communication; network identifiers (IP address, MAC address, ports); basic network services
 (secure web browsing, file transfer, email); networking models (client/server,
 peer-to-peer); local area network (LAN); wide area network (WAN) · reinforces 1.2 (binary
-and hex), 2.2 NIC, 3.3 email client · acronyms IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN,
+and hex), 2.2 NIC, 3.3 email client · previews 2.8 router · acronyms IP, TCP, TCP/IP, MAC, LAN, WAN, MAN, PAN,
 DHCP, DNS, HTTP, HTTPS, FTP, FTPS, SFTP, SSH, SMTP, SMTPS, POP, POP3, POP3S, IMAP, IMAPS ·
 history: ARPANET's first message (1969) was "LO"; the system crashed before "LOGIN" got
 through · career: computer network architects (BLS). Networking devices (2.8: modem,
@@ -107,6 +107,14 @@ ARP as a term to learn; what a subnet mask is for, in one sentence, since it app
 listing; MAC address randomizing on phones; UDP, named once as TCP's faster, less careful
 relative; why SMTP alone cannot deliver to a phone that is switched off; SSL and TLS, and
 why the old name persists; the full ARPANET story and the four first sites.
+
+**If class is 50 minutes.** Forty slides and 23 acronyms are too many for one 50-minute
+class. In class, teach Parts 1 and 2 through slide 21, then slides 26, 29, and 30, and
+start the game. Leave for the reading: slides 9, 12, and 24 (history and discussion), 27
+and 28 (the file-transfer and mail protocols, which slide 29's table covers), and 32.
+Slides 22 and 23 (the commands) work better as the lab than as a lecture: assign them
+with `cc-find-your-address`, or show slide 23 once before the game, which uses `ping` and
+`nslookup`. In a 75-minute class, keep 22 to 24 and drop the rest of that list.
 
 ## Tech+ coverage
 
@@ -339,14 +347,14 @@ version of what the lab does on real machines.
 ## Problem set
 
 These slides supply the second half of set 5, `techplus_05_software_and_networks.json`:
-25 questions plus two scenes with Ada, appended to Lecture 9's half. Matching pairs
+25 questions plus two scenes with Tariq, appended to Lecture 9's half. Matching pairs
 identifiers with the questions they answer and protocols with their jobs; multiple choice
 covers LAN vs. WAN, client/server vs. peer-to-peer, DHCP vs. DNS, POP3 vs. IMAP, FTPS vs.
 SFTP, and reading a short `ipconfig` listing shown as text; numeric questions ask for an
 octet in binary or the number of bits in an address; ordering puts the photo's path in
-order; cloze covers the acronyms' expansions in their corrected forms. Scenes, both set in the game's small office: Ada
+order; cloze covers the acronyms' expansions in their corrected forms. Scenes, both set in the game's small office: Tariq
 reads two devices' settings and finds the same address on both, before a "which
-identifier, and who hands it out?" question; Ada sets up the designer's mail on a phone
+identifier, and who hands it out?" question; Tariq sets up the designer's mail on a phone
 and a desktop and must choose between POP3 and IMAP before a paired question.
 Pick-the-protocol items, the first draft's game, live here as multiple-choice questions.
 Once both halves exist, set 5 is complete (50).
@@ -358,8 +366,8 @@ Once both halves exist, set 5 is complete (50).
    harder questions. Tech+ 2.8 lists "ports" as an identifier and does not list numbers.
 2. **The default gateway on slides 22 and 23.** It appears in every `ipconfig` listing, but
    routers are Lecture 11's (2.8 devices). Recommended: keep the line, describe it as "the
-   way out of the local network," and add `2.8/devices/router` to this lecture's `previews`
-   in `outline.yml` so the forward reference is recorded.
+   way out of the local network." The forward reference is recorded: `2.8/devices/router`
+   is in this lecture's `previews` in `outline.yml`.
 3. **Windows-first commands.** Recommended: `ipconfig /all` on the slides, with the macOS
    and Linux commands named once on slide 22 and shown in the reading.
 4. **How much IPv6.** Recommended: two sentences on slide 15 and one `.more` block. The

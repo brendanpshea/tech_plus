@@ -344,13 +344,13 @@ block can note that those machines run entirely on open source software.
 ## Problem set
 
 These slides supply the first half of set 5, `techplus_05_software_and_networks.json`:
-25 questions plus two scenes with Ada, written before Lecture 10's half. Matching pairs
+25 questions plus two scenes with Tariq, written before Lecture 10's half. Matching pairs
 tasks with kinds of software and license terms with their meanings; multiple choice covers
 which collaboration tool fits a situation, open source vs. proprietary, what ends when a
 subscription lapses, product keys vs. serial numbers, and "is this piracy?" scenarios;
 numeric questions reuse the break-even method; cloze covers the definitions (license, EULA,
-VoIP). Scenes, both set in the game's small office: Ada finds three
-copies of one budget in three people's mail before a question on document sharing; Ada
+VoIP). Scenes, both set in the game's small office: Tariq finds three
+copies of one budget in three people's mail before a question on document sharing; Tariq
 reads a product's license card aloud on the day a new hire starts, before a paired "how
 many seats does the office need now?" question. "May the office do this?" rulings, the
 first draft's game, live here as multiple-choice questions.

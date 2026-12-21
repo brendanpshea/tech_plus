@@ -110,6 +110,13 @@ Lecture 7's task manager; PowerShell and Command Prompt, and why PowerShell also
 accepts `ls`; the fuller PARC story and what Apple and Microsoft each said about it.
 The reading's "Go further" block links to the CyberLab lab below.
 
+**If class is 50 minutes.** Parts 1 and 2 with their two practice problems fill about
+half of it. Leave for the reading: slides 14, 15, 22, and 25. On slide 27 teach four rows
+aloud (list, change folder, make a folder, move or rename) in the class's own system, and
+leave the other rows and the second syntax as a reference. Start the game in class and
+finish it as homework. The lecture is drafted with every slide in place; this is a guide
+to what to skip, not a list of cuts to make in the file.
+
 ## Tech+ coverage
 
 | Objective item | Slides |
@@ -377,15 +384,15 @@ from its machine.
 ## Problem set
 
 These slides supply the second half of set 4, `techplus_04_operating_systems.json`,
-appended to Lecture 7's half: 25 questions plus two scenes with Ada. Once both halves
+appended to Lecture 7's half: 25 questions plus two scenes with Tariq. Once both halves
 exist, set 4 is complete (50). Matching pairs extensions with kinds of file, and
 components (process, service, driver, utility) with examples; multiple choice covers
 naming restrictions, attributes, compression vs. encryption, GUI vs. CLI, and what a
 SID is; ordering puts the five steps of a double-click in order, and the parts of a
 path from the root down; cloze covers command names for a stated job; questions with a
 drawn tree ask for a path, and questions with a drawn permissions list ask who can
-change a file. Scenes: Ada helps a classmate who renamed a file's extension and now
-cannot open it, before a paired question on extensions; and, in the game's setting, Ada tidies the office's shared folder from the command
+change a file. Scenes: Tariq helps a classmate who renamed a file's extension and now
+cannot open it, before a paired question on extensions; and, in the game's setting, Tariq tidies the office's shared folder from the command
 line and finds a file that will not move, before a paired question on why (a process
 has it open) and what to check before ending that process.
 

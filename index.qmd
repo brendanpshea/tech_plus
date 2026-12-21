@@ -42,12 +42,12 @@ format:
 <section class="home-section" id="how">
   <h2>Two ways into every lecture</h2>
   <p class="section-lede">Each lecture comes from one source in two versions. Use whichever fits
-  what you're doing; they always match.</p>
+  what you're doing. They cover the same ideas in the same order, and the reading adds to the slides.</p>
   <div class="modes">
     <div class="mode mode-slides">
       <h3>Slides</h3>
-      <p>What we use in class. Step through the bell ringer, worked examples, checks, and
-      discussions one slide at a time; answers appear when you click.</p>
+      <p>What we use in class. Step through the bell ringer, worked examples, activities, and
+      discussions one slide at a time.</p>
       <ul class="keys">
         <li><kbd>→</kbd> / <kbd>Space</kbd> next &nbsp; <kbd>←</kbd> back</li>
         <li><kbd>F</kbd> full screen &nbsp; <kbd>M</kbd> slide menu &nbsp; <kbd>Esc</kbd> overview</li>
@@ -55,8 +55,9 @@ format:
     </div>
     <div class="mode mode-reading">
       <h3>Reading</h3>
-      <p>The same lecture as a web page, with extra detail the slides leave out. Best for
-      studying, reviewing before a quiz, reading on your phone, or printing. Checks have a
+      <p>The same lecture as a web page, with extra detail and exam-style questions the slides
+      leave out. Best for studying, reviewing before a quiz, reading on your phone, or
+      printing. Questions have a
       <em>Show answer</em> button, so you can test yourself first.</p>
       <ul class="keys">
         <li>Contents sidebar to jump between sections</li>
@@ -80,9 +81,9 @@ format:
   <a class="tool-card" href="calculators.html">
     <img src="images/props/cpu.webp" alt="" class="tool-art">
     <span class="tool-text">
-      <span class="tool-title">Labs and calculators</span>
-      <span class="tool-desc">Hands-on labs (sort a device's parts, pull the plug on a computer, load a
-      battery backup) and calculators for number systems, storage, and download times that show
+      <span class="tool-title">Games, labs, and calculators</span>
+      <span class="tool-desc">Games with a score, practice problems with new numbers every time, hands-on labs
+      (pull the plug on a computer, load a battery backup), and calculators for number systems, storage, and download times that show
       their work step by step, the way the lectures do.</span>
     </span>
   </a>
@@ -98,8 +99,8 @@ format:
       development, data and databases, and security. Along the way it asks where these ideas
       came from, what they mean for us, and who does this work for a living.</p>
       <p>Every lecture follows the same rhythm: a bell ringer to start the conversation,
-      learning outcomes, exam-style checks and discussions along the way, and a glossary at
-      the end for review.</p>
+      learning outcomes, activities and discussions along the way, and a glossary at the end
+      for review. The reading version adds exam-style questions.</p>
     </div>
     <div>
       <h2>About the author</h2>

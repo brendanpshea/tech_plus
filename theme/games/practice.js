@@ -261,6 +261,32 @@
       },
     },
 
+    // Lecture 2, "How to tell which number system you're looking at": read the label, then
+    // convert. The digits alone could be read in more than one base, so the label decides.
+    identify: {
+      title: "Which system is it?",
+      make(r) {
+        const [prefix, name, base] = r.pick([["0b", "binary", 2], ["0o", "octal", 8], ["0x", "hex", 16]]);
+        const digits = base === 2 ? someBits(r, r.int(4, 5)) : `${r.int(1, base === 8 ? 7 : 9)}${r.int(1, 7)}`;
+        const n = parseInt(digits, base);
+        const places = [...digits].map((d, i) => [Number(d), base ** (digits.length - 1 - i)]);
+        const other = { 2: "binary", 8: "octal", 10: "decimal", 16: "hex" };
+        const readable = [10, 16, 8].filter((b) => b !== base && [...digits].every((d) => Number(d) < b));
+        return {
+          text: `A program shows the value ${prefix}${digits}. What is it in decimal?`,
+          unit: "decimal", form: "whole", answer: n,
+          steps: [
+            ["Read the label", `${prefix} in front means ${name}, base ${base}`],
+            ["Multiply each digit by its place value", places.map(([d, p]) => `${d} × ${p}`).join(", ")],
+            ["Add", `${places.map(([d, p]) => d * p).join(" + ")} = ${n}`],
+          ],
+          result: `${prefix}${digits} is ${n}.`,
+          mistakes: distinct(readable.map((b) => [parseInt(digits, b),
+            `That reads the digits as ${other[b]}. The label ${prefix} says ${name}.`])),
+        };
+      },
+    },
+
     // ==== Lecture 3: units of measure ====
 
     // Lecture 3, "How to convert storage units": count the steps, multiply or divide.
@@ -485,6 +511,39 @@
           steps,
           result: `At least ${round3(gbps)} Gbps. Over two-thirds of a link's top speed is a close call.`,
           mistakes,
+        };
+      },
+    },
+
+    // ==== Lecture 6: peripherals and troubleshooting ====
+
+    // Lecture 6, "Worked example: how big a UPS?": add the watts, then divide by 0.8 so the
+    // load is 80% of the rating. The wattages are made up, and the total divides evenly.
+    ups: {
+      title: "How big a UPS?",
+      make(r) {
+        const pc = 10 * r.int(12, 30);
+        const others = r.shuffle([["a monitor", 4 * r.int(5, 12)], ["a laptop", 4 * r.int(11, 18)], ["a router", 4 * r.int(2, 4)], ["an external drive", 4 * r.int(2, 3)]]).slice(0, r.int(1, 2));
+        const load = [["a desktop computer", pc - (pc % 4)], ...others];
+        const total = load.reduce((sum, [, w]) => sum + w, 0);
+        const answer = (total * 10) / 8;
+        const words = load.map(([name, w]) => `${name} (${w} W)`);
+        return {
+          text: `The battery outlets will run ${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}. The load should be no more than 80% of the UPS's watt rating. What is the smallest rating that works?`,
+          unit: "watts",
+          answer,
+          steps: [
+            ["Add the watts on the battery outlets", `${load.map(([, w]) => w).join(" + ")} = ${fmt(total)} W`],
+            ["Divide by 0.8", `${fmt(total)} ÷ 0.8 = ${fmt(answer)} W`],
+            ["Check", `80% of ${fmt(answer)} W is ${fmt(total)} W, the whole load`],
+          ],
+          result: `At least ${fmt(answer)} watts. In a store, take the next size up.`,
+          mistakes: [
+            [total, "That rating would be 100% loaded. Leave room: divide the total by 0.8."],
+            [total * 0.8, "That is 80% of the load, so the UPS would be overloaded. The load is 80% of the rating: divide by 0.8."],
+            [total * 1.2, "Adding 20% isn't quite enough: the load would be over 80% of that rating. Divide by 0.8."],
+            [load[0][1] / 0.8, "That counts only the computer. Add everything on the battery outlets first."],
+          ],
         };
       },
     },

@@ -365,15 +365,15 @@ in Lecture 8.
 ## Problem set
 
 These slides supply the first half of set 4, `techplus_04_operating_systems.json`: 25
-questions plus two scenes with Ada; Lecture 8 supplies the second half. Matching pairs
+questions plus two scenes with Tariq; Lecture 8 supplies the second half. Matching pairs
 each management job with an example of it, and each OS type with a device; multiple
 choice covers the interface idea, what a process is, what happens when RAM is full,
 standard vs. administrator accounts, and "which job is this?" scenarios; ordering puts
 the steps for an app that has stopped responding in order; one numeric question reuses
 slide 13's example with other numbers; cloze covers the definitions. Scenes draw on the game's setting, the office's shared
-front-desk computer: Ada is called over to a slow computer and reads its task-manager
+front-desk computer: Tariq is called over to a slow computer and reads its task-manager
 table before a paired "which task would you end, and what would it cost?" question;
-and Ada sets up accounts for the three people at the desk before a question on what a
+and Tariq sets up accounts for the three people at the desk before a question on what a
 standard account may not do.
 
 ## Draft notes (2026-12-21)
