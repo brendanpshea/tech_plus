@@ -1,0 +1,109 @@
+# File names and paths: Windows naming rules (forbidden characters, reserved names, path length),
+#   macOS and Linux rules, and case sensitivity on each
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slides 8, 9, 10, 12, and the
+#   reading-version .more blocks on relative paths, "..", reserved names, and the path length limit.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file: same conventions as curriculum/data/os-basics.yml (status values, quote
+# normalization, read_via values). Extra read_via value:
+#   local_command = the researcher ran the command in this session's Linux container and read its output.
+# Network: this session could reach raw.githubusercontent.com, github.com (code search) and
+# developer.apple.com only. learn.microsoft.com, bls.gov, man7.org, gnu.org, kernel.org,
+# computerhistory.org, dougengelbart.org and others were refused by the session's network proxy.
+# Downloads were kept in the session's scratchpad (not tracked).
+
+meta:
+  topic: "File naming rules and paths on Windows, macOS, and Linux"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    ms_naming: "Microsoft, 'Naming Files, Paths, and Namespaces' (win32 docs)"
+    ms_maxpath: "Microsoft, 'Maximum Path Length Limitation'"
+    linux_pathlookup: "Linux kernel documentation, 'Pathname lookup'"
+    apple_apfs_faq: "Apple, 'Apple File System Guide: Frequently Asked Questions' (documentation archive)"
+  headline_findings:
+    - "Windows forbids nine characters in a name: < > : \" / \\ | ? * (and the characters with codes 0 to 31)."
+    - "Windows reserves CON, PRN, AUX, NUL, COM1 to COM9 and LPT1 to LPT9, also with an extension (NUL.txt)."
+    - "Windows: 'Do not assume case sensitivity': OSCAR, Oscar and oscar are the same name by default."
+    - "Before Windows 10 version 1607 a path was limited to MAX_PATH, 260 characters; later versions need a setting to remove the limit."
+    - "Linux: a path component is any sequence of non-'/' characters. Tested here: Report.txt and report.txt are two files."
+    - "macOS (APFS): case-insensitive by default; a case-sensitive variant exists."
+
+windows_forbidden_characters:
+  claim: "These characters may not be used in a Windows file or folder name: < > : \" / \\ | ? *"
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/naming-a-file.md]
+  bib_key: ms_naming
+  quote: "Use any character in the current code page for a name, including Unicode characters and characters in the extended character set (128-255), except for the following: The following reserved characters: < (less than) > (greater than) : (colon) \" (double quote) / (forward slash) \\ (backslash) | (vertical bar or pipe) ? (question mark) * (asterisk)"
+  lecture_use: "Slide 12; game naming goal (not in the game as built)."
+
+windows_reserved_names:
+  claim: "Windows reserves some names, even with an extension."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/naming-a-file.md]
+  bib_key: ms_naming
+  quote: "Do not use the following reserved names for the name of a file: CON, PRN, AUX, NUL, COM1, COM2, COM3, COM4, COM5, COM6, COM7, COM8, COM9, ... LPT1, LPT2, ... LPT9 ... Also avoid these names followed immediately by an extension; for example, NUL.txt and NUL.tar.gz are both equivalent to NUL."
+  also_quote: "Do not end a file or directory name with a space or a period. Although the underlying file system may support such names, the Windows shell and user interface does not."
+  lecture_use: "Slide 12 (CON and NUL as examples); reading .more."
+
+windows_case:
+  claim: "Windows treats names that differ only in capital letters as the same name, by default."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/naming-a-file.md]
+  bib_key: ms_naming
+  quote: "Do not assume case sensitivity. For example, consider the names OSCAR, Oscar, and oscar to be the same, even though some file systems (such as a POSIX-compliant file system) may consider them as different. Note that NTFS supports POSIX semantics for case sensitivity but this is not the default behavior."
+
+windows_separators_and_dots:
+  claim: "Windows separates path components with a backslash; '.' means the current folder and '..' the parent folder."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/naming-a-file.md]
+  bib_key: ms_naming
+  quotes:
+    - "Use a backslash (\\) to separate the components of a path."
+    - "Use two consecutive periods (..) as a directory component in a path to represent the parent of the current directory, for example \"..\\temp.txt\"."
+    - "All file systems follow the same general naming conventions for an individual file: a base file name and an optional extension, separated by a period."
+    - "Note that a directory is simply a file with a special attribute designating it as a directory"
+  lecture_use: "Slides 8 and 9; reading .more on relative paths."
+
+windows_path_length:
+  claim: "Older Windows limits a path to 260 characters (MAX_PATH); newer versions can lift it with a setting."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/naming-a-file.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/maximum-file-path-limitation.md
+  bib_key: ms_naming
+  quote: "In editions of Windows before Windows 10 version 1607, the maximum length for a path is MAX_PATH, which is defined as 260 characters. In later versions of Windows, changing a registry key or using the Group Policy tool is required to remove the limit."
+  lecture_use: "Slide 12 ('paths have a length limit'); reading .more gives the number."
+
+linux_components:
+  claim: "On Linux a path is made of '/' separators and components; a component may hold any characters except '/'. Paths that start with '/' start at the root."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/path-lookup.rst]
+  bib_key: linux_pathlookup
+  quote: "They contain two sorts of elements: \"slashes\" that are sequences of one or more \"/\" characters, and \"components\" that are sequences of one or more non-\"/\" characters. These form two kinds of paths. Those that start with slashes are \"absolute\" and start from the filesystem root. The others are \"relative\" and start from the current directory"
+  note: "The rule that the NUL byte is also not allowed is not stated in this passage; the slide says 'only the slash' with 'almost' to stay safe."
+
+linux_case_sensitive:
+  claim: "Linux treats Report.txt and report.txt as two different files."
+  status: confirmed
+  read_via: local_command
+  evidence: "In this session's container (ext4 file system): 'touch Report.txt report.txt; ls' printed both names, Report.txt and report.txt."
+  note: "Shows one Linux system with one file system. Supported also by ms_naming's remark that POSIX-compliant file systems may treat the names as different."
+
+macos_case:
+  claim: "macOS's file system (APFS) ignores case by default; a case-sensitive variant exists."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html]
+  bib_key: apple_apfs_faq
+  quote: "APFS, like HFS+, is case-sensitive on iOS and is available in case-sensitive and case-insensitive variants on macOS, with case-insensitive being the default."
+
+unverified:
+  - "Which characters macOS forbids in a name (the colon in the Finder). No Apple page opened here states it; the slide says only that macOS and Linux forbid fewer characters, and names the Linux rule."
+  - "The 'safe habit' (letters, digits, hyphens, underscores, one dot) is the course's advice, built from the rules above, not a quotation."

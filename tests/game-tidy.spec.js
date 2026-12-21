@@ -7,7 +7,7 @@ const each = (items, f) => Object.fromEntries(items.map((x) => [x.id, f(x)]));
 const archiveBy = (f) => (scn, s) => ({ ...s, archive: each(scn.reports, f) });
 const compressBy = (f) => (scn, s) => ({ ...s, compress: each(scn.room, f) });
 const permsAre = (p) => (scn, s) => ({ ...s, perms: { ...s.perms, ...p } });
-const SHRINKS = ["txt", "docx", "xlsx"];
+const SHRINKS = ["txt", "csv", "log"];
 const byId = (scn, id) => scn.room.find((f) => f.id === id);
 
 module.exports = {
@@ -45,8 +45,8 @@ module.exports = {
     "no access except Accounts": permsAre({ staff: "none", sales: "none", user: "none" }),
   },
   seldom: {
-    "compress every document, spreadsheet, and text file": [compressBy((f) => SHRINKS.includes(f.ext)), 0.5],
-    "compress the files by size, biggest document first": [(scn, s) => {
+    "compress every plain text file": [compressBy((f) => SHRINKS.includes(f.ext)), 0.5],
+    "compress the files by size, biggest text file first": [(scn, s) => {
       const docs = scn.room.filter((f) => SHRINKS.includes(f.ext)).sort((a, b) => b.mb - a.mb);
       let sum = 0; const take = [];
       docs.forEach((f) => { if (sum < scn.target) { take.push(f.id); sum += T.saves(f); } });

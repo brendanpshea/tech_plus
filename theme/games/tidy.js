@@ -41,16 +41,17 @@
     end: 1,           // ending a task
   };
   const SAVES = { shrinks: 0.6, hardly: 0.03 }; // the share of a file's size that compressing frees
-  const SHRINKS = ["txt", "docx", "xlsx"];
-  const KINDS = { txt: "Text", docx: "Document", xlsx: "Spreadsheet", jpg: "Picture", mp3: "Sound", mp4: "Video", zip: "Compressed folder" };
-  const APP = { txt: "Text editor", docx: "Word processor", xlsx: "Spreadsheets" };
+  // Plain text shrinks. A .docx or .xlsx is already a compressed (ZIP) file, so it does not.
+  const SHRINKS = ["txt", "csv", "log"];
+  const KINDS = { txt: "Text", csv: "Data in plain text", log: "Log in plain text", docx: "Document", xlsx: "Spreadsheet", jpg: "Picture", mp3: "Sound", mp4: "Video", zip: "Compressed folder" };
+  const APP = { txt: "Text editor", log: "Text editor", csv: "Spreadsheets", docx: "Word processor", xlsx: "Spreadsheets" };
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   const RULES = {
     date: "Properties and a dir listing show the date a file was last changed. A name can say any year. The date is what counts.",
     hidden: "A hidden file is left out of a normal listing. The switch \"show hidden items\" (or dir /a) lists it.",
     ext: "The extension says what kind of file it is, and the OS opens the file with the app for that extension. Renaming the extension does not change the contents.",
-    compress: "Documents, spreadsheets, and text shrink a lot when compressed. A file that is already compressed (.jpg, .mp4, .zip) hardly shrinks.",
+    compress: "Plain text (.txt, .csv, .log) shrinks a lot when compressed. A file that is already compressed (.jpg, .mp4, .zip, and also .docx and .xlsx) hardly shrinks.",
     extract: "A compressed file must be extracted before it is used.",
     perms: "To find what a person may do: find their own entry, add every group they belong to, and read what the entries allow. On Windows a deny entry wins.",
     inuse: "While a process has a file open, Windows may refuse to move, rename, or delete it, and says the file is in use.",
@@ -74,7 +75,7 @@
   const OLD = ["final-version.docx", "latest-prices.xlsx", "client-list.xlsx", "meeting-notes.txt", "new-layout.docx", "stock-check.xlsx"];
   const HIDDEN = ["supplier-terms.docx", "price-list.xlsx", "staff-contacts.xlsx"];
   const FRESH = ["this-week.txt", "orders-open.xlsx", "staff-rota.xlsx", "daily-sales.xlsx", "news.txt"];
-  const DOCS = ["client-letters.docx", "accounts-2024.xlsx", "mail-export.txt", "orders-log.xlsx", "handbook-drafts.docx", "stock-history.xlsx"];
+  const DOCS = ["client-letters.txt", "accounts-2024.csv", "mail-export.txt", "orders-log.csv", "web-server.log", "stock-history.csv"];
   const VIDEOS = ["open-day.mp4", "training-films.mp4", "shop-tour.mp4"];
   const ZIPS = ["photos-backup.zip", "old-site.zip"];
   const NOTES = ["meeting-notes.txt", "supplier-list.txt", "camera-guide.txt", "shop-rules.txt"];
@@ -518,7 +519,7 @@
       ...scn.reports.map((f) => `  ${f.id}: ${f.name}, ${kbs(f.kb)}, last changed ${when(f.date)}${f.hidden ? " (hidden: not in a normal listing)" : ""}`),
       "", `PHOTOS (setup.photo: { file: a file name or "none", ext: "txt", "jpg", "docx", "mp3", or "zip" }). Changing an extension takes ${COST.rename} minute. ${scn.photo.who} says: "I renamed the team photo from the camera. Now it opens as scrambled text."`,
       ...scn.photo.files.map((f) => `  ${f.name}, ${KINDS[f.ext]}, ${kbs(f.kb)}`),
-      "", `PROJECTS (setup.compress: true to compress a file, for each id). Compressing a document, spreadsheet, or text file frees about ${Math.round(SAVES.shrinks * 100)}% of its size. Compressing a file that is already compressed frees about ${Math.round(SAVES.hardly * 100)}%. It takes ${COST.compressMb} MB per minute. A compressed file must be extracted when someone opens it (${COST.extract} minutes). ${scn.asker} will open ${scn.room.find((f) => f.asked).name} today.`,
+      "", `PROJECTS (setup.compress: true to compress a file, for each id). Compressing a plain text file (.txt, .csv, .log) frees about ${Math.round(SAVES.shrinks * 100)}% of its size. Compressing a file that is already compressed frees about ${Math.round(SAVES.hardly * 100)}%. It takes ${COST.compressMb} MB per minute. A compressed file must be extracted when someone opens it (${COST.extract} minutes). ${scn.asker} will open ${scn.room.find((f) => f.asked).name} today.`,
       ...scn.room.map(row),
       "", `INVOICES (setup.perms: "none", "read", "write", or "deny" for each entry; deny blocks changes). Changing an entry takes ${COST.perm} minute. Who is in which group:`,
       `  Accounts: ${list(scn.people.filter((p) => p.groups.includes("accounts")).map((p) => p.name))}. Sales: ${list(scn.people.filter((p) => p.groups.includes("sales")).map((p) => p.name))}. Staff: everyone (${list(scn.people.map((p) => p.name))}).`,
@@ -533,7 +534,7 @@
     box.append(
       el("p", { text: `A small office keeps its work in one shared folder, and nobody has tidied it for two years. You look after the computers. The office manager has left four jobs for today. Plan the clean-up, then run it. You will be called over when something goes wrong. A clean run does all four jobs, with no damage, in ${scn.par} minutes or fewer.` }),
       el("ol", { class: "tidy-goals" }, goals(scn).map((g) => el("li", { text: g }))),
-      el("p", { class: "run-facts", text: "The plan below is the office manager's first idea: tidy everything, and compress every document." }),
+      el("p", { class: "run-facts", text: "The plan below is the office manager's first idea: tidy everything, and compress every text file." }),
     );
   }
 
@@ -574,7 +575,7 @@
           [["none", "No file"], ...texts.map((f) => [f.name, f.name])], () => setup.photo.file, (v) => { setup.photo.file = v; }, "File to rename")]),
         el("label", { class: "tidy-field" }, [el("span", { text: "to: " }), w.select(extChoices, () => setup.photo.ext, (v) => { setup.photo.ext = v; }, "New extension")])]),
       w.panel("Projects: free some room", "compression", [
-        w.note(`Free at least ${mb(scn.target)}. Compressing a document, spreadsheet, or text file frees about ${Math.round(SAVES.shrinks * 100)}% of its size. Compressing a file that is already compressed frees about ${Math.round(SAVES.hardly * 100)}%. It takes one minute for each ${COST.compressMb} MB. A compressed file must be extracted when someone opens it (${COST.extract} minutes). ${scn.asker} will open ${scn.room.find((f) => f.asked).name} today.`),
+        w.note(`Free at least ${mb(scn.target)}. Compressing a plain text file (.txt, .csv, .log) frees about ${Math.round(SAVES.shrinks * 100)}% of its size. Compressing a file that is already compressed frees about ${Math.round(SAVES.hardly * 100)}%. It takes one minute for each ${COST.compressMb} MB. A compressed file must be extracted when someone opens it (${COST.extract} minutes). ${scn.asker} will open ${scn.room.find((f) => f.asked).name} today.`),
         w.table(["Name", "Kind", "Size", "Do"], scn.room.map((f) => [f.name, KINDS[f.ext], mb(f.mb),
           w.select([[false, "Leave it"], [true, "Compress it"]], () => setup.compress[f.id], (v) => { setup.compress[f.id] = v; showMinutes(); }, `What to do with ${f.name}`)])),
         minutesLine]),

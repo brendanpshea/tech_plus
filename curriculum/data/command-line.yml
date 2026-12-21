@@ -1,0 +1,108 @@
+# The command line: the commands on slide 27, what dir and ls show, deleting, tasklist/taskkill and
+#   ps/kill, hidden files, and the "file in use" error
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slides 13, 23, 26, 27, 28, and
+#   the reading-version .more blocks on taskkill and kill, and PowerShell.
+# Prepared 2026-12-21. Conventions and network: as curriculum/data/file-names.yml.
+# No Windows machine was available, so no Windows session was typed. Slide 28 shows the commands, and
+# says what comes back in the words of Microsoft's command reference; it prints no output.
+
+meta:
+  topic: "Windows commands and their macOS/Linux counterparts"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    ms_cmd_dir: "Microsoft, 'dir' command reference"
+    ms_cmd_cd: "Microsoft, 'cd'"
+    ms_cmd_mkdir: "Microsoft, 'mkdir'"
+    ms_cmd_copy: "Microsoft, 'copy'"
+    ms_cmd_move: "Microsoft, 'move'"
+    ms_cmd_ren: "Microsoft, 'ren'"
+    ms_cmd_del: "Microsoft, 'del'"
+    ms_cmd_tasklist: "Microsoft, 'tasklist'"
+    ms_cmd_taskkill: "Microsoft, 'taskkill'"
+    ms_errcodes: "Microsoft, 'System Error Codes (0-499)'"
+    ps_aliases: "Microsoft, 'about_Aliases' (PowerShell 7.5)"
+    gnu_coreutils: "GNU Coreutils manual"
+    apple_cmdprimer: "Apple, 'Command Line Primer' (Shell Scripting Primer, documentation archive)"
+  source_base: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/<command>.md"
+
+windows_commands:   # quotes are each page's first line
+  dir:
+    quote: "Displays a list of a directory's files and subdirectories. If used without parameters, this command displays the disk's volume label and serial number, followed by a list of directories and files on the disk (including their names and the date and time each was last modified). For files, this command displays the name extension and the size in bytes. This command also displays the total number of files and directories listed, their cumulative size, and the free space (in bytes) remaining on the disk."
+    hidden: "/a ... If you don't use this parameter, the command displays the names of all files except hidden and system files. If you use this parameter without specifying any attributes, the command displays the names of all files, including hidden and system files."
+  cd: "Displays the name of the current directory or changes the current directory."
+  mkdir: "Creates a directory or subdirectory."
+  copy: "Copies one or more files from one location to another."
+  move: "Moves one or more files from one directory to another directory."
+  ren:
+    quote: "Renames files or directories."
+    limit: "You can't specify a new drive or path when renaming files. You also can't use this command to rename files across drives or to move files to a different directory."
+  del:
+    quote: "Deletes one or more files."
+    warning: "If you use del to delete a file from your disk, you can't retrieve it."
+  tasklist: "Displays a list of currently running processes on the local computer or on a remote computer."
+  taskkill:
+    quote: "Ends one or more tasks or processes. Processes can be ended by process ID or image name. You can use the tasklist command command to determine the process ID (PID) for the process to be ended."
+    options: "/pid <processID> ... /im <imagename> ... /f Specifies that processes be forcefully ended. ... /t Ends the specified process and any child processes started by it."
+  attrib: "Displays, sets, or removes attributes assigned to files or directories."
+  status: confirmed
+  read_via: github_source
+
+two_shells:
+  claim: "Windows has two command lines: Command Prompt (the Command shell) and PowerShell; PowerShell also accepts ls and dir."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/windows-commands.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/main/reference/7.5/Microsoft.PowerShell.Core/About/about_Aliases.md
+  quotes:
+    - "Windows has two command-line shells: the Command shell and PowerShell. Each shell is a software program that provides direct communication between you and the operating system or application"
+    - "PowerShell includes a set of built-in aliases, including cd and chdir for the Set-Location cmdlet, ls and dir on Windows and dir on Linux and macOS for the Get-ChildItem cmdlet. (ps_aliases)"
+
+macos_linux_commands:
+  claim: "ls lists, cp copies, mv moves or renames, rm removes, mkdir makes folders; ls -a also lists names that start with a dot; ps lists processes and kill ends one."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/coreutils/coreutils/master/doc/coreutils.texi]
+  bib_key: gnu_coreutils
+  quotes:
+    - "ls: List directory contents"
+    - "cp: Copy files and directories"
+    - "mv: Move (rename) files ... mv moves or renames files (or directories)."
+    - "rm: Remove files or directories ... rm removes each given file."
+    - "mkdir: Make directories"
+    - "-a --all In directories, do not ignore file names that start with '.'."
+    - "Warning: If you use rm to remove a file, it is usually possible to recover the contents of that file. If you want more assurance that the contents are unrecoverable, consider using shred."
+  local_command: "In this container: 'ps --version' printed 'ps from procps-ng 4.0.4'; '/bin/kill --help' printed 'Usage: kill [options] <pid> [...]'. Coreutils' manual lists kill as 'Send a signal to processes'."
+  note: "The rm warning is about recovery by special tools, not a recycle bin. The slide states only Microsoft's del warning; it does not claim rm skips a trash folder."
+
+hidden_by_dot:
+  claim: "On macOS and Linux, a name that starts with a dot is left out of a normal ls listing."
+  status: confirmed
+  read_via: local_command
+  evidence: "touch .settings.ini; ls printed only Report.txt and report.txt; ls -a printed . .. .settings.ini Report.txt report.txt."
+  bib_key: gnu_coreutils
+
+file_in_use:
+  claim: "When another process has a file open, Windows can refuse to use it, with the message 'The process cannot access the file because it is being used by another process.'"
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Debug/system-error-codes--0-499-.md]
+  bib_key: ms_errcodes
+  quote: "ERROR_SHARING_VIOLATION 32 (0x20) The process cannot access the file because it is being used by another process."
+  note: "Whether a move, rename, or delete is refused depends on how the other process opened the file (share mode). The slide says 'Windows may refuse'. File Explorer's own dialog wording ('File In Use') was not opened in a source; the slide quotes the system error text only."
+
+prompt_and_terminal:
+  claim: "On a Mac, people reach the command line through the Terminal app; each Terminal window runs a shell."
+  status: confirmed
+  read_via: raw_html
+  source_urls: [https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/CommandLInePrimer/CommandLine.html]
+  bib_key: apple_cmdprimer
+  quotes:
+    - "most users interact with a command-line environment using the Terminal application"
+    - "Each Terminal window or SSH connection provides access to the input and output of a shell process."
+
+unverified:
+  - "The exact text a Windows session prints for slide 28: no Windows machine was available. Slide 28 shows commands and describes the replies from ms_cmd_dir; it prints no output lines."
+  - "That 'rm' and 'del' skip the recycle bin: Microsoft states del files cannot be retrieved; nothing opened here mentions a recycle bin for rm. Slide 28 quotes del only."
+  - "Zipping at a command line (tar, zip). Cut."

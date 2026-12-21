@@ -355,6 +355,90 @@ reads a product's license card aloud on the day a new hire starts, before a pair
 many seats does the office need now?" question. "May the office do this?" rulings, the
 first draft's game, live here as multiple-choice questions.
 
+## Draft notes (2026-12-21)
+
+The first draft is `lectures/09-applications-and-licensing.qmd`: 41 slides (the plan's 39,
+with the break-even method split into a "How to" slide and a worked example as the
+template asks, and a third glossary slide). Research is in `curriculum/data/`
+(`software-categories.yml`, `software-licensing.yml`, `open-letter.yml`); new diagrams are
+`diagrams/doc_sharing.py` (D2) and `diagrams/breakeven.py` (D3); D1 is
+`sprite_row.py collab-devices` and `call-devices`. What changed from the table above, and
+why:
+
+- **Research reach.** Only GitHub-hosted text (raw.githubusercontent.com and GitHub code
+  search), developer.android.com and developer.apple.com could be reached. opensource.org,
+  gnu.org, fcc.gov, ftc.gov, bsa.org, bls.gov, Microsoft Learn and Support, Wikimedia
+  Commons and every archive were refused. Microsoft Learn text was read from MicrosoftDocs
+  source files; gnu.org pages from a snapshot (getsentry/fsf-philosophy); one real EULA
+  (Tecplot) from a copy kept in a Linux package overlay; the 1976 letter from two
+  transcriptions that agree. Each such source says so in `refs.bib` and its data file.
+  Every claim that could not be opened is listed under `unverified:` in its data file.
+- **Slide 1:** the title slide reads "Software at Work" (the long title wrapped off the
+  slide); the full title is in the outline and the plan.
+- **Slide 7:** examples and file types sourced from Microsoft's suite module and
+  LibreOffice's type definitions. "A grid that recalculates" is the course's gloss. The
+  table now names the three file types the game's client sends (.vsdx, .odg, .svg), and
+  a source line says an office suite covers several kinds under one license.
+- **Slide 11:** retitled "Collaboration software lets people work together" to fit.
+- **Slide 13:** "recording" was cut (no source). VoIP is sourced to Microsoft's call
+  quality page; the FCC page could not be reached.
+- **Slide 14:** sourced to Microsoft (one-time suite: files shared "through traditional
+  methods like email") and Nextcloud (version history, view or edit links).
+- **Slide 16:** the scam warning is quoted from RustDesk's own app text; the FTC and
+  Microsoft scam pages could not be reached.
+- **Slide 19:** the legal basis is GitHub's statement of the copyright default; no
+  statute is named. "Licensed, not sold" is quoted from a real EULA.
+- **Slide 20:** examples changed to ones with an opened source (Windows and Microsoft
+  Office; Linux, LibreOffice, Chromium); Photoshop and Firefox dropped. The support row
+  is sourced (a EULA tying support to a subscription; the FSF on paid support;
+  Nextcloud's enterprise subscription). The Open Source Definition is not quoted.
+- **Slide 21:** the letter is quoted from transcriptions, dated February 3, 1976. Not
+  stated: where it was printed (Homebrew newsletter), the replies, the day of the GNU
+  announcement. Dates used: 1983 (the movement), 1984 (GNU begun), 1989 (GPL version 1).
+  No image: P26 is dropped (no copy with a clear license could be opened), P25 is needed.
+- **Slide 22:** open question 1 is settled by Microsoft's own wording: one product is
+  both a "one-time purchase" and "perpetual use." An exam tip says so.
+- **Slides 23 to 25:** the method, then the worked example, then "Your turn." The
+  `breakeven` practice problem does not exist in `theme/games/practice.js` (not part of
+  this draft's files), so "Your turn" is one fixed problem ($150 or $6.49 a month,
+  month 24) with the answer on a click and a TODO comment. The reading-only check uses a
+  second fixed problem ($99 or $4.99, month 20). Prices are illustrative (open
+  question 5); no real price was reachable.
+- **Slide 26:** "keys are resold, shared, and generated" softened to "a key can be
+  shared or copied"; the serial number is the course's gloss beside Microsoft's
+  "product key or serial number."
+- **Slide 27:** per-person and per-device seats, and whether a seat can pass to a new
+  person, sourced to Microsoft (per device vs. user-based) and the EULA. "Seat" is the
+  course's word; no source opened uses it.
+- **Slide 29:** no malware or audit figures (none reachable). The audit right is quoted
+  from the EULA; "pays for each missing seat plus a charge" is stated as the game's rule.
+- **Slide 33:** BLS figures from `bls-computer-it-occupations.yml` (accessed
+  2026-10-22); bls.gov could not be reached to re-check them. "What they do" has no
+  source.
+- **Slide 35:** the smartphone prop is used directly; a `sprite_row.py` card of one
+  phone left it tiny.
+- **Glossary:** three slides of combined entries, including GUI, CLI, OS, and GPL.
+
+**What the game uses that no slide teaches.** The game's own facts explain its rates
+(your time at $40 an hour, the audit charge, the lean target). Not on a slide: the file
+types .pdf and .png on two catalog cards (never judged), and "person-month" in the run
+summary. A support plan priced per person is on slide 20 only as "a support plan"; the
+per-person price is printed on the game's card.
+
+**Images still needed.** G1 and G2 are prompts in `images/sheets/s13-l09-scenes.md`
+(s12 was taken by Lecture 8), with a spare history tile and a spare office tile. The
+title uses the office worker sprite meanwhile; slides 21 and 33 have no art.
+
+**Photos needed.**
+
+| ID | Slide | Search terms | Licence needed |
+|---|---|---|---|
+| P25 | 21 | "Altair 8800" computer, front panel, Wikimedia Commons or a museum's open-access collection | CC BY, CC BY-SA, CC0, or public domain; record the source and the creator |
+| P26 | 21 | dropped: "Open Letter to Hobbyists" as printed in the Homebrew Computer Club newsletter, only if a copy with a clear license is found | the same |
+
+**Not built:** the `breakeven` practice problem and its test (`tests/game-practice-l09.test.js`);
+problem set 5's first half.
+
 ## Open questions
 
 1. **One-time purchase vs. perpetual.** CompTIA lists them as two things; in practice a

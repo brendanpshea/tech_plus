@@ -9,7 +9,7 @@ const kit = require("./run-kit.js");
 const spec = require("./game-tidy.spec.js");
 
 const { games, day, share } = kit.check(T, spec);
-const SHRINKS = ["txt", "docx", "xlsx"];
+const SHRINKS = ["txt", "csv", "log"];
 
 test("the minutes target is the best run's minutes plus a little slack", () => {
   games.forEach(({ scn, best }) => {

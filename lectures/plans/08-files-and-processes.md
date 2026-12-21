@@ -422,3 +422,78 @@ has it open) and what to check before ending that process.
    Windows command (`tar`) needs a source and an explanation. Recommended: keep
    "Compress" in the file pane, as in File Explorer, and put the commands in the
    reading if the research file can cite them.
+
+## Draft notes (2026-12-21)
+
+The first draft is `lectures/08-files-and-processes.qmd`: 40 slides, as planned (Reveal
+counts 40; four reading-only checks are off the slides). What changed from the table
+above, and why:
+
+- **Research reach.** The drafting session could open raw.githubusercontent.com,
+  github.com (code search) and developer.apple.com only; WebFetch hit the same wall.
+  Microsoft Learn pages were read from their MicrosoftDocs source files, the Linux
+  kernel's and GNU Coreutils' documentation from their GitHub trees. Six research
+  files: `file-names`, `file-types`, `permissions`, `os-components`, `command-line`,
+  `gui-history` (all in `curriculum/data/`), each with an `unverified:` list.
+- **Slide 14, and a fault in the game.** Measured in this session (method in
+  `file-types.yml`, `zip_savings_measured`): zipping saved 61% on a `.txt` file and 73%
+  on a `.csv`, but 5% on a `.docx`, 1% on a `.xlsx`, 3% on a `.jpg`, 2% on an `.mp3`,
+  0% on a `.png` and an `.mp4`. Microsoft confirms that Open XML files are already ZIP
+  packages. The slide says so, and D3 draws the measured bars (it does not draw the
+  planned lossless/lossy picture). **`theme/games/tidy.js` treats `.docx` and `.xlsx` as
+  files that shrink by 60%** (`SHRINKS`, `RULES.compress`); it needs the shrinking files
+  to be text (`.txt`, `.csv`) instead.
+- **Slide 5** says the answer comes in Part 3 (slide 23 sits there).
+- **Slide 9:** the worked example is a `.steps` table with the path written above it;
+  the highlighted tree (`folder-tree-path.webp`) is in the reading.
+- **Slide 10:** `practice path` is not built (`theme/` was out of bounds for this
+  draft), so the slide is a paired exercise on each student's own file, which still
+  passes the "own answer" test. A TODO marks where the practice block goes.
+- **Slide 11:** a line for the game's renamed photo (a 3-megabyte "text" file among
+  `IMG_` photos); the reasoning is in the reading.
+- **Slide 12:** macOS's forbidden characters cut (no source); the table says
+  "Linux: only `/`", and macOS ignores capitals by default (Apple's APFS FAQ).
+- **Slide 13:** "Get Info" and "right-click" cut (no source); "show hidden items" kept
+  as the game's word.
+- **Slide 15:** whole-drive encryption, BitLocker and FileVault cut (no source opened);
+  Windows' Encrypted File System is the sourced example.
+- **Slide 17:** the SID's example form cut; "renaming keeps permissions" is in the
+  reading, worded as following from the SID.
+- **Slide 18:** `practice perms` is not built; the slide carries the worked example and
+  one fixed "Your turn" with the answer on a click. A TODO marks it.
+- **Slide 21:** the update service became the time service (sourced); D6 names the
+  print spooler and the time service.
+- **Slide 22:** Settings and backup dropped from the utilities (no source).
+- **Slide 23:** the "in use" line rests on Windows' error text for a sharing violation;
+  File Explorer's dialog wording was not opened.
+- **Slide 25:** retitled "Did the mouse and windows come before the Macintosh?". No
+  source for Engelbart's demonstration, the Alto, the PARC visit, or the Macintosh and
+  Windows years could be opened. The slide tells "the story usually told," says the
+  course could not check it, gives the one sourced fact (MacPaint, copyright 1984, from
+  the Computer History Museum's release), and asks students to find two sources for
+  the date. No art.
+- **Slide 28:** no Windows machine, so no output is printed: the table gives each
+  command and what comes back, in the words of Microsoft's command reference. The
+  claim that `rm` skips a recycle bin is not made; only `del` ("you can't retrieve it").
+- **Slide 31:** the Bureau of Labor Statistics figures come from
+  `bls-computer-it-occupations.yml` (accessed 2026-10-22); bls.gov could not be reached
+  to re-check them. "What they do" has no source.
+- **Glossary:** terms merged into 18 entries on three slides.
+- **Not built:** practice `path` and `perms`, and the Help Desk ticket "I can't open the
+  file my teacher sent" (all in `theme/games/`, outside this draft's reach), and the
+  reading-only Help Desk game that would use the ticket; problem set 4's second half.
+- **Images:** G1, G2 and a spare history tile are prompts in
+  `images/sheets/s12-l08-scenes.md`. The title shows the Technician sprite and the
+  career slide the stock server rack meanwhile; slide 25 has no art.
+
+**Photos needed:**
+
+| ID | Slide | Search terms | Licence needed |
+|---|---|---|---|
+| P23 | 25 | "Engelbart first mouse prototype wooden", "SRI computer mouse 1964 prototype" | public domain or CC BY / CC BY-SA, with a credit file; an object, not a person |
+| P24 (optional) | 25 (reading) | "Xerox Alto computer museum" | the same |
+
+**What the game uses that no slide teaches, or teaches differently:**
+- the 60% saving for `.docx` and `.xlsx` (the slides teach that they hardly shrink;
+  the game must change, not the slide);
+- the minutes each action costs (the game's own rules, stated in its panels).

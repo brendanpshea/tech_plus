@@ -1,0 +1,205 @@
+# Kinds of software in Tech+ 3.3: productivity, collaboration, instant messaging, web browsing,
+#   and remote support
+#   for the lecture "Software at Work: Productivity, Collaboration, and Licensing" (Lecture 9):
+#   slides 7 to 16, and the reading-version .more blocks on file types, version history, and
+#   synchronous and asynchronous tools.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# How to read this file
+#   - Same conventions as curriculum/data/os-basics.yml. Every factual item carries source_urls.
+#   - status: confirmed   = read in the cited source's text as `read_via` describes
+#   - status: computed    = an inference made by the researcher (Claude) from confirmed items
+#   - status: unverified  = could not be checked against a source opened in this session; do NOT
+#                           state in the lecture as fact. Collected in `unverified` at the end.
+#   - Text in `quote` fields is copied from the source. Normalizations only: curly quotes and
+#     dashes converted to ASCII, extra whitespace collapsed, Markdown link syntax dropped.
+#   - read_via values:
+#       github_source = the Markdown or source file that a published page is built from, read from
+#                       raw.githubusercontent.com. Microsoft Learn text comes from Microsoft's
+#                       public MicrosoftDocs repositories; the published learn.microsoft.com URL
+#                       was NOT opened.
+#       raw_html      = the page's HTML, fetched with curl and read as text
+#   - Network: this session could reach only raw.githubusercontent.com, developer.android.com and
+#     developer.apple.com (and the GitHub code search API). learn.microsoft.com,
+#     support.microsoft.com, fcc.gov, ftc.gov, opensource.org, gnu.org, bls.gov, Wikimedia
+#     Commons and every other host tried were refused by the session's network proxy. WebSearch
+#     result summaries were used only to find pages, never as a source.
+#   - Product names are examples only. No source here ranks one product above another.
+
+meta:
+  topic: "What each kind of software in Tech+ 3.3 is for, with examples"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  audience: late high school / early college
+  suggested_bib_keys:
+    ms_ohb2024: "Microsoft Learn training module, 'Introduction to Office Home & Business 2024' (units 2 to 4)"
+    libreoffice_readme: "The Document Foundation, LibreOffice core README"
+    lo_visio: "LibreOffice source, filter type definitions (file extensions for Visio and OpenDocument drawings)"
+    drawio_readme: "draw.io README"
+    thunderbird_android: "Thunderbird for Android README"
+    jitsi_meet: "Jitsi Meet README"
+    acs_voip: "Microsoft, 'Troubleshoot VoIP call quality' (Azure Communication Services)"
+    nextcloud_manual: "Nextcloud user manual: introduction, version control, sharing"
+    matrix_im: "Matrix specification, client-server API modules 'Instant Messaging' and 'Presence'"
+    chromium_readme: "Chromium README"
+    rustdesk_scam: "RustDesk, the app's own scam warning (English strings file)"
+
+productivity:
+  claim: "Word processing makes documents; a spreadsheet does data, budgets, and charts; presentation software makes slides; one maker's suite lists email and calendar as a separate app."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/2-what-is-microsoft-office-home-and-business-2024.md
+  bib_key: ms_ohb2024
+  quotes:
+    - "Word | Document creation and editing | Writing reports, formatting resumes, creating templates"
+    - "Excel | Data analysis and visualization | Building budgets, tracking expenses, creating charts"
+    - "PowerPoint | Presentation development | Designing pitch decks, training slides, visual storytelling"
+    - "Outlook | Email and calendar management | Organizing meetings, tracking tasks, sending/receiving mail"
+  note: "'A grid that recalculates when a number changes' on slide 7 is the course's plain gloss of a spreadsheet; no source opened states it in those words (see unverified)."
+
+office_suite_open_source:
+  claim: "LibreOffice is an open source office suite, free to download, use, and distribute."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/LibreOffice/core/master/README.md]
+  bib_key: libreoffice_readme
+  quote: "LibreOffice is an integrated office suite based on copyleft licenses and compatible with most document formats and standards. ... LibreOffice is open source, and free to download, use and distribute."
+
+diagramming:
+  claim: "Diagramming software draws diagrams; draw.io is one, and it is open source under the Apache License 2.0."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/jgraph/drawio/dev/README.md]
+  bib_key: drawio_readme
+  quotes:
+    - "draw.io is a configurable diagramming and whiteboarding application"
+    - "The source code in this repository is licensed under the Apache License 2.0."
+    - "Note that draw.io does not support real-time collaborative editing in this version, currently."
+  note: "Flowcharts, floor plans, and network diagrams as examples of diagrams are the course's examples."
+
+file_types:
+  claim: ".odt, .ods, .odp and .odg are the OpenDocument text, spreadsheet, presentation and drawing types; .vsdx (with .vsd and others) is Microsoft Visio's; .svg is Scalable Vector Graphics."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/writer8.xcu
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/calc8.xcu
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/impress8.xcu
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/draw8.xcu
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/draw_Visio_Document.xcu
+    - https://raw.githubusercontent.com/LibreOffice/core/master/filter/source/config/fragments/types/svg_Scalable_Vector_Graphics.xcu
+  bib_key: lo_visio
+  quotes:
+    - "writer8: Extensions odt; MediaType application/vnd.oasis.opendocument.text"
+    - "calc8: Extensions ods; MediaType application/vnd.oasis.opendocument.spreadsheet"
+    - "impress8: Extensions odp; MediaType application/vnd.oasis.opendocument.presentation"
+    - "draw8: Extensions odg; MediaType application/vnd.oasis.opendocument.graphics"
+    - "draw_Visio_Document: Extensions vdx vsd vsdm vsdx vstx; MediaType application/vnd.visio; UIName Microsoft Visio"
+    - "svg_Scalable_Vector_Graphics: Extensions svg; UIName SVG - Scalable Vector Graphics"
+  note: "Quotes are the property values in LibreOffice's XML type definitions, joined into a line. .docx, .xlsx and .pptx as Word, Excel and PowerPoint types are not quoted from a source opened here; the lecture names them as Lecture 8's file extensions (see unverified)."
+
+email_client:
+  claim: "An email client app can manage several email accounts in one app."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/thunderbird/thunderbird-android/main/README.md]
+  bib_key: thunderbird_android
+  quote: "Thunderbird for Android is a powerful, privacy-focused email app. Effortlessly manage multiple email accounts from one app, with a Unified Inbox option for maximum productivity."
+
+conferencing:
+  claim: "Conferencing software carries audio and video, with content (screen) sharing and chat; it can run in a browser."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/jitsi/jitsi-meet/master/README.md]
+  bib_key: jitsi_meet
+  quotes:
+    - "Jitsi Meet is a set of Open Source projects which empower users to use and deploy video conferencing platforms with state-of-the-art video quality and features."
+    - "HD audio and video"
+    - "Content sharing"
+    - "Chat with private conversations"
+    - "Using Jitsi Meet is straightforward, as it's browser based."
+
+voip:
+  claim: "VoIP is Voice over Internet Protocol; call quality depends on available bandwidth and other network conditions."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/communication-services/concepts/voice-video-calling/troubleshoot-web-voip-quality.md
+  bib_key: acs_voip
+  quote: "This article describes how to troubleshoot and improve web Voice over Internet Protocol (VoIP) call quality in Azure Communication Services. ... Four network parameters can affect quality in calls: available bandwidth, round-trip time (RTT), packet loss, and jitter."
+  note: "'Sends your voice as data, not over a phone line' is the course's plain gloss of the name; the FCC's VoIP page could not be reached. Recording in conferencing software is not sourced (see unverified)."
+
+document_sharing:
+  claim: "A shared file is kept on a server; earlier versions are kept and can be restored; a share link can be read only or allow editing; an online workspace keeps files in sync across a team's devices."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/nextcloud/documentation/master/user_manual/files/version_control.rst
+    - https://raw.githubusercontent.com/nextcloud/documentation/master/user_manual/files/sharing.rst
+    - https://raw.githubusercontent.com/nextcloud/documentation/master/user_manual/index.rst
+  bib_key: nextcloud_manual
+  quotes:
+    - "Whenever a file is changed on the server or uploaded again by a client, Nextcloud keeps the previous content as a version so you can restore it later."
+    - "Read only to allow viewing and downloading"
+    - "Allow upload and editing"
+    - "For public file shares, you may allow editing the file with one of Nextcloud's collaborative editing solutions"
+    - "Nextcloud is open source file sync and share software"
+
+attachments_vs_shared:
+  claim: "A suite without cloud services does not support real-time collaboration; its files are shared 'through traditional methods like email'. The subscription edition adds real-time collaboration and cloud file sharing."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/2-what-is-microsoft-office-home-and-business-2024.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/device-partner-university/introduction-to-office-home-and-business-2024/includes/4-when-to-use-microsoft-office-home-and-business-2024.md
+  bib_key: ms_ohb2024
+  quotes:
+    - "Unlike Microsoft 365, Office Home & Business 2024 doesn't include cloud services such as Teams, OneDrive, or Exchange Online. Real-time collaboration and automatic file synchronization aren't supported, making this edition best suited for organizations where day-to-day work is performed on local devices and files are shared through traditional methods like email or local storage."
+    - "Not ideal for ... Distributed teams needing cloud file sync"
+  note: "That attached copies 'drift apart' is the course's own reasoning from this (computed)."
+
+instant_messaging:
+  claim: "Instant messaging sends human-readable messages to a room; presence shows whether a user is online."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/matrix-org/matrix-spec/main/content/client-server-api/modules/instant_messaging.md
+    - https://raw.githubusercontent.com/matrix-org/matrix-spec/main/content/client-server-api/modules/presence.md
+  bib_key: matrix_im
+  quotes:
+    - "This module adds support for sending human-readable messages to a room."
+    - "Each user has the concept of presence information. This encodes: Whether the user is currently online; How recently the user was last active"
+  note: "'Less of a record than email' is the course's comparison, not a source's; kept as advice, see unverified."
+
+web_browser:
+  claim: "Chromium is an open-source browser project."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/chromium/chromium/main/README.md]
+  bib_key: chromium_readme
+  quote: "Chromium is an open-source browser project that aims to build a safer, faster, and more stable way for all users to experience the web."
+  note: "'Many apps run inside the browser' is supported by Jitsi Meet being 'browser based' (conferencing, above)."
+
+remote_support:
+  claim: "Remote support software lets a helper see and control another computer, after the user starts it; its makers warn that a stranger on the phone asking you to start it is likely a scammer."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/rustdesk/rustdesk/master/src/lang/en.rs
+    - https://raw.githubusercontent.com/rustdesk/rustdesk/master/README.md
+  bib_key: rustdesk_scam
+  quotes:
+    - "You May Be Being SCAMMED!"
+    - "If you are on the phone with someone you DON'T know AND TRUST who has asked you to use RustDesk and start the service, do not proceed and hang up immediately."
+    - "They are likely a scammer trying to steal your money or other private information."
+    - "Misuse, such as unauthorized access, control or invasion of privacy, is strictly against our guidelines."
+  note: "The first three are the app's English warning strings (scam_title, scam_text1, scam_text2). The FTC's and Microsoft's scam pages could not be reached."
+
+unverified:
+  - "A spreadsheet 'recalculates when a number changes' (slide 7): the course's gloss; no source opened says it."
+  - ".docx, .xlsx and .pptx as the Word, Excel and PowerPoint file types: not quoted from a source opened here; carried from Lecture 8."
+  - "Conferencing software can record a call: no source opened; dropped from slide 13."
+  - "VoIP 'not over a phone line': plain gloss of the name only."
+  - "Instant messages are 'less of a record' than email: course advice, stated as a tip, not a fact."
+  - "Apple Mail and Outlook as email clients, Google Workspace as an online workspace: named as examples without a source page for each (Outlook's role is in ms_ohb2024)."

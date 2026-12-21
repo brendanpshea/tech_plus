@@ -1,0 +1,128 @@
+# File types, extensions, attributes, compression, and file encryption
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slides 11, 13, 14, 15, 23, and
+#   the reading-version .more blocks on compressed sizes and on encryption.
+# Prepared 2026-12-21. Audience: late high school / early college.
+#
+# Conventions and network: as curriculum/data/file-names.yml. Extra read_via value:
+#   measured = the researcher made the files in this session's container and measured them (method below).
+
+meta:
+  topic: "Extensions and file associations; read-only and hidden attributes; lossless and lossy compression; how much zipping saves; file encryption"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    ms_fa_types: "Microsoft, 'File Types' (win32 shell docs)"
+    ms_fa_how: "Microsoft, 'How File Associations Work'"
+    ms_fileattr: "Microsoft, 'File Attribute Constants'"
+    ms_filecomp: "Microsoft, 'File Compression and Decompression'"
+    ms_openxml: "Microsoft, 'About the Open XML SDK' (Open XML files are ZIP packages)"
+    ms_efs: "Microsoft, 'File Encryption' (Encrypting File System)"
+  headline_findings:
+    - "Microsoft: files with the same extension are of the same type; double-clicking a file launches the app associated with its type."
+    - "Microsoft: a read-only file can be read but not written or deleted; a hidden file 'is not included in an ordinary directory listing'."
+    - "Microsoft: Lempel-Ziv compression is lossless ('no data is lost'); JPEG is lossy ('some data is lost')."
+    - "MEASURED HERE: zipping saved 61% on a text file and 73% on a CSV file, but only 5% on a .docx, 1% on a .xlsx, 3% on a .jpg, 2% on an .mp3 and 0% on a .png or .mp4."
+    - "Microsoft: an Open XML file (.docx, .xlsx) 'is stored in a ZIP archive for packaging and compression'. So the plan's line 'documents and spreadsheets shrink a lot' is WRONG for .docx and .xlsx, and so is the game's rule (theme/games/tidy.js SHRINKS includes docx and xlsx at 60%). See game_conflict."
+
+extension_is_type:
+  claim: "Files with the same extension are the same type; the OS associates each type with an app."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/shell/fa-file-types.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/shell/fa-how-work.md
+  bib_key: ms_fa_types
+  quotes:
+    - "Files with a shared common file name extension (.doc, .html, and so on) are of the same type."
+    - "If the user double-clicks the file Sample Bitmap Image, the Shell launches Paint and uses it to open the file because on this system, Paint is associated with .bmp files. (ms_fa_how)"
+    - "Which application launches when a user double-clicks a file. (ms_fa_how, a list of what file associations control)"
+  lecture_use: "Slides 11 and 23 (steps 1 and 2)."
+
+renaming_does_not_change_contents:
+  claim: "Changing a file's extension changes only its name; the bytes inside stay the same, so the OS may then open it with the wrong app."
+  status: computed
+  reasoning: "The extension is part of the name (ms_naming: 'a base file name and an optional extension'), and the app is chosen by the extension (ms_fa_how). Renaming (ms_cmd_ren: 'Renames files or directories') does not rewrite the file's data."
+  lecture_use: "Slide 11; the game's renamed photo."
+
+attributes:
+  claim: "Read-only: can be read, not written or deleted. Hidden: left out of an ordinary listing."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/file-attribute-constants.md]
+  bib_key: ms_fileattr
+  quotes:
+    - "FILE_ATTRIBUTE_READONLY: A file that is read-only. Applications can read the file, but cannot write to it or delete it. This attribute is not honored on directories."
+    - "FILE_ATTRIBUTE_HIDDEN: The file or directory is hidden. It is not included in an ordinary directory listing."
+  lecture_use: "Slide 13. 'dir /a' and 'ls -a' are in command-line.yml."
+
+properties_date_and_size:
+  claim: "A dir listing shows each file's size and the date and time it was last changed."
+  status: confirmed
+  read_via: github_source
+  bib_key: ms_cmd_dir
+  see: command-line.yml dir
+  lecture_use: "Slides 13 and 28: a name can say any year; the date in the listing is the fact."
+
+lossless_lossy:
+  claim: "Lossless compression gives back every bit; lossy compression (such as JPEG) throws some data away."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/file-compression-and-decompression.md]
+  bib_key: ms_filecomp
+  quotes:
+    - "This is a lossless compression algorithm, which means that no data is lost when compressing and decompressing the file, as opposed to lossy compression algorithms such as JPEG, where some data is lost each time data compression and decompression occur."
+    - "Data compression reduces the size of a file by minimizing redundant data. In a text file, redundant data can be frequently occurring characters, such as the space character, or common vowels, such as the letters e and a"
+  note: "That MP3 and MP4 audio and video are lossy is not stated in a source opened here. The slide calls .jpg lossy (sourced) and says .mp3 and .mp4 are already compressed (measured below), not that they are lossy."
+
+open_xml_is_zip:
+  claim: ".docx and .xlsx files are already ZIP-compressed packages."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/OfficeDev/open-xml-docs/main/docs/about-the-open-xml-sdk.md]
+  bib_key: ms_openxml
+  quote: "An Open XML file is stored in a ZIP archive for packaging and compression. You can view the structure of any Open XML file using a ZIP viewer."
+
+zip_savings_measured:
+  claim: "Zipping saves a lot on plain text and almost nothing on files that are already compressed."
+  status: confirmed
+  read_via: measured
+  method: "Script /tmp/.../l08/measure/measure.py (scratchpad, not tracked), run 2026-12-21. Files: notes.txt = lectures/07-operating-systems.qmd copied; notes.docx = the same text saved with python-docx; sales.xlsx = 3,000 random rows saved with openpyxl, sales.csv = the same rows as text; picture.png = images/cast/owner.png; photo.jpg = that picture saved as JPEG at quality 90 by Pillow; sound.mp3 = 20 s of a tone plus noise at 128 kbps by ffmpeg; video.mp4 = 10 s of ffmpeg's test pattern. Each zipped alone with Info-ZIP 3.0, 'zip -9'."
+  results:   # name: [bytes, zipped bytes, saved %]
+    notes.txt: [27596, 10715, 61]
+    sales.csv: [76243, 20640, 73]
+    notes.docx: [47587, 45310, 5]
+    sales.xlsx: [73281, 72256, 1]
+    picture.png: [111437, 111264, 0]
+    photo.jpg: [73821, 71856, 3]
+    sound.mp3: [321069, 315931, 2]
+    video.mp4: [953149, 951052, 0]
+  note: "One run on made files. Real savings vary with the contents; the pattern (text a lot, already-compressed formats almost nothing) is what the slide states. Drawn as D3 (diagrams/compress_bar.py)."
+
+game_conflict:
+  status: open
+  note: "theme/games/tidy.js treats .docx and .xlsx as files that shrink by 60% (SHRINKS = ['txt','docx','xlsx']) and RULES.compress says 'Documents, spreadsheets, and text shrink a lot'. The sources and the measurement say a .docx or .xlsx shrinks by about 1-5%. The slides teach the measured fact. Suggested game fix: give the shrinking files text-based extensions (.txt, .csv) and keep .docx/.xlsx out of SHRINKS, or rename DOCS to e.g. client-letters.txt, accounts-2024.csv."
+
+file_encryption:
+  claim: "A file system can encrypt single files, so a lost or stolen laptop does not give up their contents."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/FileIO/file-encryption.md]
+  bib_key: ms_efs
+  quotes:
+    - "The Encrypted File System (EFS) provides an additional level of security for files and directories. It provides cryptographic protection of individual files on NTFS file system volumes using a public-key system."
+    - "However, if a laptop that contains sensitive data is lost or stolen, the security protection of that data may be compromised. Encrypting the files increases security."
+    - "Note that the following items cannot be encrypted: Compressed files"
+  lecture_use: "Slide 15."
+
+mp3_mp4_names:
+  claim: "CompTIA expands MP3 as 'Moving Picture Experts Group Layer-3 Audio' and MP4 as 'Moving Picture Experts Group Layer-4'."
+  status: confirmed
+  read_via: repo_file
+  source_file: curriculum/acronyms.yml
+  note: "acronyms.yml notes the standards' own names, 'MPEG-1 Audio Layer III' and 'MPEG-4 Part 14'. No standards body page could be opened here to re-check them; the slide uses CompTIA's expansions, as the plan says."
+
+unverified:
+  - "Whole-drive encryption (BitLocker on Windows, FileVault on macOS): no Microsoft or Apple page describing them could be opened (memdocs and support sites were refused). Cut from slide 15 and from the reading."
+  - "That Windows hides known extensions by default, and the name of the setting that shows them. Cut from the reading; the slide says only that a file's full name includes its extension."
+  - "That .mp3 and .mp4 are lossy formats. The slide says only that they are already compressed (measured)."
+  - "Zipping from a command line (tar on Windows, zip elsewhere): Microsoft's tar page could not be found in the docs repository. Cut from the reading."

@@ -1,0 +1,92 @@
+# Permissions on files and folders: entries for users and groups, read/write/execute, deny, and the SID
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slides 17, 18, and the
+#   reading-version .more block on Linux's rwx letters.
+# Prepared 2026-12-21. Conventions and network: as curriculum/data/file-names.yml.
+
+meta:
+  topic: "Access control lists on files; how group membership and deny entries combine; security identifiers"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    ms_dacl: "Microsoft, 'How DACLs Control Access to an Object'"
+    ms_aceorder: "Microsoft, 'Order of ACEs in a DACL'"
+    ms_sid: "Microsoft, 'Security Identifiers' (win32 docs)"
+    gnu_coreutils: "GNU Coreutils manual (doc/coreutils.texi, read from the GitHub mirror)"
+  headline_findings:
+    - "Microsoft: each entry in a file's list allows or denies rights to a trustee: 'a user account, a group account, or a logon session'."
+    - "Microsoft: the system checks the user and every group in the user's access token; an access-denied entry that applies stops the check, and denied entries are placed before allowed ones."
+    - "Microsoft: a SID is 'a unique value of variable length used to identify a trustee'; a used SID is never reused for another user or group."
+
+list_entries:
+  claim: "A file's permissions list has entries; each names a user or a group and what it is allowed or denied."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthZ/how-dacls-control-access-to-an-object.md]
+  bib_key: ms_dacl
+  quote: "Each ACE in the object's DACL specifies the access rights allowed or denied for a trustee, which can be a user account, a group account, or a logon session."
+
+groups_combine:
+  claim: "The check uses the person's own entry and the entries for every group they belong to."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthZ/how-dacls-control-access-to-an-object.md]
+  bib_key: ms_dacl
+  quotes:
+    - "An access token contains security identifiers (SIDs) that identify the user and the group accounts to which the user belongs."
+    - "One or more access-allowed ACEs for trustees listed in the thread's access token explicitly grant all the requested access rights."
+    - "All ACEs have been checked and there is still at least one requested access right that has not been explicitly allowed, in which case, access is implicitly denied."
+  lecture_use: "Slide 18 steps 1-3; not on the list means no access."
+
+deny_wins:
+  claim: "On Windows, a deny entry that applies to you wins over an allow entry."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthZ/how-dacls-control-access-to-an-object.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthZ/order-of-aces-in-a-dacl.md
+  bib_key: ms_aceorder
+  quotes:
+    - "Within the group of explicit ACEs, access-denied ACEs are placed before access-allowed ACEs."
+    - "The preferred order provides a simple framework that ensures that an access-denied ACE actually denies access."
+    - "For Thread A, the system reads ACE 1 and immediately denies access because the access-denied ACE applies to the user in the thread's access token. (ms_dacl)"
+  note: "Strictly, order decides; Windows' preferred order puts explicit denies first, so a deny wins. The slide says 'a deny entry wins', as the game does."
+
+read_write_execute:
+  claim: "Read lets you open and copy; write lets you change; execute lets you run a program."
+  status: computed
+  reasoning: "The course's plain wording. ms_fileattr's read-only definition ('can read the file, but cannot write to it or delete it') supports read vs. write. On Linux, the GNU manual and the ls -l line below show r, w, x. Windows' own names for its rights (Modify, Read & execute) are not quoted from a source opened here."
+
+linux_rwx:
+  claim: "On Linux, ls -l shows a file's permissions as letters for the owner, the group, and others."
+  status: confirmed
+  read_via: local_command
+  evidence: "In this session's container: 'ls -l Report.txt' printed '-rw-r--r-- 1 root root 0 Dec 21 18:09 Report.txt'."
+  bib_key: gnu_coreutils
+  note: "The GNU Coreutils manual ('ls invocation', 'What information is listed', and the 'File permissions' chapter) describes the mode string. Read in doc/coreutils.texi on the GitHub mirror. Reading .more only."
+
+sid:
+  claim: "Windows names each account and group by a security identifier (SID), a unique number that is never reused."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/SecAuthZ/security-identifiers.md]
+  bib_key: ms_sid
+  quotes:
+    - "A security identifier (SID) is a unique value of variable length used to identify a trustee. Each account has a unique SID issued by an authority, such as a Windows domain controller, and stored in a security database."
+    - "When a SID has been used as the unique identifier for a user or group, it cannot ever be used again to identify another user or group."
+    - "In access control entries, to identify the trustee for whom access is allowed, denied, or audited"
+
+sid_rename:
+  claim: "Renaming an account keeps its permissions, because the list stores the SID, not the name."
+  status: computed
+  reasoning: "ms_sid: entries identify the trustee by SID. Nothing in a SID is the account's name. No page opened here states the rename case in words, so the slide words it as following from the SID ('the list stores the number, not the name')."
+
+comptia_sid:
+  claim: "CompTIA's acronym list prints SID as 'System Identifier'."
+  status: confirmed
+  read_via: repo_file
+  source_file: curriculum/acronyms.yml
+  note: "acronyms.yml's note: 'In Windows, Security Identifier ... System Identifier is the Oracle database usage.' The Oracle usage was not re-checked against an Oracle page in this session."
+
+unverified:
+  - "The example form of a SID (S-1-5-21-...): not in the page opened here. Cut."
+  - "That 'System Identifier' is Oracle's term: from acronyms.yml, not re-checked. The slide says only that CompTIA's list prints 'System Identifier'."

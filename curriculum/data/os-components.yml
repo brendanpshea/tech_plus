@@ -1,0 +1,86 @@
+# Components of an OS: services, drivers, system utilities
+#   for the lecture "Files, Processes, and the Command Line" (Lecture 8): slides 21, 22, 23.
+# Prepared 2026-12-21. Conventions and network: as curriculum/data/file-names.yml.
+
+meta:
+  topic: "Services (background programs with no window), the print spooler and the time service, system utilities"
+  prepared_on: "2026-12-21"
+  accessed_default: "2026-12-21"
+  suggested_bib_keys:
+    ms_services: "Microsoft, 'Services' (win32 docs)"
+    ms_svc_interactive: "Microsoft, 'Interactive Services'"
+    ms_svc_autostart: "Microsoft, 'Automatically Starting Services'"
+    ms_spooler: "Microsoft, 'Introduction to Spooler Components' (Windows driver docs)"
+    ms_w32time: "Microsoft, 'Windows Time Service (W32Time)'"
+    ms_cleanmgr: "Microsoft, 'cleanmgr' command reference"
+    ms_wincommands: "Microsoft, 'Windows commands' (Command shell and PowerShell)"
+  headline_findings:
+    - "Microsoft: a service 'can be started automatically at system boot' and 'can execute even when no user is logged on'."
+    - "Microsoft: 'services are console applications that are designed to run unattended without a graphical user interface (GUI)'."
+    - "Microsoft: the print spooler's server 'is implemented as a service that is started when the operating system is started'."
+
+service:
+  claim: "A service is a program that runs in the background, without a window, often started when the computer starts."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Services/services.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Services/interactive-services.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/win32/docs/desktop-src/Services/automatically-starting-services.md
+  bib_key: ms_services
+  quotes:
+    - "It can be started automatically at system boot, by a user through the Services control panel applet, or by an application that uses the service functions. Services can execute even when no user is logged on to the system."
+    - "Typically, services are console applications that are designed to run unattended without a graphical user interface (GUI). (ms_svc_interactive)"
+    - "During system boot, the SCM starts all auto-start services and the services on which they depend. (ms_svc_autostart)"
+  lecture_use: "Slide 21; services can be started and stopped (the Services control panel applet)."
+
+print_spooler:
+  claim: "The print spooler, which holds print jobs and sends them to the printer, runs as a service started with the OS."
+  status: confirmed
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/print/introduction-to-spooler-components.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/windows-driver-docs/staging/windows-driver-docs-pr/print/print-spooler-architecture.md
+  bib_key: ms_spooler
+  quotes:
+    - "Spoolsv.exe is the spooler's API server. It's implemented as a service that is started when the operating system is started."
+    - "Spooling the data to a file (if spooling is enabled). Selecting the first available physical printer in a logical printer queue. ... Sending a data stream to printer hardware. (print-spooler-architecture)"
+
+time_service:
+  claim: "The Windows Time service keeps computers' clocks in step over the network."
+  status: confirmed
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/networking/windows-time-service/windows-time-service-top.md]
+  bib_key: ms_w32time
+  quote: "The Windows Time service (W32Time) synchronizes the date and time for all computers running in Active Directory Domain Services (AD DS). ... The Windows Time service uses the Network Time Protocol (NTP) to synchronize computer clocks on the network."
+  note: "The page speaks of computers in a domain. The slide says only 'keeps the clock right'."
+
+utilities:
+  claim: "Utilities that come with the OS: a file manager, a task manager, a disk clean-up tool, a command line."
+  status: confirmed
+  read_via: github_source
+  items:
+    file_manager: "Windows: File Explorer ('Windows Explorer' in ms_fa_how). macOS: the Finder (apple_cmdprimer mentions how 'the Finder presents local disk drives')."
+    task_manager: "Task Manager, Activity Monitor (task-manager.yml, Lecture 7)."
+    disk_cleanup: "cleanmgr: 'Clears unnecessary files from your computer's hard disk.' (ms_cleanmgr)"
+    command_line: "Windows: 'Windows has two command-line shells: the Command shell and PowerShell.' (ms_wincommands). macOS: 'most users interact with a command-line environment using the Terminal application' (apple_cmdprimer)."
+  source_urls:
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/cleanmgr.md
+    - https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/windows-commands/windows-commands.md
+    - https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/CommandLInePrimer/CommandLine.html
+
+drivers:
+  claim: "Drivers translate between the OS and a device (Lecture 6); Windows also has 'driver services'."
+  status: confirmed
+  read_via: github_source
+  bib_key: ms_services
+  quote: "A driver service conforms to the device driver protocols. It is similar to a service application, but it does not interact with the SCM."
+  note: "Slide 22 recaps Lecture 6; the driver-service detail is not on the slide."
+
+file_in_use:
+  see: command-line.yml file_in_use
+
+unverified:
+  - "An 'update service' as an example on slide 21: no page on Windows Update's service opened here. Replaced by the time service."
+  - "Backup and Settings as named utilities: not sourced here; left off the slide's table."
+  - "Where services are listed on macOS and Linux (launchd, systemd): no page opened. The reading names only the Windows Services panel."
