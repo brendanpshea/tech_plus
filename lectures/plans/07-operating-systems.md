@@ -21,11 +21,12 @@ middle; Part 2 walks its jobs; Part 3 shows the same jobs on four kinds of machi
 car; slide 5 uses the outline's wording and slide 25 puts the console and the car side
 by side.)
 
-Two procedures get the method → worked example → practice treatment:
-1. **Do these apps fit in this much RAM?** Add up what the open apps use, add the OS's
-   own share, and compare with the installed RAM (Lecture 3's units, Lecture 4's RAM).
-   Practice: `ramfit`, with each student's own numbers.
-2. **What to do when an app stops responding:** open the task manager, read the list,
+One procedure gets the method → worked example → practice treatment. (An earlier
+draft also had a practice problem, `ramfit`: do these apps fit in this much RAM? It was
+cut because Lecture 4's game, "Build It for the Client", already has each student match
+RAM to what a client keeps open at once. Slides 13 and 14 build on that game and add
+only what is new here: what the OS does when RAM runs out.)
+1. **What to do when an app stops responding:** open the task manager, read the list,
    end one task, check what it cost. The game "End Task" practices it; the
    troubleshooting ticket (a slow laptop) reuses it inside Lecture 6's six steps.
 
@@ -58,8 +59,8 @@ means text-only.
 | 10 | **Part 2: The Manager's Jobs** | Section slide | - |
 | 11 | The OS shares, translates, organizes, and guards | The five management jobs under four verbs. Shares: task and process management. Translates: device management. Organizes: disk management and application management. Guards: access control. Answers slide 5 | T |
 | 12 | Task and process management: sharing the CPU and RAM | A process is a program that is running. Many run at once, most with no window. The OS gives each a turn on the CPU, many times a second, and its own share of RAM (Lecture 4's workbench) | D2 `process_share.py` |
-| 13 | How to tell whether your apps fit in RAM | Method: 1. Add up what each open app uses. 2. Add the OS's own share. 3. Compare with the installed RAM, in the same unit. Worked example in a `.steps` table: 8 GB installed; OS 3 GB, browser 2.5 GB, game 4 GB; 9.5 GB needed, so it does not fit. When RAM runs out the OS moves some of it to the drive, which is far slower (Lecture 4's ladder), and the computer slows down (figures are illustrative and the slide says so) | T `.steps` |
-| 14 | Your turn: your own numbers | `::: {.game kind="practice" problem="ramfit"}` | - |
+| 13 | When RAM fills, the OS borrows the drive, and everything slows | Recap in one line: RAM must hold what is open at once (Lecture 4, "Build It for the Client"). New here: the OS has its own share of RAM, and when the open apps need more than is left, the OS moves some of their data to the drive, which is far slower (Lecture 4's ladder). Nothing crashes; the computer slows down. One fixed example, labeled illustrative: 8 GB installed; OS 3 GB, browser 2.5 GB, game 4 GB | T |
+| 14 | Predict | "This laptop needs 9.5 GB and has 8. Write down what the user will notice, and what you would do about it today, without buying anything." Reveal: slow switching between apps and a busy drive; close what you are not using (sets up the task manager) | - |
 | 15 | The task manager shows what is running | A list: each process, its share of the CPU, its memory, and its status. Windows: Task Manager (Ctrl + Shift + Esc). macOS: Activity Monitor. Linux: a system monitor, or `top`. Shown as a drawn table, not a screenshot | D3 `task_table.py` |
 | 16 | How to deal with an app that has stopped responding | 1. Wait a short time, and try to save work in other apps. 2. Open the task manager. 3. Read the list: which app says "Not responding"? If none, what is using nearly all the CPU or the memory? 4. End that one task, and no system process. 5. Check what it cost: unsaved work in that app is lost. 6. If it happens again, treat it as a problem to troubleshoot (Lecture 6) | - |
 | 17 | Worked example: the frozen slide show | `.steps` table through the six actions with D3's table: one app marked "Not responding"; ending it frees its memory; the last unsaved changes are gone. Why restarting also works, and why it is not a diagnosis (Lecture 6) | T `.steps` · D3 highlighted |
@@ -178,14 +179,9 @@ early Unix terminal room for slide 23, if G2 is not wanted.
 
 ## Interactive pieces
 
-**Practice `ramfit`** (slide 14; a new entry in `PROBLEMS` in `theme/games/practice.js`;
-`tests/game-practice-l07.test.js`). Generated per student: installed RAM (8, 16, or
-32 GB), the OS's share, and three or four apps with memory in GB or MB (mixed units on
-harder draws). The student types the total in GB and whether it fits. The answer is
-computed with the lecture's convention (1 GB is 1,000 MB). Named mistakes: the OS's
-share left out; MB added to GB without converting; installed RAM compared with the
-largest app only. The draw keeps the total at least 20% away from the installed RAM, so
-rounding never decides.
+**No practice problem.** Fitting apps into RAM is already practiced, with each
+student's own numbers, in Lecture 4's "Build It for the Client"; this lecture does not
+repeat it. "End Task" below is the lecture's practice.
 
 **Game `taskmgr`, "End Task"** (slide 31; `theme/games/taskmgr.js`, `taskmgr.css`,
 `tests/game-taskmgr.test.js`). Each round shows a user's words, the machine's RAM, and
@@ -243,8 +239,8 @@ questions plus two scenes with Ada; Lecture 8 supplies the second half. Matching
 each management job with an example of it, and each OS type with a device; multiple
 choice covers the interface idea, what a process is, what happens when RAM is full,
 standard vs. administrator accounts, and "which job is this?" scenarios; ordering puts
-the steps for an app that has stopped responding in order; numeric questions reuse
-`ramfit`'s method with fixed numbers; cloze covers the definitions. Scenes: Ada reads a
+the steps for an app that has stopped responding in order; one numeric question reuses
+slide 13's example with other numbers; cloze covers the definitions. Scenes: Ada reads a
 task-manager table before a paired "which task would you end?" question, and sets up a
 shared family computer with two accounts before an access-control question.
 
