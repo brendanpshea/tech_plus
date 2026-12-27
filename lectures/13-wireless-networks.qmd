@@ -1,0 +1,718 @@
+---
+title: "Building a Small Wireless Network"
+subtitle: "Computing Concepts · Lecture 13"
+date: last-modified
+lecture-id: wireless-networks
+tech-plus: ["2.9", "2.5", "6.5", "2.4"]
+title-slide-attributes:
+  data-background-image: ../images/props/router.webp
+  data-background-size: 26%
+  data-background-position: 90% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): a small office with a wireless router on a high shelf
+(images/sheets/s17-l13-scenes.md). Until it exists, the title shows the stock router. -->
+
+[Where is the Wi-Fi worst in your home or school? What do you think is in the way?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** the browser's settings decide what it **remembers**, what it **runs**, and whom it **trusts**.
+:::
+
+[Quick check]{.kicker}
+
+[What two things does the padlock promise? What does it not promise?]{.prompt-question}
+
+::: {.answer .two-col}
+- **It promises:** the connection is encrypted, and the certificate matches the name in the address bar.
+- **It does not promise:** that the site is honest.
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Compare** 802.11n, ac, and ax, and the 2.4, 5, and 6 GHz bands. [Tech+ 2.9]{.objective}
+2. **Explain** what weakens or disturbs a wireless signal. [Tech+ 2.9]{.objective}
+3. **Compare** Wi-Fi, Bluetooth, and NFC. [Tech+ 2.5]{.objective}
+4. **Configure** the security settings of a small wireless network. [Tech+ 6.5]{.objective}
+5. **Set up** and **troubleshoot** a network printer. [Tech+ 2.4, 1.4]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for. The lecture explains each short name, such as 802.11 and NFC, on the slide that teaches it.
+:::
+
+## Think about it
+
+:::: {.columns}
+::: {.column width="65%"}
+A small office has a new wireless router. It works the moment it is plugged in.
+
+**List every setting you would change before the staff arrive.**
+
+Keep your list. We answer this at the end of Part 3.
+:::
+
+::: {.column width="35%"}
+![](../images/props/router.webp){fig-alt="A wireless router with three short antennas and a row of small cyan lights." width="260px" fig-align="center"}
+:::
+::::
+
+## The job: Wi-Fi for a six-person office
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../images/diagrams/office-plan.webp){fig-alt="A floor plan. A front room on the left with the front door and three laptops. A back room on the right with three laptops, a printer, and a microwave. A wall with one opening is between them. In the front room, a question: Router: where?"}
+:::
+
+::: {.column width="44%"}
+Two rooms, one wall, six laptops, some phones, one printer, and a microwave.
+
+**Four decisions:**
+
+1. **Where** does the access point go?
+2. **Which** standard and band?
+3. **How** do we lock it?
+4. **How** do we add devices?
+:::
+::::
+
+# Part 1: Radio
+
+## A wireless router includes an access point
+
+:::: {.columns}
+::: {.column width="62%"}
+- Lecture 11: a home "router" is several boxes in one case. One of them is the **access point**.
+- The access point joins wireless devices to the network **by radio**.
+- A local network joined this way is a **wireless local area network (WLAN)**.
+- You can also buy an access point **alone**, to cover another room. It connects to the router, best by cable [@glinet_aps].
+:::
+
+::: {.column width="38%"}
+![](../images/diagrams/net-path-switch-ap.webp){fig-alt="Part of Lecture 11's path. A laptop is on the switch's cable. An access point is plugged into the switch, and a phone joins it without a cable."}
+:::
+::::
+
+**Radio has no walls around it.** Anyone in range can receive it. That fact explains both halves of this lecture.
+
+## Wi-Fi is the 802.11 family of standards
+
+| Standard | Wi-Fi name | Bands | On paper, one product |
+|:--|:--|:--|--:|
+| **802.11n** | Wi-Fi 4 | 2.4 and 5 GHz | up to 300 Mbps |
+| **802.11ac** | Wi-Fi 5 | 5 GHz | up to 867 Mbps |
+| **802.11ax** | Wi-Fi 6 | 2.4 and 5 GHz | up to 1,200 Mbps |
+| **802.11ax** | Wi-Fi 6E | adds 6 GHz | |
+
+[Standards: @nordic_wifi; @infix_wifi. Speeds: @glinet_mt300; @nxp_wifi.]{.source-line}
+
+- **802.11** is the number of the standard. **Wi-Fi** is the brand name. CompTIA writes **802.11X** for the whole family.
+- **Each generation is faster.** Old devices still connect to a new access point, at their own speed.
+- **You get less than the number on the box.** Devices share the speed, and it falls with distance.
+
+::: {.more}
+**Why does a Wi-Fi 5 laptop work on 2.4 GHz too?** 802.11ac itself is only for 5 GHz [@nordic_wifi]. But a new generation includes the older ones, so on 2.4 GHz the laptop uses 802.11n. That is why a Wi-Fi 5 device lists both bands.
+
+**Who names what?** The Institute of Electrical and Electronics Engineers (IEEE) writes the technical standard. The Wi-Fi Alliance, a group of companies, owns the brand and tests products [@nordic_wifi]. The simple numbers came later: 802.11n was "subsequently branded Wi-Fi 4" [@nordic_wifi].
+
+**Wi-Fi 7** is 802.11be, from 2024. It uses all three bands [@nordic_wifi]. It is not in this version of the exam objectives.
+
+**Where the speeds come from.** The Wi-Fi 4 figure is a small router's [@glinet_mt300]. The other two are for one maker's chips with two antennas [@nxp_wifi]. Other products give other numbers.
+
+**Why the box shows a bigger number.** A maker often adds the speeds of all the bands together. A device usually uses one band at a time. And the number comes from a test in perfect conditions. **Dual-band** on a box means 2.4 and 5 GHz. **Tri-band** means three radios, so read which bands they use.
+:::
+
+## Three bands: farther, or faster
+
+:::: {.columns}
+::: {.column width="43%"}
+![](../images/diagrams/wifi-bands.webp){fig-alt="Three rings around one router. The largest: 2.4 GHz, farthest, slowest. The middle: 5 GHz, faster, shorter reach. The smallest: 6 GHz, fastest, shortest reach."}
+:::
+
+::: {.column width="57%"}
+- A **band** is a range of radio frequencies (gigahertz, GHz).
+- **2.4 GHz:** reaches farthest and passes walls best. The most crowded, and the slowest.
+- **5 GHz:** faster, shorter reach.
+- **6 GHz:** the shortest reach. Only for **Wi-Fi 6E and newer** devices.
+- **A long video call needs 5 or 6 GHz.**
+
+[Bands: @infix_wifi. Calls: this course's rule, from advice in @ms_teams_wifi. The rings are not to scale.]{.source-line}
+:::
+::::
+
+::: {.more}
+**Is 2.4 GHz never good enough for a call?** Microsoft's advice for its Teams calls says that 2.4 GHz may give an acceptable result if the access points are well placed, but that other devices on the band often disturb it. It says that 5 GHz suits live sound and video better, and needs more access points to cover the same space [@ms_teams_wifi]. We make this a simple rule in this course and in the game: **a long video call needs 5 or 6 GHz.**
+
+**Channels.** Each band is divided into channels, like lanes on a road. In 2.4 GHz, "only three channels avoid overlap: 1, 6, and 11" [@infix_wifi]. In a building with ten networks, several must share a channel, and they take turns. The 5 GHz and 6 GHz bands have more channels [@glinet_aps]. Most routers choose a channel by themselves.
+:::
+
+## Walls weaken the signal; other radios talk over it
+
+:::: {.columns}
+::: {.column width="54%"}
+![](../images/diagrams/office-plan-signal.webp){fig-alt="The floor plan. Cyan rings spread from an access point in the front room and grow faint past the wall. A laptop in the front room has a strong signal; one in the back room has a weak one. In the back room, red rings spread from the microwave, and violet rings come through the outside wall from a neighbor's Wi-Fi."}
+
+**A clue:** attenuation is there all day. A microwave causes trouble **only while it runs**.
+:::
+
+::: {.column width="46%"}
+**Attenuation:** the signal gets **weaker**.
+
+- with distance
+- through walls, floors, and large furniture
+
+**Interference:** other signals **get in the way**.
+
+- On 2.4 GHz: **microwave ovens**, Bluetooth, the neighbors' Wi-Fi
+
+[Sources: @glinet_coverage; @infix_wifi.]{.source-line}
+:::
+::::
+
+::: {.more}
+The picture shows the idea, not a measurement. **Which walls are worst?** Concrete, brick, and metal weaken the signal most [@glinet_coverage].
+
+**Why a microwave oven?** Part of the radio range near 2.4 GHz is set aside for machines that use radio energy, such as ovens. Wi-Fi, Bluetooth, and cordless phones may use it too, but they "must tolerate any interference" from those machines [@rfc9912]. So nobody has to fix the oven. You move the device or the access point, or you use 5 GHz.
+:::
+
+## Put the access point where the devices are
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../images/diagrams/office-plan-place.webp){fig-alt="The floor plan with four places. A, on the floor, by the door: red cross. B, in a shut cupboard: red cross. C, on a high shelf, near the middle: green tick. D, beside the microwave: red cross."}
+:::
+
+::: {.column width="44%"}
+- **Central, high, and in the open** [@glinet_coverage].
+- **Not** in a cupboard, on the floor, in a corner, or beside the microwave.
+- **Still weak in a far room?** Move it first. That is free. Then think about a **second access point**, which costs money.
+:::
+::::
+
+::: {.more}
+**The easy place is often a bad place.** People put the router where the provider's line comes in, often at one end of the building. A longer cable from the wall lets you move it.
+
+**Two ways to add an access point.** With a cable to the router, all the radio is free for your devices; one maker calls this "the preferred deployment" [@glinet_aps]. A **mesh** system can join its boxes to each other by radio instead. That needs no cable, but the boxes use some of the radio time to talk to each other.
+:::
+
+## Check your understanding {.check .reading-only}
+
+A Wi-Fi 5 laptop sits beside a Wi-Fi 6E router. Which bands can it use?
+
+A.  2.4 GHz only
+B.  2.4 and 5 GHz
+C.  5 and 6 GHz
+D.  All three
+
+::: {.answer}
+**B.** The laptop and the router must both support the band. The router has all three, but a Wi-Fi 5 laptop has no 6 GHz radio, so C and D are out. A is what a very old device would have. Being close to the router does not add a band.
+:::
+
+## How to choose a band for a device
+
+1. **List the bands that both support:** the device and the access point.
+2. **How far, and through what?** Far away or behind walls: 2.4 GHz may be the only one that reaches.
+3. **What is its job?** Close by, or needs speed: 5 GHz, or 6 GHz if both support it.
+4. **What else is on the band?** On 2.4 GHz, look for a microwave and other radios nearby.
+
+**In practice, devices choose for themselves.** Our working rule: a device joins **the fastest band that both sides support and that reaches it**.
+
+**Your part:** where the access point goes, and which bands are on.
+
+::: {.more}
+Our rule is a simple one, and the game uses it. Real devices have rules of their own, and makers do not all choose alike. For example, a device may stay with a far access point even when a nearer one is stronger; one maker calls this a "sticky client" [@glinet_aps]. Turning the device's Wi-Fi off and on makes it choose again.
+:::
+
+## Worked example: the back-room laptop
+
+A Wi-Fi 5 laptop in the back room makes long video calls. The Wi-Fi 6E router is by the front door.
+
+::: {.steps}
+| Step | Work |
+|:-----|:--------------------------|
+| 1. Bands both support | Laptop: 2.4 and 5. Router: 2.4, 5, and 6. **Both: 2.4 and 5** |
+| 2. How far? | The whole front room and one wall: **5 GHz is too weak** there |
+| 3. Its job | Long video calls: it **needs 5 GHz** |
+| 4. What else? | The microwave is in that room, so 2.4 GHz has trouble too |
+| Decide | **Move the access point** to the middle, so that 5 GHz reaches the laptop |
+:::
+
+. . .
+
+**A new laptop would not fix this.** 6 GHz reaches even less far.
+
+## Bluetooth and NFC are the short-range relatives
+
+| | Joins | Reach | Typical use |
+|:--|:--|:--|:--|
+| **Wi-Fi** | a building's devices: a WLAN | rooms | laptops, phones, printers |
+| **Bluetooth** | one person's devices: a **WPAN** | short; differs by device | headset, watch, keyboard |
+| **NFC** | two things that nearly touch | about 4 cm | tap to pay, door badges |
+
+[Sources: @nordic_bt; @bluetooth_overview; @android_nfc.]{.source-line}
+
+![](../images/diagrams/short-range-devices-unlabeled.webp){fig-alt="A headset, a smartwatch, and a smartphone." width="420px" fig-align="center"}
+
+- **WPAN:** wireless personal area network, Lecture 10's PAN by radio.
+- **NFC** (near-field communication) sends **small** amounts of data. To start, hold the two very close.
+
+::: {.more}
+**How far does Bluetooth reach?** There is no single number. The group that owns Bluetooth says that the range goes from less than a meter to more than a kilometer, depending on the device [@bluetooth_overview]. For a headset or a watch, think of one room.
+
+**Why is a short reach useful?** A payment card that answered from across the room would be a problem. Android's guide says that NFC typically needs "a distance of 4 cm or less to initiate a connection" [@android_nfc]. The short distance helps to show that you meant to tap.
+:::
+
+## A film star helped invent frequency hopping {.perspective}
+
+<!-- TODO photo P37: a page of drawings from U.S. patent 2,292,387 (public domain). No existing image fits, so the slide has no art for now. -->
+
+- **1942:** film star **Hedy Lamarr** and composer **George Antheil** patent a "Secret Communication System" [@lamarr_patent].
+- **The idea:** a radio signal that keeps changing frequency. The enemy cannot tell where it will be next. Both ends follow the same paper roll, as in a **player piano**.
+- **The Navy** does not adopt it then [@wp_fhss].
+- **Bluetooth hops** between frequencies today [@ms_bt_faq].
+
+**"She invented Wi-Fi" claims too much. "She had nothing to do with it" claims too little.**
+
+::: {.more}
+**In the patent's words.** Lamarr signed with her married name, Hedy Kiesler Markey. The system was for "the remote control of dirigible craft, such as torpedoes" (*dirigible* means that you can steer it). A piano roll has 88 rows of holes, so the system could use "88 different carrier frequencies" [@lamarr_patent]. Without the roll, "an enemy would be unable to determine at what frequency a controlling impulse would be sent" [@lamarr_patent].
+
+**When did the credit come?** In 1997, from the Electronic Frontier Foundation, a group that defends rights online [@wp_lamarr].
+
+**Was she first?** Two Wikipedia articles give different pictures. The one on frequency hopping lists earlier work: a Tesla patent of 1903, German military use in the First World War, a Polish engineer in 1929, and a patent by Willem Broertjes in 1932. It calls the 1942 patent "an early version" [@wp_fhss]. The one on Lamarr says that the idea "served as a basis" for Bluetooth and for a method used in Wi-Fi [@wp_lamarr]. It also says that she and Antheil entered the National Inventors Hall of Fame in 2014.
+
+**Your job:** find what an engineer or a historian says about the link to Wi-Fi. What evidence do they give?
+:::
+
+## Discuss {.prompt}
+
+[An award honored Lamarr for this idea in 1997, 55 years after the patent. Think of an idea that many people built on. Who should get the credit: the first person with the idea, or the people who made it work?]{.prompt-question}
+
+# Part 2: Locking It
+
+## Anyone nearby can listen to radio {.nostretch}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/wifi-listener-open.webp){fig-alt="Open network. A laptop sends Rent is due Friday to an access point. Outside the wall, another laptop shows Rent is due Friday. The listener reads every word." width="400px" fig-align="center"}
+:::
+
+::: {.column width="50%"}
+![](../images/diagrams/wifi-listener-encrypted.webp){fig-alt="Encrypted network. The laptop sends the same words. Outside the wall, the other laptop shows random letters, digits, and symbols. The listener cannot read it." width="400px" fig-align="center"}
+:::
+::::
+
+- **Open network:** what you send travels as **plain text**. Anyone nearby can read it [@rfc8110].
+- **Encrypted network:** it travels as **cipher text**, unreadable without the key.
+
+::: {.more}
+**What about HTTPS?** Pages that use HTTPS (Lecture 12) are encrypted by the browser before they reach the Wi-Fi. So on an open network, a listener cannot read them. But not everything a device sends uses HTTPS, and a listener can still see that you are there and roughly what you connect to. The document behind this slide gives a plain example: "someone in the adjacent hotel room" with a program that records the traffic [@rfc8110].
+
+**Can an open network be encrypted?** A newer method encrypts the radio without any password [@rfc8110]. It stops a listener. It does not tell you who runs the network. For the exam, "open" means not encrypted.
+
+Lecture 24 explains how cipher text is made.
+:::
+
+## The router's settings are a web page
+
+:::: {.columns}
+::: {.column width="46%"}
+![Invented values.](../images/diagrams/router-sticker.webp){fig-alt="A router's sticker, marked example. LinkBox AX3000. Settings page: 192.168.1.1. User name: admin. Password: admin. Network name: LinkBox-4F2A."}
+:::
+
+::: {.column width="54%"}
+**Web-based configuration:**
+
+1. **Join** the router's network.
+2. **Type** its IP address in a browser. It is often the default gateway (Lecture 10).
+3. **Sign in.**
+
+The first name and password are usually **on a sticker** on the router [@glinet_label].
+:::
+::::
+
+::: {.more}
+**You may see a certificate warning.** Lecture 12 told you to stop at one. This is a special case. Your router is not a public website, so no certificate authority has checked its name. Go on only if you typed the address from the sticker yourself, and you are joined to your own router.
+
+**Some routers use an app** on a phone instead of a web page. The settings are the same ones.
+:::
+
+## Change the default password first
+
+- **On many models, the default sign-in is the same on every router.** Lists of default passwords are public. One has 2,084 of them, from 523 makers [@seclists_defaults].
+- **Whoever signs in controls the network:** its name, its lock, and everyone on it.
+- **There are two passwords.** Do not mix them up.
+
+| Password | What it opens | Who needs it |
+|:--|:--|:--|
+| **The router's password** | the settings page | only the person who runs the network |
+| **The Wi-Fi passphrase** | the network | everyone who joins |
+
+::: {.more}
+Some newer routers get a different default password for each one, made from the serial number on the label [@glinet_e5800]. That is better than `admin`. But anyone who can read the label can still sign in, so change it.
+:::
+
+## Change the SSID to a name that gives nothing away
+
+- **SSID** (service set identifier): **the network's name**, the one in the list on your phone.
+- The default often **names the maker**, such as `LinkBox-4F2A`.
+- **Choose a name that does not say** the model, the address, or the owner.
+- **Choose a name the staff will know as theirs.** The shop next door may have the same make of router. `LinkBox-4F2A` and `LinkBox-93D7` are easy to mix up, and one of them is someone else's.
+
+| Name | Good? |
+|:--|:--|
+| `LinkBox-4F2A` | No: names the maker, and looks like the neighbor's |
+| `Okafor 37 Elm Ave` | No: tells strangers who and where |
+| `Blue Door` | Yes |
+
+::: {.more}
+**Should you hide the SSID?** Many routers can stop announcing the name. This does not lock anything: a scan still shows that a network is there, "without a name" [@infix_wifi]. It also makes it harder for your own staff to join. Use encryption and a long passphrase instead.
+:::
+
+## Choose the newest mode every device knows
+
+| Security mode | Encrypted? | Use it? |
+|:------------|:----|:---------|
+| **Open** | no | not for an office |
+| **WEP** (Wired Equivalent Privacy) | badly | **never:** it is broken |
+| **WPA** (Wi-Fi Protected Access) | weakly | no: outdated |
+| **WPA2** | yes | acceptable |
+| **WPA3** | yes | **best**, and 6 GHz needs it |
+
+[Sources: @hostapd_readme; @infix_wifi; @ms_wpa3_softap.]{.source-line}
+
+- **Mixed mode (WPA2/WPA3)** lets in devices that know either one.
+- **A device can join only with a mode it knows.** One that knows a newer mode usually knows the older ones too. So ask: what is the **newest** mode it knows?
+
+::: {.more}
+**On the exam:** CompTIA prints WPA as "Wireless Protected Access" and WEP as "Wired Equivalency Privacy." The usual names are in the table.
+
+**Newer knows older.** A device set to choose automatically takes WPA3 if the access point has it, and WPA2 if not [@infix_wifi]. We use this as a general rule. It goes one way only: an old device cannot learn a new mode, unless its maker sends an update.
+
+**6 GHz.** On this band, an access point with a passphrase must use WPA3: "WPA2-only and open networks are rejected" [@infix_wifi]. In mixed mode, a router uses WPA3 on 6 GHz and allows both WPA2 and WPA3 on 2.4 and 5 GHz [@infix_wifi].
+
+**Why WEP failed.** Its keys are too short, and it reuses numbers that should be used once. Its check for changed messages is weak too. The makers of a well-known access point program write that all its choices "have proven to be insufficient" [@hostapd_readme]. WPA was "an intermediate solution": it still used WEP's basic method, so that old hardware could run it [@hostapd_readme]. WPA2, from 2004, brought stronger encryption.
+:::
+
+## One old device, and one long passphrase
+
+:::: {.columns}
+::: {.column width="50%"}
+**An old printer knows only WPA. Now what?**
+
+- **Lower the mode?** Then **everyone** gets the weak lock.
+- **Better:** a newer Wi-Fi adapter, a cable (Lecture 11), or keep it off the network.
+:::
+
+::: {.column width="50%"}
+**Pre-shared key (PSK):** one **passphrase** that everyone types.
+
+- **Long passphrases resist guessing** [@nist_63b_appa]. Four words beat one.
+- **Not** the network's name, and not a common word.
+- **Everyone who was ever told it still knows it.** Change it when someone should no longer have it.
+:::
+::::
+
+::: {.more}
+**How long?** The rules allow 8 to 63 characters [@infix_wifi]. Eight is the least, not a goal. The United States' standards institute says that short passwords fall both to trying everything and to trying lists of words [@nist_63b_appa]. Someone outside can try many guesses, because the radio reaches the street.
+
+**Devices remember it.** A visitor's laptop saves the passphrase and can join again next week by itself, from a car outside.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Which is which? One of these opens the router's settings page, and one lets a phone join the Wi-Fi.
+
+A.  The password on the sticker beside the user name `admin`
+B.  The passphrase that you type on your phone after you tap the network's name
+
+::: {.answer}
+**A opens the settings page. B joins the network.** The staff need B. Only the person who runs the network needs A, and it should no longer be the one on the sticker.
+:::
+
+## How to secure a new router
+
+1. **Connect** to the router, and open its address in a browser.
+2. **Sign in** with the sticker's defaults, and **change that password**.
+3. **Change the SSID.**
+4. **Choose the mode:** WPA3, or WPA2/WPA3 mixed if an older device needs it.
+5. **Set a long passphrase.**
+6. **Save. Then join every device again** with the new name and passphrase. **The printer too:** it still has the old ones.
+
+**For visitors: a guest network.** It is a second SSID with its own long passphrase. It reaches the internet, but **not the office's own devices** [@glinet_guest_page].
+
+::: {.more}
+**Why step 6 surprises people.** When you change the name or the passphrase, every device that saved the old one drops off. Phones and laptops ask for the new one. A printer or a camera has nobody in front of it, so it just goes quiet.
+
+**More on guest networks.** One maker describes the guest network as "a separate network on a router for devices you want to isolate from your main devices" [@glinet_guest]. It is also a good place for smart home devices. You can change the guest passphrase often, because the staff do not use it. And when a visitor leaves, the office passphrase is still a secret.
+:::
+
+## Is it OK to use a neighbor's open Wi-Fi? {.perspective}
+
+An open network lets you in without a password. Does "no lock" mean "come in"?
+
+:::: {.columns}
+::: {.column width="50%"}
+**Some say yes:**
+
+- The owner could lock it, and did not.
+- A few web pages cost the owner nothing.
+- Cafés leave networks open **on purpose**.
+:::
+
+::: {.column width="50%"}
+**Some say no:**
+
+- Someone else pays for it.
+- The owner may not know that it is open.
+- What you do may look like the **owner** did it.
+:::
+::::
+
+**A practical point:** it is risky for **you** too. An open network is not encrypted, and you do not know who runs it.
+
+::: {.more}
+These arguments are this course's summary. **What about the law?** The rules are not the same everywhere, and we could not open a source that states them, so we give no rule here. If you need to know, look up the law where you live, and note the date of the page.
+
+**Why it may look like the owner.** In Lecture 11, the router gave all the devices in a home one public address. So a website sees the owner's address, whoever is using the Wi-Fi.
+:::
+
+## Discuss {.prompt}
+
+[Your neighbor's Wi-Fi has no password. Is using it more like reading by the light from their window, or like plugging into their outdoor socket? What would change your answer?]{.prompt-question}
+
+# Part 3: Adding Devices
+
+## A network printer has its own IP address
+
+:::: {.columns}
+::: {.column width="52%"}
+![](../images/diagrams/office-plan-printer.webp){fig-alt="The floor plan. Three laptops and a printer are joined to the router by dashed lines. The printer's address is 192.168.1.40. A note at the router: Router lends addresses. A fourth laptop in a red box is on the guest network, and cannot reach the printer."}
+:::
+
+::: {.column width="48%"}
+- An **IP-based peripheral** joins **the network**. Every computer **on the same network** can use it.
+- Not from the **guest network**.
+- Laptops find it by its **IP address**.
+- **The router lends addresses** (Lecture 10), so the printer's **can change** [@cups_network].
+- **Fix:** the router can **reserve** one address for it [@glinet_lan].
+:::
+::::
+
+::: {.more}
+**When the address changes,** the laptops still look for the printer at the old one, and nothing prints. The router lends addresses by DHCP, and a device may get another one after it has been off for a while.
+
+**Where is the printer's address?** On its control panel, or on a status page that it can print [@cups_network]. The router's page also has a list of the devices that joined, with their addresses.
+
+**It has a settings page too.** Type the printer's address in a browser. Many network printers show a page of their own, with its own default password. Change that one as well. (This is common, but we did not open a maker's page for it.)
+
+**Finding it without an address.** Most network printers also announce themselves, so a laptop can find them by name [@cups_network]. When that works, you never see the address. When it does not, the address is what you need.
+
+**A USB printer is different.** It is plugged into one computer (Lecture 6), so the others cannot reach it unless that computer shares it.
+:::
+
+## Worked example: adding the office printer
+
+::: {.steps}
+| Step | Work |
+|:-----|:-------------------------|
+| 1. Join it to the network | On its panel, choose the **office** SSID, `Blue Door`. Type the passphrase |
+| 2. Find its address | Router's page, device list: `192.168.1.40` |
+| 3. Reserve it | Router's page: always give the printer `192.168.1.40` |
+| 4. Lock it | Open `192.168.1.40` in a browser. Change the printer's default password |
+| 5. Add it | On each laptop: add a printer by the address `192.168.1.40` |
+| 6. Test it | Print a test page, from **every** laptop |
+:::
+
+. . .
+
+**`192.168.1.1` is the router's own address.** Add the printer by that one, and nothing prints.
+
+## Check your understanding {.check .reading-only}
+
+Why can three laptops use one network printer, but only one could use the USB printer?
+
+::: {.answer}
+**The network printer has an IP address of its own,** so every laptop on the same network can send to it. A USB printer is plugged into one computer. The others have no path to it, unless that computer is on and shares it.
+:::
+
+## The four decisions, answered
+
+| Decision | What we chose | Why |
+|:--|:-----|:-------|
+| **Where?** | central, on a high shelf, away from the microwave | walls weaken the signal, and the oven disturbs it |
+| **Which?** | Wi-Fi 6E router; 5 or 6 GHz for calls, 2.4 GHz for far devices | faster, or farther |
+| **Lock?** | new router password, new SSID, WPA3 or mixed, long passphrase, guest network | radio reaches the street |
+| **Add?** | the printer, at a reserved address | lent addresses can change |
+
+**Now look at your list from the start.** Which settings did you miss?
+
+## How to find out why a wireless device went quiet
+
+**Ask first: what changed? Is it every device, or one? All the time, or only sometimes?**
+
+| What you hear | Look at | If so |
+|:--------|:--------|:------|
+| "We changed the Wi-Fi settings" | the device's panel: has it joined? | give it the **new passphrase** |
+| "We changed the Wi-Fi settings" | the laptop's network name: is it the **guest** one? | join the office network |
+| "We moved it" | the signal bars on its panel | **distance and walls:** move it nearer |
+| "It stops at lunch" | what is beside it | **microwave:** move it away |
+| "It worked yesterday" | the router's device list: the same address? | use the new address, then **reserve** it |
+
+::: {.more}
+**The slow one to find.** When only the address has changed, everything looks healthy: the printer is on, it has joined, and its signal is strong. The laptop shows no useful message. Compare two addresses: the one in the router's device list, and the one that the laptop has saved for the printer. If they differ, you have found it.
+
+**Do not forget Lecture 6.** Is it on? Does it have paper? Does it show an error of its own? These take seconds to check.
+
+**How ping helps.** `ping` and the printer's address (Lecture 10) asks if anything is there. If no reply comes, check that the printer is on and is "connected to the same LAN or Wi-Fi network as your computer" [@cups_network].
+:::
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "The new printer won't print over Wi-Fi. It printed from my laptop this morning."
+
+Which step comes first, and what is the obvious theory?
+
+::: {.answer}
+**Identify the problem.** What changed since this morning? Is it one laptop, or all of them? Then **question the obvious:** is the printer on, does it have paper, and is it on **the same network** as the laptop?
+:::
+
+## Play: Open the Office's Wi-Fi {.scrollable}
+
+You have the job from today's lecture, in an office of your own. Place the access point, set up the router's page, and run the first day. Start in class; finish at home and hand in the code of your best run.
+
+::: {.game kind="openwifi"}
+:::
+
+::: {.more}
+**Before you play.** The game asks for no real passwords. Its radio is this lecture's simple model, not real physics. Your budget pays for one part at most: a second access point, or a newer adapter for the old label printer. The best setup is not the same in every office. After each run, read the log, change **one** thing, and run it again.
+:::
+
+## Play: Help Desk {.reading-only}
+
+Three calls, and one of them is this lecture's. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk" lecture="13"}
+:::
+
+## Career spotlight: network support specialists {.career}
+
+<!-- TODO image G2: a network support specialist at a wiring cabinet (images/sheets/s17-l13-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** test and fix networks, and keep them running [@onet_netsupport].
+- **How people start:** most jobs at this level ask for a four-year degree, but some do not. Experience counts [@onet_netsupport].
+- **Pay:** a median of \$76,220 a year (May 2025) [@onet_netsupport_tasks].
+- **Outlook:** jobs for all computer support specialists, a larger group, are projected to fall 3% from 2025 to 2035 [@bls_ooh].
+- **Why here:** "Install and configure wireless networking equipment" is on their task list [@onet_netsupport_tasks].
+
+::: {.more}
+The full title is **computer network support specialist**. O\*NET, the United States' database of jobs, puts it in Job Zone 4: "considerable preparation needed." Other tasks on its list fit this course: "Configure security settings or access permissions," "Troubleshoot network or connectivity problems for users," and "Document help desk requests and resolutions" [@onet_netsupport_tasks]. The pay figure is from the Bureau of Labor Statistics' survey, read in a copy.
+:::
+
+## Exit ticket {.prompt}
+
+1. One setting you will check on your own network.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="60%"}
+**Lecture 14: Network Storage, Virtualization, and the Cloud.** When you save to the cloud, whose computer is your file actually on?
+:::
+
+::: {.column width="40%"}
+![](../images/props/server-rack.webp){fig-alt="A tall server rack with small glowing cyan lights." width="240px" fig-align="center"}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+WLAN
+: Wireless local area network: a local network that devices join by radio.
+
+802.11 and Wi-Fi
+: The family of standards for wireless local networks, and its brand name. Wi-Fi 4 is 802.11n, Wi-Fi 5 is 802.11ac, and Wi-Fi 6 is 802.11ax.
+
+Band
+: A range of radio frequencies. Wi-Fi uses 2.4, 5, and 6 GHz.
+
+Attenuation
+: The weakening of a signal by distance, walls, and other objects.
+
+Interference
+: Trouble caused by other radio signals on the same band.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Bluetooth and WPAN
+: A short-range radio link; a wireless personal area network, which joins one person's devices.
+
+NFC
+: Near-field communication: a radio link for two things a few centimeters apart. CompTIA prints "Near Field Communications."
+
+SSID
+: Service set identifier: a wireless network's name.
+
+Default password
+: The password a device has when it leaves the factory.
+
+Web-based configuration
+: Changing a device's settings on a web page at the device's own address.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Open network
+: A wireless network with no password and no encryption.
+
+Pre-shared key (PSK) and passphrase
+: One secret that everyone types to join a network; the words you type for it.
+
+WEP and WPA
+: Wired Equivalent Privacy, a broken security mode; Wi-Fi Protected Access, an outdated one.
+
+WPA2 and WPA3
+: Wi-Fi Protected Access 2 and 3: an acceptable security mode, and the best one.
+
+Plain text and cipher text
+: Data that anyone can read; data that is unreadable without the key.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Guest network
+: A second network for visitors, which reaches the internet but not the main network's devices.
+
+IP-based peripheral
+: A device, such as a printer, that joins the network with its own IP address.
+
+Reserved address
+: An address that the router always gives to the same device.
+
+Short names from earlier lectures
+: IP, Internet Protocol. DHCP, Dynamic Host Configuration Protocol. HTTPS, HTTP Secure. LAN, local area network. PAN, personal area network. USB, Universal Serial Bus.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide and slide 5 show the stock router, and "Coming up next" the stock server rack (sheet s02).
+- **Diagrams:** drawn in code for this course (`diagrams/`). The router's sticker shows an invented maker and invented values.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

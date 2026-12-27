@@ -1,0 +1,28 @@
+# Bluetooth and NFC: Lecture 13, slide 15.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+bluetooth:
+  claim: "Bluetooth is a short-range standard in the 2.4 GHz band, and it hops between frequencies. Its range differs by device."
+  status: confirmed
+  bib_keys: [nordic_bt, bluetooth_overview, ms_bt_faq]
+  quotes:
+    - "Bluetooth is a short-range wireless communication standard. ... Operating in the 2.4 GHz frequency band (nordic_bt)"
+    - "The frequency hopping technique that Bluetooth wireless technology uses prevents such a conflict from causing a complete connectivity loss, but it could reduce the transfer rates for both radios. (ms_bt_faq)"
+  note: "Range from bluetooth_overview, opened 2026-10-23 for connectors.yml: from more than a kilometer to less than a meter."
+
+nfc:
+  claim: "NFC starts at about 4 cm and sends small amounts of data."
+  status: confirmed
+  bib_key: android_nfc
+  quote: "typically requiring a distance of 4 cm or less to initiate a connection"
+  note: "RFC 9428 and Nordic's documentation give 10 cm as the limit. The lecture uses Android's typical figure."
+
+unverified:
+  - "Bluetooth 'about 10 m' (in the plan): cut. The owner of Bluetooth gives no single figure."
+  - "Speeds of Bluetooth and NFC: left out of the table."
+  - "Tap to pay and door badges as NFC uses: common uses, no page opened for them."

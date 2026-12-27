@@ -1,0 +1,51 @@
+# 802.11n, ac, ax and their Wi-Fi names: Lecture 13, slide 9.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+names:
+  claim: "802.11 is the standard's number; Wi-Fi is the brand. 802.11n is Wi-Fi 4, ac is Wi-Fi 5, ax is Wi-Fi 6 (6E when it uses 6 GHz), be is Wi-Fi 7."
+  status: confirmed
+  bib_key: nordic_wifi
+  quotes:
+    - "Wi-Fi is the branding used by the Wi-Fi Alliance to describe the family of wireless local area network standards specified by the IEEE 802.11 Working Group"
+    - "IEEE 802.11n in 2008 (and subsequently branded Wi-Fi 4), IEEE 802.11ac in 2014 (subsequently branded Wi-Fi 5), IEEE 802.11ax in 2019, branded Wi-Fi 6, and IEEE 802.11be in 2024, branded Wi-Fi 7"
+  note: "A chip maker's documentation, not the IEEE or the Wi-Fi Alliance. Its years for n and ac are close to, but may not equal, the IEEE's publication years, so the slide gives none; the reading gives 2024 for be."
+
+bands:
+  claim: "n and ax: 2.4 and 5 GHz; ac: 5 GHz only; 6E adds 6 GHz."
+  status: confirmed
+  bib_keys: [nordic_wifi, infix_wifi]
+  quotes:
+    - "2.4GHz: 802.11n/ax; 5GHz: 802.11n/ac/ax; 6GHz: 802.11ax (infix_wifi)"
+    - "11ac are only applicable in the 5 GHz band (nordic_wifi)"
+  note: "So a Wi-Fi 5 laptop uses 802.11n on 2.4 GHz. The reading says so."
+
+older_devices:
+  claim: "Older devices still connect to a newer access point."
+  status: confirmed
+  bib_key: infix_wifi
+  quote: "Older Wi-Fi 5/4 clients can still connect but won't use Wi-Fi 6 features"
+
+speeds:
+  claim: "One product's figure for each: n 300 Mbps, ac 867 Mbps, ax 1,200 Mbps."
+  status: confirmed
+  bib_keys: [glinet_mt300, nxp_wifi]
+  quotes:
+    - "supporting up to 300Mbps wireless transmission rate (glinet_mt300)"
+    - "802.11ac Data rates - Up to 866.7 Mbps (MCS 0 to MCS 9) -2x2 (nxp_wifi)"
+    - "802.11ax data rates - Up to 1.2 Gbps (MCS 0 to MCS 11) - 2x2 (nxp_wifi)"
+  note: "Figures of real products, not the standards' maximums. The reading says that other products differ."
+
+shared:
+  claim: "Devices share the radio, so each gets less than the number on the box."
+  status: confirmed
+  bib_key: glinet_aps
+  quote: "Wi-Fi is a shared medium. Before transmitting, Wi-Fi devices listen to determine whether the channel is already in use"
+
+unverified:
+  - "The standards' own maximum speeds (often given as 600 Mbps, 6.9 Gbps, 9.6 Gbps): no authoritative page could be opened. Not in the lecture."
+  - "That makers add the bands' speeds together on the box, and that the figures come from perfect conditions: common knowledge, no source opened. In the reading, uncited."

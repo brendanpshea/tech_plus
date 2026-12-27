@@ -1,0 +1,41 @@
+# Lamarr, Antheil, and frequency hopping: Lecture 13, slides 16 and 17.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+patent:
+  claim: "U.S. Patent 2,292,387, 'Secret Communication System', Hedy Kiesler Markey and George Antheil, filed 1941-06-10, issued 1942-08-11."
+  status: confirmed
+  bib_key: lamarr_patent
+  quotes:
+    - "especially useful in the remote control of dirigible craft, such as torpedoes"
+    - "an enemy would be unable to determine at what frequency a controlling impulse would be sent"
+    - "88 different carrier frequencies"
+  note: "Text read in a copy. The word 'jam' is not in it, so the slide does not say that the patent speaks of jamming."
+
+navy_and_after:
+  claim: "The Navy did not adopt it then. An award for it in 1997. National Inventors Hall of Fame in 2014."
+  status: secondary
+  bib_keys: [wp_lamarr, wp_fhss]
+  quotes:
+    - "The U.S. Navy rejected the idea (wp_fhss)"
+    - "Lamarr's work was honored in 1997, when the Electronic Frontier Foundation gave her a belated award for her contributions. (wp_lamarr)"
+
+earlier_work:
+  claim: "Others described hopping before 1942 (Tesla 1903, German military use in the First World War, Danilewicz 1929, Broertjes 1932)."
+  status: secondary
+  bib_key: wp_fhss
+
+link_to_wireless:
+  claim: "Bluetooth hops between frequencies. The link to Wi-Fi is argued."
+  status: secondary
+  bib_keys: [ms_bt_faq, wp_lamarr]
+  quote: "served as a basis for modern spread-spectrum communication technology, such as Bluetooth, COFDM (used in Wi-Fi network connections), and CDMA (wp_lamarr)"
+
+unverified:
+  - "'Most Wi-Fi does not work this way' (plan): cut from the slide, no source opened. The reading asks students to look."
+  - "Navy use in 1962, after the patent expired: both articles say so, neither is a primary source. Not in the lecture."
+  - "Whether Lamarr or Antheil had any award for this before 1997: the article calls 1997's 'belated' and names none earlier. The lecture does not say 'first'."

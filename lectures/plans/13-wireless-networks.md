@@ -382,6 +382,49 @@ reads its sticker, before a paired question on what to change first; (2) a visit
 Tariq for the Wi-Fi on the day a temporary worker leaves, before a paired question on the
 pre-shared key and the guest network.
 
+## Draft notes (2026-12-27)
+
+The first draft is `lectures/13-wireless-networks.qmd`: 44 slides (the plan's 40, with two
+new content slides and two more glossary slides). What changed from the table above, and
+why. Slide numbers here are the draft's: 1 to 23 match the plan, 24 is new, the plan's 24 to
+30 are now 25 to 31, 32 is new, and the plan's 31 to 40 are 33 to 44.
+
+- **Research reach.** Only GitHub-hosted text and Google's developer site could be opened.
+  www.ftc.gov, Google Patents, and O\*NET OnLine refused. Every claim that could not be opened
+  is under `unverified:` in its research file.
+- **Slides 8, 9, 19, 20, 23, 29:** titles shortened to one line.
+- **Slide 9:** the speeds are those of named products, not the standards' maximums, which
+  could not be sourced. 802.11ac is 5 GHz only; the reading explains why a Wi-Fi 5 laptop
+  still has 2.4 GHz.
+- **Slide 10:** adds "a long video call needs 5 or 6 GHz", which the game uses. It is the
+  course's rule; Microsoft's advice, in the reading, is softer.
+- **Slide 11:** water was cut as a cause of attenuation (no source).
+- **Slide 14:** "12 m" was cut; the router starts by the front door, and the call is the
+  laptop's job, so that the answer is to move the access point.
+- **Slide 15:** Bluetooth's "about 10 m" was cut: its owner gives no single range. No speeds.
+- **Slide 16:** "hard to jam" and "most Wi-Fi does not work this way" were cut (not in the
+  sources). The Navy's refusal, earlier inventors, and the awards rest on Wikipedia.
+- **Slide 17:** "got little credit for decades" became an award in 1997, 55 years after
+  the patent.
+- **Slide 21:** "the same on every router of that model" became "on many models". The game's
+  log still says "every router of that model".
+- **Slides 23 and 24:** the plan's slide 23 did not fit. The table and mixed mode stay on 23;
+  the old device, the pre-shared key, and the passphrase are on 24. Slide 23 also says that a
+  device that knows a newer mode usually knows the older ones; the source covers WPA3 and WPA2.
+- **Slide 26:** the arguments are the course's. No law is stated (open question 7).
+- **Slide 29:** that a printer has its own page and default password is in the reading,
+  marked as not sourced; slide 30's step 4 uses it.
+- **Slide 32 (new): How to find out why a wireless device went quiet.** Old passphrase, guest
+  network, distance and walls, microwave, changed address. The later Help Desk ticket needs it.
+- **Slide 35:** pay and tasks were read in a copy of O\*NET and BLS data; check both sites.
+- **`theme/games/openwifi.js`:** the slide numbers in `RULES` need an update. `long` and `told`:
+  23 to 24. `mode`: 23 to 23 and 24. `guest`: 24 to 25. `same`, `lend`, `usb`: 28 to 29.
+- **Open questions:** all as recommended; 5 and 6 were settled when the game was built.
+- **Images:** G1 and G2, with two spares, are prompts in `images/sheets/s17-l13-scenes.md`.
+- **Photos needed:** P37 (slide 16), search "US patent 2292387 drawing" or "Secret
+  Communication System 1942 Markey Antheil"; public domain. Optional: "router label default
+  password" (slide 20); public domain, CC0, CC BY, or CC BY-SA, with no real password in view.
+
 ## Open questions
 
 1. **How much radio detail?** Channels and channel width explain most real slowdowns

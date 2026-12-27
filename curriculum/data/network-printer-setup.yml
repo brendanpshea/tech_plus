@@ -1,0 +1,36 @@
+# A network printer: Lecture 13, Part 3.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+find_address:
+  claim: "The printer's address is on its panel or on a printed status page."
+  status: confirmed
+  bib_key: cups_network
+  quote: "You can normally find the IP address of a printer on the printer's control panel or by printing the configuration or status page."
+
+address_changes:
+  claim: "An address lent by DHCP can change, and then computers look in the wrong place."
+  status: confirmed
+  bib_key: cups_network
+  quote: "is not recommended since the address will change every time the printer is turned on or after long periods of inactivity"
+  note: "Stronger than the lecture, which says 'can change'. Lecture 10 covers DHCP."
+
+reserve:
+  claim: "The router can always give one device the same address."
+  status: confirmed
+  bib_key: glinet_lan
+  quote: "the client always receives the same IP address each time it accesses the router's DHCP server"
+
+same_network:
+  claim: "The printer must be on the same network as the computer."
+  status: confirmed
+  bib_keys: [cups_network, glinet_guest]
+  quote: "connected to the same LAN or Wi-Fi network as your computer"
+
+unverified:
+  - "That network printers have a settings page of their own with a default password: common, but no printer maker's page could be opened. The reading says so."
+  - "Microsoft's and Apple's steps for adding a printer by address: not opened. The slide gives the step in general words."

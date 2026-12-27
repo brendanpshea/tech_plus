@@ -1,0 +1,71 @@
+# Security modes, passphrases, default passwords, SSID, guest network: Lecture 13, Part 2.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+wep_wpa_wpa2:
+  claim: "WEP is broken; WPA was a quick repair that reused old hardware; WPA2 (2004 standard) is stronger."
+  status: confirmed
+  bib_key: hostapd_readme
+  quotes:
+    - "WEP uses RC4 with 40-bit keys, 24-bit initialization vector (IV), and CRC32 to protect against packet forgery. All these choices have proven to be insufficient"
+    - "WPA is an intermediate solution for the security issues"
+    - "Wi-Fi Alliance is using the final IEEE 802.11i as a new version of WPA called WPA2"
+
+wpa3_and_mixed:
+  claim: "WPA3 is the best mode; 6 GHz needs it; mixed mode admits WPA2 and WPA3 devices."
+  status: confirmed
+  bib_keys: [infix_wifi, ms_wpa3_softap]
+  quotes:
+    - "AP operation requires WPA3-Personal (SAE) with management frame protection, so WPA2-only and open networks are rejected. (6 GHz)"
+    - "auto: WPA2/WPA3 transitional mode on 2.4/5 GHz, WPA3-only on 6 GHz"
+  note: "The passwordless exception on 6 GHz (encrypted open networks) is why the reading says 'an access point with a passphrase'."
+
+newer_knows_older:
+  claim: "A device that knows a newer mode usually knows the older ones."
+  status: course
+  bib_key: infix_wifi
+  note: "Supported for WPA3 and WPA2 only: a client set to auto takes WPA3 or WPA2, whichever the access point has. The general rule is the game's; the slide says 'usually'."
+
+open_network:
+  claim: "On an open network anyone nearby can read what you send, unless it is encrypted another way."
+  status: confirmed
+  bib_key: rfc8110
+  quote: "leaves their traffic vulnerable to sniffing attacks, for example, from someone in the adjacent hotel room running Wireshark"
+
+passphrase:
+  claim: "8 to 63 characters; longer resists guessing."
+  status: confirmed
+  bib_keys: [infix_wifi, nist_63b_appa]
+  quote: "Passwords that are too short yield to brute force attacks as well as to dictionary attacks using words and commonly chosen passwords. (nist_63b_appa)"
+
+default_password:
+  claim: "Lists of default passwords are public. Some newer routers get a password from the serial number."
+  status: confirmed
+  bib_keys: [seclists_defaults, glinet_label, glinet_e5800]
+  quotes:
+    - "This wordlist is a collection of default passwords for 523 vendors, totaling 2084 passwords. (seclists_defaults)"
+    - "The default SSID and password are printed on the bottom of the router. (glinet_label)"
+    - "The default admin password is the last 9 characters of the device's S/N, followed by a # character. (glinet_e5800)"
+  note: "Agency advice to change defaults (CISA, ICSA-17-208-03, in github.com/cisagov/CSAF) was read too: 'always change the default password from the factory settings to a new password unique to the machine.' Not cited on a slide."
+
+hidden_ssid:
+  claim: "Hiding the SSID does not lock the network."
+  status: confirmed
+  bib_key: infix_wifi
+  quote: "A hidden network shows up without a name"
+
+guest_network:
+  claim: "A guest network is separate: it gives internet access, isolated from the main network."
+  status: confirmed
+  bib_keys: [glinet_guest, glinet_guest_page]
+  quote: "Isolated from the primary network, it enhances security while providing convenient internet access. (glinet_guest_page)"
+
+unverified:
+  - "'The same on every router of that model' (plan, and the game's log): true of many models, not all. The slide says 'on many models'."
+  - "The Wi-Fi Alliance's present rules on WPA3: its site could not be opened."
+  - "SSID advice (do not name the maker, address, or owner): this course's advice, no agency page opened."
+  - "FTC advice on home Wi-Fi: www.ftc.gov answered 403. Not used."

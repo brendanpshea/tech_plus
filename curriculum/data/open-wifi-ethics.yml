@@ -1,0 +1,25 @@
+# Using a neighbor's open Wi-Fi: Lecture 13, slides 26 and 27.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+arguments:
+  claim: "The arguments for and against are this course's summary."
+  status: course
+
+risk_to_user:
+  claim: "An open network is not encrypted."
+  status: confirmed
+  bib_key: rfc8110
+
+owner_address:
+  claim: "A website sees the owner's public address, whoever uses the Wi-Fi."
+  status: confirmed
+  bib_keys: [rfc6092]
+  note: "Follows from NAT (network-devices.yml, Lecture 11)."
+
+unverified:
+  - "The law on using an open network: no source could be opened. The slide states no law, and the reading sends students to look it up."

@@ -1,0 +1,42 @@
+# Career spotlight: Lecture 13, slide 35.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body, an agency, or a maker (or it is a copy of data); course = this course's own rule, not a sourced fact.
+# Reach: only GitHub-hosted text and Google's developer site could be opened. www.ftc.gov answered 403,
+#   patents.google.com 503, and www.onetonline.org was blocked. RFC text was read in a copy
+#   (github.com/AlexMelanFromRingo/rfc-library). Quotes are copied; line breaks joined. Accessed 2026-12-27.
+# URLs are in refs.bib under each key.
+
+occupation:
+  title: "Computer Network Support Specialists"
+  soc: "15-1231.00"
+  status: secondary
+  bib_key: onet_netsupport
+  quotes:
+    - "Analyze, test, troubleshoot, and evaluate existing network systems ... Perform network maintenance to ensure networks operate correctly with minimal interruption."
+    - "Most of these occupations require a four-year bachelor's degree, but some do not. (Job Zone Four: Considerable Preparation Needed)"
+  note: "O*NET 31.0, read in a copy."
+
+tasks:
+  status: secondary
+  bib_key: onet_netsupport_tasks
+  quotes:
+    - "Install and configure wireless networking equipment."
+    - "Configure security settings or access permissions for groups or individuals."
+    - "Troubleshoot network or connectivity problems for users or user groups."
+    - "Document help desk requests and resolutions."
+
+pay:
+  median_annual_usd: 76220
+  period: "May 2025 (BLS wage survey)"
+  status: secondary
+  bib_key: onet_netsupport_tasks
+  note: "Read in a copy; check at bls.gov."
+
+outlook:
+  claim: "Computer support specialists as a group: -3%, 2025 to 2035."
+  status: confirmed
+  bib_key: bls_ooh
+  note: "From bls-computer-it-occupations.yml, accessed 2026-10-22. The group is larger than network support."
+
+unverified:
+  - "Outlook for network support specialists alone: not found."
