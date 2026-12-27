@@ -1,0 +1,75 @@
+# The parts of a web address, and whose site it is
+#   for Lecture 12, "The Web and Your Browser" (slides 8 to 11).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   course     = this course's own rule, example, or advice; not a sourced fact
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# Reach: raw.githubusercontent.com (MDN, Chromium, Firefox, Microsoft, and W3C source files) and
+# home.cern opened. support.mozilla.org answered with a bot check, github.com issue pages and
+# www.ftc.gov with 403, and info.cern.ch did not load (http: no address; https: an expired
+# certificate), so none of those was read. Web search only found pages.
+
+url:
+  claim: "A URL is the address of a resource. Its parts: scheme, host (domain) name, sometimes a port, path, parameters after ?, and an anchor after #."
+  status: confirmed
+  source: [mdn_url]
+  quotes:
+    - "A **URL** (Uniform Resource Locator) is the address of a unique resource on the internet."
+    - "The first part of the URL is the _scheme_, which indicates the protocol that the browser must use to request the resource"
+    - "separated from the scheme by the character pattern `://`"
+    - "extra parameters provided to the Web server"
+  lecture_use: "Slide 8. The slide calls the parameters 'extras'."
+
+read_from_right:
+  claim: "A domain name is read from right to left."
+  status: confirmed
+  source: [mdn_domain]
+  quotes:
+    - "separated by dots and **read from right to left**"
+    - "For any domain you control (e.g., mozilla.org), you can create \"subdomains\" with different content located at each"
+    - "Instead, you pay for the right to use a domain name for one or more years. ... But you never own the domain name."
+  note: "The slides say 'the owner' for whoever holds the name, as the game does. The reading says that a name is held, not bought."
+  lecture_use: "Slides 8 and 9."
+
+owner_part:
+  claim: "The part that shows whose site it is is the registrable domain: the public suffix plus one more label. The rest of the URL is under the site's control."
+  status: confirmed
+  source: [chromium_urldisplay]
+  quotes:
+    - "The **registrable domain** is the public suffix plus one additional label."
+    - "Other components of the URL (**subdomain**, **userinfo**, **path**, **query**, and **fragment**) are completely under the control of the website and may be crafted in an attempt to spoof the user by misrepresenting the registrable domain."
+    - "For instance, bbc.co.uk is a registrable domain under the co.uk public suffix."
+  lecture_use: "Slides 8 to 10. 'The last two parts' is right for one-part endings, which are the only ones the practice and the game use."
+
+two_part_endings:
+  claim: "Some endings have two parts, and browsers know them from the Public Suffix List."
+  status: confirmed
+  source: [psl_learn]
+  quotes:
+    - "top-level domains where only third-level registrations are allowed (e.g. co.uk)"
+    - "Since there was and remains no algorithmic method of finding the highest level at which a domain may be registered ... the only method is to create a list."
+  note: "co.uk, com.au, and co.jp were found in the list itself (publicsuffix/list, public_suffix_list.dat)."
+  lecture_use: "Slide 9, one line, and its reading block."
+
+lookalikes:
+  claim: "Common lookalikes: a small change in spelling, another site's name inside the host, and letters from another alphabet."
+  status: confirmed
+  source: [chromium_lookalike]
+  quotes:
+    - "Domains that are a small edit-distance away from other domains, such as `goog0le.com`."
+    - "Domains that embed other domain names within their own hostname, such as `google.com.example.com`."
+    - "These warnings do not indicate that the site the user has visited is malicious."
+  lecture_use: "Slide 10 and its reading block."
+
+example_names:
+  claim: ".example and .test are reserved, so no real site can use them."
+  status: confirmed
+  source: [rfc2606]
+  names:   # the game's and the practice's lists (theme/games/setup.js, practice.js)
+    example: [riverbank, oakline, harborcredit, stonebridge, paperhouse, deskworks, brightsupply, inkwell-trade, swiftparcel, boxroute, parcelpath, dailyharbor, townpost, morningledger, office]
+    test: [secure-pay, account-check, login-help, verify-now, safe-sign]
+  lecture_use: "Every address on the slides comes from this list. None is a link."
+
+unverified:
+  - "Guidance on lookalikes from a security agency: not opened. A browser maker's page is used."

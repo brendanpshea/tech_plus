@@ -1,0 +1,15 @@
+# BLS Occupational Outlook Handbook: Web Developers and Digital Designers (Lecture 12 career slide).
+# Pay, typical education, and growth are in bls-computer-it-occupations.yml (accessed 2026-10-22,
+#   2025 pay, 2025-35 projections) and are used on the slide. This file adds the duties and the ways in.
+# bls.gov is blocked from the drafting session. Read 2026-12-27 in a saved copy of the page's HTML at
+#   https://raw.githubusercontent.com/karpathy/jobs/HEAD/html/web-developers.html
+# RE-CHECK: the copy is the 2024-34 edition. Its pay and growth figures are older and are NOT used.
+source: https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm
+accessed_copy: 2026-12-27
+duties: "Web developers create and maintain websites. Digital designers develop, create, and test website or interface layout, functions, and navigation for usability."
+entry: "Educational requirements for web developers and digital designers vary, ranging from a high school diploma to a bachelor's degree."
+entry_quick_facts: "Bachelor's degree"
+used_from_bls_computer_it_occupations:
+  median_pay: 99520
+  growth_percent: 5
+  growth_descriptor: "Faster than average"

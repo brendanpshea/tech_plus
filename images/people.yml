@@ -188,3 +188,17 @@ people:
     gender: man
     age: young
     images: []         # scenes/s18-bl-cloud-engineer.webp, once generated
+  - id: s16-web-developer  # L12 career (G3); drawn with tools/draw_people.py 1 --adults, seed 491118
+    sheet: s16
+    description: "a young Pacific Islander person with medium brown skin"
+    ancestry: Pacific Islander
+    gender: person
+    age: young
+    images: []         # scenes/s16-bl-web-developer.webp, once generated
+  - id: s17-network-support  # L13 career (G2); drawn with tools/draw_people.py 1 --adults, seed 626786
+    sheet: s17
+    description: "a middle-aged East Asian woman with fair skin"
+    ancestry: East Asian
+    gender: woman
+    age: middle
+    images: []         # scenes/s17-tr-network-support.webp, once generated

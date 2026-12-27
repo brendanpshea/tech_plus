@@ -436,6 +436,48 @@ shared front-desk computer for a colleague, and weighs signing in to synchronize
 before a paired "which setting fits a shared computer?" question. Questions do not
 depend on having played the game.
 
+## Draft notes (2026-12-27)
+
+The first draft is `lectures/12-web-and-browser.qmd`: 42 slides (the plan's 40, with two
+more glossary slides). Slides 1 to 36 keep the plan's numbers, because the game's log
+names slides 9 to 30 by number (`RULES` in `setup.js`). Do not insert or remove a slide
+before 31 without changing `RULES`. What changed from the table above, and why:
+
+- **Research reach.** MDN, Chromium, Firefox, Edge developer, GitHub, W3C, and Microsoft
+  Security-101 source files were read on GitHub, and CERN's history pages on home.cern.
+  Not read: support.mozilla.org (a bot check), www.ftc.gov and github.com issue pages
+  (403), and info.cern.ch (did not load). So the browsers' own interface text is
+  quoted in place of their help pages, and Safari has no source of its own.
+- **Slide 1:** the deck title is "What the Padlock Promises" (open question 5).
+- **Slides 9, 12 to 15, 19 to 22, 25 to 27, 29:** titles shortened.
+- **Slide 13:** says that Chrome's code uses a mark that is not a padlock. No date: the
+  announcement could not be opened. The certificate's limit is quoted from Microsoft.
+- **Slide 14:** the three faults are one drawing (`certificate_card.py --fault all`).
+- **Slide 15:** the drawing of the warning moved to the reading. The slide has a table of
+  dates, since the game asks students to compare the certificate's dates with the laptop's.
+- **Slide 16:** no market shares and no court case (no source opened).
+- **Slide 19:** the slide shows the stale copy; the normal second visit is in the reading.
+  D4 became three drawings: `--part request`, `cache`, and `stale`.
+- **Slide 22:** says that extensions synchronize too, for the Help Desk ticket's shared cause.
+- **Slide 24:** says that an extension belongs to one browser; slide 29 says that ads cost
+  reading time. The prototype note listed both as missing.
+- **Slide 26:** "software you install" became "an extension" can change the search engine,
+  which is what Chromium's text says. The version rule ("131 or later") is new, for the game.
+- **Slide 29:** no case of an extension that *sold* browsing history: the FTC's 2024 Avast
+  case is the documented one, and its page could not be opened. The slide uses The Great
+  Suspender, on the word of the programmer who made a cleaned copy. Replace it if the FTC
+  page can be read.
+- **Slide 30:** the reading has a table with one test for each of the five theories.
+- **Slide 32:** pay and growth are the 2025 to 2035 figures already in
+  `bls-computer-it-occupations.yml`. Duties and entry come from a saved copy of the older
+  edition (`bls-web-developers.yml`): re-check them.
+- **Open questions:** 1 to 5 as recommended; 6 to 9 were settled when the game was built.
+- **Images:** G1 to G3 and a spare are prompts in `images/sheets/s16-l12-scenes.md`. The
+  title uses the stock laptop; slides 16, 29, and 32 have no art.
+- **Photos needed** (public domain, CC0, CC BY, or CC BY-SA): P34, "first web server NeXT
+  CERN" (slide 16); P35, "Tim Berners-Lee CERN 1990s" (16, optional); P36, "first web page
+  line mode browser" (16, optional; check CERN's terms).
+
 ## Open questions
 
 1. **The padlock is disappearing.** At least one major browser has replaced the padlock

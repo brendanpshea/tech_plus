@@ -73,7 +73,7 @@ def trio():
     d = ImageDraw.Draw(canvas)
     for i, fault in enumerate(FAULTS):
         left = 22 + i * 594
-        one(d, (left, 20, left + 568, 540), fault, 42, 50, 124)
+        one(d, (left, 20, left + 568, 548), fault, 42, 43, 124)
         d.text((left + 284, 592), FAULTS[fault][2], font=codex.font(56), anchor="mm", fill=(255, 150, 130))
     return canvas
 

@@ -1,0 +1,84 @@
+# HTTPS, certificates, and what the padlock means
+#   for Lecture 12, "The Web and Your Browser" (slides 5 and 12 to 15).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   course     = this course's own rule, example, or advice; not a sourced fact
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# Reach: raw.githubusercontent.com (MDN, Chromium, Firefox, Microsoft, and W3C source files) and
+# home.cern opened. support.mozilla.org answered with a bot check, github.com issue pages and
+# www.ftc.gov with 403, and info.cern.ch did not load (http: no address; https: an expired
+# certificate), so none of those was read. Web search only found pages.
+
+certificate:
+  claim: "A certificate ties a site's name to its key, and is signed by a certificate authority (CA). Browsers come with a list of CAs they trust."
+  status: confirmed
+  source: [mdn_ca]
+  quotes:
+    - "an organization that signs digital certificates and their associated public keys, thereby asserting that the contained information and keys are correct"
+    - "Web browsers come preloaded with a list of \"root certificates\"."
+  note: "Chromium's message for other systems names the list of 'your computer's operating system'. The slide says 'your browser already trusts'."
+  lecture_use: "Slide 12."
+
+what_a_ca_checks:
+  claim: "For the common kind of certificate, the CA checks that the requester controls the name, and nothing about honesty."
+  status: confirmed
+  source: [letsencrypt_how]
+  quotes:
+    - "the ACME client proves to the Certificate Authority (CA) that the web server controls a domain"
+    - "have it automatically obtain browser-trusted certificates without any human intervention"
+  lecture_use: "Slide 13, reading block. 'Nothing about honesty' is our reading of the steps the page lists."
+
+padlock:
+  claim: "The padlock means an encrypted connection and a valid certificate for that name. It does not mean the site is honest or safe."
+  status: confirmed
+  source: [ms_sec101]
+  quotes:
+    - "The padlock (or similar icon) in a browser means that the connection between your browser and the site is encrypted with TLS and the site has a valid certificate for that name. It does **not** mean the site is honest or safe: criminals also get certificates for fake sites. Always read the address, not just look for the padlock, and do not click through certificate warnings."
+  lecture_use: "Slides 5 and 13: the lecture's main question."
+
+padlock_replaced:
+  claim: "Chromium, the code behind Chrome, shows a 'page info' mark for a secure page, not a padlock."
+  status: confirmed
+  source: [chromium_icon]
+  quotes:
+    - "case security_state::SECURE: return features::IsRoundedIconsEnabled() ? omnibox::kPageInfoCustomIcon : omnibox::kSecurePageInfoChromeRefreshOldIcon;"
+  note: "Read in the source code. The announcement, its date, and its reasons are on a site this session cannot open."
+  lecture_use: "Slide 13, one line without a date."
+
+warnings:
+  claim: "What two browsers say for the three common faults."
+  status: confirmed
+  source: [chromium_certs, firefox_certerr]
+  quotes:
+    heading_chromium: "Your connection is not private"
+    expired_chromium: "its security certificate expired # days ago. ... Your computer's clock is currently set to [date]. Does that look right? If not, you should correct your system's clock and then refresh this page."
+    expired_firefox: "Websites prove their identity via certificates, which are valid for a set time period. The certificate for { $hostname } expired on { $not-after-local-time }."
+    name_chromium: "This server could not prove that it is [name]; its security certificate is from [another name]."
+    name_firefox: "it uses a certificate that is not valid for { $hostname }"
+    issuer_chromium: "its security certificate is not trusted by your computer's operating system"
+    issuer_firefox: "its certificate issuer is unknown, the certificate is self-signed, or the server is not sending the correct intermediate certificates"
+    causes_chromium: "This may be caused by a misconfiguration or an attacker intercepting your connection."
+  lecture_use: "Slides 14 and 15."
+
+clock:
+  claim: "A wrong date on your own device makes good certificates look out of date."
+  status: confirmed
+  source: [chromium_certs]
+  quotes:
+    - "This is because the certificates that websites use to identify themselves are only valid for specific periods of time. Since your device's clock is incorrect, Chromium cannot verify these certificates."
+  note: "If the date is too late, certificates look expired. If it is too early, they look not yet valid. The game's date is always too late. Chrome sometimes notices, and shows 'Your clock is ahead' instead."
+  lecture_use: "Slide 15."
+
+not_secure:
+  claim: "Browsers mark plain HTTP as 'Not secure'."
+  status: confirmed
+  source: [chromium_urldisplay]
+  quotes:
+    - "if the connection is **not secure**, add an indicator to that effect"
+  lecture_use: "Slide 13."
+
+unverified:
+  - "The share of fake sites that have a valid certificate: search results repeat figures from an industry group's reports, but no report was opened. No figure is on the slides."
+  - "When and why Chrome replaced the padlock: no date is given."
+  - "The usual causes in slide 14's table (an owner forgot to renew; a site moved; a school or company network that inspects traffic) are the course's own; the browsers say only 'a misconfiguration or an attacker'."

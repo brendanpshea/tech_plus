@@ -1,0 +1,748 @@
+---
+title: "What the Padlock Promises"
+subtitle: "Computing Concepts · Lecture 12"
+date: last-modified
+lecture-id: web-and-browser
+tech-plus: ["3.4", "6.2", "6.1"]
+title-slide-attributes:
+  data-background-image: ../images/props/laptop.webp
+  data-background-size: 26%
+  data-background-position: 90% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): a browser window standing open like a doorway (images/sheets/s16-l12-scenes.md).
+Until it exists, the title shows the stock laptop. -->
+
+[Which browser do you use most, and why that one? Name one setting you have changed in it, if any.]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** each box on the path has **one job**, and a home "router" is several boxes in one case.
+:::
+
+[Quick check]{.kicker}
+
+[Which box reads IP addresses to choose where data goes next? And which internet service runs over a phone line?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The router**
+- **DSL** (digital subscriber line)
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Read** a web address and say whose site it is. [Tech+ 3.4, 6.2]{.objective}
+2. **Explain** what a valid certificate shows, and respond to an invalid one. [Tech+ 6.2]{.objective}
+3. **Manage** what a browser remembers: cache, private browsing, passwords, synchronization, and bookmarks. [Tech+ 3.4]{.objective}
+4. **Manage** what it runs and shows: extensions, pop-ups, search engine, accessibility, appearance, and the right browser for an application. [Tech+ 3.4]{.objective}
+5. **Weigh** what you give a free site, and **troubleshoot** a page that looks wrong. [Tech+ 6.1, 1.4]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for. Every browser words its menus differently, so this lecture names each setting by what it does.
+:::
+
+## Think about it
+
+You are about to type a password. Your browser shows this.
+
+![](../images/diagrams/address-bar-secure.webp){fig-alt="A plain address bar. A green padlock, then the address https://www.townpost.example. A line from the padlock leads to the words: a padlock, or a similar mark." width="760px" fig-align="center"}
+
+**What exactly is the padlock promising you?** Write one thing it promises, and one thing it does not. We answer this in Part 1.
+
+# Part 1: How a Page Arrives, and Whom to Trust
+
+## A web page is a request and a reply {.nostretch}
+
+:::: {.columns}
+::: {.column width="54%"}
+![](../images/diagrams/browser-request.webp){fig-alt="Your browser, a DNS server, and a web server. 1: the browser asks the DNS server, which IP address? 2: the browser asks the web server over HTTPS, send me the page. 3: words, pictures, and styles come back. 4: the browser draws the page."}
+:::
+
+::: {.column width="46%"}
+- A **browser** is a program that fetches and shows web pages [@mdn_browser]. It is the **client** (Lecture 10).
+- A page is many files: words, pictures, **styles** (how it looks), and **scripts** (small programs).
+- **You trust this one app with your passwords and your mail,** so its settings matter.
+:::
+::::
+
+## A URL has parts, and one part names the site {.nostretch}
+
+![](../images/diagrams/url-parts.webp){fig-alt="The address https://accounts.riverbank.example/login?from=mail with its parts marked. Scheme: https. Host name: accounts.riverbank.example. Path: /login. Extras: ?from=mail." width="900px" fig-align="center"}
+
+- **Uniform resource locator (URL):** the address of one thing on the web [@mdn_url].
+- **Scheme:** the protocol to use. **Host name:** which site. **Path:** which page on that site.
+- **Only the host name says whose site it is.** The site can put any words it likes in the path and the extras [@chromium_urldisplay].
+
+::: {.more}
+**Two more parts.** A **port** can follow the host, as in `:8080`. You rarely see one, because the browser uses 80 for HTTP and 443 for HTTPS (Lecture 10). The extras after `?` are called **parameters**, and they are sent to the web server. A part after `#` is called an **anchor**. It points to a place inside the page, like a bookmark, and the browser keeps it to itself: it is not sent to the server [@mdn_url].
+
+**Every name here is invented.** Endings such as `.example` and `.test` are reserved, so that no real site can have them [@rfc2606].
+:::
+
+## How to read a URL: start from the right {.nostretch}
+
+![](../images/diagrams/url-parts-host.webp){fig-alt="The same address, with only the host name bright. Its last two parts, riverbank.example, are marked: the owner. An arrow under the host points from right to left: read the host from the right." width="720px" fig-align="center"}
+
+1. **Find the host name.** It starts after `://` and ends at the first single `/`.
+2. **Read it from the right** [@mdn_domain]. The last two parts name the owner.
+3. **Everything to the left** of those two was chosen by that owner.
+4. **Compare** the owner's name, letter by letter, with the one you expected.
+
+[In some countries the ending itself has two parts, such as `.co.uk`. Then the owner is the last three.]{.source-line}
+
+::: {.more}
+**Two real addresses.** In `developer.mozilla.org`, the last two parts are `mozilla.org`, so the site belongs to Mozilla. Now take a site under `bbc.co.uk`. The last two parts are `co.uk`, but nobody runs `co.uk` as a website: it is an ending, like `.com`. So you take one more part, and the owner's name is `bbc.co.uk` [@chromium_urldisplay].
+
+**How does a browser know which endings have two parts?** There is no rule that a program can work out. So volunteers keep a list, the **Public Suffix List**, and browsers use it [@psl_learn]. This lecture's practice and game use only one-part endings.
+
+**"Owner" is a short word for it.** Nobody buys a name for ever. A person or company pays to use it for a year or more, and can renew it [@mdn_domain].
+:::
+
+## Worked examples: two addresses that look alike {.nostretch}
+
+![](../images/diagrams/url-parts-pair.webp){fig-alt="Two addresses. First: https://accounts.riverbank.example/login, with riverbank.example marked as the owner in green. Second: https://riverbank.example.secure-pay.test/login, with secure-pay.test marked as the owner in red." width="640px" fig-align="center"}
+
+::: {.steps}
+| Step | First address | Second address |
+|:-----|:------|:------|
+| Host name | `accounts.riverbank.example` | `riverbank.example.secure-pay.test` |
+| Last two parts | `riverbank.example` | `secure-pay.test` |
+| Chosen by the owner | `accounts` | `riverbank.example` |
+| You expected `riverbank.example` | **it matches** | **a different owner** |
+:::
+
+::: {.more}
+In the second address, "riverbank" is only a word that the owner of `secure-pay.test` chose to put on the left.
+
+**Three common tricks** [@chromium_lookalike]:
+
+- **Another site's name inside the host,** as in the second address.
+- **A small change in spelling,** such as a zero added to a well-known name. Step 4, letter by letter, catches it.
+- **Letters from another alphabet** that look the same as ours. Your eyes may not catch this one. Browsers check for it, and a password manager is not fooled: to a program, two different letters are different (see "A password manager remembers").
+
+Look also for a hyphen. `riverbank-login.test` is one name with a hyphen in it. It has nothing to do with `riverbank.example`.
+:::
+
+## Practice: whose site is it?
+
+::: {.game kind="practice" problem="url"}
+:::
+
+## Check your understanding {.check .reading-only}
+
+A message says it is from your school, `oakcollege.example`. Its link is `https://login.verify-now.test/oakcollege.example/account`. Which part tells you whose site it is?
+
+A.  `oakcollege.example`, because it is the school's name
+B.  `login`, because it comes first
+C.  `verify-now.test`, because it is the end of the host name
+D.  `account`, because it is the page you will see
+
+::: {.answer}
+**C.** The host name ends at the first single slash, so it is `login.verify-now.test`, and its last two parts are the owner. The school's name (A) is only in the path, where any site can write anything. `login` (B) was chosen by the owner. `account` (D) is part of the path too.
+:::
+
+## A certificate vouches for the name
+
+:::: {.columns}
+::: {.column width="42%"}
+![](../images/diagrams/certificate.webp){fig-alt="A certificate drawn as a card. Issued to: www.boxroute.example. Issued by: Northgate Trust CA. Valid from: 3 May 2026. Valid to: 3 May 2027. A gold seal with a tick. Below: In date, right name, known issuer."}
+:::
+
+::: {.column width="58%"}
+- **HTTPS** scrambles the trip (Lecture 10). But who is at the other end?
+- The site answers with a **certificate**: a small file that ties its **name** to its key.
+- A **certificate authority (CA)** checks and signs it. Your browser comes with a list of the authorities it trusts [@mdn_ca].
+- **Without this check,** your secret talk could be with the wrong computer.
+:::
+::::
+
+::: {.more}
+**What is the key?** The two ends need keys to scramble and unscramble what they send. The certificate says "this key belongs to this name." Lecture 24 explains how the keys work.
+
+**How does a browser come to trust an authority?** The maker of the browser, or of the operating system, chooses which authorities go on its list. The browser checks that a site's certificate leads back to one of them. MDN adds a warning: the whole system "relies on every CA performing adequate identity checks" [@mdn_ca].
+:::
+
+## The padlock promises two things, and not a third {.nostretch}
+
+:::: {.columns}
+::: {.column width="46%"}
+![](../images/diagrams/address-bar-secure.webp){fig-alt="An address bar with a padlock and the address https://www.townpost.example."}
+
+![](../images/diagrams/address-bar-not-secure.webp){fig-alt="An address bar with a red warning mark, the words Not secure, and the address http://www.townpost.example. Below: plain HTTP: others can read it."}
+:::
+
+::: {.column width="54%"}
+**It promises** [@ms_sec101]:
+
+1. The connection is **encrypted**.
+2. The certificate **matches the name** in the address bar.
+
+**It does not promise** that the site is honest, safe, or the one you meant to visit. "Criminals also get certificates for fake sites" [@ms_sec101].
+:::
+::::
+
+**So read the name.** Some browsers now show a different mark: Chrome's code uses one that is not a padlock [@chromium_icon]. The promise is the same.
+
+::: {.more}
+**This answers the question from the start of the lecture.** The padlock is about the *connection* and the *name*. It says nothing about the people.
+
+**What does the authority check?** For the most common kind of certificate, it checks one thing: that the person who asks for it controls that name. Let's Encrypt, an authority that gives certificates for free, does this with a program and no human help [@letsencrypt_how]. So the owner of `secure-pay.test` can get a real, valid certificate for `secure-pay.test`. The padlock would appear, and it would be telling the truth: you have a private line to `secure-pay.test`.
+
+**"Not secure"** means that the page came by plain HTTP. Anyone on the path can read it, or change it (Lecture 10). Do not type a password there.
+:::
+
+## Check your understanding {.check .reading-only}
+
+A page shows a valid certificate and asks for your bank password. Is that enough to trust it?
+
+::: {.answer}
+**No.** The certificate shows that the connection is encrypted and that the site really is the name in the address bar. It does not show that the name is your bank's. Read the host name from the right. If the owner is not your bank, leave.
+:::
+
+## A certificate warning says what is wrong {.nostretch}
+
+![](../images/diagrams/certificate-faults.webp){fig-alt="Three certificate cards for the site www.boxroute.example, each with one line outlined in red. First, expired: Valid to 3 May 2026. Second, wrong name: Issued to www.townpost.example. Third, unknown issuer: Issued by Quickseal." width="680px" fig-align="center"}
+
+| Fault | The warning, in plain words | A usual cause |
+|:---|:-------|:-------|
+| **Expired** | its dates have passed | not renewed, or **your clock is wrong** |
+| **Wrong name** | it belongs to another site | a badly set up site, or a fake one |
+| **Unknown issuer** | nobody we trust signed it | a home-made one, or someone on the path |
+
+**A valid certificate has none of these faults** [@chromium_certs; @firefox_certerr].
+
+::: {.more}
+**What the browsers really say.** Chrome's page has the title "Your connection is not private." For a wrong name, it adds that the server "could not prove that it is" the site you asked for [@chromium_certs]. Firefox says, for an expired one, that certificates "are valid for a set time period," and gives the date it ended. For the third fault it says the "certificate issuer is unknown" [@firefox_certerr].
+
+**The usual causes** in the table are this course's summary.
+
+**Mistake or attack?** The browser cannot tell. Chrome says each fault "may be caused by a misconfiguration or an attacker intercepting your connection" [@chromium_certs]. You cannot tell either. That is why the next slide begins with "stop."
+:::
+
+## How to respond to a certificate warning {.nostretch}
+
+1. **Stop.** Do not type a password or a card number.
+2. **Read** which fault the warning names.
+3. **Check** the address, and **your own device's date**.
+4. **Decide.** If your date is wrong, set it and reload. If it is someone else's site, **leave**, and tell its owner another way, such as by phone. Do not "proceed anyway."
+
+| Today is 14 October 2026. The warning: | Your device's date | What to do |
+|:----|:----|:----|
+| **Expired** on 3 May 2027 | 14 October 2031 | set the date, then reload |
+| **Expired** on 3 May 2026 | 14 October 2026 | leave, and phone the owner |
+| **Wrong name,** or **unknown issuer** | 14 October 2026 | leave, and phone the owner |
+
+::: {.more}
+![A warning in the address bar. The page itself does not open.](../images/diagrams/address-bar-warning.webp){fig-alt="An address bar with a red warning mark, the words Not secure, and the address https://www.boxroute.example. Below: Your connection is not private." width="560px"}
+
+**A wrong date on your own computer makes good certificates look expired.** The browser compares the certificate's dates with your clock. If your clock says 2031, a certificate that ends in 2027 looks four years old. So if *every* secure site gives a warning, look at your clock first. If the clock is too early instead, certificates look as if they have not started yet. Chrome's message even asks: "Does that look right? If not, you should correct your system's clock and then refresh this page" [@chromium_certs].
+
+**On a school or work network,** a warning about the issuer can come from a box that reads the traffic, set up by the organization. Do not guess: ask the people who run the network.
+:::
+
+## Check your understanding {.check .reading-only}
+
+It is 2026. A warning says that a site's certificate has expired. The corner of your laptop's screen says that it is 2031. A friend's phone opens the same site with no warning. What do you fix?
+
+::: {.answer}
+**Your laptop's date,** then reload the page. The friend's phone shows that the certificate is good. Your laptop thinks that five years have passed, so every certificate looks too old.
+:::
+
+## The Web was given away {.perspective}
+
+<!-- TODO photo P34: the NeXT computer that was the first web server, at CERN, once a usable licence is confirmed. -->
+
+- **1989.** Tim Berners-Lee, at the physics laboratory **CERN**, proposes the World Wide Web, so that scientists can share information [@cern_short].
+- **1990.** The first web server runs on the computer in his office. Its label says: "This machine is a server. DO NOT POWER IT DOWN!!" [@cern_short]
+- **30 April 1993.** CERN puts the Web's software in the **public domain**: anyone may "use, duplicate, modify and distribute it" [@cern_licensing].
+- **Then the "browser wars."** Netscape led in the 1990s. Internet Explorer overtook it [@mdn_netscape], and later lost ground to Chrome, Firefox, Edge, and Safari [@mdn_ie].
+
+::: {.more}
+**The Web is not the internet.** The internet is the network (Lecture 10). The Web is one of the things that run on it, like email.
+
+**It grew quickly.** In early 1993, a browser named **Mosaic** came out, and soon ran on ordinary PCs and Macs. By late 1993 there were over 500 known web servers. By the end of 1994 there were 10,000 [@cern_short].
+
+**Public domain, then open source.** In the public domain, nobody holds the rights (compare Lecture 9). A year later CERN chose an open source license for the next version. It kept the copyright, so that nobody could take the software and lock it up [@cern_licensing].
+
+**The first browser war.** Netscape Navigator was based on Mosaic, and its team was led by Marc Andreessen, who had worked on Mosaic too [@mdn_netscape]. Microsoft first packaged Internet Explorer with Windows in 1995, and ended support for it in 2022 [@mdn_ie].
+
+**Your job:** find two sources that say when Internet Explorer became the most used browser. Do they agree on the year? How did each one count?
+:::
+
+## Discuss {.prompt}
+
+[Describe a link you decided not to trust, or one you wish you had not trusted. What tipped you off, or what did you miss? What would you look at now?]{.prompt-question}
+
+# Part 2: What the Browser Remembers
+
+## The cache keeps copies, so pages load faster {.nostretch}
+
+:::: {.columns}
+::: {.column width="47%"}
+![After the site changes, the old copies no longer fit.](../images/diagrams/browser-stale.webp){fig-alt="The site has changed. A new page crosses the network, but the cache holds pictures and styles saved yesterday, now old. Old styles plus new page equals looks wrong."}
+:::
+
+::: {.column width="53%"}
+- **Cache:** saved copies of a site's files, used again on your next visit [@mdn_cache].
+- **The cost:** when a site changes, a **stale** (old) copy can make a page look wrong or out of date.
+- **The fix:** reload **without the cache**, or **clear the cache**, to fetch everything fresh.
+:::
+::::
+
+- **Cookies** are separate: small notes a site leaves to know you. Clear them, and you are **signed out** [@firefox_prefs].
+
+::: {.more}
+![A normal second visit: only the new parts cross the network.](../images/diagrams/browser-cache.webp){fig-alt="A second visit. Only the words, new today, cross the network from the web server. Pictures and styles come from the cache on your device, saved on your last visit: no need to fetch these again." width="560px"}
+
+**Try the small fix first.** A normal reload may still use some saved copies. A **hard refresh** (or force reload) goes past the cache for one page [@mdn_cache]. In Microsoft Edge the keys are Ctrl + F5 on Windows, or Command + Shift + R on a Mac [@edge_shortcuts]. Other browsers have a similar shortcut.
+
+**Clearing the cache** is in the browser's privacy settings. The list there has separate boxes: in Chrome, "Cached images and files" is one, and "Cookies and other site data" is another [@chromium_settings]. Choose only the first, and you stay signed in.
+
+**How to know it is the cache:** the site changed, this one browser shows the old version, and another browser or a classmate's computer shows the new one.
+:::
+
+## Check your understanding {.check .reading-only}
+
+A shop's website got a new look yesterday. On one computer it still looks old, and some buttons are in the wrong place. Other computers show it correctly. What do you clear, and what do you leave alone?
+
+::: {.answer}
+**Clear the cache,** or do a hard refresh of that page. The computer is using copies it saved before the change. Leave the cookies and saved passwords alone: they are not the cause, and clearing cookies would sign the user out of their sites.
+:::
+
+## Private browsing forgets, but only on your device
+
+| When you close it, your **device** forgets | It does **not** hide you from |
+|:-------|:-------|
+| the history of that session | the sites you visit |
+| its cookies, so you are signed out | your school or employer |
+| the files it cached | your internet provider (Lecture 11) |
+
+- **Downloads and bookmarks stay** on the device [@chromium_newtab; @firefox_private].
+- **Good uses:** a shared computer; a second account on the same site; a quick test with a fresh cache and, in many browsers, no extensions.
+- **Close the window when you finish.** Until then, you are still signed in.
+
+::: {.more}
+Chrome calls it Incognito, Edge calls it InPrivate, and Firefox and Safari call it a private window. Chrome's own page says it plainly: "However, you aren't invisible. Going Incognito doesn't hide your browsing from your employer, your internet service provider, or the websites you visit" [@chromium_newtab]. Firefox says that private windows "don't make you anonymous" [@firefox_private].
+
+**Why can they still see you?** Your packets still travel the same path, with your IP address on them (Lecture 10). HTTPS hides *what* you read and send. The network can usually still see *which* sites you visit. If you sign in to a site, it knows who you are.
+
+**In an ordinary window on a shared computer,** the cookies stay after you leave. The next person can open your email and find it still signed in.
+:::
+
+## Check your understanding {.check .reading-only}
+
+A classmate says, "I use a private window at school, so the school can't see which sites I visit." What is wrong?
+
+::: {.answer}
+**A private window forgets only on the device.** The next person at that computer won't find the history. But the traffic still crosses the school's network, so the school can still see which sites were visited. The sites themselves can see the visit too.
+:::
+
+## A password manager remembers for you
+
+- **It saves each sign-in and fills it in for you.** Browsers have one built in [@mdn_passwords].
+- **It can make a long, random password** for each site. You do not have to remember it, so you do not use one password everywhere.
+- **It fills in only on the site it saved.** On a lookalike site, it stays empty [@mdn_phishing]. **That is a clue: stop, and read the address.**
+- **Protect it:** lock your device with a password.
+- **Never save passwords in a browser that other people use.** It would fill them in for the next person.
+
+::: {.more}
+**Without one,** a password you use once a month is easy to forget, and a reset by email costs you several minutes each time.
+
+**Why it is not fooled.** You see a name that looks right. The manager compares the names as a program does, one character at a time, and even one different letter is a different site. MDN says: "The user might not see the difference between the fake domain ... and the real domain ..., but the password manager will" [@mdn_phishing].
+
+**If it does not fill in on a site you know,** do not just copy the password across. First read the host name from the right. Lecture 22 has the full story on passwords.
+:::
+
+## Synchronization and bookmarks follow you
+
+- **Bookmark:** a saved address with a name, kept in folders or on a bar. **For a site you sign in to, use your bookmark, not a link in a message.** It holds the address you already checked.
+- **Profile synchronization:** sign in to the **browser itself**, and it copies your bookmarks, saved passwords, history, **extensions**, and settings to your other devices [@firefox_prefs].
+- **Good on your own devices:** your phone has the same bookmarks and sign-ins as your laptop.
+- **On a shared or public computer, never sign in to the browser itself.** If you did, sign out and remove your profile.
+
+::: {.more}
+**Two different "sign ins."** Signing in to your *email* opens one site. Signing in to the *browser* brings your whole profile to that computer: every bookmark, your history, and your saved passwords. The next person to use it could open them all.
+
+**It copies problems, too.** If you add an extension on your home computer, synchronization can put it on your laptop [@firefox_prefs]. So a page can start to look wrong on a computer where you changed nothing. Remember this when you ask a user, "Did you change anything?"
+
+**You can choose.** Browsers let you pick what to synchronize, such as bookmarks but not passwords.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Every morning, two people take turns at the front desk's shared computer. Each needs email and the booking site. Which setup is best?
+
+A.  Each signs in to the browser, so their bookmarks are there
+B.  The browser saves both people's passwords, so nobody has to type
+C.  Each works in a private window, types their password, and closes the window when they leave
+D.  They share one password, so that there is less to remember
+
+::: {.answer}
+**C.** When the private window closes, the browser forgets that session, so the next person finds nothing. It costs a minute of typing. A leaves a whole profile open to the next person. B fills in one person's password for the other. D means that nobody can tell who did what, and a change of staff means a new password for everyone.
+:::
+
+# Part 3: What the Browser Runs and Shows
+
+## Extensions add features, and get permissions
+
+An **extension** (or **add-on**) is a small program inside the browser, such as an ad blocker.
+
+| Move | What it does |
+|:--|:-------|
+| **Add** | Get it from the browser's own store. **First read what it may access.** |
+| **Disable**, **enable** | Switch it off but keep it, or on again. The **troubleshooting** move. |
+| **Remove** | Delete it from this browser. |
+
+- **"Read and change all your data on all websites"** [@chromium_strings]: it sees everything you do, even your email.
+- **An extension can change a page, and break it.** Disable them **one at a time**, and reload after each.
+- **Each extension belongs to one browser.** Your others do not have it.
+
+::: {.more}
+**How to judge an extension before you add it.** Ask four questions. Who made it? What does it need to do its job? What may it access? Is there one that asks for less? A tool that hides ads on one news site needs to change only that site. A tool that reads a page aloud needs only the page you ask it to read. If either one asks for all websites, look for another.
+
+**Why disable, not remove?** If you remove every extension, the page may work again, but you do not know which one was the cause, and the user has lost the useful ones too.
+
+**An ad blocker** hides advertisements. Ads take time: they load slowly, and they move the text while you read. But a blocker that works on every page must be able to read every page. It is a trade.
+
+**A fast test:** open the page in a private window, where many browsers keep extensions off [@github_browsers]. If the page looks right there, suspect an extension or the cache.
+:::
+
+## A pop-up blocker stops windows you did not ask for {.nostretch}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/address-bar-popup-blocked.webp){fig-alt="An address bar with a padlock and the address https://bookings.office.example. At its right end is a small window mark with a red cross. A line from it leads to the words: a pop-up was blocked."}
+:::
+
+::: {.column width="50%"}
+- A **pop-up** is a new window that a site opens by itself. Many are ads.
+- Browsers **block** them, and show a small mark in or near the address bar.
+:::
+::::
+
+- **Some sites need one for a real job:** a sign-in window, a payment page, a form to print.
+- **What the user sees:** "I press Sign in, and **nothing happens**."
+- **The fix: allow pop-ups for that one site,** not for every site. Then press the button again.
+
+::: {.more}
+**Where is the setting?** The mark itself usually offers it: press it, and choose to allow pop-ups for this site. The browser's settings also have a list of allowed sites. Firefox describes its list this way: "Add websites that can open pop-ups" [@firefox_prefs].
+
+**Why are some blocked and others not?** A browser lets a window open when it comes straight from your click [@mdn_popup]. If the site opens it a moment later, the browser cannot tell it from an ad.
+
+**Turning the blocker off for every site** also makes the sign-in window work. But then any site can fill your screen with windows. Close those with the window's own close button, not with a button drawn inside the ad.
+:::
+
+## Choose the search engine, and the right browser
+
+:::: {.columns}
+::: {.column width="44%"}
+**Default search engine**
+
+- The one that the address bar uses when you type **words**, not an address.
+- It is a setting: you choose.
+- **An extension can change it** [@chromium_settings]. If your searches suddenly go somewhere new, look at your extensions.
+:::
+
+::: {.column width="56%"}
+**Compatible browser**
+
+- Some web applications work only in the browsers and **versions** they list. In others, parts "may not work as you expect, or at all" [@github_browsers].
+- **Read the list,** then compare it with your browser's name and version.
+- "**131 or later**" means that version 128 is too old. Update it, or use another browser on the list.
+- **Keep a second browser installed.**
+:::
+::::
+
+::: {.more}
+**Worked example.** A booking system says: "Supported browsers: Fernway 131 or later; Tallow 67 or later." Your computer has Fernway 128 and Tallow 72. (Both browsers are invented.) Fernway is on the list, but 128 is less than 131, so it is too old. Tallow is on the list, and 72 is more than 67, so open the booking system in Tallow.
+
+**Where is my browser's version?** Look in its menu for a page named "About."
+
+**Why does a site work in one browser and not in another?** Each browser has a **rendering engine**, the part that turns a page's files into the page you see [@mdn_engine]. Engines differ in small ways, and older versions lack newer features. The makers of a web application test it in some browsers, and list those.
+:::
+
+## Fit the browser to the person {.nostretch}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Accessibility**
+
+| What is hard | Setting |
+|:-----|:-----|
+| Small text | zoom, or a larger **minimum text size** |
+| Pale, faint text | **high contrast** |
+| Reading long pages | **read aloud** |
+| A crowded page | **reader view**: only the text |
+| Using a mouse | **keyboard** navigation |
+| Hearing a video | **captions** |
+:::
+
+::: {.column width="48%"}
+**Appearance**
+
+- Light or **dark theme**
+- The start page, the toolbar, and the bookmarks bar
+
+**Zoom is kept for each site** [@chromium_settings]. So one site can look **far too big or too small** while the others look right. Set that site's zoom back to 100%.
+:::
+::::
+
+::: {.more}
+**Zoom keys.** In Microsoft Edge, Ctrl and + makes a page bigger, Ctrl and − makes it smaller, and **Ctrl and 0 sets it back** [@edge_shortcuts]. On a Mac, use Command. People often change the zoom by accident and do not know what they pressed.
+
+**Zoom or minimum text size?** Zoom makes the whole page bigger, pictures too. A minimum text size changes only the small text, on every site.
+
+**Dark theme is not high contrast.** A dark theme changes the background. High contrast makes sure that text and background are strongly different, so pale gray writing becomes easy to see.
+
+**Good for everyone.** These settings are for all of us: captions help in a noisy room, and reader view helps on a small screen. Ask what the person finds hard. Do not guess.
+:::
+
+## Try it in your own browser
+
+Find each one, and **write down where you found it**. Change back anything you do not want to keep.
+
+:::: {.columns}
+::: {.column width="50%"}
+1. Open a **private window**.
+2. Find where to **clear the cache**. (You do not need to clear it.)
+3. List your **extensions**. Disable one, then enable it.
+4. Find the **pop-up** setting.
+5. Name your **default search engine**.
+:::
+
+::: {.column width="50%"}
+6. Set the **zoom** to 125%, then back to 100%.
+7. Switch to the **dark theme**, and back.
+8. Find the **password manager**.
+9. Add a **bookmark** to a folder.
+10. Are you signed in to **synchronize**?
+:::
+::::
+
+::: {.more}
+Copy this table and fill it in. If you have a second browser, do it there too, and compare.
+
+| Task | My browser and version | Where I found it | What I noticed |
+|:--|:--|:--|:--|
+| 1. Private window | | | |
+| 2. Clear the cache | | | |
+| 3. Extensions | | | |
+| 4. Pop-ups | | | |
+| 5. Search engine | | | |
+| 6. Zoom | | | |
+| 7. Dark theme | | | |
+| 8. Password manager | | | |
+| 9. Bookmark in a folder | | | |
+| 10. Synchronization | | | |
+
+Most browsers have a search box at the top of their settings page. Type one word, such as "pop-up."
+:::
+
+## If it's free, are you the product? {.perspective}
+
+<!-- TODO image G2 (optional): a stall with free goods and a shopkeeper writing in a ledger (images/sheets/s16-l12-scenes.md). -->
+
+- **Many sites cost nothing because ads pay for them.** Ads also cost you reading time.
+- **Tracking:** other companies with content on a page can use **cookies** to follow you from site to site, and build "a detailed profile" of your interests [@mdn_3p].
+- **A cookie banner asks for your consent.** Look for the button that **refuses the optional ones**. Cookies that keep you signed in still work.
+- **Extensions see even more.** One free extension passed to a new, unknown developer. A programmer then published a copy with the "tracking code removed" [@notrack].
+
+**What do you get? What do you give? Were you told?**
+
+::: {.more}
+**First-party and third-party cookies.** A **first-party** cookie comes from the site in the address bar. It can keep you signed in, or remember what is in your shopping cart. A **third-party** cookie comes from someone else whose content is on the page, such as an ad. If the same company has content on many sites, it can put your visits together [@mdn_3p].
+
+**What browsers do now** (as MDN described it in December 2026): Firefox and Safari limit third-party cookies by default. Edge blocks some trackers by default. Chrome does not block third-party cookies by default, except in an Incognito window, but you can choose to block them [@mdn_3p]. This changes often, so check your own browser.
+
+**Consent should be a real choice.** Laws in the European Union and in California require companies to be open about the cookies they set [@mdn_3p]. The World Wide Web Consortium, a group that sets standards for the Web, says that a request for consent should try "to learn the person's intent to consent or not, and not to maximize the processing consented to" [@w3c_privacy]. Compare that with the last banner you saw. Was "refuse" as easy to find as "accept"?
+
+**The extension** was The Great Suspender, which saved memory by putting unused tabs to sleep. The quotation is from the programmer who made the copy, so it is one side's account. The lesson does not depend on it: when an extension updates, or changes hands, the permission you gave long ago is still there. Look at your list twice a year, and remove what you do not use.
+
+**The other side.** Ads let people read news and search the Web without paying. If every site charged money, some people could not use them. Would that be more fair, or less?
+:::
+
+## Check your understanding {.check .reading-only}
+
+A cookie banner has two buttons: "Accept all" and "Manage choices." What is it asking, and what is the careful answer?
+
+::: {.answer}
+**It asks for your consent to use cookies.** "Accept all" includes the optional ones, which are often for ads and tracking. Open "Manage choices," refuse the optional cookies, and save. The cookies that the site needs, such as the one that keeps you signed in, still work.
+:::
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "The school site looks wrong since this morning."
+
+Which step comes first? What are the obvious theories, and how would you test them?
+
+::: {.answer}
+**Identify the problem.** Did the site change? Did you add anything to your browser? Is this your usual browser? Then **theories:** a **stale cache**, an **extension**, the site's **zoom**, a **blocked pop-up**, or an **unsupported browser**. **A first test:** open it in a private window, then in a second browser. Does it still look wrong?
+:::
+
+::: {.more}
+**How to test each theory.** Change one thing at a time, and reload after each change (Lecture 6).
+
+| Theory | Look for | Test |
+|:---|:-----|:-----|
+| Stale cache | the site changed, and this browser shows old parts | reload without the cache |
+| An extension changes the page | something was added, here or on a synchronized device | disable extensions one at a time |
+| Zoom | everything on this one site is too big or too small | read this site's zoom level, and set it to 100% |
+| Pop-up blocker | a button such as Sign in does nothing | look for the blocked mark in the address bar |
+| Unsupported browser | the user changed browsers; buttons fail | compare the name and version with the site's list |
+
+**What the first test tells you.** A private window starts with a fresh cache and, in many browsers, without extensions. So if the page looks right there, it is one of those two. If it looks wrong in every browser on every computer, the fault is probably the site's own, and no setting on this laptop will fix it.
+
+**Then verify.** The user signs in and opens the page they need. Close the browser, open it again, and check that the page is still right.
+:::
+
+## Play: Set Up Their Browser {.scrollable}
+
+Set up a browser for one person in the office, run their day, read the log, and try again. Start in class; finish at home and hand in the code for a 3-star day.
+
+::: {.game kind="setup"}
+:::
+
+::: {.more}
+**What to use from this lecture.** The shared front-desk computer: "Private browsing forgets," "A password manager remembers," and "Synchronization and bookmarks follow you." The extension cards: "Extensions add features, and get permissions." The supported lists: "Choose the search engine, and the right browser." The links in the emails: "How to read a URL." The warning: "How to respond to a certificate warning."
+:::
+
+## Career spotlight: web developers and digital designers {.career}
+
+<!-- TODO image G3: a web developer comparing one page on a laptop and a phone (images/sheets/s16-l12-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** web developers create and maintain websites. Digital designers plan how a page looks and works, and test that people can use it [@bls_webdev].
+- **How people start:** it varies, from a high school diploma to a bachelor's degree [@bls_webdev].
+- **Pay and outlook:** median pay of \$99,520 (May 2025). Jobs are projected to grow 5% from 2025 to 2035, "faster than average" [@bls_webdev].
+- **Why here:** they write the pages your browser draws. They choose which browsers to support, and whether everyone can use the result.
+
+## Discuss {.prompt}
+
+[You get a free service, and pay with attention and data. Name one such trade you are happy with, and one you are not. What is different about them? What should a browser do by default?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="60%"}
+**Lecture 13: Building a Small Wireless Network.** You're setting up Wi-Fi for a small office. Which settings matter, and why?
+:::
+
+::: {.column width="40%"}
+![](../images/props/router.webp){fig-alt="A home wireless router with three short antennas and a row of small cyan lights." width="260px" fig-align="center"}
+:::
+::::
+
+::: {.more}
+**Go further.** In this course's CyberLab, look for a lab on the padlock, if your class has it. You visit three sites on a real Linux machine: one by plain HTTP, one with a valid certificate, and one with a faulty certificate, and you name the fault.
+:::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Browser
+: A program that fetches web pages from servers and shows them.
+
+URL
+: Uniform resource locator: the address of one thing on the web.
+
+Scheme, path
+: The start of a URL, which names the protocol; the part after the host name, which names a page on the site.
+
+Host name, domain
+: The part of a URL that says which site it is; the end of the host name, which names the owner.
+
+Certificate
+: A small signed file that ties a site's name to its encryption key.
+
+Certificate authority (CA)
+: An organization that checks and signs certificates, and that browsers trust.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Valid and invalid certificate
+: A valid one is in date, has the right name, and has a trusted issuer; an invalid one fails at least one of these.
+
+Cache
+: Saved copies of a site's files that make the next visit faster.
+
+Stale
+: Out of date, as when the cache holds a copy from before the site changed.
+
+Cookie
+: A small note that a site leaves in the browser, for example to keep you signed in.
+
+Private browsing
+: A window whose history, cookies, and cache are forgotten on your device when you close it.
+
+Password manager
+: A tool that saves passwords, fills them in on the right site, and can make new ones.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Bookmark
+: A saved web address with a name.
+
+Profile synchronization
+: Copying bookmarks, passwords, history, extensions, and settings between devices that are signed in to the browser.
+
+Extension (add-on)
+: A small program that adds features to one browser.
+
+Pop-up blocker
+: A browser feature that stops a site from opening windows you did not ask for.
+
+Default search engine
+: The search engine that the address bar uses when you type words.
+
+Compatible browser
+: A browser, and a version of it, that a web application is made to work with.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Accessibility
+: Settings that let people with different needs use the browser, such as high contrast or read aloud.
+
+Zoom
+: A setting, kept for each site, that makes a page bigger or smaller.
+
+Reader view
+: A view that shows only a page's main text and pictures.
+
+Tracking
+: Recording what a person does across sites, often to choose ads.
+
+Cookie consent
+: Your permission for a site to use optional cookies, asked for in a banner.
+
+HTTP, HTTPS, DNS, and IP
+: The web's protocol, its encrypted form, the system that turns names into addresses, and the Internet Protocol, all from Lecture 10.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the stock laptop, and "Coming up next" the stock router (sheet s02).
+- **Diagrams:** drawn in code for this course (`diagrams/`), with sprites from the same prompts. They show no real browser and no real site.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

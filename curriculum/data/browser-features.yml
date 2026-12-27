@@ -1,0 +1,158 @@
+# What each Tech+ 3.4 browser feature does, in the browser makers' own words
+#   for Lecture 12, "The Web and Your Browser" (slides 7 and 19 to 30).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   course     = this course's own rule, example, or advice; not a sourced fact
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# Reach: raw.githubusercontent.com (MDN, Chromium, Firefox, Microsoft, and W3C source files) and
+# home.cern opened. support.mozilla.org answered with a bot check, github.com issue pages and
+# www.ftc.gov with 403, and info.cern.ch did not load (http: no address; https: an expired
+# certificate), so none of those was read. Web search only found pages.
+# The quotes are from the browsers' own interface text and documentation, not from help pages.
+
+browser:
+  claim: "A browser retrieves and displays web pages."
+  status: confirmed
+  source: [mdn_browser]
+  quotes: ["a program that retrieves and displays pages from the web, and lets users access additional pages through hyperlinks"]
+  lecture_use: "Slide 7."
+
+cache:
+  claim: "The cache keeps responses and reuses them, so the next visit is faster. A forced reload goes past it."
+  status: confirmed
+  source: [mdn_cache, chromium_settings, edge_shortcuts]
+  quotes:
+    - {source: mdn_cache, text: "stores a response associated with a request and reuses the stored response for subsequent requests"}
+    - {source: mdn_cache, text: "**force reload** is an additional way to bypass cached responses"}
+    - {source: chromium_settings, text: "Cached images and files"}
+    - {source: edge_shortcuts, text: "Hard refresh | Ctrl+F5 or Ctrl+Shift+R | Command+Shift+R"}
+  lecture_use: "Slide 19. The shortcuts are Edge's."
+
+stale_cache:
+  claim: "A stale cache can make a page behave wrongly, and clearing it is a normal step."
+  status: confirmed
+  source: [github_browsers]
+  quotes: ["**Clear your cache and cookies.** Stale or cached assets from a previous session can cause unexpected behavior. Alternatively, test in a fresh private or incognito window."]
+  lecture_use: "Slides 19, 20, and 30."
+
+cookies:
+  claim: "A cookie is a small piece of data a site leaves in the browser, for example to keep you signed in. Clearing cookies signs you out."
+  status: confirmed
+  source: [mdn_cookies, firefox_prefs]
+  quotes:
+    - {source: mdn_cookies, text: "**Session management**: User sign-in status, shopping cart contents, game scores, or any other user session-related details that the server needs to remember."}
+    - {source: firefox_prefs, text: "clear its cookies and site data. You'll be signed out of sites you were using there."}
+  lecture_use: "Slides 19 and 29."
+
+private_browsing:
+  claim: "Closing private windows removes their history, cookies, and site data. Sites, the employer, and the internet provider can still see activity. Downloads and bookmarks stay."
+  status: confirmed
+  source: [chromium_newtab, firefox_private]
+  quotes:
+    - {source: chromium_newtab, text: "However, you aren't invisible. Going Incognito doesn't hide your browsing from your employer, your internet service provider, or the websites you visit."}
+    - {source: chromium_newtab, text: "Any files you download or bookmarks you create will be kept."}
+    - {source: firefox_private, text: "Closing this window erases its history, cookies, and site data to keep your browsing private from others who use this device."}
+    - {source: firefox_private, text: "They don't make you anonymous or clear all of your data."}
+  note: "'Your school' is the course's addition: a school network is in the same place as an employer's. That the cache is emptied too follows from the github_browsers quote above (a fresh private window as another way to test without stale copies); no maker's sentence says it."
+  lecture_use: "Slide 20."
+
+private_and_extensions:
+  claim: "Extensions are often off in a private window, so it is a quick test."
+  status: confirmed
+  source: [github_browsers]
+  quotes: ["Disable them, or test in a private or incognito window with extensions turned off."]
+  lecture_use: "Slides 20, 24, and 30."
+
+passwords:
+  claim: "A password manager stores and fills in passwords, suggests strong ones, and does not fill them in on a lookalike site."
+  status: confirmed
+  source: [mdn_passwords, mdn_phishing]
+  quotes:
+    - {source: mdn_passwords, text: "Password managers may also autofill passwords in login forms, and generate strong passwords for users. Password managers are often implemented as browser extensions, and browsers also provide their own built-in password managers."}
+    - {source: mdn_passwords, text: "reducing the degree of password reuse"}
+    - {source: mdn_phishing, text: "The user might not see the difference ... but the password manager will, and as a result it will not automatically enter the real password on the fake site."}
+  lecture_use: "Slide 21."
+
+sync:
+  claim: "Signing in to the browser copies bookmarks, history, passwords, extensions, and settings to your devices."
+  status: confirmed
+  source: [firefox_prefs, chromium_strings]
+  quotes:
+    - {source: firefox_prefs, text: "Turn on sync to get your bookmarks, passwords, history, and more on any device."}
+    - {source: firefox_prefs, text: "list: Bookmarks, History, Open tabs, Passwords, Addresses, Payment methods, Add-ons, Settings"}
+    - {source: firefox_prefs, text: "Extensions and themes you've added to { -brand-short-name } for desktop"}
+    - {source: chromium_strings, text: "Add my bookmarks, history, passwords, and other settings to [your account]"}
+  note: "So an extension added on one computer can appear on another: the Help Desk ticket's shared cause."
+  lecture_use: "Slide 22."
+
+extensions:
+  claim: "An extension adds features to a browser. It can change pages, and its permissions say what it may read."
+  status: confirmed
+  source: [mdn_extensions, chromium_strings]
+  quotes:
+    - {source: mdn_extensions, text: "An extension adds features and functions to a browser."}
+    - {source: mdn_extensions, text: "With the ability to access and update a page's HTML and CSS, extensions can help users see the web the way they want to."}
+    - {source: chromium_strings, text: "Read and change all your data on all websites"}
+  note: "Extensions belong to one browser: each browser has its own list. This is how the four browsers work and what the game says; no sentence was found to quote."
+  lecture_use: "Slide 24."
+
+extension_breaks_page:
+  claim: "Extensions can break a page."
+  status: confirmed
+  source: [github_browsers]
+  quotes: ["Content blockers, ad blockers, and other third-party extensions can alter or block expected functionality."]
+  lecture_use: "Slides 24 and 30."
+
+popups:
+  claim: "Browsers block pop-ups, show a mark, and keep a list of allowed sites."
+  status: confirmed
+  source: [mdn_popup, chromium_settings, firefox_prefs, chromium_strings]
+  quotes:
+    - {source: mdn_popup, text: "Modern browsers have strict popup blocker policies. Popup windows must be opened in direct response to user input ... This prevents sites from spamming users with lots of windows."}
+    - {source: chromium_settings, text: "Sites might send pop-ups to show ads, or use redirects to lead you to websites you may not want to visit"}
+    - {source: firefox_prefs, text: "Add websites that can open pop-ups and use third-party redirects."}
+    - {source: chromium_strings, text: "Pop-up blocked"}
+  note: "A window that opens straight from your click is often allowed. The game and the ticket use sites whose sign-in window is blocked, which happens when the site opens it later than the click."
+  lecture_use: "Slide 25."
+
+search_engine:
+  claim: "The default search engine is a setting, and an extension can change it."
+  status: confirmed
+  source: [chromium_settings, chromium_strings]
+  quotes:
+    - {source: chromium_settings, text: "extension is controlling this setting. To change your default search engine, disable the extension"}
+    - {source: chromium_strings, text: "extension changed search to use"}
+  lecture_use: "Slide 26. The plan's 'software you install' became 'an extension', which is what the source says."
+
+compatible_browser:
+  claim: "Some web applications list the browsers they support, and may fail in others."
+  status: confirmed
+  source: [github_browsers]
+  quotes: ["If you do not use the latest version of a recommended browser, or if you use a browser that is not listed above, GitHub or some features may not work as you expect, or at all."]
+  lecture_use: "Slide 26."
+
+engines:
+  claim: "The rendering engine turns a page's files into what you see. Blink, Gecko, and WebKit are examples."
+  status: confirmed
+  source: [mdn_engine]
+  lecture_use: "Slide 26, reading block."
+
+accessibility_and_appearance:
+  claim: "Zoom (kept for each site), a minimum text size, contrast, reader view, and read aloud are browser settings."
+  status: confirmed
+  source: [chromium_settings, firefox_prefs, firefox_reader, edge_shortcuts]
+  quotes:
+    - {source: chromium_settings, text: "You can set how much you zoom in or out on certain websites"}
+    - {source: chromium_settings, text: "Minimum font size"}
+    - {source: firefox_prefs, text: "Website contrast"}
+    - {source: firefox_reader, text: "Light / Dark / Sepia / Contrast theme; Highlighter for read aloud"}
+    - {source: edge_shortcuts, text: "Restore default zoom level | Ctrl+0 | Command+0"}
+  lecture_use: "Slide 27."
+
+unverified:
+  - "Where each setting is in Chrome, Edge, Firefox, and Safari, step by step: the help sites could not be opened, so the slides name settings by what they do."
+  - "Pop-up blockers are 'on by default': the makers' pages could not be opened. MDN says modern browsers have strict policies; the slide says browsers block them 'without being asked to'."
+  - "Safari: no page of Apple's about these features was opened."
+  - "That a network can usually still see which sites you visit over HTTPS (slide 20, reading block): general knowledge; the browsers' text says only that private browsing does not hide your activity from an employer or provider."
+  - "That a window opened straight from a click is allowed and a later one is blocked (slide 25, reading block) is a short form of MDN's rule: 'opened in direct response to user input'."

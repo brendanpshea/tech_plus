@@ -1,0 +1,53 @@
+# Advertising, tracking, and extensions that change hands
+#   for Lecture 12, "The Web and Your Browser" (slide 29).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   course     = this course's own rule, example, or advice; not a sourced fact
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# Reach: raw.githubusercontent.com (MDN, Chromium, Firefox, Microsoft, and W3C source files) and
+# home.cern opened. support.mozilla.org answered with a bot check, github.com issue pages and
+# www.ftc.gov with 403, and info.cern.ch did not load (http: no address; https: an expired
+# certificate), so none of those was read. Web search only found pages.
+
+third_party_cookies:
+  claim: "Cookies from other companies' content on a page can follow you from site to site and build a profile, used to choose ads."
+  status: confirmed
+  source: [mdn_3p]
+  quotes:
+    - "Counting ad impressions and recording user interests to enable ad-tech platforms to serve more relevant ads."
+    - "Third-party servers can combine information from multiple third-party cookies set across different sites ... to create a detailed profile of a user's browsing history, interests, habits, and personal information."
+  lecture_use: "Slide 29."
+
+browsers_now:
+  claim: "What browsers do about third-party cookies by default, as MDN lists it."
+  status: confirmed
+  source: [mdn_3p]
+  quotes:
+    - "Google Chrome doesn't block third-party cookies by default, only in Incognito mode, or when users explicitly set it to block third-party cookies"
+    - "Firefox ... gives third-party cookies a separate cookie jar per site, preventing cross-site tracking."
+    - "Safari has a Tracking prevention policy resulting in a similar set of third-party cookie protections that are enabled by default"
+    - "Edge blocks trackers from unvisited sites, and blocks known harmful trackers by default."
+  lecture_use: "Slide 29, reading block, dated December 2026."
+
+consent:
+  claim: "Laws require sites to be open about cookies; a request for consent should let people answer as they really wish."
+  status: confirmed
+  source: [mdn_3p, w3c_privacy]
+  quotes:
+    - {source: mdn_3p, text: "making it a legal requirement for companies to be transparent about the cookies they set and the information they collect. Examples include asking customers to opt into such data collection"}
+    - {source: w3c_privacy, text: "design the consent request so as to learn the person's intent to consent or not, and not to maximize the processing consented to"}
+  lecture_use: "Slide 29."
+
+extension_changed_hands:
+  claim: "The Great Suspender, a free extension, passed to a new, anonymous developer. Another programmer then published a copy with the tracking code taken out."
+  status: confirmed_as_a_claim
+  source: [notrack]
+  quotes:
+    - "Modified version of \"The Great Suspender\" to remove analytics tracking and rogue .js files from anonymous developer who is now in control of the GitHub source & web store versions."
+  note: "This is what the author of the copy says. The lecture says so, and does not state it as a finding."
+  lecture_use: "Slide 29 (one line) and its reading block."
+
+unverified:
+  - "That most browsers, search engines, and sites are paid for by advertising: no source opened. The slide says 'many' and gives it as the course's statement."
+  - "Extensions or programs that SOLD browsing history: the United States Federal Trade Commission's 2024 case against Avast is the documented one (seen in search results only; ftc.gov returned 403). It is not in the lecture. If someone can open the FTC's page, it is a stronger example than the one used."
