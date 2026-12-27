@@ -32,3 +32,7 @@
 .practice-figure { margin-bottom: 0.5em; }
 .lab[data-kind="practice"] .practice-status td { overflow-wrap: anywhere; }
 @media (max-width: 500px) { .lab[data-kind="practice"] .practice-status td:first-child { width: 28%; } }
+.lab .practice-list caption, .reveal .lab .practice-list caption { text-align: left; font-weight: 700; caption-side: top; padding: 0 0 0.15em; }
+.lab .practice-list tbody th, .reveal .lab .practice-list tbody th { font-weight: 400; }
+@media (max-width: 500px) { .lab .practice-list th, .lab .practice-list td { padding-left: 0.4em; padding-right: 0.4em; } }
+.lab .practice-list .practice-figures, .reveal .lab .practice-list .practice-figures { white-space: nowrap; }

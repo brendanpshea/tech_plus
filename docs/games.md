@@ -15,6 +15,7 @@ their own time, and two students can share one screen in class.
 | Practice (your own numbers) | 2, 3, 4, 5, 6, 8, 9 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
 | Help Desk | 6, 7, 8 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
+| The Message That Never Arrived | 10 | `lostmsg` | `theme/games/lostmsg.js`, `tests/game-lostmsg.test.js`, `tools/check_cases.js` |
 
 Put a game on a slide with `::: {.game kind="bigger"}` and a closing `:::`. The filter
 (`filters/codex.lua`) loads `theme/games/play.js` (shared), `theme/games/<kind>.js`, and

@@ -1,0 +1,99 @@
+/* The Message That Never Arrived (theme/games/lostmsg.js). Colors are the --calc-*
+   variables only. Listings and tables scroll inside their own box, never the page. */
+
+.lab[data-kind="lostmsg"] { position: relative; }
+.lm-clock { font-weight: 700; }
+.lab [hidden] { display: none !important; }
+
+.lm-story { font-size: 0.92em; }
+.lab .lm-story p, .reveal .lab .lm-story p { margin: 0 0 0.35em; }
+.lm-people { display: grid; grid-template-columns: 1fr; gap: 0.35em; margin-bottom: 0.35em; }
+@media (min-width: 700px) { .lm-people { grid-template-columns: 1fr 1fr; } }
+.lm-person { display: flex; gap: 0.5em; align-items: center; padding: 0.3em 0.5em; border: 2px solid var(--calc-line); border-radius: 8px; background: var(--calc-input-bg); }
+.lm-person img { flex: none; width: 2.6em; height: 2.6em; object-fit: contain; }
+.lab .lm-person p, .reveal .lab .lm-person p { margin: 0; }
+
+/* Where to look and the report on the left, the notebook on the right. Narrow: stacked, with
+   the notebook between them. */
+.lm-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5em; }
+.lm-side { display: contents; }
+.lm-map { order: 1; }
+.lm-notebook { order: 2; }
+.lm-report { order: 3; }
+@media (min-width: 700px) {
+  .lm-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; }
+  .lm-side { display: grid; gap: 0.5em; min-width: 0; }
+  .lm-main.lm-done { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lm-panel { min-width: 0; padding: 0.4em 0.55em 0.5em; border: 2px solid var(--calc-line); border-radius: 8px; }
+.lab .lm-panel-title, .reveal .lab .lm-panel-title { margin: 0 0 0.3em; font-size: 0.78em; font-weight: 700; color: var(--calc-accent); }
+
+.lm-places { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em; }
+.lab .lm-place { display: flex; align-items: center; gap: 0.4em; min-width: 0; padding: 0.2em 0.4em; font-size: 0.82em; line-height: 1.15; text-align: left; }
+.lm-place img { flex: none; width: 1.7em; height: 1.7em; object-fit: contain; }
+.lm-place > span { min-width: 0; }
+.lm-place-name { display: block; font-weight: 700; }
+.lm-place-job { display: block; font-size: 0.85em; font-weight: 400; }
+
+.lm-looks { display: grid; gap: 0.25em; margin-top: 0.4em; padding-top: 0.35em; border-top: 2px solid var(--calc-line); }
+.lab .lm-here { font-size: 0.85em; font-weight: 700; }
+.lab .lm-look { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.5em; width: 100%; padding: 0.2em 0.5em; font-size: 0.85em; line-height: 1.2; text-align: left; }
+.lm-look-name { font-weight: 700; }
+.lm-cost { font-weight: 700; font-size: 0.9em; color: var(--calc-accent); white-space: nowrap; }
+.lm-hint { grid-column: 1 / -1; font-size: 0.92em; color: var(--calc-muted); }
+.lab .lm-look[aria-disabled="true"] { border-style: dashed; cursor: default; background: none; }
+.lab .lm-look[aria-disabled="true"]:hover { border-color: var(--calc-line); }
+.lm-ping { display: grid; gap: 0.2em; }
+.lm-ping-to { display: flex; align-items: center; gap: 0.4em; padding-left: 0.5em; font-size: 0.85em; }
+
+.lab[data-kind="lostmsg"] select {
+  font: inherit; min-width: 0; max-width: 100%;
+  color: var(--calc-ink); background: var(--calc-input-bg);
+  border: 2px solid var(--calc-line); border-radius: 6px; padding: 0.1em 0.3em;
+}
+.lab[data-kind="lostmsg"] select:focus-visible,
+.lm-pages:focus-visible, .lm-scroll:focus-visible, .lm-ask:focus-visible, .lm-end:focus-visible { outline: 3px solid var(--calc-accent); outline-offset: 1px; }
+
+.lm-field { display: grid; gap: 0.1em; margin-bottom: 0.35em; font-size: 0.88em; }
+.lm-field > span { font-weight: 700; }
+.lm-field select { width: 100%; }
+.lab .lm-reply { min-height: 1.3em; margin-top: 0.25em; font-size: 0.85em; }
+
+/* The notebook: what every look showed, newest first. */
+.lm-pages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4em; max-height: 34em; overflow-y: auto; }
+.lm-page { min-width: 0; padding: 0.3em 0.45em; border-left: 4px solid var(--calc-line); background: var(--calc-input-bg); font-size: 0.85em; }
+.lm-new { border-left-color: var(--calc-accent); }
+.lab .lm-page-title { font-weight: 700; }
+.lm-page-title .lab-muted { font-weight: 400; }
+.lm-scroll { overflow-x: auto; }
+@media (min-width: 700px) { .lab .lm-narrow { display: none; } }
+.lab pre.lm-list, .reveal .lab pre.lm-list {
+  width: max-content; margin: 0.2em 0; padding: 0; border: 0; background: none; box-shadow: none;
+  color: var(--calc-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; line-height: 1.35; white-space: pre;
+}
+.lab table.lm-table, .reveal .lab table.lm-table { width: auto; margin: 0.2em 0; border-collapse: collapse; font-size: 0.88em; line-height: 1.3; }
+.lab .lm-table th, .lab .lm-table td, .reveal .lab .lm-table th, .reveal .lab .lm-table td {
+  padding: 0.1em 0.65em 0.1em 0; border: 0; border-bottom: 1px solid var(--calc-line); text-align: left; vertical-align: top; white-space: nowrap;
+}
+.lab .lm-table th { color: var(--calc-muted); font-weight: 700; }
+.lm-table td { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; }
+
+.lm-ask { margin-bottom: 0.5em; border-color: var(--calc-accent); background: var(--calc-input-bg); }
+.lm-answers { display: grid; gap: 0.25em; margin: 0.35em 0; }
+.lab .lm-answers button { text-align: left; }
+
+.lm-end { margin-bottom: 0.5em; }
+.lab .lm-end p, .reveal .lab .lm-end p { margin: 0 0 0.3em; }
+.lm-result { font-size: 1.05em; }
+.lab .lm-path, .reveal .lab .lm-path { display: grid; gap: 0.25em; margin-bottom: 0.5em; }
+.lab .lm-path li { padding: 0.15em 0.5em; border-left: 4px solid var(--calc-ok); }
+.lab .lm-path li.lm-broken { border-left-color: var(--calc-no); background: var(--calc-input-bg); }
+.lab .lm-route, .reveal .lab .lm-route { display: grid; gap: 0.1em; margin-bottom: 0.4em; font-size: 0.92em; }
+
+.lm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* On a slide: smaller, so more of the board is in view. The slide scrolls (lab.css). */
+.reveal .lab[data-kind="lostmsg"] { font-size: 0.55em; margin: 0.2em 0; }
+.reveal .lm-pages { max-height: 30em; }
+.lm-end .game-done-code { white-space: nowrap; }

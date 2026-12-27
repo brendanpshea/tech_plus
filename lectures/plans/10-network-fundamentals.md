@@ -209,6 +209,16 @@ invalid, taking 0 as invalid, and not counting the parts.
 build-run-revise shell `run.js`; it shares Help Desk's clock and completion code through
 `play.js`. One per lecture, on slide 31.
 
+*Built 2026-12-27* (`theme/games/lostmsg.js`; the cases are drawn by code, so there is no
+`lostmsg-cases.js`). Changed from the design below: the report has two parts, place and fix
+(the fix implies the kind); packets are captured at the mail server only; a look at the
+designer's mailbox was added; the second wrong report ends the case; the top mark needs the
+shortest route plus 25% and a look that showed each fault before it was reported; a student's
+first game has one fault. Over 1,000 cases a careful player closes all and earns the top mark
+on 92%; blind guessing closes about 15% and never earns it. Two simulated first-time players
+closed four of four cases with no wrong report, in 15 to 25 of the 30 minutes on the clock,
+and called it about right. Not yet timed with a real student.
+
 - **The setting.** The small office of Lectures 7 to 14. Yesterday the owner emailed a
   price quote to the designer. It never appeared on the designer's phone. The student
   looks after the office's computers and has the afternoon's first half hour to find out

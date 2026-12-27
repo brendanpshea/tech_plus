@@ -134,8 +134,34 @@
     },
     hint: "Type an amount in dollars and cents, such as 12.50.",
   };
+  // One number, with its unit after it if the student likes: "300 Mbps", "1,200 GB", "-4".
+  const amount = (unit) => (text) => {
+    const tidy = String(text || "").replace(/\s/g, "").replace(/\u2212/g, "-").replace(new RegExp(`${unit}$`, "i"), "");
+    const plain = tidy.replace(/^-/, "");
+    if (!commasOk(plain) || !/^\d[\d,]*$/.test(plain)) return null;
+    return Number(tidy.replace(/,/g, ""));
+  };
+  FORMS.mbps = { read: amount("mbps"), hint: "Type one plan's speed, such as 100." };
+  FORMS.gb = { read: amount("gb"), hint: "Type a whole number of GB." };
+  // A site's name. "https://", a slash or a full stop at the end, capitals and spaces around
+  // the dots do not matter.
+  FORMS.site = {
+    read(text) {
+      const s = String(text || "").trim().toLowerCase().replace(/\s*\.\s*/g, ".").replace(/^https?:\/\//, "").replace(/[./]+$/, "");
+      return s || null;
+    },
+    hint: "Type the owner's name, with its dot and ending.",
+  };
   const DECIMAL_HINT = "Type a number, such as 2,500 or 0.75.";
   const hintFor = (problem) => problem.hint || (FORMS[problem.form] || { hint: DECIMAL_HINT }).hint;
+
+  // Lecture 11, slide 21: what each activity needs at once, in Mbps downward. These are the
+  // numbers of the game "Wire Up the Office" (wireup.js, ACTS), to be corrected here and
+  // there from the lecture's research file. tests/game-practice-l11.test.js checks they agree.
+  const ACTIVITY_MBPS = { web: 2, call: 4, hd: 5, files: 25 };
+
+  // Lecture 14, slide 17: what a host keeps for itself, in GB (relocate.js, COST).
+  const HOST_SHARE = { ram: 8, disk: 200 };
 
   const PROBLEMS = {
     // ==== Lecture 2: number systems ====
@@ -846,6 +872,249 @@
         };
       },
     },
+
+    // ==== Lecture 10: network fundamentals ====
+
+    // Lecture 10, "Each part of an IPv4 address is one byte": four parts, each 0 to 255. The
+    // address is valid, or has exactly one fault, and the student types where it is.
+    ipcheck: {
+      title: "Practice: is it an address?",
+      make(r) {
+        const kind = r.pick(["valid", "valid", "valid", "big", "big", "big", "three", "five"]);
+        const count = kind === "three" ? 3 : kind === "five" ? 5 : 4;
+        const parts = Array.from({ length: count }, () => r.int(1, 254));
+        // Put a 255 and a 0 among the first four parts, in two places, most of the time.
+        const places = r.shuffle(Array.from({ length: Math.min(count, 4) }, (_, i) => i));
+        const has255 = r.chance(0.7);
+        const has0 = !has255 || r.chance(0.6);
+        if (has255) parts[places[0]] = 255;
+        if (has0) parts[places[1]] = 0;
+        if (kind === "big") parts[places[2]] = r.chance(0.2) ? 256 : r.int(257, 399);
+        const answer = kind === "valid" ? 0 : kind === "big" ? places[2] + 1 : kind === "three" ? 4 : 5;
+        const address = parts.join(".");
+
+        const counted = "Count the parts first. An IPv4 address has exactly four, joined by dots.";
+        const mistakes = [];
+        if (has255) mistakes.push([places[0] + 1, "255 is allowed. One byte holds 0 to 255, so 255 is the largest value a part can have."]);
+        if (has0) mistakes.push([places[1] + 1, "0 is allowed. One byte holds 0 to 255, so a part can be 0."]);
+        if (kind === "big") mistakes.push([0, "One part cannot be in an address. Compare each part with 255, the most one byte holds."]);
+        else if (kind !== "valid") mistakes.push([0, counted]);
+        const verdict = {
+          valid: "It is valid: four parts, each from 0 to 255.",
+          big: `Part ${answer}, ${parts[answer - 1]}, is above 255.`,
+          three: "It has only three parts, so the fourth is missing.",
+          five: "It has five parts, so the fifth should not be there.",
+        }[kind];
+        return {
+          text: "Is this a valid IPv4 address? Type 0 if it is. If it is not, type the number of the first part that is wrong, counting from 1 on the left. A missing part or an extra part is wrong too.",
+          path: address,
+          form: "whole", unit: "", label: "0, or the number of the wrong part", hint: "Type one number from 0 to 5.",
+          answer,
+          steps: [
+            ["Count the parts", `${count}: ${parts.join(", ")}. An address needs 4`],
+            ["Check each part", `each must be 0 to 255, one byte${kind === "big" ? `; ${parts[answer - 1]} is too big` : ""}`],
+            ["Answer", String(answer)],
+          ],
+          result: verdict,
+          mistakes,
+        };
+      },
+    },
+
+    // ==== Lecture 11: network hardware and ISPs ====
+
+    // Lecture 11, "How to choose an internet service": add up what the household needs at
+    // its busiest moment, keep the plans that pass, and take the smallest of them.
+    planneed: {
+      title: "Practice: how much does this household need?",
+      make(r) {
+        for (;;) {
+          const people = r.shuffle(["Ada", "Ben", "Maya", "Omar", "Priya", "Leo", "Sam", "Mina", "Noor", "Jon"]).slice(0, r.int(2, 6));
+          const acts = people.map(() => r.pick(Object.keys(ACTIVITY_MBPS)));
+          const speed = (a) => ACTIVITY_MBPS[a];
+          const need = acts.reduce((sum, a) => sum + speed(a), 0);
+          const once = [...new Set(acts)].reduce((sum, a) => sum + speed(a), 0);
+          // Something is done by two people or more, and counting it once falls well short.
+          if (need < 12 || once > need * 0.65) continue;
+          const to5 = (n) => Math.ceil(n / 5) * 5;
+          const lowOnce = to5(once);
+          const under = Math.floor((need * 0.8) / 5) * 5;
+          const answer = to5(need * 1.2) + 5 * r.int(0, 2);
+          if (lowOnce >= under) continue;
+          const bytes = Math.ceil((need * 8) / 50) * 50;  // the smallest plan if each need were in megabytes
+          const largest = r.pick([1000, 1500, 2000].filter((n) => n >= bytes * 1.3));
+          if (!largest) continue;
+          // One more plan, below or above, so the right one is not always in the same place.
+          const extra = r.chance(0.5) && lowOnce >= 10 ? 5 * r.int(1, lowOnce / 5 - 1) : to5(answer * 1.4) + 5 * r.int(0, 2);
+          const plans = [lowOnce, under, answer, bytes, largest, extra];
+          if (new Set(plans).size !== plans.length || extra >= bytes) continue;
+
+          const words = { web: "email and web pages", call: "a video call", hd: "HD video", files: "large files to and from cloud folders" };
+          const sum = acts.map(speed).join(" + ");
+          return {
+            text: "Here is one home at its busiest moment. What is the speed, in Mbps, of the smallest plan that is enough?",
+            grids: [
+              { caption: "At the busiest moment", head: ["Who", "Doing"], rows: people.map((p, i) => [p, words[acts[i]]]) },
+              { caption: "Each one needs", head: ["Activity", "Mbps down"], rows: Object.keys(ACTIVITY_MBPS).map((a) => [words[a], String(speed(a))]) },
+            ],
+            note: `Plans you can buy: ${r.shuffle(plans).map((n) => `${fmt(n)} Mbps`).join(", ")}.`,
+            form: "mbps", unit: "Mbps", answer,
+            steps: [
+              ["Add what each person needs at the busiest moment", `${sum} = ${need} Mbps`],
+              ["Keep the plans that are enough", `${plans.filter((n) => n >= need).sort((a, b) => a - b).map(fmt).join(", ")} Mbps`],
+              ["Compare: take the smallest of them", `${answer} Mbps`],
+            ],
+            result: `The home needs ${need} Mbps, so the ${answer} Mbps plan is enough.`,
+            mistakes: [
+              [lowOnce, "That is enough only if each activity happens once. Add it again for every person doing it."],
+              [under, `That plan is just under what the home needs. It needs ${need} Mbps.`],
+              [bytes, "The needs are already in megabits per second (Mbps), not megabytes. Do not multiply by 8."],
+              [largest, "The largest plan is enough, but a smaller one is enough too, and you would pay for speed you do not use."],
+              [need, `${need} Mbps is what the home needs. Now type the speed of a plan on the list.`],
+            ],
+          };
+        }
+      },
+    },
+
+    // ==== Lecture 12: the web and your browser ====
+
+    // Lecture 12, "How to read a URL": find the host name, then read it from the right. The
+    // last two parts name the owner. Names are the ones the game "Set Up Their Browser"
+    // uses, under .example and .test, which are kept for examples; every ending is one part.
+    url: {
+      title: "Practice: whose site is it?",
+      make(r) {
+        const BRANDS = ["riverbank", "oakline", "harborcredit", "stonebridge", "paperhouse", "deskworks", "brightsupply",
+          "inkwell-trade", "swiftparcel", "boxroute", "parcelpath", "dailyharbor", "townpost", "morningledger"];
+        const EVIL = ["secure-pay", "account-check", "login-help", "verify-now", "safe-sign"];
+        const SUBS = ["online", "login", "secure", "accounts", "www"];
+        const [brand, another] = r.shuffle(BRANDS);
+        const expected = `${brand}.example`;
+        const real = r.chance(0.4);
+        let labels, inPath;
+        if (real) {
+          labels = [...r.shuffle(SUBS).slice(0, r.int(1, 3)), brand, "example"];
+          inPath = `${r.pick(EVIL)}.test`;
+        } else {
+          const evil = [r.pick(EVIL), "test"];
+          labels = r.pick([
+            [brand, "example", ...evil],
+            [r.pick(SUBS), brand, "example", ...evil],
+            [r.pick(SUBS), `${brand}-${r.pick(["login", "help", "secure"])}`, "test"],
+            [r.pick(SUBS), brand, ...evil],
+          ]);
+          inPath = `${another}.example`;
+        }
+        const host = labels.join(".");
+        const owner = labels.slice(-2).join(".");
+        const what = r.pick(["login", "signin", "pay", "track", "account"]);
+        const url = `https://${host}/${r.chance(0.5) ? "go/" : ""}${inPath}/${what}`;
+        const two = labels.slice(0, 2).join(".");
+        const left = "That is read from the left. Find the end of the host name, and take the last two parts.";
+        const mistakes = [
+          [labels[0], left],
+          // Sometimes the first two parts spell the name that was expected.
+          [two, two === expected ? "That is the name you expected, but here it is on the left of the host name. The owner chose those words. Read from the right." : left],
+          [inPath, "That name is in the path, after the first single slash. Anyone can put any words there. Only the host name says whose site it is."],
+          [host, "That is the whole host name. The owner is only its last two parts."],
+        ];
+        if (!real) mistakes.push([expected, "That is the name you expected. Read the host name from the right: it ends in a different name."]);
+        return {
+          text: `A message says this link goes to ${expected}. Who owns the site it goes to? Type the owner's name.`,
+          path: url,
+          form: "site", unit: "", label: "The owner's name", wide: true,
+          answer: owner,
+          steps: [
+            ["Find the host name: after ://, up to the first single /", host],
+            ["Read it from the right: the last two parts name the owner", owner],
+            ["Everything to the left was chosen by that owner", labels.slice(0, -2).join(".")],
+            ["Compare with the name you expected, letter by letter", owner === expected ? `${owner} matches ${expected}` : `${owner} is not ${expected}`],
+          ],
+          result: owner === expected ? `The owner is ${owner}, the name you expected.` : `The owner is ${owner}, not ${expected}.`,
+          mistakes: distinct(mistakes),
+        };
+      },
+    },
+
+    // ==== Lecture 14: network storage and cloud ====
+
+    // Lecture 14, "How to check that virtual machines fit on a host": add up the guests'
+    // vRAM, vHDD, and vCPUs, keep the host's own share, and compare with what is left. The
+    // share is the game's (relocate.js, COST). 1 TB = 1,000 GB (Lecture 3).
+    vmfit: {
+      title: "Practice: do the guests fit?",
+      make(r) {
+        const SHARE = HOST_SHARE;
+        const NAMES = ["Web server", "File server", "Test machine", "Mail server", "Accounts server", "Database server"];
+        for (;;) {
+          const names = r.shuffle(NAMES).slice(0, r.int(3, 4));
+          const guests = names.map((name) => ({ name, cpu: r.pick([1, 2, 2, 4]), ram: r.pick([4, 8, 12, 16]), disk: 50 * r.int(2, 10) }));
+          // One virtual drive is written in TB, so it has to be converted.
+          const big = r.pick(guests);
+          big.disk = r.pick([1000, 1200, 1500, 2000]);
+          const total = (key) => guests.reduce((sum, g) => sum + g[key], 0);
+          const largest = (key) => Math.max(...guests.map((g) => g[key]));
+          const short = r.chance(0.35);
+          const what = r.chance(short ? 0.5 : 0.6) ? "ram" : "disk";
+          const other = what === "ram" ? "disk" : "ram";
+          const step = { ram: 4, disk: 100 };
+          const room = (key) => step[key] * r.int(1, key === "ram" ? 8 : 12);
+          // What the host has after its share: enough, except for the one short total.
+          const spare = { ram: room("ram"), disk: room("disk") };
+          const gap = what === "ram" ? 4 * r.int(3, 5) : 100 * r.int(3, 8);
+          if (short) spare[what] = -gap;
+          const size = (key) => {
+            const exact = total(key) + SHARE[key] + spare[key];
+            return Math.ceil(exact / step[key]) * step[key];
+          };
+          const host = { cores: total("cpu") + r.pick([0, 2, 4]), ram: size("ram"), disk: size("disk") };
+          const rest = (key) => host[key] - SHARE[key] - total(key);
+          const value = rest(what);
+          if (short ? !(value < -SHARE[what] && rest(other) >= 0) : !(value > 0 && rest(other) >= 0)) continue;
+          const answer = Math.abs(value);
+
+          const word = { ram: "memory", disk: "storage" }[what];
+          const gb = (n) => `${fmt(n)} GB`;
+          const disk = (n) => (n >= 1000 ? `${fmt(n / 1000)} TB` : gb(n));
+          // The same sum with a slip in it. When short, the student types how far over.
+          const slip = (share, used) => Math.abs(short ? used + share - host[what] : host[what] - share - used);
+          const mistakes = [
+            [slip(0, total(what)), `That forgets the host's own share. The host keeps ${gb(SHARE[what])} of ${word} for itself.`],
+            [slip(SHARE[what], largest(what)), "That counts only the largest guest. Add up every guest."],
+            [-answer, short
+              ? "The sign is the wrong way round. Take what is left on the host away from what the guests need."
+              : "That is subtracted the wrong way round. Take what the guests need away from what the host has."],
+          ];
+          if (what === "disk") {
+            const raw = total("disk") - big.disk + big.disk / 1000;
+            mistakes.push([Math.round(slip(SHARE.disk, raw)), `That adds TB to GB as they are. ${disk(big.disk)} is ${gb(big.disk)}: convert it first.`]);
+          }
+          const values = [answer, ...mistakes.map(([v]) => v)];
+          if (new Set(values).size !== values.length) continue;
+
+          const sum = (key, unit) => `${guests.map((g) => fmt(g[key])).join(" + ")} = ${fmt(total(key))} ${unit}`;
+          return {
+            text: `A host has ${host.cores} cores, ${gb(host.ram)} of memory, and ${disk(host.disk)} of storage. For itself, the host keeps ${gb(SHARE.ram)} of memory and ${gb(SHARE.disk)} of storage. ${short
+              ? "These guests do not all fit: one total is too big. How many GB short is the host?"
+              : `How many GB of the host's ${word} are left after these guests and the host's own share?`}`,
+            grids: [{ caption: "The guests", head: ["Guest", "vCPUs", "vRAM", "vHDD"], rows: guests.map((g) => [g.name, String(g.cpu), gb(g.ram), disk(g.disk)]) }],
+            form: "gb", unit: "GB", answer,
+            steps: [
+              ["Add up the guests' vRAM", sum("ram", "GB")],
+              ["Add up their vHDD, in GB", sum("disk", "GB")],
+              ["Add up their vCPUs", `${sum("cpu", "vCPUs")}, on ${host.cores} cores`],
+              ["Keep the host's own share", `memory ${fmt(host.ram)} − ${SHARE.ram} = ${gb(host.ram - SHARE.ram)}; storage ${fmt(host.disk)} − ${SHARE.disk} = ${gb(host.disk - SHARE.disk)}`],
+              ["Every total must be no more than what is left", short
+                ? `${word}: ${fmt(total(what))} − ${fmt(host[what] - SHARE[what])} = ${gb(answer)} short`
+                : `${word}: ${fmt(host[what] - SHARE[what])} − ${fmt(total(what))} = ${gb(answer)} left`],
+            ],
+            result: short ? `The host is ${gb(answer)} of ${word} short.` : `${gb(answer)} of ${word} are left.`,
+            mistakes,
+          };
+        }
+      },
+    },
   };
 
   // Problem number n for a code. The same code and number always give the same problem.
@@ -903,7 +1172,21 @@
       };
       return element("ul", { class: "practice-tree", "aria-label": "Folder tree" }, [item(problem.tree, 0)]);
     }
-    if (problem.path) return element("p", {}, [element("code", { class: "practice-path", text: problem.path })]);
+    if (problem.path) {
+      // A long path or address may wrap after a slash, not in the middle of a name.
+      const pieces = problem.path.split(/(?<=[\\/])/).flatMap((piece) => [piece, element("wbr")]);
+      return element("p", {}, [element("code", { class: "practice-path" }, pieces)]);
+    }
+    if (problem.grids) {
+      const line = (cells, header) => element("tr", {}, cells.map((text, i) => element(header || i === 0 ? "th" : "td",
+        { text, ...(header || i === 0 ? { scope: header ? "col" : "row" } : {}), ...(/^[\d.,]+( [GT]B)?$/.test(text) ? { class: "practice-figures" } : {}) })));
+      return element("div", {}, [
+        element("div", { class: "practice-perms" }, problem.grids.map((g) => element("table", { class: "practice-list" }, [
+          element("caption", { text: g.caption }),
+          element("thead", {}, [line(g.head, true)]),
+          element("tbody", {}, g.rows.map((row) => line(row, false)))]))),
+        ...(problem.note ? [element("p", { class: "practice-note", text: problem.note })] : [])]);
+    }
     if (problem.table) {
       const cell = (text, head, scope) => element(head ? "th" : "td",
         { text, ...(scope ? { scope } : {}), ...(text === "Deny" ? { class: "lab-bad" } : {}) });
@@ -978,7 +1261,7 @@
       unit.textContent = problem.unit;
       input.setAttribute("aria-label", problem.label || `Your answer, in ${problem.unit}`);
       input.classList.toggle("practice-wide", !!problem.wide);
-      input.setAttribute("inputmode", problem.form && !["whole", "money"].includes(problem.form) ? "text" : "decimal");
+      input.setAttribute("inputmode", problem.form && !["whole", "money", "mbps", "gb"].includes(problem.form) ? "text" : "decimal");
       input.disabled = !!result;
       check.disabled = !!result;
       if (!result) {
@@ -1005,7 +1288,7 @@
   }
 
   if (inNode) {
-    module.exports = { KIND, GOAL, TOLERANCE, PROBLEMS, FORMS, hintFor, fmt, makeProblem, readNumber, grade, streakAfter };
+    module.exports = { KIND, GOAL, TOLERANCE, PROBLEMS, ACTIVITY_MBPS, HOST_SHARE, FORMS, hintFor, fmt, makeProblem, readNumber, grade, streakAfter };
   } else {
     const startAll = () => document.querySelectorAll("div.game[data-kind='practice']").forEach(build);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startAll);

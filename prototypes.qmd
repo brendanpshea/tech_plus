@@ -58,3 +58,8 @@ Plan: `lectures/plans/14-network-storage-and-cloud.md`. Design rules: `docs/game
 
 ::: {.game kind="relocate"}
 :::
+
+## The Message That Never Arrived (Lecture 10)
+
+::: {.game kind="lostmsg"}
+:::
