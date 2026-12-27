@@ -349,6 +349,58 @@ before a paired comparison question; (2) the staff member who looked after the s
 has left, and Tariq lists which layers the office now manages for each service, before a
 paired "who manages this layer?" question.
 
+## Draft notes (2026-12-27)
+
+The first draft is `lectures/14-network-storage-and-cloud.qmd`: 41 slides (the plan's 39,
+with the trade-offs on a slide of their own and a third glossary slide). What changed from
+the table above, and why:
+
+- **Slide numbers.** The plan's slide 28 is now two: 28 (the three deployment models) and
+  29 (the trade-offs table). The plan's 29 to 35 are the draft's 30 to 36. `SLIDES` in
+  `theme/games/relocate.js` still points at 28 for `size`, `down`, `away`, and `cost`,
+  and at 24 and 27 for `when`; in the draft those rules are on 29, and on 26 and 27.
+- **Research reach.** The session could open github.com, raw.githubusercontent.com,
+  developer.apple.com, and developer.android.com only. Microsoft and Amazon pages were read
+  from their public documentation repositories. NIST SP 800-145, 18 U.S.C. 2713, the
+  history chapter, and the CTSS page were read as copies in GitHub repositories, and
+  refs.bib says so. Every claim that could not be opened is under `unverified:` in its
+  research file (`network-storage`, `virtualization`, `cloud-models`, `utility-computing`,
+  `data-center-footprint`, `cloud-careers`).
+- **Slide 8:** shows D1 with the NAS lit until P38 is found.
+- **Slide 14:** the idle-server figure (5% to 10%, 2009) is second-hand and from a report
+  a virtualization company sponsored. The slide says "one estimate"; the reading names
+  the sponsor.
+- **Slide 15 and D2:** one finished diagram, not a build in two steps.
+- **Slide 17:** the host's own share (8 GB of memory, 200 GB of storage) is on the slide.
+- **Slide 21:** McCarthy compared computing with the telephone system, not electricity.
+  The quotation is second-hand (Wikipedia, citing Garfinkel 1999); the reading says so. The
+  1980s and 2000s dates were cut.
+- **Slide 23:** says when a layer costs hours: every month, update day, after a failed
+  drive, and a new version.
+- **Slide 26:** gained the version rule (SaaS: the provider moves you; on premises and
+  IaaS: you choose when; an old version keeps its faults), which the game needs.
+- **Slide 27:** the three worked examples are three rows of one `.steps` table.
+- **Slides 11 and 29:** "from home" is "not reached" for on premises, marked as this
+  course's office; the reading says an office can set up a way in (VPN).
+- **Slide 30:** no electricity or water figures (open question 8: only secondary sources
+  could be opened). A U.S. law that reaches data stored abroad was added, because "that
+  country's laws" alone would mislead.
+- **Slide 33:** O*NET could not be opened, so pay and outlook are for all computer and
+  information technology jobs, from `bls-computer-it-occupations.yml` (accessed
+  2026-10-22), with that scope stated. The research file is `cloud-careers.yml`.
+- **Open questions:** all taken as recommended, except that question 3's check of the
+  game's prices against one real, dated example was not done (no price page opened).
+- **Images:** G1 to G3 and a spare NAS tile are prompts in
+  `images/sheets/s18-l14-scenes.md`. The title shows the stock server rack meanwhile, and
+  slides 21 and 33 have no art.
+
+**Photos needed.**
+
+| ID | Slide | Search terms | License |
+|---|---|---|---|
+| P38 | 8 | "network-attached storage", "NAS drive bay", "2-bay NAS open" (Wikimedia Commons) | public domain, CC0, CC BY, or CC BY-SA; no large brand mark if possible |
+| optional | 30 | "data center cooling tower", "data center chiller", "server room cooling" (Wikimedia Commons, U.S. government sites) | the same |
+
 ## Open questions
 
 1. **The host's own share in the fit rule.** Real hypervisors can promise more vCPUs

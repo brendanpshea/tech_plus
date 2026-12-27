@@ -1,0 +1,632 @@
+---
+title: "Network Storage, Virtualization, and the Cloud"
+subtitle: "Computing Concepts · Lecture 14"
+date: last-modified
+lecture-id: network-storage-and-cloud
+tech-plus: ["2.3", "2.6"]
+title-slide-attributes:
+  data-background-image: ../images/props/server-rack.webp
+  data-background-size: 24%
+  data-background-position: 90% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): the data hall scene (images/sheets/s18-l14-scenes.md).
+Until it exists, the title shows the stock server rack. -->
+
+[Name one thing you used today that is stored on a computer you have never seen. How do you know it is still there?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** a small wireless network takes four decisions: **where** the access point goes, **which** standard and band, how to **lock** it, and how to **add** devices.
+:::
+
+[Quick check]{.kicker}
+
+[Which password do you change first on a new router, and why? Which band reaches farthest?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The default password for its settings page.** It is public, and it controls everything.
+- **2.4 GHz**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Compare** a network-attached storage device, a file server, and a cloud storage service. [Tech+ 2.3]{.objective}
+2. **Explain** what a hypervisor and a guest operating system are. [Tech+ 2.6]{.objective}
+3. **Work out** whether virtual machines fit on a host. [Tech+ 2.6]{.objective}
+4. **Compare** SaaS, PaaS, and IaaS by who manages what. [Tech+ 2.6]{.objective}
+5. **Compare** on-premises, cloud, and hybrid deployment. [Tech+ 2.6]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for. SaaS, PaaS, and IaaS are three kinds of cloud service: Software, Platform, and Infrastructure as a Service. Part 3 explains them.
+:::
+
+## Think about it
+
+:::: {.columns}
+::: {.column width="65%"}
+You save a photo "to the cloud."
+
+Write down two things:
+
+1. Where do you think the photo is now?
+2. Who could switch that computer off?
+
+We answer this in Part 2.
+:::
+
+::: {.column width="35%"}
+![](../images/props/smartphone.webp){fig-alt="A smartphone with a blank, glowing screen." height="340px"}
+:::
+::::
+
+# Part 1: Storage on the Network
+
+## Local storage belongs to one computer; network storage is shared
+
+:::: {.columns}
+::: {.column width="56%"}
+![Four places a file can live. Three of them are shared.](../images/diagrams/storage-places.webp){fig-alt="Left, a box labeled Your building holds a laptop (Laptop's drive, one computer), a small two-bay box (NAS, shared), and a server rack (File server, shared). Lines join the laptop to both. A dashed line labeled internet goes from the laptop to a second box, A provider's building, with four server racks: Cloud storage, shared, in a data center."}
+:::
+
+::: {.column width="44%"}
+- **Local storage** (Lecture 4): a hard drive, a solid-state drive, or a flash drive, in or plugged into one computer.
+- **Network storage:** storage that many computers reach over the network.
+- It is Lecture 10's **client/server** again: the laptop asks, the storage answers.
+:::
+::::
+
+## A NAS is a small box of drives that plugs into the network
+
+<!-- TODO image P38: a photo of a small NAS with its drive bays (see "Photos needed" in the plan). -->
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/storage-places-nas.webp){fig-alt="The same picture of four places, with only the NAS and its line to the laptop lit: a small box with two drive bays, inside your building."}
+:::
+
+::: {.column width="50%"}
+- **Network-attached storage (NAS):** drives, a small computer, and a network port, built to share files.
+- It joins the switch or router (Lecture 11). Each computer sees it as a shared folder.
+- Common in homes and small offices [@omv_docs].
+- When its drives are full, nobody can save.
+:::
+::::
+
+::: {.more}
+openmediavault, a free operating system for building a NAS, calls itself "a complete network attached storage (NAS) solution" that is "primarily designed to be used in home environments or small home offices" [@omv_docs]. So a NAS has an operating system (OS) too, and someone must keep it updated.
+
+**Two drives are not a backup.** Many NAS boxes can write every file to two drives, so that one failed drive loses nothing. But both drives are in one box, in one room. A fire, a thief, or a deleted folder takes both. Lecture 18 is about backups.
+:::
+
+## A file server is a full server that shares files, among other jobs
+
+:::: {.columns}
+::: {.column width="34%"}
+![](../images/props/server-rack.webp){fig-alt="A slate-gray server rack with rows of small cyan status lights." height="380px"}
+:::
+
+::: {.column width="66%"}
+- A **file server** is a server computer (Lecture 1) with a server OS (Lecture 7) that shares folders over the network.
+- It controls who may open each folder, with Lecture 8's permissions.
+- It can do other jobs too, such as running a program for the whole office.
+- **It needs someone to look after it:** a full OS to set up, update, and fix.
+:::
+::::
+
+::: {.more}
+Windows computers share files with a protocol called Server Message Block (SMB). It lets an application "read, create, and update files on the remote server" [@ms_smb]. The names follow Lecture 10: the SMB server "shares resources," and the SMB client "connects to remote shares" [@ms_smb]. An ordinary Windows computer can share a folder this way as well, so "file server" names a job, not a shape of box.
+:::
+
+## A cloud storage service keeps your files in a provider's data center
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/storage-places-cloud.webp){fig-alt="The same picture of four places, with only the provider's building lit: four server racks labeled Cloud storage, shared, in a data center, reached by a dashed line labeled internet."}
+:::
+
+::: {.column width="50%"}
+- You reach it over the internet, through an app or a browser.
+- The provider owns the drives and replaces the ones that fail.
+- The provider keeps copies. Microsoft's service "always stores multiple copies of your data" [@ms_azredundancy].
+- You rent it: you pay every month, often by the amount you store.
+:::
+::::
+
+::: {.more}
+Two services built for businesses are Amazon S3 [@aws_s3] and Azure Storage [@ms_azredundancy]. Google Drive, Microsoft OneDrive, Apple iCloud, and Dropbox do the same job for people.
+
+**What the copies do, and what they do not do.** Azure's own guide is clear: "Redundancy protects against hardware failure, not against data-modifying operations." If you delete a file, the deletion is "applied to all copies simultaneously" [@ms_azredundancy]. The provider protects you from its drives, not from your mistakes.
+:::
+
+## Three places for shared files
+
+| | NAS | File server | Cloud storage service |
+|:--|:--|:--|:--|
+| **Where it sits** | your building | your building | a data center |
+| **Who looks after it** | you (a little work) | you (more work) | the provider |
+| **What it costs** | bought once | bought once | rented every month |
+| **Internet is down** | works in the building | works in the building | cannot be reached |
+| **From home** | not reached* | not reached* | works |
+| **A drive fails** | you replace it; files are gone unless a second copy exists | the same as a NAS | the provider's problem, with its copies |
+
+**One copy is not a backup.** A drive can fail on any day. Files on your own equipment need a second copy, kept somewhere else.
+
+[\*In this course's office. An office can set up a way in from home, but someone must look after it.]{.source-line}
+
+::: {.more}
+**The star.** A device in the building sits behind the router and firewall (Lecture 11), which keep uninvited traffic out. An office can still give its staff a safe way in from home, such as a virtual private network (VPN), but someone must set it up and look after it. The office in this lecture's game has none.
+:::
+
+## Check your understanding {.check .reading-only}
+
+The internet is down at a small office. Which of these can the staff in the building still reach?
+
+A.  Only the cloud storage service
+B.  Only the NAS
+C.  The NAS and the file server
+D.  None of them
+
+::: {.answer}
+**C.** The NAS and the file server are on the office's own network, which does not need the internet. The cloud storage service is on the other side of the internet, so it cannot be reached (A). B forgets the file server. D mixes up the local network and the internet (Lecture 10).
+:::
+
+## Discuss {.prompt}
+
+[Where are your most important files right now: on a device you own, or on someone else's? If you had to move them all tomorrow, how would you do it?]{.prompt-question}
+
+# Part 2: Virtualization
+
+## One job per server left servers mostly idle
+
+- The old habit: **one job, one server.** The email server did email. The web server did web pages.
+- Each one used a small part of its processor and waited the rest of the time.
+- One 2009 estimate: servers used only about **5% to 10%** of what they could do [reported in @ms_cmu_virt].
+
+. . .
+
+**Virtualization** runs several computers on one set of hardware, so less of it is wasted.
+
+::: {.more}
+**Read the source of a number.** The 5% to 10% figure comes from a report that was sponsored by VMware, a company that sells virtualization software. Microsoft's training repeats it and names the sponsor [@ms_cmu_virt]. It may be right, but the company gains if you believe it. The same page says that several virtual machines on one server can raise its use to about 60% to 80%.
+:::
+
+## A hypervisor shares one computer among several guests
+
+:::: {.columns}
+::: {.column width="55%"}
+![One host, one hypervisor, three guests.](../images/diagrams/vm-stack.webp){fig-alt="A stack. At the bottom, The host: the real computer, with processor, memory, storage. Above it, Hypervisor: divides the hardware. On top, three virtual machines side by side: a web server on a Linux guest OS, a file server on a Windows guest OS, and a test machine on a Linux guest OS."}
+:::
+
+::: {.column width="45%"}
+- **Host:** the real computer.
+- **Hypervisor:** software that divides the host's hardware.
+- **Virtual machine:** one share. It acts like a whole computer.
+- **Guest OS:** the operating system inside it. One host can run Windows and Linux guests [@ms_hyperv].
+:::
+::::
+
+::: {.more}
+**One layer up from Lecture 7.** An OS shares the hardware among apps. A hypervisor shares it among operating systems. Guests are kept apart: if one guest fails, "it can't affect applications running in other VMs, even if the VMs are running on the same host" [@ms_cmu_virt]. (VM is short for virtual machine.)
+
+**Two types of hypervisor.** A type 1 hypervisor "runs directly on computing hardware"; Microsoft's Hyper-V is one [@ms_hyperv]. A type 2 hypervisor runs as an app on top of an ordinary OS. Tech+ does not ask for the two types.
+
+**Containers** are a lighter way to keep programs apart. They share one OS and do not each bring their own. You only need the name.
+:::
+
+## A virtual machine's parts are virtual, too
+
+:::: {.columns}
+::: {.column width="55%"}
+![Lecture 4's parts, one layer up.](../images/diagrams/vm-parts.webp){fig-alt="Four rows, each with an arrow from what the host has to what the guest sees. Processor cores become a vCPU, a share of the cores. Memory (RAM) becomes vRAM, a share of the memory. Drive becomes a vHDD, a file on the host's drive. Network card (NIC) becomes a vNIC, a card made of software."}
+:::
+
+::: {.column width="45%"}
+- **vCPU:** virtual central processing unit.
+- **vRAM:** virtual random access memory.
+- **vHDD:** virtual hard disk drive. It is really a file [@ms_hvterms].
+- **vNIC:** virtual network interface card. It has its own MAC address (Lecture 10) [@ms_hvterms].
+:::
+::::
+
+::: {.more}
+Microsoft's words for the vHDD: "files that represent a virtual machine's hard drive" [@ms_hvterms]. So you can copy a whole computer's drive by copying a file. The vNIC's address can be set by hand, or the hypervisor can assign one [@ms_hvterms].
+
+**Not the other VRAM.** The memory on a graphics card is also called VRAM (video RAM). On the Tech+ list, vRAM means virtual RAM.
+:::
+
+## Check your understanding {.check .reading-only}
+
+A guest has a vHDD of 200 GB. Where is that data really kept?
+
+A.  On a second, smaller drive inside the guest
+B.  In a file on the host's storage
+C.  In the host's memory
+D.  In the vNIC
+
+::: {.answer}
+**B.** The guest sees a drive, but it is a file on the host's storage. A guest has no real parts of its own (A). Memory forgets when the power goes off (C). The vNIC joins the guest to the network and stores nothing (D).
+:::
+
+## How to check that virtual machines fit on a host
+
+1. **Add up** the guests' vRAM.
+2. **Add up** their vHDD. Use one unit: 1 TB is 1,000 GB (Lecture 3).
+3. **Add up** their vCPUs.
+4. **Keep the host's own share.** The host needs some memory and storage for itself. In this course: **8 GB of memory and 200 GB of storage.**
+5. **Compare.** Every total must be no more than what is left.
+
+[Our 8 GB and 200 GB are a simple rule for this course, not a law of nature.]{.source-line}
+
+::: {.more}
+**Why a share for the host?** The hypervisor and the system that manages it need room to work. Microsoft says that this part "must have sufficient memory to provide services" for the guests [@ms_hvmem]. How much is enough depends on the host.
+
+**Can a host promise more than it has?** Yes. Guests are rarely all busy at once, so a provider can give out more vCPUs than it has cores. This is called overcommitting. Hyper-V has "memory overcommit ratios" too [@ms_hyperv]. When every guest is busy at the same moment, they all slow down. Our rule never promises more than is left.
+:::
+
+## Worked example: three guests on one server
+
+The host: **8 cores, 32 GB of memory, 2 TB of storage.**
+
+:::: {.columns}
+::: {.column width="46%"}
+| Guest | vCPUs | vRAM | vHDD |
+|:--|--:|--:|--:|
+| Web server | 2 | 4 GB | 200 GB |
+| File server | 2 | 8 GB | 1.2 TB |
+| Test machine | 2 | 8 GB | 600 GB |
+:::
+
+::: {.column width="54%"}
+::: {.steps}
+| Step | Work |
+|:---|:----------------|
+| 1. vRAM | 4 + 8 + 8 = 20 GB |
+| 2. vHDD | 200 + 1,200 + 600 = 2,000 GB |
+| 3. vCPUs | 2 + 2 + 2 = 6 |
+| 4. Left | 32 − 8 = 24 GB; 2,000 − 200 = 1,800 GB |
+| 5. Compare | vRAM 20 ≤ 24, vCPUs 6 ≤ 8: fit. vHDD 2,000 > 1,800: **200 GB short** |
+:::
+:::
+::::
+
+. . .
+
+**Fix it:** give the test machine a 400 GB vHDD, or buy a host with more storage.
+
+::: {.more}
+All three totals must fit, not just one. Without step 4, storage looks perfect: 2,000 GB needed and 2,000 GB there. That is why the host's share is a step of its own. Also leave room to grow. If the office hires people, the file server's vHDD grows with their files, and a plan that fits in January may not fit in June.
+:::
+
+## Your turn: your own numbers {.check}
+
+Add up the guests, keep the host's own share, and compare. Work on paper, then check.
+
+::: {.game kind="practice" problem="vmfit"}
+:::
+
+## The cloud is someone else's computers
+
+:::: {.columns}
+::: {.column width="46%"}
+![An aisle between rows of server racks in the CERN Computer Center, 2019.](../images/photos/P3-data-center.webp){fig-alt="A long, narrow aisle between two rows of tall server racks, receding toward a bright orange cabinet at the far end. The racks are filled with servers showing small green and blue status lights."}
+:::
+
+::: {.column width="54%"}
+- **Cloud provider:** a company that runs data centers full of hosts, divides them with hypervisors, and rents out the pieces over the internet.
+- **Your photo** is a file on the provider's storage, in one or more of its buildings, and usually in more than one copy.
+- **Who could switch it off?** The provider, not you.
+:::
+::::
+
+::: {.more}
+The U.S. National Institute of Standards and Technology (NIST) defines cloud computing as "on-demand network access to a shared pool of configurable computing resources" [@nist_800_145]. In plain words: you ask, you get a share of a large pool, and you give it back when you are done. NIST adds that the use is measured, "typically ... on a pay-per-use or charge-per-use basis" [@nist_800_145].
+
+**Regions.** Providers group data centers into regions. In Microsoft's words, a region is "a geographical area on the planet that contains at least one, but potentially multiple datacenters" [@ms_azregions]. A business picks the region where its data is kept. With Amazon S3, objects "never leave the Region unless you explicitly transfer or replicate them" [@aws_s3].
+
+The photo shows a science laboratory's data center. A cloud provider's looks much the same, but larger.
+:::
+
+## Computing as a utility is a 1961 idea {.perspective}
+
+<!-- TODO image G2: a 1960s computer room with terminals (images/sheets/s18-l14-scenes.md).
+No existing image fits, so the slide has no art for now. -->
+
+- **Then:** computers were so expensive that they had to be shared. In **time-sharing**, many people at terminals each get short turns on one large computer. MIT showed a system with four users in November 1961 [@vanvleck_ctss].
+- **1961:** at MIT, John McCarthy says that computing "may someday be organized as a public utility just as the telephone system is a public utility" [quoted in @wp_utility].
+- **Next:** personal computers put a whole computer on each desk.
+- **Now:** fast networks and virtualization send much of the work back to a shared building.
+
+::: {.more}
+**The talk.** MIT held a series of lectures on the computer and the future for its hundredth birthday in 1961. One speaker cancelled at the last minute, and McCarthy, who had been studying the university's long-term computer needs, was asked to speak in his place. He explained time-sharing and what it could lead to [@hauben_ch6]. He also said: "The computer utility could become the basis of a new and important industry" [quoted in @wp_utility].
+
+**The system.** MIT's Compatible Time-Sharing System (CTSS) opened to users in the summer of 1963. Tom Van Vleck, who worked with it, writes that time-sharing "was necessary because powerful computers were so expensive that they had to be shared: hence the 'computer utility'" [@vanvleck_ctss].
+
+**How sure are we?** We read McCarthy's words in a copy of a Wikipedia article that names a 1999 book as its source. We have not opened that book or the talk itself. If you use the quotation in your own work, find the book.
+:::
+
+# Part 3: Renting the Cloud
+
+## Every service is a stack of layers, and someone manages each one
+
+:::: {.columns}
+::: {.column width="42%"}
+![On premises: every layer is yours.](../images/diagrams/who-manages-onprem.webp){fig-alt="Six layers from top to bottom: your data, application, platform, operating system, virtualization, and building and hardware. In the On premises column, every one is marked you."}
+:::
+
+::: {.column width="58%"}
+- **On premises:** your hardware, in your building.
+- **Platform:** the tools an application runs on.
+- **Managing a layer means the hours are yours:** installing it, updating it, fixing it when it stops.
+- **Every month,** for every OS. More on update day, after a failed drive, or for a new version.
+:::
+::::
+
+::: {.more}
+**Count every OS.** A host with three guests has four operating systems: the host's own and one in each guest. All four need updates. That is why ten small guests can take more of your time than one large one, even on the same host.
+:::
+
+## IaaS, PaaS, SaaS: how many layers do you rent?
+
+:::: {.columns}
+::: {.column width="55%"}
+![The gold cells are yours to manage.](../images/diagrams/who-manages.webp){fig-alt="A table of six layers and four models. On premises: you manage all six. IaaS: you manage your data, application, platform, and operating system; the provider manages virtualization, and building and hardware. PaaS: you manage your data and application; the provider manages the rest. SaaS: you manage only your data; the provider manages the rest."}
+:::
+
+::: {.column width="45%"}
+- **Infrastructure as a Service (IaaS):** you rent virtual machines, and manage the OS and all above it.
+- **Platform as a Service (PaaS):** you bring your application. The provider runs the OS.
+- **Software as a Service (SaaS):** a finished application. You manage your data and settings.
+
+[Based on @nist_800_145 and @ms_shared.]{.source-line}
+:::
+::::
+
+::: {.more}
+**NIST's words** [@nist_800_145]. With SaaS you "use the provider's applications running on a cloud infrastructure." With PaaS you deploy "consumer-created or acquired applications" and do not manage "network, servers, operating systems, or storage." With IaaS you can "deploy and run arbitrary software, which can include operating systems and applications."
+
+**Shared responsibility.** Providers say plainly where their job ends. Microsoft: "For all cloud deployment types, you own your data and identities." You are also always responsible for managing user accounts [@ms_shared]. A provider keeps the service running; it cannot stop you from choosing a weak password. The lines are less sharp than our picture: Microsoft marks some layers, such as applications in PaaS, as shared [@ms_shared].
+:::
+
+## You have used all three, mostly SaaS
+
+| Model | What you get | Examples (December 2026) |
+|:--|:--|:--|
+| **SaaS** | a finished application | web mail, Microsoft 365, Google Docs |
+| **PaaS** | a place that runs your application | Azure App Service, Google App Engine |
+| **IaaS** | a virtual machine | Amazon EC2, Azure Virtual Machines |
+
+- Even if you never rented a virtual machine, many websites you visit run on one.
+- **Desktop as a Service (DaaS):** a whole desktop, rented and reached over the network. One more thing sold "as a service."
+
+[Sources: @nist_800_145; @ms_shared; @ms_cmu_virt; @aws_ec2.]{.source-line}
+
+::: {.more}
+Amazon calls EC2's virtual machines "instances," or "virtual servers" [@aws_ec2]. Microsoft says of its own: "As an IaaS service, you still manage patching, updates, and configuration inside the VM" [@ms_azvm]. Compare App Service, a PaaS: you run web applications "without worrying about managing the underlying infrastructure" [@ms_appservice]. That difference is the hours on update day.
+:::
+
+## How to choose a service model
+
+Ask: **what does the client want to look after?**
+
+1. **Only their data?** SaaS.
+2. **Their own application, but no servers?** PaaS.
+3. **Their own OS and software?** IaaS.
+4. **The hardware too?** On premises.
+
+. . .
+
+**Then check the version.** With SaaS, the provider moves you to the new version. On premises and on IaaS, you choose when. Choose a quiet week. Do not wait too long: a version that gets no more updates keeps its faults (Lecture 7).
+
+## Worked examples: three clients
+
+::: {.steps}
+| Client | What they want to look after | Model |
+|:---------|:----------------|:--------|
+| A dentist's office needs email and calendars. | Only their data. A finished product does the job. | **SaaS** |
+| A student team wrote a web app. Nobody wants to update servers. | Their own application, but no servers. | **PaaS** |
+| A company must run an old program on one particular OS version. | The OS and the program. With SaaS, the provider picks the version. | **IaaS,** or on premises |
+:::
+
+. . .
+
+**The common mistake:** choosing by price first. Ask who will do the work, then compare prices.
+
+## Check your understanding {.check .reading-only}
+
+You use a web mail site. Who updates the mail software?
+
+A.  You do, when your browser updates
+B.  The provider, because web mail is SaaS
+C.  You do, because the messages are yours
+D.  The provider, because web mail is IaaS
+
+::: {.answer}
+**B.** With SaaS the provider manages every layer except your data and settings. Your browser is a different program (A). The messages are yours, but the software is not (C). With IaaS you would manage the mail software yourself (D).
+:::
+
+## On premises, cloud, or hybrid?
+
+![](../images/diagrams/deployment.webp){fig-alt="Three pictures. On premises: a server rack in your building. Cloud: two server racks in the provider's building. Hybrid: a rack in your building joined by a line to a rack in the provider's building." width="860px" fig-align="center"}
+
+- **On premises:** your hardware, in your building.
+- **Cloud:** the provider's hardware, in the provider's building.
+- **Hybrid:** some of each, working together. For example, client records on premises and email in the cloud.
+
+::: {.more}
+NIST counts four deployment models, not three: private, community, public, and hybrid [@nist_800_145]. A **private** cloud is "for exclusive use by a single organization," and it can be "on or off premises." A **community** cloud is shared by organizations with the same needs. A **public** cloud is "for open use by the general public"; it is what most people mean by "the cloud," and what Tech+ calls cloud here. On premises, on the Tech+ list, simply means that you run it yourself.
+:::
+
+## Each choice has a price
+
+| | On premises | Cloud |
+|:--|:--|:--|
+| **Cost** | a large bill once | a bill every month; the provider sets the price, and can raise it |
+| **Growth** | your host is the size you bought | larger or smaller when you need it |
+| **Whose hours** | yours, for every layer | fewer: none for PaaS and SaaS servers |
+| **Internet is down** | works inside the building | cannot be reached |
+| **From home** | not reached (in our office) | works |
+| **Where the data is** | your building | a data center in some country |
+
+- Rent often grows with you: a price for each person, or for each 100 GB.
+- **A promise can decide it.** "Your records stay in this building" rules out the cloud for those records.
+
+::: {.more}
+**Growth.** NIST lists "rapid elasticity" as a mark of the cloud: capacity can "scale rapidly outward and inward" with demand [@nist_800_145]. For a busy week, a shop can rent a larger virtual machine and change back afterwards. Amazon's guide describes both directions, and notes that "you'll start paying the rate of the new instance type" [@aws_ec2_resize]. So do not forget to change back.
+
+**Email is a special case.** When the office's internet is down, mail to and from the outside world waits, wherever the email server is.
+
+**No model always wins.** An office with a promise to keep and nobody working from home may choose on premises. An office with nobody to look after a server may rent nearly everything. Many choose a mix.
+:::
+
+## The cloud is a building {.perspective}
+
+- **Power.** Servers run day and night, and they turn electricity into heat. Cooling takes more power.
+- **Water.** Many large data centers cool their air by letting water evaporate [@ms_dcinfra]. That needs a large supply nearby.
+- **Laws.** Data is "subject to the laws and regulations of the country/region where it's physically collected, held, or processed" [@ms_compliance].
+- **It can reach further.** A 2018 U.S. law tells providers to hand over data that a court or agency properly asks for, even if it is "located ... outside of the United States" [@usc_2713].
+
+**Renting a layer hands over control of it.**
+
+::: {.more}
+**No totals here.** You will see many figures for how much power and water data centers use. They differ widely by year, place, and what is counted. We could not open the original reports from the agencies and laboratories that measure this, so we give none. When you see a figure, ask who measured it, in which year, and for which country.
+
+**Why build near water, or in the cold?** The training page we used advises placing a data center that uses evaporative cooling "near an abundant water source" [@ms_dcinfra]. In cold places, outside air can do some of the cooling.
+
+**The law.** Section 2713 of Title 18 covers companies that provide communication or remote computing services. They must "preserve, backup, or disclose" what the rest of that chapter requires, "regardless of whether such communication, record, or other information is located within or outside of the United States" [@usc_2713]. So two countries' laws can apply to one file: the country where the building stands, and the country whose laws the provider must follow. This is a summary, not legal advice.
+:::
+
+## Discuss {.prompt}
+
+[A data center is planned near your town. It brings some jobs and uses a lot of power and water. Who should decide whether it is built, and what would you want to know first?]{.prompt-question}
+
+## Play: Move the Office to the Cloud, or Not {.scrollable}
+
+Plan where an office's four jobs run, then run the year. Read the log, change the plan, and run it again. Start in class; finish at home and hand in the code of your best run. The prices and hours are made up for the game.
+
+::: {.game kind="relocate"}
+:::
+
+::: {.more}
+**Before your first run,** check four things. Do the guests fit, with 8 GB of memory and 200 GB of storage kept for the host? Does everything on premises have a second copy? Who works from home, and what do they need? How many hours will the operating systems you manage take in a year?
+:::
+
+## Career spotlight: cloud roles {.career}
+
+<!-- TODO image G3: a cloud engineer at a console in a data hall (images/sheets/s18-l14-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** set up rented servers and services, keep them updated, and watch what they cost.
+- **Job titles:** cloud engineer, cloud administrator, cloud architect. The Bureau of Labor Statistics (BLS) handbook has no separate page for them in its computer group [@bls_ooh].
+- **Pay and outlook:** for **all** computer and information technology jobs together, median pay was $109,470 in May 2025. Jobs are projected to grow faster than average from 2025 to 2035 [@bls_ooh].
+- **Why here:** the work starts with today's question: who manages which layer?
+
+::: {.more}
+A figure for a whole group can hide large differences. The group runs from support specialists to research scientists, so it does not tell you what a cloud engineer earns. The closest title in O\*NET, the U.S. government's database of occupations, is probably Computer Systems Engineers/Architects. Look it up at onetonline.org for its tasks, education, and pay.
+:::
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 15: Talking to Computers: Programming Languages.** Why are there hundreds of programming languages instead of one?
+:::
+
+::: {.column width="45%"}
+![](../images/props/laptop.webp){fig-alt="An open laptop with a blank, glowing screen." height="300px"}
+:::
+::::
+
+::: {.more}
+**Go further: a guest in your browser.** The optional CyberLab companion runs Linux machines inside a browser tab. Each one behaves like a guest: it has its own OS and its own virtual network connection, and your real computer keeps working beside it. But CyberLab is not a hypervisor in this lecture's sense. It runs a version of Linux built for the browser, or imitates a processor in software. It does not divide your real hardware among guests.
+:::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Local storage and network storage
+: Storage used by one computer; storage that many computers reach over a network.
+
+NAS
+: Network-attached storage: a small box of drives that joins the network and shares files.
+
+File server
+: A server computer that shares folders over a network and controls who may open them.
+
+Cloud storage service
+: Storage rented from a provider and reached over the internet.
+
+Data center
+: A building full of servers, with the power, cooling, and network they need.
+
+Second copy
+: Another copy of your files, kept somewhere else, so one failed drive does not lose them.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Virtualization
+: Running several virtual computers on one set of hardware.
+
+Host
+: The real computer that virtual machines run on.
+
+Hypervisor
+: The software that divides a host's hardware among virtual machines.
+
+Virtual machine and guest OS
+: A computer made of shares of a host's hardware; the operating system that runs inside it.
+
+vCPU and vRAM
+: Virtual central processing unit and virtual random access memory: a guest's share of the host's cores and memory.
+
+vHDD and vNIC
+: Virtual hard disk drive, a file that the guest sees as a drive; virtual network interface card, a network card made of software.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+Cloud
+: Computing rented from a provider's data centers over the internet.
+
+IaaS
+: Infrastructure as a Service: renting virtual machines, with the OS and everything above it yours to manage.
+
+PaaS
+: Platform as a Service: running your own application on a system that the provider manages.
+
+SaaS and DaaS
+: Software as a Service, a finished application used over the internet; Desktop as a Service, a whole rented desktop.
+
+On premises and hybrid
+: Your hardware in your building; a mix of on premises and cloud, working together.
+
+Time-sharing
+: Giving many users short turns on one large computer.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/` (stock props, sheet s02).
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+- Aisle between server racks in the CERN Computer Center, photographed on a guided tour (15 September 2019), by SimonWaldherr, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons (resized).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

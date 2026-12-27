@@ -1,0 +1,58 @@
+# Network storage: NAS, file server, cloud storage service
+#   for "Network Storage, Virtualization, and the Cloud" (Lecture 14): slides 7 to 11.
+# Prepared 2026-12-27. The session could open github.com, raw.githubusercontent.com,
+# developer.apple.com and developer.android.com only; pages were read from their source
+# files on GitHub.
+
+meta:
+  topic: "NAS, file servers, and cloud storage services"
+  prepared_on: "2026-12-27"
+  accessed_default: "2026-12-27"
+
+nas:
+  claim: "A NAS is a networked system for storing and sharing files, common in homes and small offices."
+  status: confirmed
+  bib_key: omv_docs
+  read_via: github_source
+  source_urls:
+    - https://raw.githubusercontent.com/openmediavault/openmediavault-docs/master/index.rst
+    - https://raw.githubusercontent.com/openmediavault/openmediavault-docs/master/prerequisites.rst
+  quotes:
+    - "openmediavault is a complete network attached storage (NAS) solution based on Debian Linux. (the source writes the name as |omv|)"
+    - "|omv| is primarily designed to be used in home environments or small home offices, but is not limited to those scenarios."
+  note: "The source is the maker of NAS software, not of hardware."
+
+file_server:
+  claim: "A file server shares folders over the network, and clients ask it for files."
+  status: confirmed
+  bib_key: ms_smb
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/storage/file-server/file-server-smb-overview.md]
+  quotes:
+    - "SMB server is the component that shares resources (files, printers, named pipes) and responds to requests from SMB clients."
+    - "SMB client is the component that connects to remote shares and sends requests to SMB servers."
+    - "Meaning a Windows client computer, such as Windows 11, can host file shares (acting as an SMB server)"
+
+cloud_storage:
+  claim: "The provider keeps several copies; they protect against hardware failure, not deletion."
+  status: confirmed
+  bib_key: ms_azredundancy
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/storage/common/storage-redundancy.md]
+  quotes:
+    - "Azure Storage always stores multiple copies of your data to protect it from planned and unplanned events."
+    - "All replicas reflect the same current state: deletions and overwrites are applied to all copies simultaneously. Redundancy protects against hardware failure, not against data-modifying operations."
+  examples: ["Amazon S3 (aws_s3)", "Azure Storage (ms_azredundancy)"]
+
+region:
+  claim: "The customer picks a region, and data stays there."
+  status: confirmed
+  bib_key: aws_s3
+  source_urls: [https://raw.githubusercontent.com/awsdocs/amazon-s3-userguide/main/doc_source/Welcome.md]
+  quote: "Objects stored in an AWS Region never leave the Region unless you explicitly transfer or replicate them to another Region."
+  note: "The awsdocs repositories are older copies of Amazon's guides."
+
+unverified:
+  - "Google Drive, OneDrive, iCloud and Dropbox as consumer examples (reading only): no maker's page opened."
+  - "Many NAS boxes can write every file to two drives (slide 8, reading only): no page opened."
+  - "Which costs more, a NAS or cloud storage: no price page opened. The slides give no prices, and the game's prices are its own."

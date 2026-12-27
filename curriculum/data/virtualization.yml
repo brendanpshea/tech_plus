@@ -1,0 +1,58 @@
+# Virtualization: hypervisor, host, guest OS, and a virtual machine's parts
+#   for Lecture 14: slides 14 to 18. Prepared 2026-12-27. Network: as network-storage.yml.
+
+meta:
+  topic: "Hypervisors, guests, vCPU, vRAM, vHDD, vNIC, and idle servers"
+  prepared_on: "2026-12-27"
+  accessed_default: "2026-12-27"
+
+hypervisor:
+  claim: "A hypervisor divides one computer among guests, which can run different systems."
+  status: confirmed
+  bib_key: ms_hyperv
+  read_via: github_source
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/virtualization/hyper-v/overview.md]
+  quotes:
+    - "As a type-1 hypervisor, Hyper-V runs directly on computing hardware, delivering near-native performance and robust isolation for virtualized workloads."
+    - "It supports a wide range of operating systems for guest virtual machines, including many versions of Windows, Linux, and FreeBSD"
+    - "Smart paging and memory overcommit ratios enable higher consolidation ratios."
+
+isolation:
+  claim: "A failure in one guest does not reach the others."
+  status: confirmed
+  bib_key: ms_cmu_virt
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/cmu-cloud-admin/cmu-virtualization/includes/2-virtualization-cloud-computing.md]
+  quote: "if an application running in one VM fails, it can't affect applications running in other VMs, even if the VMs are running on the same host."
+
+parts:
+  claim: "A virtual drive is a file on the host; a virtual network adapter has a MAC address."
+  status: confirmed
+  bib_key: ms_hvterms
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/virtualization/hyper-v/features-terminology.md]
+  quotes:
+    - "Virtual hard disks (VHDs) are files that represent a virtual machine's hard drive."
+    - "Virtual network adapters are virtualized network interface cards (NICs) that allow virtual machines to connect to virtual switches"
+    - "Static or dynamic MAC addresses: assign a static MAC address to a virtual network adapter or allow Hyper-V to dynamically assign one."
+
+host_share:
+  claim: "The host needs memory for itself."
+  status: confirmed
+  bib_key: ms_hvmem
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/main/WindowsServerDocs/administration/performance-tuning/role/hyper-v-server/memory-performance.md]
+  quote: "The root partition must have sufficient memory to provide services such as I/O virtualization, virtual machine snapshot, and management to support the child partitions."
+  note: "The amounts (8 GB and 200 GB) are the course's own rule, and the game's (relocate.js, COST)."
+
+idle_servers:
+  claim: "One 2009 estimate: about 5% to 10% use without virtualization, 60% to 80% with it."
+  status: reported_secondhand
+  bib_key: ms_cmu_virt
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/cmu-cloud-admin/cmu-virtualization/includes/2-virtualization-cloud-computing.md]
+  quotes:
+    - "providing resource utilization of approximately 60% to 80%. In contrast, approximately 5% to 10% average resource utilization is typical in non-virtualized data centers"
+    - "Michelle Bailey (2009). \"The Economics of Virtualization: Moving Toward an Application-Based Cost Model.\" VMware Sponsored Whitepaper."
+  note: "The whitepaper was not opened. The slide says 'reported in'; the reading names the sponsor."
+
+unverified:
+  - "A type 2 hypervisor runs as an app on an ordinary OS (reading only): no page opened, and no product is named."
+  - "Containers share one OS (reading only): no page opened."
+  - "'One job per server was the old habit': general knowledge; the sources say only that dedicated servers were consolidated."

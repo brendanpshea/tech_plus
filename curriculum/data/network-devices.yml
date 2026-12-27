@@ -1,0 +1,73 @@
+# What each network box does, NAT, lights, SNMP: Lecture 11, Part 1.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body or a maker; course = this course's own planning figure or rule, not a sourced fact.
+# Reach: only GitHub-hosted text, developer.apple.com and developer.android.com could be opened. RFC text
+#   was read in a copy (github.com/AlexMelanFromRingo/rfc-library); Microsoft Learn text in MicrosoftDocs
+#   repositories. Every quote is copied from the text; line breaks joined. Accessed 2026-12-27.
+
+switch:
+  claim: "A switch (a bridge with many ports) learns which MAC address is on which port and forwards by MAC address."
+  status: confirmed
+  bib_key: linux_bridge
+  source_urls:
+    - https://raw.githubusercontent.com/torvalds/linux/master/Documentation/networking/bridge.rst
+    - https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/linux/if_link.h
+  quotes:
+    - "Controls whether a given port will learn *source* MAC addresses from received traffic or not. ... By default this flag is on. (if_link.h)"
+    - "Controls whether unicast traffic for which there is no FDB entry will be flooded towards this port. By default this flag is on. (if_link.h)"
+  note: "So the first message to an unknown address goes to every port; the reading says so."
+
+router:
+  claim: "A router forwards traffic between networks, by IP address."
+  status: confirmed
+  bib_keys: [rfc1983, rfc4949]
+  quotes:
+    - "router: A device which forwards traffic between networks. The forwarding decision is based on network layer information and routing tables (rfc1983)"
+
+nat:
+  claim: "NAT lets many devices with private addresses share one public address."
+  status: confirmed
+  bib_keys: [rfc3022, rfc1918, rfc6092, rfc6269]
+  quotes:
+    - "a method by which many network addresses and their TCP/UDP ... ports are translated into a single network address and its TCP/UDP ports (rfc3022)"
+    - "homes and small offices often used private IPv4 network address realms with Network Address Translation (NAT) functions deployed to present all the hosts on the interior network as a single host (rfc6092)"
+    - "there are no longer sufficient IPv4 addresses to allocate them one per subscriber (rfc6269)"
+  private_ranges: ["10.0.0.0 - 10.255.255.255", "172.16.0.0 - 172.31.255.255", "192.168.0.0 - 192.168.255.255"]
+  public_example: "192.0.2.10, from 192.0.2.0/24, a range kept for documentation (RFC 5737)"
+
+modem:
+  claim: "A modem ends the provider's line; fiber's box is the optical network terminal (ONT)."
+  status: confirmed
+  bib_keys: [rfc4779, rfc6934]
+  quotes:
+    - "DSL Modem: It can be a stand-alone device, be incorporated in the host, incorporate router functionalities (rfc4779)"
+    - "Optical Network Terminal (ONT): terminates PON on the network side ... (with fiber all the way to the apartment or living unit), ONT has Ethernet ... connectivity with the Home Gateway (rfc6934)"
+
+firewall:
+  claim: "A firewall applies rules to traffic at the point where two networks connect."
+  status: confirmed
+  bib_keys: [rfc4949, rfc6092]
+  quotes:
+    - "The firewall is installed at the point where the networks connect, and the firewall applies policy rules to control traffic that flows in and out of the protected network. (rfc4949)"
+    - "Provide a barrier against untrusted external influences on the interior network by requiring filter state to be activated by traffic originating at interior network nodes. (rfc6092)"
+
+lights:
+  claim: "Home boxes have lights for power, internet, and Wi-Fi; a flashing light means data is moving."
+  status: confirmed
+  bib_key: glinet_led
+  quotes:
+    - "Internet LED. On: Internet is connected. Off: Internet is disconnected"
+    - "2.4G Wi-Fi LED. On: 2.4G Wi-Fi is ready. Flashing: 2.4G Wi-Fi is communicating"
+  note: "One maker, several models (GL-XE3000, GL-X3000, GL-X2000). Its travel routers have one light with other meanings, which supports 'names and colors differ'."
+
+snmp:
+  claim: "SNMP: Simple Network Management Protocol; software asks network devices for their state."
+  status: confirmed
+  bib_key: rfc1157
+  quote: "used to communicate management information between the network management stations and the agents in the network elements"
+  note: "CompTIA's list prints 'Single'."
+
+unverified:
+  - "Port light meaning (on = cable connected, blink = traffic): the maker page covers Power, Internet, Wi-Fi. The slide gives the port light without a citation; it is the game's rule."
+  - "Usual port counts of switches (5, 8, 16, 24): common products, no source opened."
+  - "That a provider's box usually combines all five jobs: RFC 4779 and RFC 6092 describe parts of it only."

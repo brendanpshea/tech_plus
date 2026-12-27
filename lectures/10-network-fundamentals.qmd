@@ -1,0 +1,717 @@
+---
+title: "How Networks Communicate"
+subtitle: "Computing Concepts · Lecture 10"
+date: last-modified
+lecture-id: network-fundamentals
+tech-plus: ["2.8"]
+title-slide-attributes:
+  data-background-image: ../images/scenes/s09-tr-city-street.webp
+  data-background-size: 36%
+  data-background-position: 92% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): a town at night with lit lines joining the buildings (images/sheets/s14-l10-scenes.md).
+Until it exists, the title shows the city street scene from sheet s09. -->
+
+[How many devices in your home are on the network right now? Count them. Then guess: how does each one know which messages are its own?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** choose software by the **job** it must do. Then check its **license**: the terms for using it.
+:::
+
+[Quick check]{.kicker}
+
+[Which kind of software keeps one copy that several people edit? And what does a license tell you that a working product key does not?]{.prompt-question}
+
+::: {.answer .two-col}
+- **Document sharing**
+- **Whether you have the right to use it**
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Describe** how devices communicate over a network, in packets and by protocols. [Tech+ 2.8]{.objective}
+2. **Tell** a local area network from a wide area network, and client/server from peer-to-peer. [Tech+ 2.8]{.objective}
+3. **Explain** what an IP address, a MAC address, and a port each identify. [Tech+ 2.8]{.objective}
+4. **Read** a computer's network settings. [Tech+ 2.8]{.objective}
+5. **Match** secure web browsing, file transfer, and email to their protocols. [Tech+ 2.8]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for. Every abbreviation here is spelled out on the slide that teaches it.
+:::
+
+## Think about it
+
+:::: {.columns}
+::: {.column width="65%"}
+You email a photo from your phone to a classmate across town. Billions of devices are on the internet.
+
+**How does the photo reach that one phone, and the right app on it?**
+
+Write down your guess. We follow this photo through the lecture and answer in Part 3.
+:::
+
+::: {.column width="35%"}
+![](../images/props/smartphone.webp){fig-alt="A smartphone with a blank, glowing screen." width="170px" fig-align="center"}
+:::
+::::
+
+# Part 1: What a Network Is
+
+## A network is devices that agree on how to talk
+
+:::: {.columns}
+::: {.column width="55%"}
+![Every exchange has these parts.](../images/diagrams/net-talk.webp){fig-alt="A phone, labeled Sender, and a laptop, labeled Receiver, joined by a cyan arrow labeled the message. Under the arrow: Medium, cable or radio. Above both, a gold box: Protocol, the agreed rules: who speaks, in what form, what if some is lost. At the bottom: each device joins through its network card."}
+:::
+
+::: {.column width="45%"}
+- A **network** is two or more devices joined so they can exchange data.
+- The **medium** carries the message: a cable, or radio.
+- A **protocol** is the agreed rules for the exchange [@rfc1983].
+- A device joins through its **network interface card (NIC)** (Lecture 4).
+:::
+::::
+
+::: {.more}
+An older internet glossary defines a protocol as "a formal description of message formats and the rules two computers must follow to exchange those messages" [@rfc1983]. People use protocols too. On a phone call, someone says hello first, you take turns, and you say "sorry, can you repeat that?" when you miss a word. Two devices that follow different protocols cannot understand each other, even with a perfect cable between them.
+:::
+
+## A message travels as small packets
+
+:::: {.columns}
+::: {.column width="50%"}
+![Packet 4 comes late, and still goes in the right place.](../images/diagrams/packets.webp){fig-alt="Top: one photo of a tree and a sun, cut into 6 packets. Middle: packets numbered 1, 2, 3, 5, 6, and then 4 in a red outline, with the note: 4 was lost, so it is sent again. Bottom: the same photo, rebuilt in order, by the numbers."}
+:::
+
+::: {.column width="50%"}
+- A **packet** carries a piece of the data and a label: from, to, and its place in the order.
+- **Internet Protocol (IP):** addresses each packet and sends it toward its destination [@rfc791].
+- **Transmission Control Protocol (TCP):** numbers the data, sends lost pieces again, and puts them in order [@rfc9293].
+- Together: **TCP/IP**.
+:::
+::::
+
+::: {.more}
+TCP's own standard says it gives programs "a reliable, in-order, byte-stream service" [@rfc9293]. To be exact, TCP numbers the bytes, not the packets, but the idea is the same: the numbers show what is missing and where each piece goes.
+
+**Why cut a photo up?** Many devices share each link. Small pieces let them take turns, so one large photo does not make everyone wait. And if a piece is lost, only that piece is sent again.
+
+**A lighter relative.** The User Datagram Protocol (UDP) also carries data in packets, but "delivery and duplicate protection are not guaranteed" [@rfc768]. Some programs accept that, because UDP is simpler.
+:::
+
+## The first message on the ARPANET was "LO" {.perspective}
+
+<!-- TODO photo P27: the UCLA Interface Message Processor, or its log page, once a usable licence is confirmed. -->
+
+- **29 October 1969.** A computer at the University of California, Los Angeles (UCLA) tried to log in to one at the Stanford Research Institute (SRI).
+- They sent **L**. It arrived. They sent **O**. It arrived. They sent **G**, and the other computer stopped answering.
+- The team at SRI fixed the fault and restarted. This time **LOGIN** got through [@crocker_duvall].
+- The plan was for **four** sites: UCLA, SRI, the University of California, Santa Barbara, and the University of Utah [@rfc1000].
+
+**The ARPANET was the start of today's internet** [@crocker_duvall].
+
+::: {.more}
+ARPA was the Advanced Research Projects Agency, part of the United States government. Charley Kline typed at UCLA, and Bill Duvall watched at SRI, while they talked on a separate telephone line. Duvall later explained the fault. The computer at SRI finished commands by itself, so when it got the G it sent back "GIN," three letters at once. The space set aside for the answer was too small. He made it larger and restarted the system [@crocker_duvall]. Leonard Kleinrock, who led the laboratory at UCLA, later connected "LO" with the phrase "lo and behold."
+
+**Your job:** find a second source for this story. Do both agree on which letter stopped the computer, and on how long the repair took?
+:::
+
+## Networks are named by the area they cover
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/network-sizes.webp){fig-alt="Four boxes, one inside the other. Outside: WAN, a country, or the world. Inside it: MAN, a city. Inside that: LAN, a home, an office, a building. In the middle: PAN, around one person, with a phone joined to a headset by a dotted line."}
+:::
+
+::: {.column width="50%"}
+- **Personal area network (PAN):** your phone and earbuds, by Bluetooth (Lecture 5).
+- **Local area network (LAN):** one home, office, or building.
+- **Metropolitan area network (MAN):** about a city.
+- **Wide area network (WAN):** a large area. It joins LANs that are far apart.
+
+[Sizes from @rfc1983. The PAN line is our own wording.]{.source-line}
+:::
+::::
+
+::: {.more}
+On the exam, the two to know best are LAN and WAN: both are named in objective 2.8 [@comptia2024techplus]. A useful question is "Do I need a link across town, or farther, to get there?" If yes, it is not one LAN. The internet joins networks all over the world, so sending something over the internet means using a WAN.
+:::
+
+## Check your understanding {.check .reading-only}
+
+LAN or WAN?
+
+A.  Your laptop prints on the printer in the next room.
+B.  A bank joins its offices in Ohio and Texas.
+C.  Three computers in one small shop share a folder.
+D.  Your phone loads a web page from a server in another country.
+
+::: {.answer}
+**A: LAN. B: WAN. C: LAN. D: WAN.** The laptop and printer (A) and the shop's computers (C) are in one building. The bank's offices (B) are in different states, and the web server (D) is in another country, so both need a network that covers a large area.
+:::
+
+## Client/server or peer-to-peer: who serves whom?
+
+![](../images/diagrams/net-models.webp){fig-alt="Left, Client/server: a laptop, a phone, and a desktop each send a cyan arrow up to one server and get a gold arrow back. Clients ask, the server answers. Right, Peer-to-peer: a laptop, a phone, and a desktop are joined to each other in a triangle by two-way green arrows. Every device asks and answers." width="720px" fig-align="center"}
+
+- **Client/server:** a **client** asks, and a **server** waits and answers. The web and email work this way.
+- **Peer-to-peer:** each device both asks and answers, with no server in the middle. For example, two laptops share a file directly.
+
+::: {.more}
+A client is "a computer system or process that requests a service of another" [@rfc1983]. In a peer-to-peer system, the parts "both provide services to other elements and request services from other elements" [@rfc5694]. The words name a role, not a kind of machine: one computer can be a client in one conversation and a server in another. Many real systems are a mix of the two models [@rfc5694].
+
+**Which is better?** With a server, there is one place to manage, protect, and back up. But if it stops, every client stops. With peers, no single machine can stop all the others. But a file is there only while the peer that holds it is on.
+:::
+
+## Discuss {.prompt}
+
+[Name something you do every day that would stop if one company's servers went down. Would a peer-to-peer design be better? What would you lose?]{.prompt-question}
+
+# Part 2: Three Identifiers
+
+## Three identifiers answer three questions
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/three-identifiers.webp){fig-alt="Three boxes, each a step further in. IP address: which device, on any network? MAC address: which device, on this network? Port: which program, on that device?"}
+:::
+
+::: {.column width="45%"}
+The photo needs all three:
+
+- The **IP address** gets it across town.
+- The **MAC address** gets it across the last local network, to the right device.
+- The **port** hands it to the right program.
+
+**A first answer to "how does it reach one phone?"**
+:::
+::::
+
+## An IP address says where a device is
+
+- **IP version 4 (IPv4):** four numbers joined by dots, such as `192.168.1.24`.
+- **It comes from the network you join.** Move to another network, and it changes.
+- **Some ranges are private,** such as those that start with `192.168`. Every home and office may reuse them [@rfc1918].
+- **IP version 6 (IPv6):** a longer address, written in hexadecimal, such as `2001:db8::24`. It exists because IPv4 addresses are running out [@rfc6598].
+
+::: {.more}
+**Why IPv4 runs out.** An IPv4 address is 32 bits long, so there are 2^32^ = 4,294,967,296 of them: about 4.3 billion. In 2012, a standards document already said that the "IPv4 address space is nearly exhausted" [@rfc6598]. IPv6 "increases the IP address size from 32 bits to 128 bits" [@rfc8200]. It is written as eight groups of hexadecimal digits (Lecture 2) with colons between them [@rfc4291]. Two colons together (`::`) stand for groups that are all zeros.
+
+**Private addresses.** Three ranges are set aside: `10.0.0.0` to `10.255.255.255`, `172.16.0.0` to `172.31.255.255`, and `192.168.0.0` to `192.168.255.255` [@rfc1918]. Your laptop at home may have the same private address as a stranger's laptop in another home. Lecture 11 explains how a home's devices share one public address.
+:::
+
+## Each part of an IPv4 address is one byte
+
+:::: {.columns}
+::: {.column width="40%"}
+![192, the first part of many home addresses.](../images/diagrams/byte-11000000-value.webp){fig-alt="Eight lanterns. The first two are lit and the rest are dark. Bits: 1 1 0 0 0 0 0 0. Place values from 128 to 1. Below: 128 + 64 = 192."}
+:::
+
+::: {.column width="60%"}
+**How to check an address:** count the parts, then check that each one is 0 to 255.
+
+::: {.steps}
+| Step | `192.168.1.24` | `192.168.300.5` |
+|:----|:-------|:-------|
+| Count the parts | 4 | 4 |
+| Each 0 to 255? | yes | **300 is too big** |
+| Answer | valid | not an address |
+:::
+
+Each part is an **octet**: 8 bits, one byte, so 0 to 255 (Lecture 2). 4 × 8 = **32 bits** in all [@ms_subnets].
+:::
+::::
+
+::: {.more}
+In binary, 192 is `11000000`: 128 + 64. The largest byte is `11111111`, which is 255, and the smallest is `00000000`, which is 0. Both are allowed as parts of an address. 300 would need nine bits, and an octet has only eight.
+:::
+
+## Your turn: is it an address?
+
+::: {.game kind="practice" problem="ipcheck"}
+:::
+
+## Your turn: one part of your address {.reading-only}
+
+This is Lecture 2's method, used on one octet. Do it for a number from your own address if you know it.
+
+::: {.game kind="practice" problem="dec2bin"}
+:::
+
+## A MAC address names the network card itself
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../images/diagrams/three-identifiers-mac.webp){fig-alt="The three boxes again, with only MAC address lit: which device, on this network? IP address and Port are dimmed."}
+:::
+
+::: {.column width="55%"}
+- **Media access control (MAC)** address: 12 hexadecimal digits, or 48 bits, such as `00-00-5E-00-53-1A`.
+- **The maker of the NIC sets it.** The first part shows who the maker is [@rfc9542].
+- It is used only **inside the local network**.
+- An IP address is like your street address: it changes when you move. A MAC address is like your name.
+:::
+::::
+
+::: {.more}
+Each pair of hexadecimal digits is one byte (Lecture 2), so six pairs make 6 × 8 = 48 bits. The maker gets its first part, or prefix, from a standards group, the IEEE (Institute of Electrical and Electronics Engineers). It is often the first half of the address, but it can be longer [@rfc9542].
+
+**How a device finds a neighbor's MAC address.** It asks the whole local network, "Who has this IP address?" The device that has it answers with its MAC address [@rfc826].
+
+**Phones often hide theirs.** Android 10 and later use a random MAC address on Wi-Fi by default [@android_mac]. A fixed one makes it "relatively easy to track this device" [@rfc9724].
+:::
+
+## A port number says which program gets the data
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../images/diagrams/three-identifiers-port.webp){fig-alt="The three boxes again, with only Port lit: which program, on that device? IP address and MAC address are dimmed."}
+:::
+
+::: {.column width="55%"}
+- Many programs use the network at once. A **port number**, 0 to 65,535, says which one gets the data [@rfc6335].
+- Servers **listen** on **well-known ports**: web pages on **80**, secure web pages on **443**.
+- **Both ends must use the same port.** If no program listens on it, there is no answer.
+- Written after the address: `192.168.1.24:443`.
+:::
+::::
+
+::: {.more}
+A network port is a number. It is not a socket on the side of a computer, like Lecture 5's ports. Port numbers are 16 bits long, so there are 65,536 of them, from 0 to 65,535. The well-known ports are 0 to 1023 [@rfc6335]. A server can print a list of its services: which program listens on which port. If a mail program is set to a port that is not on the mail server's list, its packets get no answer, and the mail does not leave.
+:::
+
+## Check your understanding {.check .reading-only}
+
+IP address, MAC address, or port? Which one does each sentence describe?
+
+A.  It changes when you take your laptop from home to a café.
+B.  The maker of the network card set it.
+C.  It lets one server run a web page and email at the same time.
+D.  It is four numbers, each from 0 to 255.
+
+::: {.answer}
+**A: IP address. B: MAC address. C: port. D: IP address.** The café's network gives your laptop a new IP address (A). The maker sets the MAC address (B). Web and mail programs listen on different ports on the same server (C). Four octets make an IPv4 address (D).
+:::
+
+## DHCP gives your device its address
+
+:::: {.columns}
+::: {.column width="47%"}
+![](../images/diagrams/net-dhcp.webp){fig-alt="Your phone and a DHCP server on the same network. 1: the phone asks, May I have an address? 2: the server answers, Use 192.168.1.24 for 1 day. Below: It lends an address, and keeps a list."}
+:::
+
+::: {.column width="53%"}
+- **Dynamic Host Configuration Protocol (DHCP):** a server **lends** each device an address and its settings for a set time [@rfc2131].
+- **It keeps a list:** which address it lent to which MAC address.
+- **Printers and servers** often get a fixed address on purpose [@ms_corenet].
+- **The danger:** a hand-typed address is not on the list. If it **clashes** with a lent one, both devices can lose packets.
+:::
+::::
+
+::: {.more}
+DHCP is why you can join a network without typing any numbers. The server "guarantees not to reallocate that address within the requested time" [@rfc2131], so two devices never get the same lent address.
+
+**When two devices have one address,** "problems ensue for one or both hosts" [@rfc5227]. Think of it this way: the address now points to two devices. Some packets go to one device and some go to the other. So each device can miss packets, and a test may be answered only some of the time. To avoid this, set the device to use DHCP, or type in only addresses that the DHCP server is told not to lend [@ms_corenet].
+:::
+
+## DNS turns a name into an address
+
+:::: {.columns}
+::: {.column width="47%"}
+![](../images/diagrams/net-dns.webp){fig-alt="Your phone and a DNS server. 1: the phone asks, Address of mail.example.com? 2: the server answers, 203.0.113.25. Below: It turns a name into an address."}
+:::
+
+::: {.column width="53%"}
+- **Domain Name System (DNS):** the internet's directory. People remember names, but packets need numbers [@ms_dns].
+- **A device asks the DNS server named in its own settings.** If that setting is wrong, no name can be found.
+- **An old entry in the directory** sends everyone who asks to the wrong address.
+:::
+::::
+
+::: {.more}
+**Back to the photo.** Your phone knows the name of your mail server, such as `mail.example.com`, because it is in your mail program's settings. Before it can send anything, it asks DNS for that server's address. Later, your mail server uses DNS in the same way to find your classmate's mail server.
+
+**Two different faults.** A wrong DNS *setting* is on one device, and only that device has trouble. A wrong DNS *entry* is on the DNS server, and every device that asks gets the wrong address. To tell them apart, ask the same question from two devices.
+:::
+
+## How to read a computer's network settings
+
+1. **Open** a command line (Lecture 8) and run `ipconfig /all`. (macOS: `ifconfig`. Linux: `ip addr`.)
+2. **Find** the network card that is connected.
+3. **Read** four lines: **Physical Address** (the MAC address), **IPv4 Address**, **Default Gateway** (the way out of the local network), and **DNS Servers**.
+4. **Check** the line **DHCP Enabled**. *Yes:* the address is lent. *No:* someone typed it in.
+5. **Test.** `ping` and an address asks, "Are you there?" `nslookup` and a name asks the DNS server for that name's address.
+
+[Sources: @ms_ipconfig; @ms_ping; @ms_nslookup; @apple_ifconfig; @iproute2_address.]{.source-line}
+
+::: {.more}
+**The default gateway** is a router, the first box in Lecture 11. Packets for any other network go there first. A phone or a printer has the same settings on a settings screen instead of a command line.
+
+**The subnet mask** is another line you will see. It tells the computer whether an address is on its own network or on a different one [@ms_subnets].
+:::
+
+## Worked example: one laptop's settings {.nostretch}
+
+:::: {.columns}
+::: {.column width="52%"}
+```text
+> ipconfig /all
+
+Ethernet adapter:
+  Host Name . . . .: FRONT-LAPTOP
+  Physical Address : 00-00-5E-00-53-1A
+  DHCP Enabled . . : Yes
+  IPv4 Address . . : 192.168.1.24
+  Default Gateway .: 192.168.1.1
+  DNS Servers . . .: 192.168.1.2
+```
+
+[An example written for this course. Real output has more lines and longer rows of dots.]{.source-line}
+:::
+
+::: {.column width="48%"}
+::: {.steps}
+| Find | Answer |
+|:-----|:-----------|
+| MAC address | `00-00-5E-00-53-1A` |
+| IP address | `192.168.1.24` |
+| Who gave it? | DHCP lent it |
+| The way out | `192.168.1.1` |
+| DNS server | `192.168.1.2` |
+:::
+:::
+::::
+
+::: {.more}
+The field names are Microsoft's: "the MAC address is shown in the `Physical Address` field," and the address is in the `IPv4 Address` field [@ms_ipconfig_sample]. This MAC address comes from a range kept for examples [@rfc9542], so no real network card has it.
+:::
+
+## Worked example: two tests from the same laptop {.nostretch}
+
+:::: {.columns}
+::: {.column width="50%"}
+```text
+> ping 192.168.1.2
+Reply from 192.168.1.2
+Reply from 192.168.1.2
+Reply from 192.168.1.2
+Reply from 192.168.1.2
+Sent 4, received 4, lost 0
+```
+
+- **4 received:** a device is there.
+- **0 received** ("Request timed out."): no device there answers.
+- **Only some:** packets are being lost. Do two devices share the address?
+:::
+
+::: {.column width="50%"}
+```text
+> nslookup mail.example.com
+Server . . . . . : 192.168.1.2
+Name . . . . . . : mail.example.com
+Address. . . . . : 203.0.113.25
+```
+
+- **Server:** who was asked. It is the DNS server from this laptop's own settings.
+- **Address:** what the directory holds for that name.
+- **No answer?** Check the DNS Servers line in the settings.
+:::
+::::
+
+[Examples, shortened. Real output has more on each line.]{.source-line}
+
+::: {.more}
+`ping` sends four requests unless you ask for another number, and prints "Request timed out" when no answer comes in time [@ms_ping]. No reply is not proof that nothing is there: some devices are set not to answer. `nslookup` "uses the default DNS name server" unless you name another one [@ms_nslookup].
+
+`nslookup` can also lose packets. If the first question gets no answer, you see "Request timed out." and then a second try. That is a clue like "only some" in a ping.
+
+**Use the two together.** Ping the address that `nslookup` gives you. If names fail but a ping to the address works, the problem is probably with names, so check DNS [@ms_ping].
+:::
+
+## Check your understanding {.check .reading-only}
+
+Read this listing from another device on the same network.
+
+```text
+Host Name . . . .: OFFICE-PRINTER
+Physical Address : 00-00-5E-00-53-7C
+DHCP Enabled . . : No
+IPv4 Address . . : 192.168.1.40
+Default Gateway .: 192.168.1.1
+DNS Servers . . .: 192.168.1.2
+```
+
+1. What is its MAC address?
+2. Did DHCP lend it its address?
+3. Is that a fault?
+4. When would it become a fault?
+
+::: {.answer}
+1. **`00-00-5E-00-53-7C`,** the Physical Address.
+2. **No.** DHCP Enabled says No, so someone typed the address in.
+3. **No.** Printers are often given a fixed address on purpose, so computers can always find them.
+4. **When another device uses the same address,** for example because the DHCP server lent out `192.168.1.40` too. Then both devices can lose packets.
+:::
+
+## Discuss {.prompt}
+
+[A website sees your IP address, which often shows roughly where you are. Other devices on your local network can see your MAC address. Does knowing this change how you feel about joining public Wi-Fi? What would you want to hide, and from whom?]{.prompt-question}
+
+::: {.more}
+Companies use IP addresses to guess a visitor's place, for example to choose a language or a nearby server [@rfc8805]. The guess can be wrong. MAC addresses "can be easily observed by a third party" on the same local network [@rfc9724], but they do not travel past it.
+:::
+
+# Part 3: Services and Their Protocols
+
+## HTTP asks for a page; HTTPS asks in private
+
+:::: {.columns}
+::: {.column width="53%"}
+![The scrambled lines are made up, to show the idea.](../images/diagrams/request-response.webp){fig-alt="Two boxes between a browser and a web server. Top, HTTP, port 80, readable: the request GET /menu.html goes right, and the answer Lunch menu: soup, rice comes back. Bottom, HTTPS, port 443, encrypted: the request and the answer are random letters, digits, and symbols."}
+:::
+
+::: {.column width="47%"}
+- **Hypertext Transfer Protocol (HTTP):** the browser asks for a page, and the web server answers [@rfc9110]. Anyone on the way can read it.
+- **HTTP Secure (HTTPS):** the same requests inside an **encrypted** connection (Lecture 8). Only the two ends can read them.
+- **Ports:** 80 for HTTP, 443 for HTTPS.
+:::
+::::
+
+::: {.more}
+The encryption is **Transport Layer Security (TLS)**, which is "designed to prevent eavesdropping, tampering, and message forgery" [@rfc8446]. It replaced an older system called Secure Sockets Layer (SSL). Many people, and CompTIA's list, still say "SSL" when they mean TLS. Lecture 12 explains what the padlock in the browser promises, and what it does not.
+:::
+
+## File transfer: one plain way, two secure ways
+
+| Protocol | What it does | Contents |
+|:------------|:--------------------|:------|
+| **FTP**, File Transfer Protocol | copies files to and from a server [@rfc2577] | **readable**, even the password |
+| **FTPS**, FTP Secure | FTP inside the same encryption as HTTPS [@rfc4217] | encrypted |
+| **SSH**, Secure Shell | runs commands on a distant computer [@rfc4251] | encrypted |
+| **SFTP**, Secure File Transfer Protocol | moves files through SSH [@sftp_draft] | encrypted |
+
+**FTPS and SFTP sound alike, but they are different protocols.** FTPS uses HTTPS's encryption. SFTP uses SSH.
+
+::: {.more}
+FTP is old: its standard is from 1985 [@rfc959]. It "sends passwords in clear text" [@rfc2577], so anyone who can read the packets can read the password. The document that describes SFTP calls it the "SSH File Transfer Protocol" [@sftp_draft]; CompTIA's list spells it "Secure File Transfer Protocol."
+
+**SSH** gives you Lecture 8's command line on a computer that is somewhere else.
+
+**To remember which is which:** in FTP**S**, the S is added to the end, as in HTTP**S**: the old protocol inside TLS. In **S**FTP, the S comes first, for the SSH that carries it.
+:::
+
+## Email: one protocol sends, another fetches
+
+![](../images/diagrams/mail-path.webp){fig-alt="Your phone sends to your mail server by SMTPS. Your mail server sends to your classmate's mail server by SMTP. Your classmate's phone fetches from that server by IMAPS: it asks, and the mail comes back." width="760px" fig-align="center"}
+
+- **Simple Mail Transfer Protocol (SMTP) sends** mail: from you to your server, and between servers.
+- **Post Office Protocol (POP), version 3 (POP3), fetches:** it downloads mail and **usually removes it from the server** [@rfc1939].
+- **Internet Message Access Protocol (IMAP) fetches:** mail **stays on the server**, so every device shows the same mailbox [@rfc9051].
+
+::: {.more}
+An S at the end, as in SMTPS and IMAPS, means the encrypted form. The next slide shows all of them. CompTIA's list prints IMAP as "Internet Mail Access Protocol"; the standard's name is Internet **Message** Access Protocol [@rfc9051].
+
+**Why not SMTP all the way?** SMTP pushes mail to a machine that is ready to receive it. Your classmate's phone may be off or out of range. So the mail waits in a mailbox on a server that is always on, and the phone fetches it later.
+
+**POP3 is fine for one device.** The standard says: "normally, mail is downloaded and then deleted" [@rfc1939]. If one mailbox is read on two devices, that causes trouble. The device that fetches with POP3 first takes the mail, and the other one finds nothing. A mail program may have a setting that leaves a copy on the server.
+:::
+
+## Check your understanding {.check .reading-only}
+
+Your phone and your laptop must show the same mailbox. Which protocol should both use to fetch mail?
+
+A.  SMTP
+B.  POP3
+C.  IMAP
+D.  SFTP
+
+::: {.answer}
+**C.** IMAP leaves the mail on the server, so both devices show the same mailbox. POP3 (B) usually removes the mail from the server, so the second device would not see it. SMTP (A) sends mail; it does not fetch it. SFTP (D) moves files, not mail.
+:::
+
+## The protocol family at a glance
+
+| Job | Plain (readable) | Secure (encrypted) |
+|:--|:--|:--|
+| Web pages | HTTP | **HTTPS** |
+| File transfer | FTP | **FTPS**, or **SFTP** (through SSH) |
+| Commands on a distant computer | | **SSH** |
+| Sending mail | SMTP | **SMTPS** |
+| Fetching mail: download, and usually remove | POP3 | **POP3S** |
+| Fetching mail: leave it on the server | IMAP | **IMAPS** |
+
+**The secure form does the same job inside encryption. When a server offers SMTPS, POP3S, or IMAPS, use it.**
+
+::: {.exam-tip}
+**On the exam,** CompTIA prints older or wrong names. HTTPS: "over Secure Sockets Layer." FTPS: "over Secure File Transfer Protocol" (it does not use SFTP). IMAP: "Internet **Mail** Access Protocol."
+:::
+
+::: {.more}
+Here are the well-known ports [@iana_ports; @rfc8314]. You do not need to learn them all: Tech+ 2.8 lists "ports" and gives no numbers. 80 and 443 are worth knowing.
+
+| Job | Plain | Port | Secure | Port |
+|:--|:--|--:|:--|--:|
+| Web pages | HTTP | 80 | HTTPS | 443 |
+| File transfer | FTP | 21 | FTPS | 990 |
+| File transfer through SSH | | | SFTP | 22 |
+| Commands on a distant computer | | | SSH | 22 |
+| Sending mail | SMTP | 25 | SMTPS | 465 |
+| Fetching mail, download | POP3 | 110 | POP3S | 995 |
+| Fetching mail, leave on server | IMAP | 143 | IMAPS | 993 |
+| Looking up names | DNS | 53 | | |
+
+SMTPS, POP3S, and IMAPS are the mail protocols inside TLS. The name is the plain one "with an 's' appended" [@rfc8314]. The standard also recommends moving away from the readable forms for sending and fetching mail "as soon as practicable" [@rfc8314]. Some mail services use port 587 for sending, where the connection starts readable and then switches to encryption.
+:::
+
+## One photo, start to finish
+
+![](../images/diagrams/mail-path-numbered.webp){fig-alt="The photo's path, numbered. 1: your phone asks DNS. 2: your phone sends to your mail server by SMTPS. 3: your mail server sends to your classmate's mail server by SMTP. 4: your classmate's phone fetches by IMAPS." width="640px" fig-align="center"}
+
+::: {.steps}
+| | From | To | To port | Protocol | Contents | Answered |
+|:-|:-----|:-----|:--|:--|:---|:--|
+| 1 | `192.168.1.24` | `192.168.1.2` | 53 | DNS | Readable | Yes |
+| 2 | `192.168.1.24` | `203.0.113.25` | 465 | SMTPS | Encrypted | Yes |
+| 3 | `203.0.113.25` | `198.51.100.40` | 25 | SMTP | Readable | Yes |
+| 4 | `192.168.7.31` | `198.51.100.40` | 993 | IMAPS | Encrypted | Yes |
+:::
+
+[**Captured packets:** a list of what went over the network. A list made at a server shows **only what reached that server**.]{.source-line}
+
+::: {.more}
+**The whole answer.** Your phone got its IP address from DHCP when it joined the network. (1) It asks DNS for your mail server's address. (2) It cuts the photo into packets and sends them to that IP address, on the port where the mail server listens. (3) Your mail server sends the mail on to your classmate's mail server. (4) Your classmate's phone asks for new mail, and the photo comes back in packets. On the last local network, the MAC address takes them to the one right phone, and the port hands them to the mail program.
+
+**How to read the list.** Each row here is one conversation, recorded at the device that started it. It is an example with addresses kept for documentation [@rfc5737].
+
+- **Contents:** can someone on the way read it, or is it encrypted? If there is no answer, nothing was sent.
+- **Answered, Yes:** the other end replied.
+- **Answered, No:** no program was listening on that port.
+- **Answered, Only some:** some packets of that conversation got no answer. This happens when two devices share one address.
+- **A missing row is a clue too.** If a list made at the mail server has no row from your laptop, the laptop's packets never got there.
+
+**Row 3** is readable in this example because mail servers "normally communicate in the clear" [@rfc3207]. The two servers can agree to encrypt it, but the sender cannot see whether they did.
+:::
+
+## Play: The Message That Never Arrived {.scrollable}
+
+One message is missing on the office network. Look around, find what is wrong, and report the fix. Start in class; finish at home and hand in the code for a closed case.
+
+::: {.game kind="lostmsg"}
+:::
+
+::: {.more}
+**What to use from this lecture.** Settings, `ping`, and `nslookup`: the slides "How to read a computer's network settings" and the two worked examples after it. The DHCP server's list: "DHCP gives your device its address." The two mail protocols: "Email: one protocol sends, another fetches." The packet list: "One photo, start to finish." You do not need to know any port numbers. The mail server's list of services shows them, and both ends must use the same one.
+:::
+
+## Career spotlight: computer network architects {.career}
+
+<!-- TODO image G2: a network architect at a desk with a wall map of linked sites (images/sheets/s14-l10-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** design the networks that join an organization's computers, from one office's LAN to a WAN between cities.
+- **How people start:** usually a bachelor's degree [@bls_netarch].
+- **Pay and outlook:** median pay of \$134,050 (May 2025). Jobs are projected to grow 8% from 2025 to 2035, "much faster than average" [@bls_netarch].
+- **Why here:** every design starts with this lecture's questions. Who talks to whom? By which protocol? Over what size of network?
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="60%"}
+**Lecture 11: Network Hardware and Internet Service.** What's in the box your internet provider installed, and what do the blinking lights mean?
+:::
+
+::: {.column width="40%"}
+![](../images/props/router.webp){fig-alt="A home wireless router with three short antennas and a row of small cyan lights." width="260px" fig-align="center"}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Network and NIC
+: Devices joined to exchange data; the network interface card joins a device to one.
+
+Protocol
+: The agreed rules two devices follow to exchange messages.
+
+Packet
+: A small piece of a message, with a label that says where it is from and where it is going.
+
+IP, TCP, and TCP/IP
+: Internet Protocol addresses packets; Transmission Control Protocol resends lost data and keeps it in order; TCP/IP is the two together.
+
+PAN, LAN, MAN, and WAN
+: Personal, local, metropolitan, and wide area network: a person, a building, a city, or more.
+
+Client/server and peer-to-peer
+: A model in which clients ask and a server answers; a model in which every device does both.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+IP address, IPv4, and IPv6
+: A number that says where a device is: 32 bits in version 4, and 128 bits in version 6.
+
+Octet
+: One of the four parts of an IPv4 address: 8 bits, so 0 to 255.
+
+MAC address
+: Media access control address: a 48-bit number, set by the maker, that names a network card on its local network.
+
+Port
+: A number from 0 to 65,535 that says which program on a device gets the data.
+
+DHCP
+: Dynamic Host Configuration Protocol: lends each device an IP address and settings.
+
+DNS and default gateway
+: Domain Name System: turns a name into an IP address; the gateway is the way out of the local network.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+HTTP and HTTPS
+: Hypertext Transfer Protocol, for web pages; HTTP Secure is the same inside encryption.
+
+FTP and FTPS
+: File Transfer Protocol, for copying files; FTP Secure is the same inside encryption.
+
+SSH and SFTP
+: Secure Shell, for distant commands; Secure File Transfer Protocol moves files through it.
+
+SMTP and SMTPS
+: Simple Mail Transfer Protocol, for sending mail; SMTPS is the encrypted form.
+
+POP, POP3, and POP3S
+: Post Office Protocol, version 3: downloads mail and usually removes it from the server; POP3S is encrypted.
+
+IMAP and IMAPS
+: Internet Message Access Protocol: reads mail that stays on the server; IMAPS is encrypted.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the city street scene (sheet s09).
+- **Diagrams:** drawn in code for this course (`diagrams/`), with sprites from the same prompts.
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

@@ -68,8 +68,8 @@
   };
   // The slide (or earlier lecture) that states each rule, for the tests and the plan.
   const SLIDES = {
-    fit: "17, 18", size: "28", down: "11, 28", away: "11, 28", drive: "10, 11", layers: "23",
-    models: "24", cost: "11, 28", where: "28, 29", when: "24, 27", copy: "10, 11",
+    fit: "17, 18", size: "29", down: "11, 29", away: "11, 29", drive: "10, 11", layers: "23",
+    models: "24", cost: "11, 29", where: "29, 30", when: "26, 27", copy: "10, 11",
     fixes: "Lecture 7", full: "Lecture 4",
   };
 

@@ -1,0 +1,158 @@
+# IP addresses, MAC addresses, and ports
+#   for Lecture 10, "How Networks Communicate" (slides 8, 14 to 19, and 25).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   computed   = worked out from confirmed items; the reasoning is shown
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# RFC text was read from the copies in github.com/mnot/rfc-refs (rfc-editor.org and
+# ietf.org are not reachable from this session). Microsoft Learn pages were read from
+# their source files in the MicrosoftDocs repositories. Web search was used only to find
+# pages. Downloads are in build/downloads/l10/ (not tracked).
+
+ip_job:
+  claim: "IP addresses each packet and carries it toward its destination."
+  status: confirmed
+  source: [rfc791]
+  quotes:
+    - {source: rfc791, text: "The internet protocol implements two basic functions: addressing and fragmentation."}
+  lecture_use: "Slide 8."
+
+tcp_job:
+  claim: "TCP numbers the data, sends lost data again, and gives it back in order."
+  status: confirmed
+  source: [rfc9293]
+  quotes:
+    - {source: rfc9293, text: "TCP provides a reliable, in-order, byte-stream service to"}
+  note: "TCP numbers bytes, not packets; the slide's numbered packets are a simplification that the reading block names."
+  lecture_use: "Slide 8."
+
+udp:
+  claim: "UDP is the smaller relative that promises neither delivery nor order."
+  status: confirmed
+  source: [rfc768]
+  quotes:
+    - {source: rfc768, text: "delivery and duplicate protection are not guaranteed"}
+  lecture_use: "Reading block on slide 8."
+
+ipv4_form:
+  claim: "An IPv4 address is 32 bits, written as four numbers joined by dots; each number is 8 bits, called an octet."
+  status: confirmed
+  source: [ms_subnets]
+  quotes:
+    - {source: ms_subnets, text: "IP addresses are normally expressed in dotted-decimal format, with four numbers separated by periods, such as 192.168.123.132."}
+    - {source: ms_subnets, text: "These 8-bit sections are known as octets."}
+  lecture_use: "Slides 15 and 16."
+
+ipv4_count:
+  claim: "32 bits give 4,294,967,296 addresses."
+  status: computed
+  note: "2 to the power 32."
+  lecture_use: "Reading block on slide 15."
+
+ipv4_ran_short:
+  claim: "The supply of IPv4 addresses has nearly run out."
+  status: confirmed
+  source: [rfc6598]
+  quotes:
+    - {source: rfc6598, text: "IPv4 address space is nearly exhausted."}
+  note: "Written in April 2012."
+  lecture_use: "Slide 15 and its reading block."
+
+ipv6:
+  claim: "An IPv6 address is 128 bits, written as eight groups in hexadecimal."
+  status: confirmed
+  source: [rfc8200, rfc4291]
+  quotes:
+    - {source: rfc8200, text: "IPv6 increases the IP address size from 32 bits to 128 bits"}
+    - {source: rfc4291, text: "four hexadecimal digits of the eight 16-bit pieces of the address"}
+  lecture_use: "Slide 15."
+
+private:
+  claim: "Three ranges are private; every home and office may reuse them."
+  status: confirmed
+  source: [rfc1918]
+  quotes:
+    - {source: rfc1918, text: "192.168.0.0 - 192.168.255.255 (192.168/16 prefix)"}
+    - {source: rfc1918, text: "The address space can thus be used by many enterprises."}
+  lecture_use: "Slide 15."
+
+subnet_mask:
+  claim: "The subnet mask tells a computer whether an address is on its own network."
+  status: confirmed
+  source: [ms_subnets]
+  quotes:
+    - {source: ms_subnets, text: "The subnet mask is used by the TCP/IP protocol to determine whether a host is on the local subnet or on a remote network."}
+  lecture_use: "Reading block on slide 22."
+
+mac_form:
+  claim: "A MAC address is 48 bits, written as six pairs of hex digits. It starts with a prefix assigned by the IEEE to the maker; the prefix is 24, 28, or 36 bits."
+  status: confirmed
+  source: [rfc9542]
+  quotes:
+    - {source: rfc9542, text: "An EUI-48 is structured into an initial prefix assigned by the IEEE Registration Authority and additional bits assigned by the prefix owner."}
+    - {source: rfc9542, text: "48-bit MAC \"addresses\" are the most commonly used Ethernet interface identifiers."}
+  note: "So 'the first half identifies the maker' is true only for the 24-bit prefix. The slide says 'the first part'."
+  lecture_use: "Slide 18."
+
+mac_random:
+  claim: "Android 10 and later use a random MAC address on Wi-Fi by default; the reason is that a fixed one can be used to track a device."
+  status: confirmed
+  source: [android_mac, rfc9724]
+  quotes:
+    - {source: android_mac, text: "On devices that run Android 10 or higher, the system transmits randomized MAC addresses by default."}
+    - {source: rfc9724, text: "relatively easy to track this device by simple medium observation"}
+    - {source: rfc9724, text: "MAC addresses can be easily observed by a third party, such as a passive device listening to communications in the same L2 network."}
+  lecture_use: "Slides 18 and 25."
+
+arp:
+  claim: "A device can ask its own network which MAC address goes with an IP address."
+  status: confirmed
+  source: [rfc826]
+  quotes:
+    - {source: rfc826, text: "translate an address A in protocol P's address space into a 48.bit Ethernet address"}
+  lecture_use: "Reading block on slide 18. ARP is not named there."
+
+ip_location:
+  claim: "Services use IP addresses to guess where a user is."
+  status: confirmed
+  source: [rfc8805]
+  quotes:
+    - {source: rfc8805, text: "Providers of services over the Internet have grown to depend on best- effort geolocation information to improve the user experience."}
+  lecture_use: "Slide 25."
+
+port:
+  claim: "Each network program is reached at a port number; port numbers are 16 bits, so 0 to 65,535. 0 to 1023 are the well-known ports."
+  status: confirmed
+  source: [rfc1983, rfc6335]
+  quotes:
+    - {source: rfc1983, text: "Each application has a unique port number associated with it."}
+    - {source: rfc6335, text: "TCP, UDP, UDP-Lite, SCTP, and DCCP use 16-bit namespaces for their port number registries."}
+    - {source: rfc6335, text: "the System Ports, also known as the Well Known Ports, from 0-1023"}
+  lecture_use: "Slide 19."
+
+port_numbers:
+  claim: "FTP 21, SSH 22, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443, FTPS 990, IMAPS 993, POP3S 995; 465 for sending mail inside TLS."
+  status: confirmed
+  source: [iana_ports, rfc8314]
+  quotes:
+    - {source: iana_ports, text: "\"22\",\"ssh\""}
+    - {source: iana_ports, text: "\"25\",\"smtp\""}
+    - {source: iana_ports, text: "\"990\",\"ftps\""}
+    - {source: iana_ports, text: "\"993\",\"imaps\""}
+    - {source: iana_ports, text: "\"995\",\"pop3s\""}
+    - {source: rfc8314, text: "(default port 465), a TLS handshake begins immediately"}
+  note: "The IANA registry was read as a copied list. 443 and 80 are also in RFC 9110; 993, 995, and 465 in RFC 8314. FTPS on 990 is the 'inside encryption from the start' form; RFC 4217 FTPS starts on 21."
+  lecture_use: "Slides 19, 27, and the reading table on slide 30."
+
+example_values:
+  claim: "Values on the slides: 192.168.x.x is private; 192.0.2.x, 198.51.100.x, and 203.0.113.x are reserved for documentation; 00-00-5E-00-53-xx is the documentation range for MAC addresses; example.com and example.net are reserved names."
+  status: confirmed
+  source: [rfc5737, rfc9542, rfc2606]
+  quotes:
+    - {source: rfc5737, text: "The blocks 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24 (TEST-NET-3) are provided for use in documentation."}
+    - {source: rfc9542, text: "00-00-5E-00-53-00 through 00-00-5E-00-53-FF for unicast"}
+  lecture_use: "Every example address."
+
+unverified:
+  - "A present-day count of connected devices. 'Billions' is the course's driving question and has no dated source; the reading block gives the IPv4 address count instead."

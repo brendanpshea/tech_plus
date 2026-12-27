@@ -1,0 +1,30 @@
+# The digital divide and net neutrality: Lecture 11, ethics slide.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body or a maker; course = this course's own planning figure or rule, not a sourced fact.
+# Reach: only GitHub-hosted text, developer.apple.com and developer.android.com could be opened. RFC text
+#   was read in a copy (github.com/AlexMelanFromRingo/rfc-library); Microsoft Learn text in MicrosoftDocs
+#   repositories. Every quote is copied from the text; line breaks joined. Accessed 2026-12-27.
+
+ntia_2025:
+  status: confirmed
+  bib_key: ntia_2025
+  source_url: https://raw.githubusercontent.com/NTIADC/ntia-internet-use-survey/main/sample-code/2025-getting-started/2025-getting-started-stata.html
+  survey: "November 2025, United States, civilians aged 3 and older; published December 8, 2026"
+  figures:
+    uses_internet_percent: 84
+    lives_with_fixed_and_mobile_percent: 75
+    fixed_and_mobile_by_family_income_percent: {under_25k: 57, 25k_to_50k: 67, 50k_to_75k: 75, 75k_to_100k: 76, 100k_and_over: 82}
+  note: "By income: .5692, .6683, .7481, .7566, .8163 in the guide's output, rounded here."
+
+digital_divide:
+  status: confirmed
+  bib_key: rfc7962
+  quotes:
+    - "not only present between different countries but between zones of the same country"
+    - "Low population density and distance (spatial or effective) between population clusters."
+    - "High cost of Internet access"
+
+unverified:
+  - "Net neutrality: the slide's definition and both arguments are the course's summary; no source for either side opened."
+  - "The rule's status in the United States. Search results (not opened) say a federal appeals court struck down the FCC's 2024 order on January 2, 2025. fcc.gov, congress.gov and court sites are blocked, so the slide states no status and asks students to look it up with its date. ADD a dated sentence when a source can be opened."
+  - "Home broadband by place (rural and urban): Pew and the FCC blocked; no figure given."

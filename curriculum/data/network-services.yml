@@ -1,0 +1,148 @@
+# What each protocol does, and its correct name
+#   for Lecture 10, "How Networks Communicate" (slides 20, 21, and 27 to 31).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   computed   = worked out from confirmed items; the reasoning is shown
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# RFC text was read from the copies in github.com/mnot/rfc-refs (rfc-editor.org and
+# ietf.org are not reachable from this session). Microsoft Learn pages were read from
+# their source files in the MicrosoftDocs repositories. Web search was used only to find
+# pages. Downloads are in build/downloads/l10/ (not tracked).
+
+dhcp:
+  claim: "A DHCP server lends each device an IP address for a set time, with its other settings, and does not lend the same address twice in that time."
+  status: confirmed
+  source: [rfc2131, ms_dhcp]
+  quotes:
+    - {source: rfc2131, text: "a client requests the use of an address for some period of time"}
+    - {source: rfc2131, text: "guarantees not to reallocate that address within the requested time"}
+    - {source: rfc2131, text: "The protocol defines that the key will be (IP-subnet-number, hardware-address) unless the client explicitly supplies an identifier"}
+    - {source: ms_dhcp, text: "Some examples of DHCP options are Router (default gateway), DNS Servers, and DNS Domain Name."}
+  note: "The key is why the server's list holds MAC (hardware) addresses."
+  lecture_use: "Slide 20."
+
+fixed_addresses:
+  claim: "Servers, and often printers, are given a fixed address on purpose."
+  status: confirmed
+  source: [ms_corenet]
+  quotes:
+    - {source: ms_corenet, text: "Certain devices, such as routers, DHCP servers, and DNS servers, must be configured with a static IP address. In addition, you might have additional devices, such as printers, that you want to ensure always have the same IP address."}
+    - {source: ms_corenet, text: "ensure that the DHCP server does not lease the IP address of a statically configured device"}
+  lecture_use: "Slide 20."
+
+clash:
+  claim: "Two devices with one address cause problems for one or both."
+  status: confirmed
+  source: [rfc5227]
+  quotes:
+    - {source: rfc5227, text: "When two hosts on the same link attempt to use the same IPv4 address at the same time (except in rare special cases where this has been arranged by prior coordination), problems ensue for one or both hosts."}
+  note: "That some pings are answered and some are lost is the course's reasoning (one address then points to two devices), not a quotation. Which packets are lost depends on the network."
+  lecture_use: "Slides 20 and 24."
+
+dns:
+  claim: "DNS turns a name into an IP address. Each connection is set up with the address of at least one DNS server."
+  status: confirmed
+  source: [ms_dns, rfc1983]
+  quotes:
+    - {source: ms_dns, text: "maps computer names to IP addresses"}
+    - {source: ms_dns, text: "all network connections are configured with the IP address of at least one DNS server"}
+    - {source: rfc1983, text: "The principal use is the lookup of host IP addresses based on host names."}
+  lecture_use: "Slide 21."
+
+http:
+  claim: "HTTP is a request and response protocol; port 80 by default."
+  status: confirmed
+  source: [rfc9110]
+  quotes:
+    - {source: rfc9110, text: "HTTP is a stateless request/response protocol"}
+    - {source: rfc9110, text: "TCP port 80 (the reserved port for WWW services) is the default"}
+  lecture_use: "Slide 27."
+
+https:
+  claim: "HTTPS is HTTP inside a TLS connection; port 443 by default. TLS replaced SSL."
+  status: confirmed
+  source: [rfc9110, rfc8446, rfc4949]
+  quotes:
+    - {source: rfc9110, text: "TCP port 443 (the reserved port for HTTP over TLS) is the default"}
+    - {source: rfc8446, text: "in a way that is designed to prevent eavesdropping, tampering, and message forgery"}
+    - {source: rfc4949, text: "specifies the use of HTTP enhanced by a security mechanism, which is usually SSL"}
+  lecture_use: "Slide 27 and its reading block."
+
+ftp:
+  claim: "FTP copies files, and sends passwords as readable text."
+  status: confirmed
+  source: [rfc959, rfc2577]
+  quotes:
+    - {source: rfc959, text: "to promote sharing of files"}
+    - {source: rfc2577, text: "sends passwords in clear text using the \"PASS\" command"}
+  lecture_use: "Slide 28."
+
+ftps:
+  claim: "FTPS is FTP secured with TLS."
+  status: confirmed
+  source: [rfc4217]
+  quotes:
+    - {source: rfc4217, text: "can be used by FTP clients and servers to implement security and authentication using the TLS protocol"}
+  lecture_use: "Slide 28."
+
+ssh:
+  claim: "SSH is a secure way to log in to a distant computer."
+  status: confirmed
+  source: [rfc4251]
+  quotes:
+    - {source: rfc4251, text: "The Secure Shell (SSH) Protocol is a protocol for secure remote login and other secure network services over an insecure network."}
+  lecture_use: "Slide 28."
+
+sftp:
+  claim: "SFTP moves files through SSH. Its specification names it the SSH File Transfer Protocol."
+  status: confirmed
+  source: [sftp_draft]
+  quotes:
+    - {source: sftp_draft, text: "It is the standard file transfer protocol for use with the SSH2 protocol."}
+  note: "An expired Internet-Draft, never an RFC. CompTIA prints 'Secure File Transfer Protocol'."
+  lecture_use: "Slide 28."
+
+smtp:
+  claim: "SMTP carries mail from a client to a server and from server to server; between servers it uses port 25 and is normally readable unless both agree to encrypt."
+  status: confirmed
+  source: [rfc5321, rfc3207, rfc8314, rfc1939]
+  quotes:
+    - {source: rfc5321, text: "The objective of the Simple Mail Transfer Protocol (SMTP) is to transfer mail reliably and efficiently."}
+    - {source: rfc3207, text: "SMTP [RFC2821] servers and clients normally communicate in the clear over the Internet."}
+    - {source: rfc8314, text: "so port 25 is always used"}
+    - {source: rfc1939, text: "it establishes an SMTP connection to its relay host and sends all mail to it"}
+  note: "RFC 3207 is from 2002 and defines the way servers agree to encrypt. How much mail between servers is encrypted today was not checked."
+  lecture_use: "Slides 29 and 31."
+
+pop3:
+  claim: "POP3 downloads mail, and normally removes it from the server."
+  status: confirmed
+  source: [rfc1939]
+  quotes:
+    - {source: rfc1939, text: "normally, mail is downloaded and then deleted"}
+  lecture_use: "Slides 29 and 30."
+
+imap:
+  claim: "IMAP works with mail that stays on the server."
+  status: confirmed
+  source: [rfc9051]
+  quotes:
+    - {source: rfc9051, text: "allows a client to access and manipulate electronic mail messages on a server"}
+    - {source: rfc9051, text: "in a way that is functionally equivalent to local folders"}
+  note: "The name is Internet Message Access Protocol; CompTIA prints 'Internet Mail Access Protocol'."
+  lecture_use: "Slide 29."
+
+secure_mail:
+  claim: "The secure mail forms are the same protocols inside TLS, and are preferred."
+  status: confirmed
+  source: [rfc8314]
+  quotes:
+    - {source: rfc8314, text: "the name of a service layered on top of Implicit TLS consists of the name of the service as used without TLS, with an \"s\" appended"}
+    - {source: rfc8314, text: "deprecate the use of cleartext protocols for these purposes as soon as practicable"}
+    - {source: rfc8314, text: "Historically, port 465 was briefly registered as the \"smtps\" port."}
+  note: "The official service name on port 465 is now 'submissions'; SMTPS is the common name and CompTIA's."
+  lecture_use: "Slide 30."
+
+unverified:
+  - "That most websites now use HTTPS (no source opened). Not claimed."

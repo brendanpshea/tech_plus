@@ -1,0 +1,603 @@
+---
+title: "The Box With the Blinking Lights"
+subtitle: "Computing Concepts · Lecture 11"
+date: last-modified
+lecture-id: network-hardware-and-isps
+tech-plus: ["2.8", "2.5", "2.7"]
+title-slide-attributes:
+  data-background-image: ../images/props/router.webp
+  data-background-size: 26%
+  data-background-position: 90% 55%
+---
+
+## Bell ringer {.prompt}
+
+<!-- TODO image G1 (title slide): a home shelf with one internet box, its lights glowing
+(images/sheets/s15-l11-scenes.md). Until it exists, the title shows the stock router. -->
+
+[Where is the internet box where you live? What is plugged into it, and who put it there?]{.prompt-question}
+
+## Where we left off
+
+::: {.last-time}
+**Last time:** three identifiers. A **MAC** (media access control) address names a device on this network. An **IP** (Internet Protocol) address names it on any network. A **port** names the program. A **protocol** is the agreed rules.
+:::
+
+[Quick check]{.kicker}
+
+[Which identifier changes when you carry your laptop to a café? Which service turns a name into an IP address?]{.prompt-question}
+
+::: {.answer .two-col}
+- **The IP address**
+- **DNS**, the Domain Name System
+:::
+
+## Learning outcomes {.outcomes}
+
+By the end of this lecture, you should be able to:
+
+1. **Explain** the job of a modem, router, switch, access point, and firewall, and say which identifier each one reads. [Tech+ 2.8]{.objective}
+2. **Compare** fiber optic, cable, DSL, and wireless internet service, and **choose** one for a client. [Tech+ 2.7]{.objective}
+3. **Identify** RJ45 and SFP connectors, crimpers, and cable testers. [Tech+ 2.5]{.objective}
+4. **Use** a box's lights to start troubleshooting. [Tech+ 2.8, 1.4]{.objective}
+
+::: {.more}
+These outcomes follow the CompTIA Tech+ exam objectives [@comptia2024techplus]. The tags show which objective each one prepares you for. The lecture spells out each short name, such as DSL and SFP, where it teaches it.
+:::
+
+## Think about it
+
+![](../images/props/router.webp){fig-alt="A gray home internet box with three antennas and a row of small cyan lights on its front." height="230px" fig-align="center"}
+
+Your internet provider installed one box with a row of blinking lights.
+
+**What is inside it?** Write down what two of the lights might mean. We answer this at the end of Part 1.
+
+# Part 1: The Boxes on the Path
+
+## A message passes through several boxes {.nostretch}
+
+![Each box does one job. Under its name is what it reads.](../images/diagrams/net-path.webp){fig-alt="A path from left to right: a laptop, a switch that reads MAC, a router that reads IP and is the edge of the LAN, a firewall that reads IP and port, a modem that reads nothing, then the provider's line in gold, and the internet as a cloud. Below the switch, a cable goes to an access point, which reads MAC; a phone joins it over a dashed wireless link." width="920px" fig-align="center"}
+
+- It leaves by the laptop's **network interface card (NIC)**, from Lecture 4.
+- Up to the router, it is inside your **local area network (LAN)**.
+
+## A switch joins the devices on one network
+
+:::: {.columns}
+::: {.column width="42%"}
+![](../images/diagrams/net-path-switch-ap.webp){fig-alt="The start of the path, with only the switch and the access point lit. Both read MAC. A laptop is on the switch's cable, and a phone joins the access point without one."}
+
+**Two meanings of "port":** here, a socket for a cable. In Lecture 10, a number on the data.
+:::
+
+::: {.column width="58%"}
+- A **switch** learns which MAC address is on which of its ports, and sends each message only to that port [@linux_bridge].
+- Each wired device needs **a port of its own**. Common sizes are 5, 8, 16, and 24 ports.
+- An **access point** joins **wireless** devices. It needs a switch port too.
+:::
+::::
+
+::: {.more}
+**How a switch learns.** Each message carries the MAC address of its sender. When one arrives, the switch notes the address and the port it came in on. If it does not yet know where an address is, it sends that message out of every port, and learns from the reply [@linux_bridge].
+
+**Joining a switch to a router uses two ports:** one on the switch and one on the router. So an 8-port switch has room for seven other cables. Lecture 13 sets up an access point.
+:::
+
+## A router joins networks, and reads IP addresses {.nostretch}
+
+![](../images/diagrams/net-path-router.webp){fig-alt="The same path with only the router lit. It reads IP, and is marked the edge of the LAN." width="840px" fig-align="center"}
+
+- A **router** "forwards traffic between networks" [@rfc1983]. It is the edge of your LAN.
+- It reads the **destination IP address** and passes the message toward it.
+- On your devices, it is the **default gateway** in Lecture 10's settings.
+- One network needs **one** router. A second one makes a second network.
+
+::: {.more}
+**Go further.** On Windows, the `tracert` command shows the path to a website, one router per line [@ms_tracert]. The first line is usually your own router. Some routers do not answer, and show as a row of stars.
+:::
+
+## NAT lets a whole home share one public address
+
+:::: {.columns}
+::: {.column width="58%"}
+![](../images/diagrams/nat-swap.webp){fig-alt="A laptop at 192.168.1.24, a phone at 192.168.1.31, and a desktop at 192.168.1.40 sit on the left. The laptop's request goes to the router marked from 192.168.1.24, and leaves marked from 192.0.2.10. The web server's reply comes back marked to 192.0.2.10, and the router changes it to 192.168.1.24. The router's note reads: 192.168.1.24 asked this web server for a page. Send the reply there."}
+:::
+
+::: {.column width="42%"}
+- Your home has one **public** IP address. Your devices have **private** ones.
+- **Network address translation (NAT):** the router swaps private for public on the way out [@rfc3022].
+- It remembers who asked, so the reply gets back.
+:::
+::::
+
+**Why?** IPv4 has too few addresses for all devices [@rfc6269].
+
+::: {.more}
+**Why does your home address start with 192.168?** Three ranges are kept for private networks: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255, and 192.168.0.0 to 192.168.255.255 [@rfc1918]. Anyone may use them without asking. So thousands of homes can have a device at 192.168.1.24, and none of them clash, because NAT hides them behind different public addresses. The public address in the picture, 192.0.2.10, comes from a range kept for examples.
+
+NAT also uses Lecture 10's port numbers. If two laptops ask the same web server for a page, the router gives each conversation its own port number, so it can tell the replies apart [@rfc3022].
+:::
+
+## Check your understanding {.check .reading-only}
+
+Which box reads MAC addresses to deliver a message, and which reads IP addresses?
+
+A.  The modem reads MAC addresses; the switch reads IP addresses
+B.  The switch reads MAC addresses; the router reads IP addresses
+C.  The router reads MAC addresses; the firewall reads nothing
+D.  The access point reads IP addresses; the modem reads MAC addresses
+
+::: {.answer}
+**B.** The switch works inside one network, so it uses the identifier that names a device on this network. The router joins networks, so it needs the identifier that works on any network. The modem reads no addresses at all (A, D), and the firewall reads IP addresses and port numbers (C).
+:::
+
+## A modem translates for the provider's line {.nostretch}
+
+![](../images/diagrams/net-path-modem.webp){fig-alt="The same path with only the modem and the provider's line lit. The modem reads nothing." width="840px" fig-align="center"}
+
+- The provider's line carries **a different signal** from your building's.
+- A **modem** changes one into the other. It reads no addresses.
+- It must **suit the service**: a cable modem does not work on a phone line.
+- With fiber, the box is called an **optical network terminal (ONT)** [@rfc6934].
+
+## A firewall decides which traffic may pass {.nostretch}
+
+![](../images/diagrams/net-path-firewall.webp){fig-alt="The same path with only the firewall lit. It reads IP and port." width="840px" fig-align="center"}
+
+- A **firewall** checks addresses and port numbers against its rules.
+- It sits **where two networks meet**, so nothing gets around it [@rfc4949].
+- A home firewall lets replies in, and keeps **uninvited** traffic out [@rfc6092].
+- It can be a box, a part of the router, or software on a computer.
+
+::: {.more}
+How does it know a reply from uninvited traffic? The conversation has to start from the inside. When your laptop asks for a page, the firewall makes a note, and lets the matching answer in. Traffic that nobody inside asked for has no note, so it is dropped [@rfc6092]. The security unit returns to firewalls.
+:::
+
+## A home "router" is several boxes in one case {.nostretch}
+
+![](../images/diagrams/router-lights.webp){fig-alt="The front of a home internet box with four lights. Power, on: Is the box on? Internet, on: Is the provider's line working? Wi-Fi, on: Is the access point on? Port 1, blinks: Is a cable connected?" width="500px" fig-align="center"}
+
+- One case often holds all five: modem, router, firewall, switch, access point.
+- **Each light answers one question.** On a port light, a **blink** means data is moving. Names and colors differ by maker [@glinet_led].
+
+::: {.exam-tip}
+**Exam tip:** in larger networks, software asks the boxes for their state with **SNMP**, the Simple Network Management Protocol [@rfc1157]. CompTIA's list prints "Single."
+:::
+
+::: {.more}
+One maker's guide says it this way. Internet light: "On: Internet is connected. Off: Internet is disconnected." Wi-Fi light: "On: 2.4G Wi-Fi is ready. Flashing: 2.4G Wi-Fi is communicating" [@glinet_led]. The same maker's small travel routers have a single light that changes color instead. So find the guide for your own box. The Internet light may be marked **WAN**, for wide area network (Lecture 10).
+
+A switch that answers SNMP is called a **managed** switch; it can report, for example, which ports are in use. A simple home switch is **unmanaged**: its lights are all it tells you.
+:::
+
+## How to plan the boxes for a network
+
+1. **Count the wired devices.** Each needs a switch port. One spare port costs little.
+2. **Any wireless devices?** Add an access point, on a switch port of its own.
+3. **One router,** at the edge of the network.
+4. **A firewall on the way out,** so that nothing reaches the internet around it.
+5. **A modem that suits the service.**
+
+A **combined box** may cover steps 2 to 5 for a small network. **Check two things:** how many ports it has, and which line it was made for.
+
+**Then trace one device's path** to the internet, box by box.
+
+::: {.more}
+**A short example.** An office has five desktops, a printer, and a file server on cables, and some phones on Wi-Fi. That is seven wired devices. A combined box with four ports is not enough. Add an 8-port switch: one of its ports joins the combined box, and the box gives up one port too. That leaves seven ports on the switch and three on the box, ten in all: seven in use and three spare. With separate boxes, the access point would take one of them.
+:::
+
+# Part 2: The Last Mile
+
+## An ISP links your building to the internet
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../images/diagrams/last-mile.webp){fig-alt="A house in the middle. Three solid lines arrive from the left: Fiber optic, light in glass; Cable, the cable-TV line; DSL, the phone line. Three dashed radio links go to the right: Satellite; RF, fixed wireless, from a tower; Cellular, phone network, from a tower."}
+:::
+
+::: {.column width="45%"}
+- An **internet service provider (ISP)** connects your building to the rest of the internet. That link is **the last mile**.
+- **Reach:** does the service come to your address at all?
+:::
+::::
+
+**Also compare speed,** download and upload, in Mbps (megabits per second, Lecture 3), **and delay,** how long a message takes to arrive.
+
+## Wired service: fiber optic, cable, and DSL
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/last-mile-wired.webp){fig-alt="The same house with only the three wired services lit: Fiber optic, light in glass; Cable, the cable-TV line; DSL, the phone line."}
+:::
+
+::: {.column width="50%"}
+- **Fiber optic:** light in glass. The fastest here, for upload as well as download.
+- **Cable:** the cable-TV line. Fast download, slower upload [@rfc3449].
+- **DSL** (digital subscriber line): the phone line. Slower, and it depends on the distance to the provider's equipment [@rfc4779].
+:::
+::::
+
+**Upload matters when you send:** video calls, backups, and large files.
+
+::: {.more}
+**Why is upload slower?** On a cable-TV line, the channels set aside for sending are "narrower" than the ones for receiving [@rfc3449]. The common home form of DSL is *asymmetric* DSL: "by definition," it downloads faster than it uploads [@rfc3449]. The people who designed these services expected homes to receive much more than they send.
+
+**A backup is the test.** Lecture 3's method works for upload too: time = size ÷ speed. A 10 GB backup is 80,000 megabits. At 10 Mbps up, it takes 8,000 seconds, more than two hours. At 100 Mbps up, it takes 800 seconds, about 13 minutes.
+:::
+
+## Wireless service: RF, satellite, and cellular
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/last-mile-wireless.webp){fig-alt="The same house with only the three wireless services lit: Satellite; RF, fixed wireless, from a tower; Cellular, phone network, from a tower."}
+:::
+
+::: {.column width="50%"}
+- **RF** (radio frequency), sold as **fixed wireless:** a radio link from a tower to an antenna on the building.
+- **Satellite:** reaches almost anywhere. The long trip **adds delay**, less for low-orbit systems [@rfc2488].
+- **Cellular:** the phone network, by **LTE** (long-term evolution) or the newer 5G.
+:::
+::::
+
+**A radio link can weaken in heavy rain.** A wired line does not.
+
+::: {.more}
+**How long is the trip?** Many satellites sit about 36,000 km up. A message and its reply can take "at least 558 ms" (milliseconds), more than half a second, only for the travel [@rfc2488]. A low-orbit satellite is much closer: from a few milliseconds to about 80 [@rfc2488]. For a conversation, a common guide is that the total wait should stay under 100 to 200 milliseconds [@rfc3819]. That is why delay spoils a video call but hardly matters for a film.
+
+**Rain.** Some satellite frequencies are "particularly susceptible" to rain [@rfc2488]. How much rain a link can take depends on its frequency and distance.
+
+**Sharing.** Everyone near a cell tower shares its radio link, so it can slow down at busy times. LTE and 5G are two generations of the same phone network. You met RF in Lecture 5, joining a mouse to a laptop; this is the same idea over miles.
+:::
+
+## Internet services at a glance
+
+| Service | Travels over | Download | Upload | Delay | Where |
+|:----|:-----|---:|---:|:--|:------|
+| **Fiber optic** | light in glass | 300 to 2,000 | 300 to 2,000 | low | where fiber has been laid |
+| **Cable** | cable-TV line | 100 to 1,000 | 10 to 50 | low | where cable TV runs |
+| **DSL** | phone line | 10 to 100 | 1 to 10 | medium | near phone equipment |
+| **RF** (fixed wireless) | radio, from a tower | 25 to 200 | 5 to 30 | medium | in reach of a tower |
+| **Satellite** | radio, from space | 50 to 300 | 5 to 25 | high | almost anywhere |
+| **Cellular** | radio, phone network | 50 to 300 | 10 to 40 | medium | where phones get a signal |
+
+[Speeds in Mbps. These are this course's planning figures, for practice and the game, not measurements. Real plans differ: read the plan. Some satellite services have much less delay.]{.source-line}
+
+## How to choose an internet service
+
+1. **List** what reaches the address.
+2. **Add up** what everyone needs at the busiest moment: download, then upload.
+3. **Ask if delay matters.** Video calls and games: yes. Watching and downloading: little.
+4. **Compare the cost** of the plans that pass.
+
+| Activity | Download (Mbps) | Upload (Mbps) |
+|:--|--:|--:|
+| Email and web pages | 2 | 1 |
+| Video call | 4 | 4 |
+| HD (high-definition) video | 5 | 1 |
+| Large files to and from cloud folders | 25 | 10 |
+
+[This course's planning figures, for each person.]{.source-line}
+
+::: {.more}
+**Where do real figures sit?** One guide for video engineers gives 3 to 8 Mbps for HD video, depending on the picture size and on how it is compressed [@rfc9317]. The makers of the Jitsi video call program plan on 2.5 Mbps for an HD picture [@jitsi_requirements]. A 4K film needs more, about 10 to 20 Mbps [@rfc9317]. Our table uses round numbers near these, so that everyone in the course works from the same ones. **For a business, two more questions help:** how large is the backup, and how long may it take? And would an hour without service in a storm cost money?
+:::
+
+## Worked example: a family of four
+
+At 7 in the evening, two people are on video calls, one watches HD video, and one reads the web.
+
+::: {.steps}
+| Step | Work |
+|:----|:--------------------|
+| List | DSL 25 down, 3 up, \$32 · satellite 100 down, 20 up, \$80 · cable 300 down, 20 up, \$52 · fiber 300 down, 300 up, \$68 |
+| Add: download | 4 + 4 + 5 + 2 = **15 Mbps**: all four pass |
+| Add: upload | 4 + 4 + 1 + 1 = **10 Mbps**: DSL fails |
+| Delay | two video calls: satellite fails, its delay is high |
+| Cost | cable \$52, fiber \$68: **choose cable** |
+:::
+
+[Prices a month, made up for this example.]{.source-line}
+
+. . .
+
+**DSL looked fast enough** until we checked the upload.
+
+## Practice: how much does this household need?
+
+::: {.game kind="practice" problem="planneed"}
+:::
+
+## Check your understanding {.check .reading-only}
+
+A farmhouse is far from town. No cable or fiber line reaches it, and the phone line is too long for DSL. Which two services should the owner ask about first, and what should she check?
+
+::: {.answer}
+**Satellite,** which reaches almost anywhere, and **fixed wireless (RF)** or **cellular,** if a tower is in reach. She should check the delay if she makes video calls, the upload speed if she sends large files, and what happens to the link in heavy rain.
+:::
+
+## The internet crosses oceans on the sea floor {.perspective}
+
+<!-- TODO photo P32: a section of the 1858 or 1866 Atlantic telegraph cable. No existing image fits, so the slide has no art for now. -->
+
+- **August 1858:** the first telegraph cable across the Atlantic joins Ireland and Newfoundland. Queen Victoria and President Buchanan exchange messages [@munro_heroes].
+- **September 1858:** it fails, within weeks. Some writers of the time hint that it was "a mere hoax."
+- **1866:** after another cable snaps in 1865, a new one reaches Newfoundland and works.
+- **Today:** cables on the sea floor carry data between continents. One, named MAREA, joins Spain and Virginia [@ms_globalnetwork].
+
+::: {.more}
+**How the first cable died.** Its insulation "had been failing for some days" before the last signals [@munro_heroes]. The insulation is the layer that keeps the electricity in the wire and the sea out. A later design had nearly twice the weight. The ship *Great Eastern* had tanks for 2,300 miles of it [@munro_heroes]. Buchanan had called the first cable "a bond of perpetual peace and friendship between the kindred nations" [@munro_heroes].
+
+**Your message may cross an ocean.** The path on this lecture's first diagram ends at "the internet," but the boxes and cables go on. After the last mile come the provider's own routers, and then links between providers, some of them under the sea.
+:::
+
+## Is internet access a right? {.perspective}
+
+**The digital divide:** some people have good service at home, and some do not.
+
+- In the United States, people who lived with both home and mobile service in 2025: **57%** with family income under \$25,000, and **82%** at \$100,000 or more [@ntia_2025].
+
+**Net neutrality:** may a provider slow, block, or charge more for some traffic?
+
+- **For a rule against it:** the owner of the line should not choose which sites win.
+- **Against such a rule:** providers pay for the network, and should be free to manage it and set prices.
+
+::: {.more}
+In all, 84% of people aged 3 and older used the internet in 2025 [@ntia_2025]. "Both" means that the household has a fixed service at home and a mobile data plan. The survey's authors say that the gap "has been narrowing" since 2017 [@ntia_2025]. **Place matters too.** Where homes are far apart, each new line serves few customers. An engineering study lists causes that keep service out of such places: distance, cost, and few trained technicians. It adds that the divide exists "not only" between countries, but between places in one country [@rfc7962].
+
+**Look it up.** The rule on net neutrality differs from country to country, and it can change with a new law or a court decision. The two arguments on the slide are this course's summary. We could not open a source that states today's rule in the United States, so we do not state one. Find it, and write down the date of the page you used.
+:::
+
+## Discuss {.prompt}
+
+[Think of something you could barely do without internet at home: school, work, a benefit, a doctor. Should the service be treated like water and electricity? Who should pay to reach the last house on a long road?]{.prompt-question}
+
+# Part 3: Cables and Tools
+
+## RJ45 is for Ethernet; RJ11 is for the phone line
+
+:::: {.columns}
+::: {.column width="50%"}
+![Not exactly to scale.](../images/diagrams/connectors-network.webp){fig-alt="Front views. RJ45: a wide clear plug with eight gold contacts and a clip, on Ethernet cable. RJ11: a smaller plug with four gold contacts and a clip, for a phone line or DSL. SFP module: a metal face with two square openings, takes a fiber cable."}
+<!-- TODO photo P28: an RJ45 plug beside an RJ11 plug, same scale. -->
+:::
+
+::: {.column width="50%"}
+- **RJ45** (registered jack): eight contacts and a clip. The plug on Ethernet cable.
+- **RJ11:** smaller, with fewer contacts. The plug on a phone line, so also for DSL.
+- **SFP** is on the next slide.
+:::
+::::
+
+**Electromagnetic interference (EMI)** is electrical noise from motors and power lines. Copper cable picks it up. Fiber carries light, so EMI does not affect it.
+
+**Keep copper away from motors and power lines,** or use fiber there.
+
+::: {.more}
+**Why are the wires twisted?** An Ethernet cable holds four pairs of copper wires, and each pair is twisted together. Noise reaches both wires of a pair almost equally, so it mostly cancels out [@ethernet_guide]. That helps, but a strong source close by, such as a lift motor, can still break the connection.
+
+**Cable categories.** The "Cat" number printed on a cable says what it was tested for. Cat 5e is enough for 1 Gbps (Lecture 3's gigabits per second), and Cat 6A for 10 Gbps, at up to 100 meters [@ethernet_guide]. A better cable does not make a slow internet plan faster.
+:::
+
+## SFP: a small module that gives a switch a fiber port
+
+:::: {.columns}
+::: {.column width="42%"}
+![](../images/diagrams/fiber-run.webp){fig-alt="The main switch in the server cupboard has a module in an SFP slot. One fiber cable goes down to a second module in an SFP slot on a small switch in a far room. Copper cables join that switch to two desktops and a printer."}
+<!-- TODO photo P29: an SFP module with a fiber cable, beside this drawing. -->
+:::
+
+::: {.column width="58%"}
+- **SFP** (small form-factor pluggable): a module that slides into an **SFP slot** on a switch [@linux_sfp]. The fiber plugs into the module.
+- A copper Ethernet run has a limit of **about 100 meters** [@nycmesh_ethernet]. **Fiber runs much farther.**
+- **A fiber run needs a module at each end.** Look for SFP on business switches, not most home boxes.
+:::
+::::
+
+::: {.more}
+**Fiber to a far room.** One fiber run usually serves the whole room. At the far end, a small switch with its own SFP slot takes the fiber and gives each device in the room a normal RJ45 port. So the cost is one fiber cable, two modules, and one small switch, not one cable per device.
+
+**Different modules, different jobs.** The slot stays the same, and you choose the module for the distance and the speed. Some modules are made for a short copper cable instead of fiber; Microsoft lists one for its data transfer boxes [@ms_databox_cables].
+:::
+
+## Crimpers attach a plug; cable testers prove it works {.nostretch}
+
+![](../images/diagrams/cable-test.webp){fig-alt="Three panels of eight numbered wires. Good cable: every wire joins the same number at the other end; all eight arrive. Broken wire: wire 5 stops halfway; 5 does not arrive. Crossed wires: wire 3 ends at 6 and wire 6 ends at 3; 3 and 6 are swapped." width="620px" fig-align="center"}
+<!-- TODO photos P30 and P31: a crimper and a cable tester. -->
+
+- A **crimper** presses an RJ45 plug onto a cable's eight wires, in a set order [@nycmesh_tools].
+- A **cable tester** sends a signal down each wire. It finds **broken** and **crossed** wires.
+- **Test a cable you made** before you rely on it. If it fails, crimp a new plug.
+
+::: {.more}
+**The wire order.** The usual order in the United States is named **T568B**. From contact 1 to contact 8: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown [@nycmesh_ethernet]. A second order, T568A, also exists. Either one works if **both ends are the same** [@nycmesh_ethernet]. A cable with the same order at both ends is called a **straight-through** cable.
+
+**Ready-made or your own?** Cable cut from a reel costs less per meter, but you need the crimper, the tester, and the time. A ready-made cable costs more and comes with its plugs on.
+:::
+
+## Check your understanding {.check .reading-only}
+
+You crimp a new cable. The tester shows a light for six of the eight wires. What does that tell you, and what do you do next?
+
+A.  The cable is fine, because most of the wires work
+B.  The provider's line is down
+C.  Two wires are not making contact, so cut off the plug, crimp a new one, and test again
+D.  The cable is too long, so replace it with fiber
+
+::: {.answer}
+**C.** The tester checks each wire. Two missing lights mean two wires that are broken or not reached by the plug's contacts. If a new plug on one end does not fix it, do the other end. All eight must pass (A). A tester checks only the cable in your hand, so it says nothing about the provider (B). A simple tester does not measure length (D).
+:::
+
+## How to start when "the internet is down"
+
+[Try a second device. Does it work?]{.prompt-question}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../images/diagrams/router-lights-port-off.webp){fig-alt="The box's lights: Power on, Internet on, Wi-Fi on, Port 1 off in red." width="430px"}
+
+**Only one device fails:**
+
+- **Port light** off? Push both ends in, then use a **cable tester**.
+- No cable? Check that its Wi-Fi is on.
+:::
+
+::: {.column width="50%"}
+![](../images/diagrams/router-lights-internet-off.webp){fig-alt="The box's lights: Power on, Internet off in red, Wi-Fi on, Port 1 blinks." width="430px"}
+
+**Every device fails:**
+
+- **Power** off? Check its plug.
+- **Internet** off? Check its cable, then the **outage page**, on a phone over cellular.
+:::
+::::
+
+::: {.more}
+**Why over cellular?** The phone must not use the network that is down. Switch off its Wi-Fi, and it uses the phone network instead.
+
+**Why not restart the box first?** A restart takes everyone's service away for a few minutes, and it fixes neither a loose cable nor a provider's outage. Looking at the lights takes seconds and tells you where to look. If the lights are all normal and nothing loads for anyone, a restart is a fair next step.
+
+**During an outage,** nothing in the building is broken. Tell people what you found and when the provider expects to finish. The Wi-Fi and port lights stay on, because the network inside the building still works. You can still print.
+:::
+
+## Troubleshooting ticket {.ticket}
+
+> **Ticket:** "The internet is down."
+
+Which step comes first, and what is the first thing to find out?
+
+::: {.answer}
+**Identify the problem.** Is it one device or every device? Did anything change in the room today? **One device** points at that device and its cable. **Every device** points at the boxes and the provider's line. Then **question the obvious:** power, cables, and the lights.
+:::
+
+## Play: Wire Up the Office {.scrollable}
+
+An office has new rooms, and nothing is connected. Choose the service, the boxes, and the cables, and switch it on. Start in class; finish at home and hand in the code for an office that works.
+
+::: {.game kind="wireup"}
+:::
+
+## Career spotlight: telecommunications technicians {.career}
+
+<!-- TODO image G2: a telecommunications technician at a wall panel (images/sheets/s15-l11-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+
+- **What they do:** set up, test, and fix the equipment and lines that carry communications, such as internet routers and fiber optic lines [@bls_telecom].
+- **How people start:** usually at least a high school diploma, then training on the job. Some employers prefer a certificate or a two-year degree.
+- **Pay and outlook:** median pay of \$64,310 (May 2024). The number of jobs is projected to fall 3% from 2024 to 2034, with about 23,200 openings each year as people leave [@bls_telecom].
+- **Why here:** they install and test the last mile and the wiring inside buildings, with this lecture's tools.
+
+::: {.more}
+The Bureau of Labor Statistics used to call this group "telecommunications equipment installers and repairers," and that is still the name of one job inside it, with median pay of \$62,630 [@bls_telecom]. The Bureau expects fewer jobs partly because fiber needs less repair than older lines. One quality on its list fits this lecture: technicians "work with color-coded wires, and they must be able to tell them apart" [@bls_telecom].
+:::
+
+## Discuss {.prompt}
+
+[Draw the path from your phone to the internet where you live. Which box would you check first if it stopped, and what would you look at? Who owns each box, and who may change its settings?]{.prompt-question}
+
+## Exit ticket {.prompt}
+
+1. One thing you learned today.
+2. One thing that's still muddy.
+
+## Coming up next
+
+:::: {.columns}
+::: {.column width="55%"}
+**Lecture 12: The Web and Your Browser.** What does the padlock in the address bar promise, and what doesn't it?
+:::
+
+::: {.column width="45%"}
+![](../images/props/laptop.webp){fig-alt="An open gray laptop with a blank, glowing pale-cyan screen."}
+:::
+::::
+
+# Review
+
+## Glossary {.glossary-slide}
+
+::: {.glossary}
+Switch
+: A device that joins the wired devices on one network and sends each message to the right port by MAC address.
+
+Access point
+: A device that joins wireless devices to the network.
+
+Router and default gateway
+: A device that passes messages between networks by IP address; the name for it in a device's settings.
+
+Modem and ONT
+: The box that changes the provider's signal into the building's signal; optical network terminal, its name on fiber.
+
+Firewall
+: A device or program that checks traffic against rules and keeps uninvited traffic out.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+ISP and last mile
+: Internet service provider: a company that sells the link from a building to the internet; the last mile is that link.
+
+Fiber optic, cable, and DSL
+: Wired services over glass fiber, the cable-TV line, and the phone line (digital subscriber line).
+
+RF (fixed wireless), satellite, and cellular
+: Wireless services by radio (radio frequency) from a tower, from space, and from the phone network.
+
+LTE and 5G
+: Long-term evolution, a generation of the cellular phone network, and the generation after it.
+
+Net neutrality and digital divide
+: The rule that a provider treats all traffic alike; the gap between people with good internet service and people without.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+RJ, RJ45, and RJ11
+: Registered jack; the eight-contact Ethernet plug; the smaller phone and DSL plug. CompTIA prints "Function 45" and "Function 11."
+
+SFP
+: Small form-factor pluggable: a module that slides into a switch and takes a fiber cable.
+
+Crimper and cable tester
+: A tool that presses a plug onto a cable; a tool that shows which wires carry a signal from end to end.
+
+EMI and twisted pair
+: Electromagnetic interference: electrical noise that disturbs a signal; two wires twisted together to resist it.
+
+SNMP
+: Simple Network Management Protocol: how software asks network devices for their state.
+
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+NAT
+: Network address translation: the router swaps private addresses for one public one.
+
+Public address and private address
+: The address a home shows to the internet; an address used only inside a network.
+
+Delay (latency)
+: The time a message takes to arrive.
+
+HD video
+: High-definition video: a picture with more detail than older television.
+
+Short names from earlier lectures
+: NIC, network interface card. LAN, local area network. WAN, wide area network. MAC, media access control. IP, Internet Protocol. DNS, Domain Name System.
+:::
+
+## References {.scrollable .smaller}
+
+::: {#refs}
+:::
+
+## Image credits {.smaller}
+
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide and slide 5 show the stock router, and "Coming up next" the stock laptop (sheet s02).
+- **Diagrams:** drawn in code for this course (`diagrams/`).
+
+These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

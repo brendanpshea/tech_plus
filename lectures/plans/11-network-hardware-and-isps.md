@@ -400,6 +400,51 @@ paired "which box reads the IP address?" question; Tariq visits a farmhouse with
 or fiber line and weighs fixed wireless, satellite, and cellular, before a paired
 service-choice question. Questions do not depend on having played the game.
 
+## Draft notes (2026-12-27)
+
+The first draft is `lectures/11-network-hardware-and-isps.qmd`: 43 slides (the plan's 40,
+with one new slide and two more glossary slides). What changed from the table above, and
+why. Slide numbers here are the draft's; from 30 on they are one higher than the plan's.
+
+- **Research reach.** The drafting session could open GitHub-hosted text and Apple's and
+  Android's developer sites only. RFC text was read in copies on GitHub, and refs.bib says
+  so. The FCC, BLS, Pew, and cable-history sites were blocked. Every claim that could not
+  be opened is under `unverified:` in its research file (`network-devices`,
+  `internet-service-types`, `network-cabling-tools`, `undersea-cables`,
+  `digital-divide-net-neutrality`, `bls-telecom-installers`).
+- **Slide 1:** the deck title is "The Box With the Blinking Lights" (open question 1).
+- **Slides 7, 16, 23, 27:** titles shortened to one line.
+- **Slides 19 and 20:** the speeds are the game's own numbers, marked "this course's
+  planning figures". Slide 20 gained the activity table, equal to `ACTS` in `wireup.js`.
+  Change them together. Sources differ: HD video 3 to 8 Mbps (RFC 9317), a video call 2.5
+  (Jitsi). Slide 19 has upload as well.
+- **Slide 21:** the 4K stream and the game became one HD video and one person on the web,
+  so that every need is in the table. The answer turns on upload and delay. Prices are made up.
+- **Slide 23:** the share of traffic carried by cable and the number of cables were cut.
+- **Slide 24:** income figures from the 2025 NTIA survey. The digital divide by place is in the
+  reading, with no percentage. No statement of the present net neutrality rule in the
+  United States, because none could be opened: students look it up. The two arguments are
+  the course's summary.
+- **Slide 27:** "RJ11 fits loosely in an RJ45 port" was cut (no source). Fiber's freedom
+  from interference and its longer reach (slide 28) have no citation.
+- **Slide 28:** a new diagram, `fiber_run.py`, shows the run as the game sells it.
+- **Slide 29:** a new diagram, `cable_test.py`.
+- **Slide 30 (new): How to start when "the internet is down".** One device or every device,
+  the lights, the port light, the cable tester, the outage page over cellular. The game
+  and the later Help Desk ticket both need it. The ticket is now slide 31.
+- **Slide 33:** BLS now calls the group "telecommunications technicians", and the title
+  follows. The figures are the 2024 to 2034 edition, from a saved copy; check for a newer one.
+- **Exam list errors:** CompTIA prints "Single Network Management Protocol" and
+  "Registered Jack Function"; the lecture gives the usual names and says what CompTIA prints.
+- **Open questions:** 2 and 5 as recommended; 3 as recommended but without the dated
+  sentence (see slide 24); 4, 6, and 7 were settled when the game was built.
+- **Images:** G1 and G2, with two spares, are prompts in `images/sheets/s15-l11-scenes.md`.
+  The title uses the stock router; slides 23 and 33 have no art.
+- **Photos needed** (public domain, CC0, CC BY, or CC BY-SA; Wikimedia Commons was blocked):
+  P28, "RJ45 RJ11 plug comparison" (slide 27); P29, "SFP transceiver fiber LC" (28); P30,
+  "RJ45 crimping tool" and P31, "network cable tester RJ45" (29); P32, "Atlantic telegraph
+  cable 1858 section" or "1866" (23); P33, "home router back ports" (13, optional).
+
 ## Open questions
 
 1. **Deck title.** Lectures 2 to 6 have short deck titles. Recommended: "The Box With

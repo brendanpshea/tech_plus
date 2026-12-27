@@ -1,0 +1,37 @@
+# Time-sharing and computing as a utility
+#   for Lecture 14: slide 21. Prepared 2026-12-27. Network: as network-storage.yml.
+
+meta:
+  topic: "John McCarthy, 1961; MIT's Compatible Time-Sharing System (CTSS)"
+  prepared_on: "2026-12-27"
+  accessed_default: "2026-12-27"
+
+mccarthy_quote:
+  status: secondhand
+  bib_key: wp_utility
+  read_via: "a copy of a Wikipedia article on GitHub"
+  source_urls: [https://raw.githubusercontent.com/rodgzilla/NVSM_pytorch/master/data/raw/tech/Utility_computing]
+  quote: "If computers of the kind I have advocated become the computers of the future, then computing may someday be organized as a public utility just as the telephone system is a public utility... The computer utility could become the basis of a new and important industry."
+  cited_there: "Simson Garfinkel, Architects of the Information Society (MIT Press, 1999), p. 1. Not opened."
+  second_copy: "https://raw.githubusercontent.com/daviddias/project.browserCloud.js/master/sections/5-related-work.tex gives the same two sentences, with more text between them. It names no source for them."
+  note: "The comparison in the quotation is with the telephone system, not electricity as the plan had it."
+
+occasion:
+  status: confirmed_from_copy
+  bib_key: hauben_ch6
+  source_urls: [https://raw.githubusercontent.com/bibanon/bibanon/master/Books/Netizens-Netbook/Chapters/NN-Chapter-6.md]
+  quotes:
+    - "In 1961, MIT was to celebrate its centennial anniversary."
+    - "After one of the speakers cancelled at the last minute, John McCarthy, who had been working on the long range computer study, was invited to speak. In his talk, McCarthy described the rationale behind time-sharing and the important vision for the future of computing that it represented."
+
+ctss:
+  status: confirmed_from_copy
+  bib_key: vanvleck_ctss
+  source_urls: ["https://raw.githubusercontent.com/bwarken/RUNOFF_historical/master/hardware+OS/CTSS/doc_CTSS/CTSS_on_Multicians/The_IBM_7094_and_CTSS.html"]
+  quotes:
+    - "A version of CTSS that swapped four users to tape was demonstrated on MIT's IBM 709 in November of 1961."
+    - "Service to MIT users began in the summer of 1963."
+    - "Timesharing was necessary because powerful computers were so expensive that they had to be shared: hence the \"computer utility.\""
+
+unverified:
+  - "The 1980s as the decade of the PC and the 2000s as the cloud's: not dated on the slide, no source opened."

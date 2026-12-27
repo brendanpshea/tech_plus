@@ -1,0 +1,65 @@
+# Kinds of internet service, speeds, delay, and what activities need: Lecture 11, Part 2.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body or a maker; course = this course's own planning figure or rule, not a sourced fact.
+# Reach: only GitHub-hosted text, developer.apple.com and developer.android.com could be opened. RFC text
+#   was read in a copy (github.com/AlexMelanFromRingo/rfc-library); Microsoft Learn text in MicrosoftDocs
+#   repositories. Every quote is copied from the text; line breaks joined. Accessed 2026-12-27.
+
+planning_figures:
+  status: course
+  note: >
+    These are the numbers in theme/games/wireup.js (ACTS, SERVICES) and theme/games/practice.js
+    (ACTIVITY_MBPS). The slides call them the course's planning figures. Change them together.
+  activities_mbps: {web: {down: 2, up: 1}, video_call: {down: 4, up: 4}, hd_video: {down: 5, up: 1}, large_cloud_files: {down: 25, up: 10}}
+  services_mbps:
+    fiber: {down: "300-2000", up: "300-2000", delay: low}
+    cable: {down: "100-1000", up: "10-50", delay: low}
+    dsl: {down: "10-100", up: "1-10", delay: medium}
+    fixed_wireless: {down: "25-200", up: "5-30", delay: medium}
+    satellite: {down: "50-300", up: "5-25", delay: high}
+    cellular: {down: "50-300", up: "10-40", delay: medium}
+
+figures_in_sources_that_differ:
+  - "HD video: 720p 3-4.5 Mbps and 1080p 6-8 Mbps with one codec (H.264); 2-4 and 4.5-7 with a newer one (H.265) (rfc9317, Table 1). The course's 5 sits between."
+  - "Video call: Jitsi Meet plans 2.5 Mbps for a 720p picture (jitsi_requirements). The course uses 4."
+  - "Older or link-level rates, not plans: ADSL up to 6.144 Mbps down and 640 kbps up (rfc3449, 2002); a cable modem's upstream line rate up to ~100 Mbps, DOCSIS 3.0, ~1 Gbps, DOCSIS 3.1 (RFC 8034)."
+
+upload_slower:
+  claim: "Cable and ADSL are built with less capacity for upload than for download."
+  status: confirmed
+  bib_key: rfc3449
+  quotes:
+    - "the analogue channels assigned for upstream communication (i.e., in the reverse direction) are narrower"
+    - "Asymmetric Digital Subscriber Line (ADSL), by definition, offers a downstream link transmission rate that is higher than that of the upstream link."
+
+dsl_distance:
+  claim: "DSL runs over phone lines, and its speed depends on line quality and distance."
+  status: confirmed
+  bib_key: rfc4779
+  quote: "A wide range of bandwidth offerings are available depending on the quality of the line and the distance between the Customer Premise Equipment and the DSL Access Multiplexer (DSLAM)."
+
+satellite:
+  claim: "A geostationary satellite adds at least about half a second to a message and its reply; low orbits add much less; rain can weaken the signal; it reaches remote places."
+  status: confirmed
+  bib_key: rfc2488
+  quotes:
+    - "an altitude of approximately 36,000 km"
+    - "the propagation delay for a message and the corresponding reply (one round-trip time or RTT) could be at least 558 ms"
+    - "The propagation delay to a LEO orbit ranges from several milliseconds when communicating with a satellite directly overhead, to as much as 80 ms when the satellite is on the horizon."
+    - "Some frequencies are particularly susceptible to atmospheric effects such as rain attenuation."
+    - "satellites can reach geographically remote areas or countries that have little terrestrial infrastructure"
+  note: "1999. The physics has not changed; the 558 ms figure is for ground stations at the edge of the satellite's view."
+
+radio_links:
+  status: confirmed
+  bib_key: rfc3819
+  quotes:
+    - "Many radio links are affected by propagation fading or by interference that lasts over many bit times."
+    - "Total end-to-end interactive response time should not exceed the well-known human factors limit of 100 to 200 ms."
+
+unverified:
+  - "Rain weakening fixed wireless and cellular links: sourced for satellite only. The slide says 'can weaken' for all three, because the game needs one rule."
+  - "Equal upload and download on many fiber plans: no provider page opened; the slide ties it to the planning figures."
+  - "A busy cellular tower is shared: cut from the slide's sourced claims; one uncited line in the reading."
+  - "FCC and measured-performance figures for each service: fcc.gov and speed-test publishers blocked."
+  - "LTE and 5G: names and order only; no speeds or dates claimed."

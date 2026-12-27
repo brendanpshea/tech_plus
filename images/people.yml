@@ -167,3 +167,24 @@ people:
     gender: woman
     age: middle
     images: []         # scenes/s13-tr-systems-analyst.webp, once generated
+  - id: s14-architect     # L10 career (G2); drawn with tools/draw_people.py 1 --adults, seed 458322
+    sheet: s14
+    description: "a young Black man with medium brown skin"
+    ancestry: Black
+    gender: man
+    age: young
+    images: []         # add the image file(s) once generated, e.g. scenes/s09-bl-role.webp
+  - id: s15-installer     # L11 career (G2); drawn with tools/draw_people.py 1 --adults, seed 908469
+    sheet: s15
+    description: "a middle-aged Hispanic man with fair skin"
+    ancestry: Hispanic
+    gender: man
+    age: middle
+    images: []         # scenes/s15-tr-telecom-technician.webp, once generated
+  - id: s18-cloud-engineer  # L14 career (G3); drawn with tools/draw_people.py 1 --adults, seed 18580
+    sheet: s18
+    description: "a young South Asian man with medium brown skin"
+    ancestry: South Asian
+    gender: man
+    age: young
+    images: []         # scenes/s18-bl-cloud-engineer.webp, once generated

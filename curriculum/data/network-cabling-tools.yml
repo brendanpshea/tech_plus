@@ -1,0 +1,61 @@
+# RJ45, RJ11, EMI, SFP, crimpers, cable testers: Lecture 11, Part 3.
+# Conventions: status confirmed = read in the cited text; secondary = read, but the source is not a
+#   standards body or a maker; course = this course's own planning figure or rule, not a sourced fact.
+# Reach: only GitHub-hosted text, developer.apple.com and developer.android.com could be opened. RFC text
+#   was read in a copy (github.com/AlexMelanFromRingo/rfc-library); Microsoft Learn text in MicrosoftDocs
+#   repositories. Every quote is copied from the text; line breaks joined. Accessed 2026-12-27.
+
+rj45:
+  claim: "RJ45 is the plug on Ethernet cable; eight wires."
+  status: confirmed
+  bib_keys: [ms_databox_cables, nycmesh_ethernet]
+  quotes: ["An RJ45 Ethernet cable for the MGMT (ms_databox_cables)"]
+
+wire_order:
+  claim: "T568B order, pins 1 to 8: white/orange, orange, white/green, blue, white/blue, green, white/brown, brown."
+  status: confirmed
+  bib_key: nycmesh_ethernet
+  quotes:
+    - "There is one commonly used standard for crimping ethernet: T-568B. (oO-gB-bG-brBR)"
+    - "A straight cable will work as long as both ends are the same configuration"
+  note: "The order is the course's spelling-out of the source's shorthand."
+
+copper_length:
+  claim: "A copper Ethernet run should be under about 100 meters."
+  status: confirmed
+  bib_key: nycmesh_ethernet
+  quote: "Ethernet cables need to be shorter than 100m (300'). Longer than that you will have data loss"
+  note: "The standard itself (TIA-568, IEEE 802.3) was not opened."
+
+twisted_pair_emi:
+  claim: "Twisting a pair cancels much of the interference both wires pick up; motors and power lines are sources of EMI."
+  status: secondary
+  bib_key: ethernet_guide
+  quotes:
+    - "Twisting two wires together causes electromagnetic interference picked up by each wire to largely cancel out"
+    - "rejecting electromagnetic interference (EMI) from motors, fluorescent ballasts, power lines, other cable bundles, etc."
+
+sfp:
+  claim: "SFP: small form-factor pluggable, a module that plugs in while the device runs."
+  status: confirmed
+  bib_key: linux_sfp
+  quotes:
+    - "Small Form Factor (SFF) Committee Small Form-factor Pluggable (SFP) Transceiver"
+    - "phylink is a mechanism to support hot-pluggable networking modules ... and SFP (Small Formfactor Pluggable) modules (Documentation/networking/sfp-phylink.rst)"
+  note: "Microsoft's Data Box pages also use SFP+ with copper cable: a module slot is not only for fiber (ms_databox_cables)."
+
+crimper_and_tester:
+  claim: "A crimper attaches RJ45 plugs; a tester checks the cable was crimped correctly."
+  status: confirmed
+  bib_keys: [nycmesh_tools, linux_ethtool]
+  quotes:
+    - "Attaching RJ-45 connectors to CAT5e cable (nycmesh_tools)"
+    - "Testing that Ethernet cable has been correctly crimped (nycmesh_tools)"
+    - "An Ethernet cable typically contains 1, 2 or 4 pairs. (linux_ethtool)"
+
+unverified:
+  - "RJ11: contacts, size, and that its plug fits loosely in an RJ45 port. No standard or maker page opened; the slide keeps 'smaller, fewer contacts' and drops the fit claim."
+  - "Fiber is not affected by EMI, and runs much farther than copper: common knowledge, no strong source opened; the slide states both without a citation because the game uses them."
+  - "'Registered jack': CompTIA's list prints it; the FCC's rules were not opened."
+  - "T568A's order: not sourced; named only."
+  - "Dimensions in connector_faces.py for RJ45, RJ11, and SFP are approximate."

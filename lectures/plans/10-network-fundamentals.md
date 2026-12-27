@@ -400,3 +400,66 @@ Once both halves exist, set 5 is complete (50).
 9. **Cases written by hand or generated.** Help Desk's tickets are written and audited;
    here the network and faults can be drawn by code. Recommended: generate them, but
    write the people's words by hand, a small set per fault, and audit both.
+
+## Draft notes (2026-12-27)
+
+The first draft is `lectures/10-network-fundamentals.qmd`: 41 slides, plus five
+reading-only sections (four checks and the `dec2bin` practice). Research is in
+`curriculum/data/` (`arpanet.yml`, `network-identifiers.yml`, `network-services.yml`,
+`network-types.yml`, `ipconfig-sample.yml`). New diagrams: `net_talk.py`, `packets.py`,
+`network_sizes.py`, `net_models.py`, `three_identifiers.py`, `net_helpers.py`,
+`request_response.py`, `mail_path.py`. The slides table above is unchanged. From row 23 on,
+the slide numbers here are the draft's (one higher from row 24). What changed, and why:
+
+- **Research reach.** Only GitHub-hosted text, developer.android.com, and
+  developer.apple.com could be reached. rfc-editor.org, ietf.org, iana.org,
+  learn.microsoft.com, bls.gov, and every archive were refused. RFCs, the port registry,
+  Microsoft Learn, and the ARPANET account were read as copies on GitHub; `refs.bib` says
+  so for each.
+- **Slide 1:** no G1 yet; the city street scene (s09) stands in.
+- **Slide 9:** "about an hour later" is cut (its page could not be opened); the slide says
+  the team "restarted." The G stopped the other computer. No picture (P27).
+- **Slide 10:** "links rented from a provider" and "the internet is the largest WAN" are
+  cut (no source). The PAN line is the course's wording, and the slide says so.
+- **Slide 11:** "some calls and games" is cut (no source); the example is two laptops
+  sharing a file.
+- **Slide 17:** `ipcheck` is on the slide; `dec2bin` is reading-only, because two practice
+  problems do not fit on one slide.
+- **Slide 18:** the maker's part is "the first part," not the first half: a prefix can be
+  24, 28, or 36 bits.
+- **Slides 19 to 21:** added for the game: both ends must use the same port; the DHCP
+  server keeps a list; a hand-typed address can clash; a device asks the DNS server named
+  in its own settings; an old directory entry misleads everyone who asks.
+- **Slide 21 and 31:** the plan has the phone look up the classmate's mail service. It
+  does not: the phone looks up its own mail server, and that server finds the classmate's.
+- **Slides 23 and 24:** the worked example is two slides: the settings listing, then
+  `ping` and `nslookup`. The listings have the game's form. They are examples built from
+  Microsoft's field names with documentation addresses, and the slides say so.
+- **Slide 27, 28, 30:** CompTIA's three odd expansions are one exam tip on slide 30.
+- **Slide 29:** POP3 "usually removes" mail from the server.
+- **Slide 30:** adds "When a server offers SMTPS, POP3S, or IMAPS, use it." The ports are a
+  table in the reading.
+- **Slide 31:** the packet table has the game's columns. Its reading block explains Yes, No,
+  and Only some, and why a capture at a server shows only what reached it.
+- **Slide 33:** BLS figures from `bls-computer-it-occupations.yml` (accessed 2026-10-22);
+  bls.gov could not be reached to re-check them. "What they do" has no source.
+- **CyberLab link:** left out, because `cc-find-your-address` is not built.
+- **Stated without a source:** "Billions of devices" (slide 5); that two devices with one
+  address each miss some packets (reasoned from RFC 5227, which says only that problems
+  follow); that a mail program may have a setting that leaves POP3 mail on the server.
+
+**Open questions 1 to 7** follow the recommendations above. 8 and 9 belong to the game,
+which is built.
+
+**What the game uses that no slide teaches.** Its own page explains the clock and the top
+mark. The mailbox look (messages held on the server) has no slide of its own; slide 29's
+"stays on the server" covers it. The second try in `nslookup` is in slide 24's reading only.
+
+**Images still needed.** G1 (title) and G2 (career) are prompts in
+`images/sheets/s14-l10-scenes.md`, with a spare 1960s cabinet and a spare office network.
+
+**Photos needed.**
+
+| ID | Slide | Search terms | Licence needed |
+|---|---|---|---|
+| P27 | 9 | "Interface Message Processor" UCLA, or "IMP log 29 October 1969", Wikimedia Commons or UCLA's open-access collection | CC BY, CC BY-SA, CC0, or public domain; record the source and the creator |

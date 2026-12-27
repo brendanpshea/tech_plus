@@ -1,0 +1,30 @@
+# Data centers: power, water, and whose laws apply
+#   for Lecture 14: slide 30. Prepared 2026-12-27. Network: as network-storage.yml.
+
+meta:
+  topic: "Cooling and power of data centers; laws that reach stored data"
+  prepared_on: "2026-12-27"
+  accessed_default: "2026-12-27"
+
+cooling:
+  claim: "Servers' heat must be removed; large data centers often use evaporative cooling, which needs water."
+  status: confirmed
+  bib_key: ms_dcinfra
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/cmu-cloud-developer/cmu-data-center-design/includes/2-infrastructure.md]
+  quote: "To reduce the load on these chillers, evaporative cooling techniques are now frequently deployed for large datacenter installations. When hot dry air passes over water, some of the water evaporates, absorbing energy and cooling the air. If you want to use evaporative cooling, it is a good idea to locate a new datacenter near an abundant water source."
+
+law_of_the_place:
+  status: confirmed
+  bib_key: ms_compliance
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/wwl-sci/describe-security-concepts-methodologies/includes/6-describe-compliance-concepts.md]
+  quote: "Data sovereignty refers to the concept that data is subject to the laws and regulations of the country/region where it's physically collected, held, or processed."
+
+law_of_the_provider:
+  status: confirmed_from_copy
+  bib_key: usc_2713
+  source_urls: [https://raw.githubusercontent.com/TheJoshuaEvans/united-states-code/main/usc/18/2713.xml]
+  quote: "A provider of electronic communication service or remote computing service shall comply with the obligations of this chapter to preserve, backup, or disclose the contents of a wire or electronic communication and any record or other information pertaining to a customer or subscriber within such provider's possession, custody, or control, regardless of whether such communication, record, or other information is located within or outside of the United States."
+  added: "Pub. L. 115-141, div. V, sec. 103(a)(1), Mar. 23, 2018"
+
+unverified:
+  - "How much electricity and water data centers use. The 2024 U.S. report by Lawrence Berkeley National Laboratory, and the International Energy Agency's figures, could not be opened (search results only). The slide gives no figure and the reading says why."

@@ -2,13 +2,15 @@
 
     python diagrams/connector_faces.py --group usb       # USB-A, USB-B, micro-USB, USB-C, Lightning
     python diagrams/connector_faces.py --group display   # VGA, DVI, HDMI, DisplayPort
+    python diagrams/connector_faces.py --group network   # RJ45 plug, RJ11 plug, SFP module
 
 Each port is drawn from the front, roughly to scale within its chart (the display
 chart uses a smaller scale, since a DVI port is about four times as wide as a USB-C
 port). Metal shells are slate, the openings dark, the plastic tongues pale, and the
 contacts gold. Shapes are simplified, but each keeps the feature that identifies it:
 USB-B's beveled top, USB-C's rounded ends, HDMI's tapered bottom, DisplayPort's one
-cut corner, VGA's three rows of pins.
+cut corner, VGA's three rows of pins. The network group shows plugs, not ports: the ends
+of an RJ45 and an RJ11 cable, and the face of an SFP module with its two fiber openings.
 
 Writes images/diagrams/connectors-<group>.webp.
 """
@@ -149,6 +151,34 @@ def displayport(d, cx, cy, s):
         d.rectangle(rect(cx - 4.7 * s + k * 1.1 * s, cy + 0.08 * s, 0.5 * s, 0.22 * s), fill=CONTACT)
 
 
+def rj_plug(d, cx, cy, w, h, positions, contacts, s):
+    """A modular plug from the front: clear body, gold contacts on top, clip below."""
+    d.rounded_rectangle(rect(cx, cy, w * s, h * s), radius=0.5 * s, fill=TONGUE)
+    d.rectangle(rect(cx, cy + (h / 2 + 0.7) * s, 3.2 * s, 1.4 * s), fill=METAL)
+    d.rectangle(rect(cx, cy + 0.9 * s, (w - 2.2) * s, (h - 4.0) * s), fill=METAL)
+    pitch = 1.02 * s
+    first = (positions - contacts) // 2
+    for k in range(positions):
+        x = cx + (k - (positions - 1) / 2) * pitch
+        top = cy - h / 2 * s + 0.5 * s
+        d.rectangle([x - 0.32 * s, top, x + 0.32 * s, top + 2.0 * s], fill=CONTACT if first <= k < first + contacts else HOLE)
+
+
+def rj45(d, cx, cy, s):
+    rj_plug(d, cx, cy, 11.7, 8.3, 8, 8, s)
+
+
+def rj11(d, cx, cy, s):
+    rj_plug(d, cx, cy, 9.65, 6.6, 6, 4, s)
+
+
+def sfp(d, cx, cy, s):
+    d.rounded_rectangle(rect(cx, cy, 13.4 * s, 8.5 * s), radius=0.5 * s, fill=METAL)
+    for dx in (-3.1, 3.1):
+        d.rectangle(rect(cx + dx * s, cy + 0.2 * s, 5.0 * s, 5.4 * s), fill=HOLE)
+        d.ellipse(rect(cx + dx * s, cy + 0.2 * s, 2.0 * s, 2.0 * s), fill=codex.CYAN)
+
+
 GROUPS = {
     "usb": (22, [
         (usb_a, "USB-A", "the classic rectangle"),
@@ -163,13 +193,19 @@ GROUPS = {
         (hdmi, "HDMI", "digital video and sound"),
         (displayport, "DisplayPort", "digital; one corner cut"),
     ]),
+    "network": (24, [
+        (rj45, "RJ45", "Ethernet cable"),
+        (rj11, "RJ11", "phone line, DSL"),
+        (sfp, "SFP module", "takes a fiber cable"),
+    ]),
 }
 
 
 def draw(group):
     scale, items = GROUPS[group]
     widths = [{"usb_a": 12, "usb_b": 8.45, "micro_usb": 6.85, "usb_c": 8.34, "lightning": 8.3,
-               "vga": 30, "dvi": 46, "hdmi": 13.9, "displayport": 16.1}[f.__name__] * scale for f, _, _ in items]
+               "vga": 30, "dvi": 46, "hdmi": 13.9, "displayport": 16.1,
+               "rj45": 11.7, "rj11": 9.65, "sfp": 13.4}[f.__name__] * scale for f, _, _ in items]
     gap = 90
     width = int(sum(max(w, 260) for w in widths) + gap * (len(items) + 1))
     height = 470
@@ -179,7 +215,7 @@ def draw(group):
     for (fn, name, note), w in zip(items, widths):
         slot = max(w, 260)
         cx = x + slot / 2
-        fn(d, cx, 170, scale)
+        fn(d, cx, 150 if group == "network" else 170, scale)
         d.text((cx, 330), name, font=codex.font(48), anchor="mm", fill=codex.PARCHMENT)
         d.text((cx, 392), note, font=codex.font(32), anchor="mm", fill=codex.SLATE)
         x += slot + gap

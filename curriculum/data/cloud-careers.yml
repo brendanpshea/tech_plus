@@ -1,0 +1,19 @@
+# Cloud roles, for Lecture 14's career spotlight (slide 33). Prepared 2026-12-27.
+# Named cloud-careers, not onet-computer-systems-engineers as the plan had it: O*NET is
+# blocked in this session, so no O*NET facts are recorded here.
+
+meta:
+  topic: "Where cloud jobs sit in the official lists"
+  prepared_on: "2026-12-27"
+
+group_figures:
+  status: from_repo_file
+  see: bls-computer-it-occupations.yml   # accessed 2026-10-22; bls.gov could not be re-checked
+  bib_key: bls_ooh
+  median_pay: 109470        # all computer and IT occupations, May 2025
+  growth: "faster than the average for all occupations from 2025 to 2035"
+  no_cloud_entry: "None of the occupations listed in that file has 'cloud' in its title."
+
+unverified:
+  - "Computer Systems Engineers/Architects as the closest O*NET title: from outline.yml; O*NET was not opened. The reading says 'probably' and gives no task, education, or pay."
+  - "What cloud workers do, and the three job titles on the slide: the course's own summary."

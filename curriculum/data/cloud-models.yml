@@ -1,0 +1,61 @@
+# Cloud service models and deployment models
+#   for Lecture 14: slides 20 and 23 to 29. Prepared 2026-12-27. Network: as network-storage.yml.
+
+meta:
+  topic: "SaaS, PaaS, IaaS, DaaS; on premises, cloud, hybrid"
+  prepared_on: "2026-12-27"
+  accessed_default: "2026-12-27"
+
+nist:
+  title: "The NIST Definition of Cloud Computing, SP 800-145 (Mell and Grance, 2011)"
+  status: confirmed_from_copy
+  bib_key: nist_800_145
+  read_via: "text of the PDF in a GitHub repository; nist.gov is blocked in this session"
+  source_urls: [https://raw.githubusercontent.com/Braxvang/nist-llm-digital-assistant/main/data/first_pages/nistspecialpublication800-145.pdf.txt]
+  quotes:
+    cloud: "Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g., networks, servers, storage, applications, and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction."
+    measured: "Typically this is done on a pay-per-use or charge-per-use basis."
+    elasticity: "Capabilities can be elastically provisioned and released, in some cases automatically, to scale rapidly outward and inward commensurate with demand."
+    saas: "The capability provided to the consumer is to use the provider's applications running on a cloud infrastructure. ... The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, storage, or even individual application capabilities, with the possible exception of limited user-specific application configuration settings."
+    paas: "The capability provided to the consumer is to deploy onto the cloud infrastructure consumer-created or acquired applications ... The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, or storage, but has control over the deployed applications"
+    iaas: "The capability provided to the consumer is to provision processing, storage, networks, and other fundamental computing resources where the consumer is able to deploy and run arbitrary software, which can include operating systems and applications."
+    private: "The cloud infrastructure is provisioned for exclusive use by a single organization ... it may exist on or off premises."
+    public: "The cloud infrastructure is provisioned for open use by the general public."
+    hybrid: "The cloud infrastructure is a composition of two or more distinct cloud infrastructures (private, community, or public) that remain unique entities"
+  mapping: "NIST names four deployment models (private, community, public, hybrid). Tech+ names three (on premises, cloud, hybrid). Tech+ 'cloud' is close to NIST 'public'. NIST's hybrid joins clouds; Tech+ 'hybrid' is usually on premises plus cloud, which the slide uses."
+
+who_manages:
+  status: confirmed
+  bib_key: ms_shared
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/security/fundamentals/shared-responsibility.md]
+  table:   # Microsoft's rows, on premises / IaaS / PaaS / SaaS
+    "Customer data": [Customer, Customer, Customer, Customer]
+    "Applications": [Customer, Customer, Shared, Shared]
+    "Operating system": [Customer, Customer, Microsoft, Microsoft]
+    "Physical hosts": [Customer, Microsoft, Microsoft, Microsoft]
+    "Physical datacenter": [Customer, Microsoft, Microsoft, Microsoft]
+  quote: "For all cloud deployment types, you own your data and identities."
+  note: "The slide's picture simplifies 'Shared' to one side; the reading says so."
+
+examples:   # December 2026
+  saas: {names: [Microsoft 365, Google Docs, web mail], bib_keys: [ms_shared, ms_cmu_virt, nist_800_145]}
+  paas: {names: [Azure App Service, Google App Engine], bib_keys: [ms_shared, ms_appservice, ms_cmu_virt]}
+  iaas: {names: [Amazon EC2, Azure Virtual Machines], bib_keys: [aws_ec2, ms_shared]}
+
+patching:
+  status: confirmed
+  bib_key: ms_azvm
+  source_urls: [https://raw.githubusercontent.com/MicrosoftDocs/learn/main/learn-pr/wwl-azure/describe-azure-compute-networking-services/includes/2-virtual-machines.md]
+  quote: "As an IaaS service, you still manage patching, updates, and configuration inside the VM."
+
+resize:
+  status: confirmed
+  bib_key: aws_ec2_resize
+  source_urls: [https://raw.githubusercontent.com/awsdocs/amazon-ec2-user-guide/master/doc_source/ec2-instance-resize.md]
+  quote: "When you change the instance type, you'll start paying the rate of the new instance type."
+
+unverified:
+  - "DaaS: the name is from CompTIA's acronym list; no provider's page was opened for the definition."
+  - "'With SaaS, the provider moves you to the new version': follows from NIST's definition, but no page states it in those words."
+  - "'Minutes' to resize rented capacity: no page gave a time. The slide says 'when you need it'; the game's log says 'in minutes'."
+  - "Prices: no dated real example was opened, so the ratios of the game's prices were not checked against one."

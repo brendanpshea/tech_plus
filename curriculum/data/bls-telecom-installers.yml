@@ -1,0 +1,18 @@
+# BLS Occupational Outlook Handbook: Telecommunications Technicians (Lecture 11 career slide).
+# bls.gov is blocked from the drafting session. Read 2026-12-27 in a saved copy of the page's HTML at
+#   https://raw.githubusercontent.com/karpathy/jobs/HEAD/html/telecommunications-equipment-installers-and-repairers-except-line-installers.html
+#   (the copy's citation line says "visited February 02, 2026").
+# RE-CHECK: this is the 2024-34 edition. The course's other careers use the 2025-35 edition, so a newer
+#   page very likely exists.
+source: https://www.bls.gov/ooh/installation-maintenance-and-repair/telecommunications-equipment-installers-and-repairers-except-line-installers.htm
+accessed: 2026-12-27
+page_last_modified: "August 28, 2025"
+occupation:
+  title: "Telecommunications Technicians"   # the outline has the page's older name
+  median_pay_annual: "$64,310 per year"      # 2024 Median Pay
+  median_pay_equipment_installers: "$62,630" # "Telecommunications equipment installers and repairers, except line installers"
+  growth_statement: "Overall employment of telecommunications technicians is projected to decline 3 percent from 2024 to 2034."
+  annual_openings_statement: "about 23,200 openings for telecommunications technicians are projected each year, on average, over the decade"
+  education: "Telecommunications technicians typically need at least a high school diploma or equivalent to enter the occupation. ... These workers also receive on-the-job training."
+  duties: "They set up and fix different types of devices or equipment that carry communications signals, such as internet routers and fiber optic lines."
+  color_vision: "Telecom technicians work with color-coded wires, and they must be able to tell them apart."

@@ -1,0 +1,74 @@
+# Sizes of network, and the two networking models
+#   for Lecture 10, "How Networks Communicate" (slides 7, 10, and 11).
+# Prepared 2026-12-27. Conventions as in curriculum/data/os-basics.yml:
+#   confirmed  = the quote was read in the source, opened on 2026-12-27
+#   computed   = worked out from confirmed items; the reasoning is shown
+#   unverified = not checked against a source; not stated as fact in the lecture
+# `source` is a key in refs.bib, which holds the URL and says where a copy was read.
+# RFC text was read from the copies in github.com/mnot/rfc-refs (rfc-editor.org and
+# ietf.org are not reachable from this session). Microsoft Learn pages were read from
+# their source files in the MicrosoftDocs repositories. Web search was used only to find
+# pages. Downloads are in build/downloads/l10/ (not tracked).
+
+protocol:
+  claim: "A protocol is the rules two computers follow to exchange messages."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "A formal description of message formats and the rules two computers must follow to exchange those messages."}
+  lecture_use: "Slide 7."
+
+packet:
+  claim: "A packet is the unit of data sent across a network."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "The unit of data sent across a network."}
+  lecture_use: "Slide 8."
+
+lan:
+  claim: "A LAN covers a small area."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "A data network intended to serve an area of only a few square kilometers or less."}
+  lecture_use: "Slide 10."
+
+man:
+  claim: "A MAN covers about a city."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "A data network intended to serve an area approximating that of a large city."}
+  lecture_use: "Slide 10."
+
+wan:
+  claim: "A WAN covers a large geographic area."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "which covers a large geographic area"}
+  lecture_use: "Slide 10."
+
+client_server:
+  claim: "A client requests a service; a server provides it."
+  status: confirmed
+  source: [rfc1983]
+  quotes:
+    - {source: rfc1983, text: "A computer system or process that requests a service of another computer system or process."}
+    - {source: rfc1983, text: "A provider of resources (e.g. file servers and name servers)."}
+  lecture_use: "Slide 11."
+
+p2p:
+  claim: "In a peer-to-peer system, each part both provides and requests services. Many real systems are a mix."
+  status: confirmed
+  source: [rfc5694]
+  quotes:
+    - {source: rfc5694, text: "The elements in the system both provide services to other elements and request services from other elements."}
+    - {source: rfc5694, text: "somewhere in between a pure P2P system and a centralized one"}
+  lecture_use: "Slide 11."
+
+unverified:
+  - "PAN: no standards body's definition was opened. The slide's 'around one person' is the course's wording; the expansion is CompTIA's acronym list."
+  - "'WAN links are rented from a provider' and 'the internet is the largest WAN' (plan): no source opened. Cut."
+  - "'Some calls and games' as peer-to-peer examples (plan): not sourced. Cut; the slide's example is two laptops sharing a file directly."
