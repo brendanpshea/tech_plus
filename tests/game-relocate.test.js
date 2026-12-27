@@ -92,6 +92,15 @@ test("one copy is not a backup: data on premises with no second copy always cost
   });
 });
 
+test("the owner's hours matter: most codes have a plan that loses no work, stays in budget, and still takes too long", () => {
+  let matter = 0;
+  for (let i = 0; i < 20; i++) {
+    const scn = R.newScenario(`HR${10 + i}`);
+    if (R.SETUPS.some((s) => { const t = R.finish(scn, s); return t.ran && !t.problems.length && !t.overBudget && t.overHours; })) matter++;
+  }
+  assert.ok(matter >= 16, `only ${matter} of 20 codes`);
+});
+
 test("a run over budget names the biggest lines of the bill; over the hours, where they went", () => {
   games.slice(0, 30).forEach(({ scn }) => {
     const big = R.play(scn, { files: "nasL", email: "guest", accounts: "guest", web: "paas", host: "large", copy: true }, [], ideal);

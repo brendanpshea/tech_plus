@@ -24,6 +24,7 @@
   const Play = inNode ? require("./play.js") : window.CoursePlay;
 
   const KIND = "helpdesk";
+  const FIRST_LECTURE = 6; // where Help Desk is first played
   const CALLS = 3;          // calls in a shift
   const UNDO_MINUTES = 3;   // a fix that didn't work has to be undone: change one thing at a time
   const WRONG_NOTE_MINUTES = 3;
@@ -217,13 +218,25 @@
 
   // ---- A shift: which calls come in, drawn from the game code ----
 
+  // The tickets a page may use: its own lecture's and earlier ones, never a later one's.
+  const ticketsFor = (tickets, lecture) => tickets.filter((t) => t.lecture <= lecture);
+
+  // The order the tickets come up in. Where only some of the tickets fit in the shift, the
+  // page's own lecture always has a call.
+  function ticketOrder(r, tickets, calls, lecture) {
+    const own = tickets.filter((t) => t.lecture === lecture);
+    if (!own.length || tickets.length <= calls || own.length === tickets.length) return r.shuffle(tickets);
+    const earlier = r.shuffle(tickets.filter((t) => t.lecture !== lecture));
+    return r.shuffle([...r.shuffle(own), ...earlier].slice(0, calls));
+  }
+
   // CALLS draws, each { ticket, cause, residual, theories, notes }. No fault comes twice,
   // and tickets repeat only when there are fewer tickets than calls.
-  function drawCalls(code, tickets, count) {
+  function drawCalls(code, tickets, count, lecture) {
     const r = Play.rng(KIND, code, "calls");
     const used = {};
     const draws = [];
-    const order = r.shuffle(tickets);
+    const order = ticketOrder(r, tickets, count || CALLS, lecture);
     for (let i = 0; i < (count || CALLS); i++) {
       const ticket = order[i % order.length];
       const left = ticket.causes.filter((c) => !(used[ticket.id] || []).includes(c.id));
@@ -346,7 +359,7 @@
 
   const logic = {
     KIND, CALLS, UNDO_MINUTES, WRONG_NOTE_MINUTES, STAR_SLACK, CAST, STEP_LINES,
-    answerFor, findingFor, par, guessMinutes, audit, drawCalls, newCall, act, report, packScore, describeScore,
+    answerFor, findingFor, par, guessMinutes, audit, drawCalls, ticketsFor, newCall, act, report, packScore, describeScore,
   };
 
   if (inNode) {
@@ -361,14 +374,19 @@
   const mins = (n) => (n === 1 ? "1 minute" : `${n} minutes`);
   const cost = (n) => `${n} min`; // on a button
 
-  function build(box, tickets) {
+  // Lecture 6 has the first Help Desk page; a later one says which it is, lecture="7".
+  function build(box, all) {
+    const lecture = Number(box.dataset.lecture) || FIRST_LECTURE;
+    const tickets = ticketsFor(all, lecture);
+    // Each page's completion codes are its own, so one page's code can't be handed in for another's.
+    const kind = lecture === FIRST_LECTURE ? KIND : `${KIND}-${lecture}`;
     const { element } = Play;
     const root = box.dataset.root || "";
     let shift = null; // { code, draws, index, call, reports }
 
     box.addEventListener("keydown", (e) => e.stopPropagation());
 
-    const controls = Play.codeControls(KIND, { onStart: start, describe: describeScore });
+    const controls = Play.codeControls(kind, { onStart: start, describe: describeScore });
     const callStat = element("span", { class: "game-stat" });
     const clock = element("span", { class: "game-stat hd-clock" });
     const bar = element("div", { class: "lab-bar" }, [
@@ -387,7 +405,7 @@
     const ticketNow = () => tickets.find((t) => t.id === shift.call.ticket);
 
     function start(code) {
-      const draws = drawCalls(code, tickets);
+      const draws = drawCalls(code, tickets, CALLS, lecture);
       shift = { code: Play.normalizeCode(code), draws, index: 0, call: newCall(draws[0]), reports: [] };
       render();
     }
@@ -484,7 +502,7 @@
           element("p", {}, [element("span", { class: "lab-ok", text: "✓ Shift over. " }),
             element("span", { text: `${starTotal} of ${shift.draws.length * 3} stars, ${mins(total)} on the clock. A new game brings new faults.` })]),
           element("p", {}, [element("span", { text: "Completion code: " }),
-            element("strong", { class: "game-done-code", text: Play.completionCode(KIND, shift.code, packScore(starTotal, total)) })]),
+            element("strong", { class: "game-done-code", text: Play.completionCode(kind, shift.code, packScore(starTotal, total)) })]),
           element("p", { class: "game-end-buttons" }, [again, same]),
         ]));
       }

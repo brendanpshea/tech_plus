@@ -408,10 +408,12 @@ third glossary slide). What changed from the table above, and why:
 - **Slide 32:** the Bureau of Labor Statistics figures come from
   `curriculum/data/bls-computer-it-occupations.yml` (accessed 2026-10-22); bls.gov could
   not be reached to re-check them. "What they do" has no source.
-- **Not built:** the Help Desk ticket "My laptop got very slow" (it belongs in
-  `theme/games/helpdesk-tickets.js`, which was being edited by other work) and the
-  reading-only Help Desk game that would use it; problem set 4's first half (it lives in
-  the LotRD repository).
+- **Built 2026-12-27:** the Help Desk ticket "My laptop got very slow" and the reading-only
+  Help Desk game that uses it (`lecture="7"`). Its causes differ from the design above,
+  because the lecture does not say that a full drive, an update, or a long time without a
+  restart slows a computer: a new app that starts at sign-in, an app keeping the CPU busy,
+  another account still signed in, too many apps open, a frozen app, and an app doing a
+  long job. Problem set 4's first half lives in the LotRD repository.
 - **Images:** G1 to G3 are prompts in `images/sheets/s11-l07-scenes.md`; the title slide
   uses the Steward sprite meanwhile, and slides 23 and 32 have no art.
 

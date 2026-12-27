@@ -83,8 +83,59 @@
     binary: { read: digits(/^[01]+$/, 2, /^0b/), hint: "Type a binary number, using only 0s and 1s.", show: (n) => n.toString(2) },
     hex: { read: digits(/^[0-9a-f]+$/, 16, /^0x/), hint: "Type hex digits: 0 to 9 and A to F.", show: (n) => n.toString(16).toUpperCase() },
   };
+  // Lecture 8's path, as typed. Spaces around separators and quotes around the whole path
+  // don't matter; capitals don't matter on Windows, and do on Linux. A path with the other
+  // system's separator anywhere in it reads as written all with that separator. A separator
+  // at the end is kept: after a file's name it is not harmless.
+  function readPath(text, os) {
+    let s = String(text || "").trim().replace(/^(["'`])(.*)\1$/, "$2").trim().replace(/\s*([\\/])\s*/g, "$1");
+    if (!s) return null;
+    const [right, wrong] = os === "Windows" ? ["\\", "/"] : ["/", "\\"];
+    if (s.includes(wrong)) s = s.split(right).join(wrong);
+    return os === "Windows" ? s.toLowerCase() : s;
+  }
+  FORMS.path = {
+    read(text, problem) {
+      const typed = readPath(text, problem.os);
+      if (typed === null) return null;
+      // "folder" questions: the folder's name, or its whole path, with or without a last separator.
+      if (problem.same && problem.same.includes(typed)) return problem.answer;
+      // Linux only: right apart from the capital letters.
+      if (problem.os !== "Windows" && typed !== problem.answer && typed.toLowerCase() === problem.answer.toLowerCase()) return `case:${problem.answer}`;
+      return typed;
+    },
+    hint: "Type the path or the name.",
+  };
+  // A list of people's names: any order, any capitals, with commas, spaces, or "and".
+  // A word that is not a name in the problem is asked about again, not marked wrong.
+  const nameList = (names) => [...new Set(names.map((n) => n.toLowerCase()))].sort().join(",");
+  FORMS.names = {
+    read(text, problem) {
+      let typed = String(text || "").toLowerCase();
+      let group = false;
+      problem.groups.forEach((name) => {
+        const found = typed.split(name.toLowerCase());
+        if (found.length > 1) { group = true; typed = found.join(" "); }
+      });
+      const words = typed.split(/(?:[\s,;.&+]|\band\b)+/).filter(Boolean);
+      if (group) return "group";
+      if (!words.length || words.some((w) => !problem.people.some((p) => p.toLowerCase() === w))) return null;
+      return nameList(words);
+    },
+    hint: "Type names from this problem, with commas between them.",
+  };
+  // Dollars and cents, matched to the cent. The value is in cents.
+  FORMS.money = {
+    read(text) {
+      const tidy = String(text || "").replace(/\s/g, "").replace(/^\$/, "").replace(/dollars$/i, "");
+      if (!commasOk(tidy)) return null;
+      const plain = tidy.replace(/,/g, "");
+      return /^\d+(\.\d{1,2})?$/.test(plain) ? Math.round(Number(plain) * 100) : null;
+    },
+    hint: "Type an amount in dollars and cents, such as 12.50.",
+  };
   const DECIMAL_HINT = "Type a number, such as 2,500 or 0.75.";
-  const hintFor = (problem) => (FORMS[problem.form] || { hint: DECIMAL_HINT }).hint;
+  const hintFor = (problem) => problem.hint || (FORMS[problem.form] || { hint: DECIMAL_HINT }).hint;
 
   const PROBLEMS = {
     // ==== Lecture 2: number systems ====
@@ -547,6 +598,254 @@
         };
       },
     },
+
+    // ==== Lecture 8: files and processes ====
+
+    // Lecture 8, "How to read a path": start at the drive or root, each separator means
+    // "go into this folder", the last part is the file. One form draws a tree and asks for
+    // the file's full path; the other gives a path and asks for the folder the file is in.
+    path: {
+      title: "Practice: paths",
+      make(r) {
+        const windows = r.chance(0.5);
+        const os = windows ? "Windows" : "Linux";
+        const sep = windows ? "\\" : "/";
+        const [person, other] = r.shuffle(["Ada", "Ben", "Maya", "Omar", "Priya", "Sam", "Mina", "Noor"])
+          .map((name) => (windows ? name : name.toLowerCase()));
+        // A folder, a folder with a name much like it, and a file for each.
+        const [wanted, sibling, stem, ext, kind, otherFile] = r.pick([
+          ["Essays", "Essays-old", "river", "docx", "a document", "poem.docx"],
+          ["Photos", "Photos-2025", "beach", "jpg", "a picture", "garden.jpg"],
+          ["Reports", "Report-drafts", "sales", "xlsx", "a spreadsheet", "costs.xlsx"],
+          ["Homework", "Homework-done", "fractions", "pdf", "pages laid out to print", "maps.pdf"],
+          ["Songs", "Songs-new", "drums", "mp3", "a sound file", "piano.mp3"],
+          ["Recipes", "Recipes-2", "soup", "txt", "plain text", "bread.txt"],
+          ["Invoices", "Invoices-paid", "march", "pdf", "pages laid out to print", "april.pdf"],
+        ]);
+        const above = r.chance(0.5) ? r.pick(["Documents", "Desktop", "Work", "School"]) : null;
+        const top = windows ? "Users" : "home";
+        const start = windows ? "C:" : "";
+        const file = `${stem}.${ext}`;
+        const folders = [top, person, ...(above ? [above] : []), wanted];
+        const join = (parts) => [start, ...parts].join(sep);
+        const full = join([...folders, file]);
+        const canon = (text) => readPath(text, os);
+        const startName = windows ? "the drive C:" : "the root /";
+        const notes = {
+          sep: windows
+            ? "Those are forward slashes. Windows puts a backslash \\ between the parts of a path."
+            : "Those are backslashes. Linux puts a forward slash / between the parts of a path.",
+          case: "On Linux, capital letters matter: Report and report are two different names. Copy each name exactly.",
+        };
+        const otherSep = (text) => canon(text.split(sep).join(windows ? "/" : "\\"));
+        const steps = [
+          ["Start", startName],
+          ["Go in", folders.join(", then ")],
+          ["Name", `${file}, ${kind}`],
+        ];
+        const problem = { form: "path", os, wide: true, unit: "", label: "Your answer" };
+
+        if (r.chance(0.3)) {
+          const parent = folders[folders.length - 2];
+          const folderPath = join(folders);
+          const up = join(folders.slice(0, -1));
+          const tooHigh = "That folder is one step too high. The folder the file is in is the last one before the file's name.";
+          return {
+            ...problem,
+            text: `A ${os} computer has a file at this path. What is the name of the folder the file is in?`,
+            path: full,
+            answer: canon(wanted),
+            same: [folderPath, folderPath + sep, wanted + sep].map(canon),
+            steps: [...steps, ["Folder", `${wanted}, the last folder before the file's name`]],
+            result: `The file is in the folder ${wanted}.`,
+            mistakes: [
+              [canon(file), "That is the file's name. The question asks for the folder that holds it."],
+              [canon(full), "That is the whole path to the file. Stop before the file's name."],
+              [canon(stem), "That is part of the file's name. The question asks for the folder that holds the file."],
+              [canon(parent), tooHigh], [canon(up), tooHigh], [canon(up + sep), tooHigh],
+              [canon(top), "That is the first folder on the way down. Keep going, to the last folder before the file's name."],
+              [otherSep(folderPath), notes.sep],
+              ...(windows ? [] : [[`case:${canon(wanted)}`, notes.case]]),
+            ],
+          };
+        }
+
+        const folder = (name, children) => ({ name, folder: true, children });
+        const leaf = (name) => ({ name, folder: false, children: [] });
+        const pair = [folder(wanted, r.shuffle([leaf(file), leaf(r.chance(0.5) ? "notes.txt" : "list.csv")])), folder(sibling, [leaf(otherFile)])];
+        const mine = above ? [folder(above, pair)] : pair;
+        const tree = folder(windows ? "C:" : "/", [folder(top, [
+          folder(person, mine),
+          folder(other, [folder("Music", [leaf("song.mp3")])]),
+        ])]);
+        const noStart = "The start is missing. A full path begins at " + startName + (windows ? "." : ", so its first character is /.");
+        const stops = "Your path stops at the folder. The last part of a file's path is the file's name.";
+        const bare = [...folders, file].join(sep);
+        return {
+          ...problem,
+          text: `This is the folder tree of a ${os} computer. Write the full path of the file ${file}.`,
+          tree,
+          answer: canon(full),
+          steps: [...steps, ["Write it", full]],
+          result: `${full} is the full path.`,
+          mistakes: [
+            [canon(bare), noStart],
+            ...(windows ? [[canon(sep + bare), noStart]] : []),
+            [otherSep(full), notes.sep],
+            [canon(join(folders)), stops], [canon(join(folders) + sep), stops],
+            [canon(join([...folders, stem])), `The extension is missing. A file's name includes the dot and what follows it, here .${ext}.`],
+            [canon(join([...folders.slice(0, -1), sibling, file])), `Your path goes into ${sibling}. The file is in ${wanted}, a different folder with a similar name.`],
+            ...(windows ? [] : [[`case:${canon(full)}`, notes.case]]),
+          ],
+        };
+      },
+    },
+
+    // Lecture 8, "How to read a permissions list": the person's own entry, then every group
+    // they belong to, then what those allow; not listed means no access; on Windows a deny
+    // wins. The question is always who may change it (write), and names are typed.
+    perms: {
+      title: "Practice: a permissions list",
+      make(r) {
+        for (;;) {
+          const people = r.shuffle(["Ada", "Ben", "Maya", "Omar", "Priya", "Leo", "Sam", "Mina", "Noor", "Jon"]).slice(0, 5);
+          const [what, groupNames] = r.pick([
+            ["the class project folder", ["Students", "Team 3"]],
+            ["the file budget.xlsx", ["Staff", "Accounts"]],
+            ["the file rota.docx", ["Volunteers", "Organizers"]],
+            ["the club's photo folder", ["Members", "Editors"]],
+            ["the Invoices folder", ["Office", "Accounts"]],
+          ]);
+          const size = [r.int(3, 4), r.int(2, 3)];
+          const groups = groupNames.map((name, i) => ({ name, members: r.shuffle(people).slice(0, size[i]) }));
+          const hard = r.chance(0.5);
+          const [readers, writers] = groups;
+          const own = r.pick(people);
+          const entries = [
+            { who: readers.name, group: true, read: true, write: "no" },
+            { who: writers.name, group: true, read: true, write: "yes" },
+            { who: own, group: false, read: true, write: "yes" },
+          ];
+          const denied = hard ? r.pick(writers.members) : null;
+          if (hard) {
+            if (denied === own) continue;
+            entries.push({ who: denied, group: false, read: false, write: "deny" });
+          } else if (r.chance(0.6)) {
+            entries.push({ who: r.pick(people.filter((p) => p !== own)), group: false, read: true, write: "no" });
+          }
+          const entriesFor = (p, withGroups) => entries.filter((e) => (e.group
+            ? withGroups && groups.find((g) => g.name === e.who).members.includes(p)
+            : e.who === p));
+          const may = (p) => entriesFor(p, true).some((e) => e.write === "yes") && p !== denied;
+          const answer = people.filter(may);
+          const direct = people.filter((p) => entriesFor(p, false).some((e) => e.write === "yes"));
+          const readersAll = people.filter((p) => entriesFor(p, true).some((e) => e.read));
+          const noDeny = hard ? people.filter((p) => may(p) || p === denied) : null;
+          const sets = [answer, direct, readersAll, ...(hard ? [noDeny] : [])].map(nameList);
+          if (answer.length < 2 || answer.length > 3 || new Set(sets).size !== sets.length) continue;
+
+          const list = (names) => names.join(", ");
+          const said = `${answer.slice(0, -1).join(", ")} and ${answer[answer.length - 1]}`;
+          const allows = (e) => (e.write === "deny" ? "write denied" : e.write === "yes" ? "read and write" : "read only");
+          const ownEntries = entries.filter((e) => !e.group);
+          const steps = [
+            ["Find each person's own entry", ownEntries.map((e) => `${e.who}: ${allows(e)}`).join("; ")],
+            ["Add every group they belong to", groups.map((g) => `${g.name} (${list(g.members)}): ${allows(entries.find((e) => e.group && e.who === g.name))}`).join("; ")],
+            ["Read what they allow", `${hard ? `${denied}'s deny beats ${writers.name}. ` : ""}No write from any entry means no change.`],
+            ["Answer", `${said} may change it`],
+          ];
+          return {
+            text: `On a Windows computer, who may change ${what}? Type every name.`,
+            table: entries,
+            groupList: groups,
+            people,
+            groups: groupNames,
+            form: "names", wide: true, unit: "", label: "Names of everyone who may change it",
+            answer: nameList(answer),
+            steps,
+            result: `${said} may change it.`,
+            mistakes: [
+              [nameList(direct), "That counts only the people with their own entry. Add every group each person belongs to."],
+              [nameList(readersAll), "That is everyone who may read it. To change it, a person needs write."],
+              ...(hard ? [[nameList(noDeny), `${denied} is in a group that may write, but ${denied}'s own entry says deny. On Windows, a deny wins.`]] : []),
+              ["group", "Type the names of people, not of groups. Look at who is in each group."],
+            ],
+          };
+        }
+      },
+    },
+
+    // ==== Lecture 9: applications and licensing ====
+
+    // Lecture 9, "How to work out the break-even point": same unit, divide, round up, check
+    // the month before. The division is never near a whole number. The other form asks for
+    // the difference in total cost after some years.
+    breakeven: {
+      title: "Practice: once, or every month?",
+      make(r) {
+        const thing = r.pick(["A drawing program", "A photo editor", "A music program", "An office suite", "A video editor", "A planning app"]);
+        let price, cents, raw;
+        do {
+          price = r.int(8, 40) * 5 - (r.chance(0.5) ? 1 : 0);
+          cents = r.int(3, 12) * 100 + r.pick([49, 99]);
+          raw = (price * 100) / cents;
+        } while (raw < 9 || raw > 38 || raw % 1 < 0.1 || raw % 1 > 0.9);
+        const month = Math.floor(raw) + 1;
+        const money = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+        const yearly = cents * 10;
+        const monthly = money(cents);
+        const once = money(price * 100);
+
+        if (r.chance(0.3)) {
+          const years = r.int(4, 6);
+          const months = years * 12;
+          const total = cents * months;
+          const answer = total - price * 100;
+          return {
+            text: `${thing} costs ${once} once, or ${monthly} a month. The prices stay the same. After ${years} years, how much more has the subscription cost in total than the one-time purchase?`,
+            form: "money", unit: "dollars", answer,
+            steps: [
+              ["Same unit", `${years} years = ${years} × 12 = ${months} months`],
+              ["Subscription total", `${months} × ${monthly} = ${money(total)}`],
+              ["Take away the one-time price", `${money(total)} − ${once} = ${money(answer)}`],
+              ["Left out", "a new major version, support, cloud storage"],
+            ],
+            result: `The subscription has cost ${money(answer)} more.`,
+            mistakes: [
+              [total, "That is the subscription's total. The question asks how much more it is, so take away the one-time price."],
+              [Math.abs(cents * years - price * 100), "That counts one payment for each year. The price is for each month: there are 12 months in a year."],
+              [Math.abs(cents * 12 - price * 100), `That is for one year only. Count all ${years} years.`],
+            ],
+          };
+        }
+
+        const other = "That divides by the yearly price, so it counts years. Use the monthly price: both must be in months.";
+        const before = month - 1;
+        const times = (price * cents) / 100;
+        const multiplied = "That multiplies the two prices. Divide the one-time price by the monthly price.";
+        return {
+          text: `${thing} costs ${once} once. The subscription is ${monthly} a month, or ${money(yearly)} a year. If you pay by the month, in which month has the subscription first cost more than the one-time price?`,
+          form: "whole", unit: "", label: "The month number", hint: "Type the month as a whole number.",
+          answer: month,
+          steps: [
+            ["Same unit", `${once} once; ${monthly} each month`],
+            ["Divide", `${price} ÷ ${(cents / 100).toFixed(2)} = ${raw.toFixed(1)} months`],
+            ["Round up", `month ${month}: ${month} × ${monthly} = ${money(month * cents)}, more than ${once}`],
+            ["Check the month before", `month ${before}: ${before} × ${monthly} = ${money(before * cents)}, still less`],
+            ["Left out", "a new major version, support, cloud storage"],
+          ],
+          result: `Month ${month}.`,
+          mistakes: distinct([
+            [before, `That rounds down. In month ${before} the subscription has cost ${money(before * cents)}, still less than ${once}. Round up.`],
+            [Math.ceil((price * 100) / yearly), other],
+            [Math.floor((price * 100) / yearly), other],
+            [Math.round(times), multiplied],
+            [Math.floor(times), multiplied],
+            [Math.ceil(times), multiplied],
+          ]),
+        };
+      },
+    },
   };
 
   // Problem number n for a code. The same code and number always give the same problem.
@@ -575,7 +874,7 @@
 
   // { ok, value, note }: note names the likely mistake when the answer matches one.
   function grade(problem, text) {
-    const value = (FORMS[problem.form] || { read: readNumber }).read(text);
+    const value = (FORMS[problem.form] || { read: readNumber }).read(text, problem);
     if (value === null) return { ok: false, value: null, note: "" };
     if (same(problem, value, problem.answer)) return { ok: true, value, note: "" };
     const mistake = problem.mistakes.find(([wrong]) => same(problem, value, wrong));
@@ -586,6 +885,40 @@
   const streakAfter = (streak, ok) => (ok ? streak + 1 : 0);
 
   // ---- DOM ----
+
+  // What a problem shows under its question: a folder tree, a path, or a permissions list.
+  function drawFigure(problem) {
+    const { element } = Play;
+    if (problem.tree) {
+      // Nested lists, so a screen reader hears the levels; each item says what it is.
+      const item = (node, depth) => {
+        const kind = depth === 0 ? (node.name === "/" ? "root" : "drive") : node.folder ? "folder" : "file";
+        const line = element("span", { class: `practice-${node.folder ? "folder" : "file"}` }, [
+          element("span", { class: "practice-sr", text: `${kind} ` }),
+          element("span", { text: node.name }),
+          depth === 0 ? element("span", { class: "lab-muted", "aria-hidden": "true", text: ` (${kind})` }) : ""]);
+        const parts = [line];
+        if (node.children.length) parts.push(element("ul", {}, node.children.map((c) => item(c, depth + 1))));
+        return element("li", {}, parts);
+      };
+      return element("ul", { class: "practice-tree", "aria-label": "Folder tree" }, [item(problem.tree, 0)]);
+    }
+    if (problem.path) return element("p", {}, [element("code", { class: "practice-path", text: problem.path })]);
+    if (problem.table) {
+      const cell = (text, head, scope) => element(head ? "th" : "td",
+        { text, ...(scope ? { scope } : {}), ...(text === "Deny" ? { class: "lab-bad" } : {}) });
+      const row = (cells, header) => element("tr", {}, cells.map((text, i) => cell(text, header || i === 0, header ? "col" : i === 0 ? "row" : "")));
+      return element("div", { class: "practice-perms" }, [
+        element("table", { class: "practice-list", "aria-label": "Permissions list" }, [
+          element("thead", {}, [row(["Who", "Read", "Write"], true)]),
+          element("tbody", {}, problem.table.map((e) => row([
+            `${e.who} (${e.group ? "group" : "user"})`, e.read ? "yes" : "no", e.write === "deny" ? "Deny" : e.write])))]),
+        element("div", {}, [
+          element("p", { class: "practice-groups-title", text: "Who is in each group" }),
+          element("ul", { class: "practice-groups" }, problem.groupList.map((g) => element("li", { text: `${g.name}: ${g.members.join(", ")}` })))])]);
+    }
+    return null;
+  }
 
   function build(box) {
     const { element } = Play;
@@ -606,7 +939,8 @@
     const bar = element("div", { class: "lab-bar" }, [
       element("p", { class: "lab-title", text: spec.title }), run, fresh]);
     const ask = element("p", { class: "practice-ask" });
-    const input = element("input", { type: "text", inputmode: "decimal", class: "game-code-input practice-input", autocomplete: "off" });
+    const figure = element("div", { class: "practice-figure" });
+    const input = element("input", { type: "text", inputmode: "decimal", class: "game-code-input practice-input", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
     const unit = element("span", { class: "practice-unit" });
     const check = element("button", { type: "button", class: "lab-primary", text: "Check" });
     const row = element("div", { class: "practice-row" }, [input, unit, check]);
@@ -638,9 +972,13 @@
       run.textContent = `In a row: ${Math.min(streak, GOAL)} of ${GOAL}${streak >= GOAL ? " ✓" : ""}`;
       run.className = "game-stat practice-run" + (streak >= GOAL ? " lab-ok" : "");
       ask.textContent = problem.text;
+      const drawn = drawFigure(problem);
+      figure.replaceChildren(...(drawn ? [drawn] : []));
+      figure.hidden = !drawn;
       unit.textContent = problem.unit;
-      input.setAttribute("aria-label", `Your answer, in ${problem.unit}`);
-      input.setAttribute("inputmode", problem.form && problem.form !== "whole" ? "text" : "decimal");
+      input.setAttribute("aria-label", problem.label || `Your answer, in ${problem.unit}`);
+      input.classList.toggle("practice-wide", !!problem.wide);
+      input.setAttribute("inputmode", problem.form && !["whole", "money"].includes(problem.form) ? "text" : "decimal");
       input.disabled = !!result;
       check.disabled = !!result;
       if (!result) {
@@ -662,7 +1000,7 @@
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     fresh.addEventListener("click", next);
 
-    box.replaceChildren(bar, ask, row, status);
+    box.replaceChildren(bar, ask, figure, row, status);
     render();
   }
 

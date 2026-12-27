@@ -350,17 +350,8 @@ D.  The subscription keeps working until its next major version
 
 ## Your turn
 
-<!-- TODO: the plan calls for ::: {.game kind="practice" problem="breakeven"} here, so that each
-student gets their own prices. PROBLEMS.breakeven does not exist yet in theme/games/practice.js,
-so this slide uses one fixed problem with its answer on a click. -->
-
-A program costs **\$150** once, or **\$6.49** a month.
-
-In which month has the subscription first cost more than the one-time price? Write your answer down first.
-
-. . .
-
-**Month 24.** 150 ÷ 6.49 = 23.1, so round up: 24 × \$6.49 = \$155.76. Month 23 gives \$149.27, still less than \$150; rounding *down* is the most common mistake.
+::: {.game kind="practice" problem="breakeven"}
+:::
 
 ## Check your understanding {.check .reading-only}
 

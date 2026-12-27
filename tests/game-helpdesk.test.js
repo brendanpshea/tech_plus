@@ -137,6 +137,24 @@ test("a code draws the same three calls every time, and no fault twice", () => {
   });
 });
 
+test("a page draws only its own lecture's tickets and earlier ones, and always one of its own", () => {
+  const lectureOf = (id) => TICKETS.find((t) => t.id === id).lecture;
+  for (const lecture of [6, 7, 8]) {
+    const pool = H.ticketsFor(TICKETS, lecture);
+    for (let i = 0; i < 300; i++) {
+      const calls = H.drawCalls(Play.seedToCode(i * 97 + 3), pool, 3, lecture).map((d) => lectureOf(d.ticket));
+      assert.equal(calls.length, 3);
+      assert.ok(calls.every((n) => n <= lecture), `lecture ${lecture}: ${calls}`);
+      assert.ok(calls.includes(lecture), `lecture ${lecture}: ${calls}`);
+    }
+  }
+});
+
+test("Lecture 6's page still draws the calls it drew before later tickets were added", () => {
+  const first = TICKETS.filter((t) => t.lecture === 6);
+  assert.deepEqual(H.drawCalls("K7QF", H.ticketsFor(TICKETS, 6), 3, 6), H.drawCalls("K7QF", first));
+});
+
 test("across codes, every cause comes up about equally often, in every position on the list", () => {
   const ticket = TICKETS[0];
   const first = {}, cause = {}, top = {};

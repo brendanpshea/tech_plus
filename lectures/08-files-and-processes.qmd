@@ -122,7 +122,10 @@ Pick a file you made or saved this week, on your own laptop, phone, or school ac
 2. Swap with a partner. They read your path back as a route: "Start at ..., go into ..., the file is ..."
 3. Check together: did the route end at a name with an extension?
 
-<!-- TODO practice "path": a practice problem with a drawn tree per student (plan, Interactive pieces) is not built yet. It belongs in theme/games/practice.js. -->
+## Practice: write the path
+
+::: {.game kind="practice" problem="path"}
+:::
 
 ## The extension says what kind of file it is
 
@@ -304,10 +307,13 @@ Microsoft defines a SID as "a unique value of variable length used to identify a
 :::
 ::::
 
-<!-- TODO practice "perms": a practice problem with a new list per student (plan, Interactive pieces) is not built yet. It belongs in theme/games/practice.js. -->
-
 ::: {.more}
 On Windows, a deny entry wins [@ms_aceorder]. Windows checks the entries one by one against "the user and the group accounts to which the user belongs" [@ms_dacl]. In its preferred order, deny entries come before allow entries, which "ensures that an access-denied ACE actually denies access" [@ms_aceorder]. (An ACE, access control entry, is one row of the list.) If no entry allows what you asked for, "access is implicitly denied" [@ms_dacl].
+:::
+
+## Practice: who may change it?
+
+::: {.game kind="practice" problem="perms"}
 :::
 
 ## Discuss {.prompt}
@@ -492,6 +498,13 @@ Which step comes first, and what is the obvious thing to check?
 The office's shared folder needs a clean-up. Plan it, run it, read the log, and plan again. Start in class (pairs may share a screen); finish at home and hand in the code for a clean drive.
 
 ::: {.game kind="tidy"}
+:::
+
+## Play: Help Desk {.reading-only}
+
+Three calls, and one of them is this lecture's. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk" lecture="8"}
 :::
 
 ## Career spotlight: network and computer systems administrators {.career}

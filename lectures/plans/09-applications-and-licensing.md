@@ -195,11 +195,10 @@ for the event list, the log, the score, the run counter, and the completion code
 per lecture, on slide 31, after all three procedures.
 
 *Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
-and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
-playtests by simulated readers: every star on the third plan for one (10 to 15 minutes);
-the other never found the last star, the lean plan, in seven tries (15 to 20 minutes). The
-catalog is 11 products with 10 facts each, which is too much to read before a first run.
-Before use: cut the catalog to about 6 products and say what the lean star needs. Cut from
+and on the unlinked page `prototypes.qmd`. It scores in stars, not points. The catalog
+is 6 products, and the game says what the lean star needs. After those changes, two
+first-time playtests by simulated readers: every star on the second plan for one; the other
+did not find the last star in six (8 to 15 minutes). Cut from
 the design: instant messaging, the short-budget renewal, yearly billing. Not on a slide
 yet: the file extensions .vsdx, .odg and .svg; support plans priced per person; one suite
 seat covering several kinds of work. Not yet timed with a real student.
@@ -398,11 +397,9 @@ why:
   No image: P26 is dropped (no copy with a clear license could be opened), P25 is needed.
 - **Slide 22:** open question 1 is settled by Microsoft's own wording: one product is
   both a "one-time purchase" and "perpetual use." An exam tip says so.
-- **Slides 23 to 25:** the method, then the worked example, then "Your turn." The
-  `breakeven` practice problem does not exist in `theme/games/practice.js` (not part of
-  this draft's files), so "Your turn" is one fixed problem ($150 or $6.49 a month,
-  month 24) with the answer on a click and a TODO comment. The reading-only check uses a
-  second fixed problem ($99 or $4.99, month 20). Prices are illustrative (open
+- **Slides 23 to 25:** the method, then the worked example, then "Your turn." "Your turn"
+  is the `breakeven` practice problem (built 2026-12-27). The reading-only check uses one
+  fixed problem ($99 or $4.99, month 20). Prices are illustrative (open
   question 5); no real price was reachable.
 - **Slide 26:** "keys are resold, shared, and generated" softened to "a key can be
   shared or copied"; the serial number is the course's gloss beside Microsoft's

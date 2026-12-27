@@ -428,6 +428,13 @@ Set up the office's shared computer, run the day, read the log, and try again. S
 ::: {.game kind="osday"}
 :::
 
+## Play: Help Desk {.reading-only}
+
+Three calls, and one of them is this lecture's. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk" lecture="7"}
+:::
+
 ## Career spotlight: software developers {.career}
 
 <!-- TODO image G3: a software developer at a desk with two monitors (images/sheets/s11-l07-scenes.md). No existing portrait fits, so the slide has no art for now. -->

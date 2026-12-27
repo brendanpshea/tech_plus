@@ -449,13 +449,13 @@ above, and why:
   packages. The slide says so, and D3 draws the measured bars (it does not draw the
   planned lossless/lossy picture). **`theme/games/tidy.js` treats `.docx` and `.xlsx` as
   files that shrink by 60%** (`SHRINKS`, `RULES.compress`); it needs the shrinking files
-  to be text (`.txt`, `.csv`) instead.
+  to be text (`.txt`, `.csv`) instead. (Fixed the same day: only `.txt`, `.csv`, and `.log`
+  files shrink in the game now.)
 - **Slide 5** says the answer comes in Part 3 (slide 23 sits there).
 - **Slide 9:** the worked example is a `.steps` table with the path written above it;
   the highlighted tree (`folder-tree-path.webp`) is in the reading.
-- **Slide 10:** `practice path` is not built (`theme/` was out of bounds for this
-  draft), so the slide is a paired exercise on each student's own file, which still
-  passes the "own answer" test. A TODO marks where the practice block goes.
+- **Slide 10:** a paired exercise on each student's own file. `practice path` has the next
+  slide.
 - **Slide 11:** a line for the game's renamed photo (a 3-megabyte "text" file among
   `IMG_` photos); the reasoning is in the reading.
 - **Slide 12:** macOS's forbidden characters cut (no source); the table says
@@ -466,8 +466,8 @@ above, and why:
   Windows' Encrypted File System is the sourced example.
 - **Slide 17:** the SID's example form cut; "renaming keeps permissions" is in the
   reading, worded as following from the SID.
-- **Slide 18:** `practice perms` is not built; the slide carries the worked example and
-  one fixed "Your turn" with the answer on a click. A TODO marks it.
+- **Slide 18:** the worked example and one fixed "Your turn" with the answer on a click.
+  `practice perms` has the next slide.
 - **Slide 21:** the update service became the time service (sourced); D6 names the
   print spooler and the time service.
 - **Slide 22:** Settings and backup dropped from the utilities (no source).
@@ -486,9 +486,11 @@ above, and why:
   `bls-computer-it-occupations.yml` (accessed 2026-10-22); bls.gov could not be reached
   to re-check them. "What they do" has no source.
 - **Glossary:** terms merged into 18 entries on three slides.
-- **Not built:** practice `path` and `perms`, and the Help Desk ticket "I can't open the
-  file my teacher sent" (all in `theme/games/`, outside this draft's reach), and the
-  reading-only Help Desk game that would use the ticket; problem set 4's second half.
+- **Built 2026-12-27:** practice `path` and `perms`, each on a slide of its own (so the
+  lecture has 42 slides); the Help Desk ticket "I can't open the file my teacher sent" and
+  the reading-only Help Desk game that uses it (`lecture="8"`). The shortcut cause became "the
+  file was moved", since shortcuts are not taught. `path` uses Windows and Linux, not macOS,
+  which ignores capitals by default.
 - **Images:** G1, G2 and a spare history tile are prompts in
   `images/sheets/s12-l08-scenes.md`. The title shows the Technician sprite and the
   career slide the stock server rack meanwhile; slide 25 has no art.

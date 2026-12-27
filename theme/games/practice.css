@@ -8,3 +8,27 @@
 .practice-run { margin-right: 0.3em; }
 .lab .practice-status { min-height: 2.6em; }
 .reveal .lab[data-kind="practice"] { margin: 0.2em 0; }
+
+/* Lecture 8: the folder tree, a path, the permissions list, and a long answer. */
+.lab .practice-input.practice-wide { width: 100%; max-width: 26em; box-sizing: border-box; }
+.practice-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lab ul.practice-tree, .lab .practice-tree ul,
+.reveal .lab ul.practice-tree, .reveal .lab .practice-tree ul { list-style: none; margin: 0; padding: 0; display: block; }
+.lab .practice-tree ul, .reveal .lab .practice-tree ul { margin-left: 0.45em; padding-left: 0.8em; border-left: 2px solid var(--calc-line); }
+.lab .practice-tree li, .reveal .lab .practice-tree li { margin: 0; line-height: 1.4; }
+.practice-folder, .practice-file { display: inline-block; overflow-wrap: anywhere; }
+.practice-folder { font-weight: 700; }
+/* Drawn marks, so a folder and a file look different without any read-out symbol. */
+.practice-folder::before { content: ""; display: inline-block; width: 0.95em; height: 0.65em; margin-right: 0.35em; background: var(--calc-accent); border-radius: 0 0.12em 0.12em 0.12em; box-shadow: 0 -0.15em 0 -0.02em var(--calc-accent); clip-path: none; }
+.practice-file::before { content: ""; display: inline-block; width: 0.55em; height: 0.75em; margin: 0 0.45em 0 0.2em; border: 2px solid var(--calc-muted); border-radius: 0.1em; vertical-align: -0.05em; }
+.practice-path { font-size: 1.05em; overflow-wrap: anywhere; white-space: normal; }
+.practice-perms { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em 2em; margin-bottom: 0.4em; }
+.lab table.practice-list, .reveal .lab table.practice-list { margin: 0; width: auto; border-collapse: collapse; }
+.lab .practice-list th, .lab .practice-list td,
+.reveal .lab .practice-list th, .reveal .lab .practice-list td { padding: 0.15em 0.7em; border: 1px solid var(--calc-line); text-align: left; }
+.lab .practice-list tbody th { font-weight: 400; }
+.lab .practice-groups-title, .reveal .lab .practice-groups-title { margin: 0; font-weight: 700; }
+.lab ul.practice-groups, .reveal .lab ul.practice-groups { margin: 0; padding-left: 1.1em; }
+.practice-figure { margin-bottom: 0.5em; }
+.lab[data-kind="practice"] .practice-status td { overflow-wrap: anywhere; }
+@media (max-width: 500px) { .lab[data-kind="practice"] .practice-status td:first-child { width: 28%; } }

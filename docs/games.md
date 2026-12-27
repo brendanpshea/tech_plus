@@ -12,9 +12,9 @@ their own time, and two students can share one screen in class.
 | Match the Color | 2 | `match` | `theme/games/match.js`, `tests/game-match.test.js` |
 | Build It for the Client | 4 | `build` | `theme/games/build.js`, `tests/game-build.test.js` |
 | The Cable Drawer | 5 | `cables` | `theme/games/cables.js`, `tests/game-cables.test.js` |
-| Practice (your own numbers) | 2, 3, 4, 5 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
+| Practice (your own numbers) | 2, 3, 4, 5, 6, 8, 9 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
-| Help Desk | 6 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
+| Help Desk | 6, 7, 8 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
 
 Put a game on a slide with `::: {.game kind="bigger"}` and a closing `:::`. The filter
 (`filters/codex.lua`) loads `theme/games/play.js` (shared), `theme/games/<kind>.js`, and
@@ -262,6 +262,9 @@ minutes. If it runs long, cut a decision; do not make the decisions easier.
 
 A ticket is one object in `theme/games/helpdesk-tickets.js`. The first ticket there, the
 monitor that says "No signal", is the format example: its comments say what each part is for.
+A page uses only the tickets of its own lecture and earlier ones, and one of its three calls
+is always its own lecture's: `::: {.game kind="helpdesk" lecture="7"}`. Without `lecture` it
+is Lecture 6's page. Each page's completion codes are its own.
 
 **Work only from the lecture.** Every cause, check, and fix must be something the
 ticket's lecture (or an earlier one) teaches. Read the lecture's `.qmd` first, and use its

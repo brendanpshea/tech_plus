@@ -276,6 +276,180 @@
         callbackMinutes: 15,
       },
     },
+
+    // Lecture 7: the slow laptop. Three pairs: something new was added, someone else used
+    // the laptop, or neither.
+    {
+      id: "slow-laptop",
+      lecture: 7,
+      title: "Very slow laptop",
+      caller: "student",
+      callerName: "Student",
+      opening: "My laptop got very slow.",
+      setup: "A Windows laptop with 8 GB of RAM, on a desk. The student is using their own account.",
+      fixed: "The laptop answers quickly again.",
+      notFixed: "The laptop is still very slow.",
+
+      asks: [
+        { id: "added", label: "Have you added anything to the laptop lately?", minutes: 1,
+          answers: [
+            { causes: ["startup", "cpu"], text: "Yes. On Saturday I added a new app for my club." },
+            { causes: ["otheruser", "apps", "frozen", "busy"], text: "No. I have the same things on it as last month." },
+          ] },
+        { id: "others", label: "Has anyone else used the laptop lately?", minutes: 1,
+          answers: [
+            { causes: ["otheruser", "apps"], text: "Yes. My cousin borrowed it last night." },
+            { causes: ["startup", "cpu", "frozen", "busy"], text: "No. I am the only person who uses it." },
+          ] },
+      ],
+
+      checks: [
+        { id: "cpu", label: "Read the CPU column in Task Manager", minutes: 2,
+          normal: "No app is using much of the CPU.",
+          findings: [
+            { causes: ["cpu"], text: "The new club app uses nearly all the CPU, although the student is not using it." },
+            { causes: ["busy"], text: "The video app uses nearly all the CPU. Its window shows a progress bar that is still moving." },
+          ] },
+        { id: "memory", label: "Read the memory column in Task Manager", minutes: 2,
+          normal: "Less than half of the memory is in use.",
+          findings: [
+            { causes: ["startup"], text: "Memory is nearly full. The new club app uses the largest share." },
+            { causes: ["otheruser"], text: "Memory is nearly full, but the apps in this account use only a little memory." },
+            { causes: ["apps"], text: "Memory is nearly full. A game, a video call, a photo editor, and a browser are open. The student needs none of them now." },
+            { causes: ["frozen"], text: "Memory is nearly full. The drawing app uses the largest share." },
+          ] },
+        { id: "status", label: "Read the status column in Task Manager", minutes: 2,
+          normal: "Every app shows Running.",
+          findings: [{ causes: ["frozen"], text: "The drawing app shows Not responding." }] },
+        { id: "startlist", label: "Open the Startup tab in Task Manager", minutes: 2,
+          normal: "No large app is set to start at sign-in.",
+          findings: [{ causes: ["startup"], text: "The new club app is set to start at every sign-in." }] },
+        { id: "accounts", label: "Look at the accounts on the sign-in screen", minutes: 2,
+          normal: "Only the student's account is signed in.",
+          findings: [{ causes: ["otheruser"], text: "A second account, for the cousin, is still signed in." }] },
+      ],
+
+      causes: [
+        { id: "startup", theory: "A new app starts itself at every sign-in", fix: "Turn it off in the Startup tab, then restart",
+          minutes: 4, confirm: "startlist", note: "New club app started at sign-in and used much of the memory; turned that off.",
+          giveaways: ["sign in", "sign-in", "startup", "start", "memory"] },
+        { id: "cpu", theory: "A faulty app is keeping the CPU busy", fix: "End that app's task in Task Manager",
+          minutes: 2, confirm: "cpu", note: "Club app was using nearly all the CPU for no reason; ended its task.",
+          giveaways: ["cpu", "processor", "busy", "fan"] },
+        { id: "otheruser", theory: "Another account is still signed in", fix: "Have that person save their work and sign out",
+          minutes: 3, confirm: "accounts", note: "Cousin's account was still signed in with apps open; signed it out.",
+          giveaways: ["account", "signed in", "switch", "log"] },
+        { id: "apps", theory: "Too many apps are open at the same time", fix: "Close the apps that are not in use",
+          minutes: 2, confirm: "memory", note: "Many apps left open in the student's account filled the memory; closed them.",
+          giveaways: ["open", "many", "tabs", "left"] },
+        { id: "frozen", theory: "A frozen app is still holding memory", fix: "End the task of the app that is not responding",
+          minutes: 2, confirm: "status", note: "Drawing app was not responding and held much of the memory; ended its task.",
+          giveaways: ["frozen", "stuck", "responding", "crash"] },
+        { id: "busy", theory: "An app is still working on a big job", fix: "Wait for the app to finish its job",
+          minutes: 15, confirm: "cpu", note: "Video app was still saving a large video; waited for it to finish.",
+          giveaways: ["video", "saving", "job", "export", "progress"] },
+      ],
+
+      verify: {
+        label: "Open the user's class essay and type in it",
+        minutes: 2,
+        pass: "The essay opens quickly, and the words appear as the student types.",
+        residual: {
+          found: "The laptop is quick now, but the essay has changes that are not saved. You ask the student to save it.",
+          minutes: 1,
+        },
+        callback: "An hour later the student is back: the newest part of the essay is gone. It was never saved, and no one looked.",
+        callbackMinutes: 15,
+      },
+    },
+
+    // Lecture 8: the teacher's file. Three pairs: one file by email, a week of work by
+    // email, or a file on the class shared drive.
+    {
+      id: "teacher-file",
+      lecture: 8,
+      title: "A file will not open",
+      caller: "student",
+      callerName: "Student",
+      opening: "I can't open the file my teacher sent.",
+      setup: "A Windows laptop on a desk, used with a student account. The school also has a class shared drive.",
+      fixed: "The teacher's work opens on the screen.",
+      notFixed: "The file still does not open.",
+
+      asks: [
+        { id: "how", label: "How did the file get to you?", minutes: 1,
+          answers: [
+            { causes: ["noapp", "ext", "zip", "partial"], text: "It came in an email, and I saved it on this laptop." },
+            { causes: ["perm", "moved"], text: "The teacher put it on the class drive and gave me the path." },
+          ] },
+        { id: "holds", label: "What did the teacher say is in it?", minutes: 1,
+          answers: [
+            { causes: ["zip", "partial"], text: "All of the work for this week, together." },
+            { causes: ["noapp", "ext", "perm", "moved"], text: "One worksheet, for today." },
+          ] },
+      ],
+
+      checks: [
+        { id: "name", label: "Show the file's full name, with its extension", minutes: 2,
+          normal: "The name ends in .docx.",
+          findings: [
+            { causes: ["ext"], text: "The name has no extension at all." },
+            { causes: ["zip"], text: "The name ends in .zip." },
+            { causes: ["moved"], text: "There is no file to show at the path the teacher gave." },
+          ] },
+        { id: "props", label: "Open the file's Properties and read the size", minutes: 2,
+          normal: "The size is 240 KB.",
+          findings: [
+            { causes: ["partial"], text: "The size is 0 bytes." },
+            { causes: ["moved"], text: "There is no file at the path, so there are no Properties to read." },
+          ] },
+        { id: "apps", label: "Look for an app that opens .docx files", minutes: 2,
+          normal: "A word processor on the laptop opens .docx files.",
+          findings: [{ causes: ["noapp"], text: "No app on the laptop is set to open .docx files, and there is no word processor." }] },
+        { id: "perms", label: "Read the file's permissions list", minutes: 2,
+          normal: "The student's account may read the file.",
+          findings: [
+            { causes: ["perm"], text: "The list has two groups. The student is not in either group, and has no entry." },
+            { causes: ["moved"], text: "There is no file at the path, so there is no list to read." },
+          ] },
+        { id: "path", label: "Follow the file's path, one folder at a time", minutes: 2,
+          normal: "The path leads to the file.",
+          findings: [{ causes: ["moved"], text: "The last folder in the path does not hold the file. The file is now in a folder named Week 3." }] },
+      ],
+
+      causes: [
+        { id: "noapp", theory: "The laptop has no app for this file type", fix: "Install a word processor from its maker or app store",
+          minutes: 15, confirm: "apps", note: "No app on the laptop opened .docx files; installed a word processor.",
+          giveaways: ["app", "install", "program", "word processor"] },
+        { id: "ext", theory: "The file's name has lost its extension", fix: "Rename the file so that it ends in .docx",
+          minutes: 2, confirm: "name", note: "File name had no extension; renamed it to end in .docx.",
+          giveaways: ["name", "extension", "docx", "renamed"] },
+        { id: "zip", theory: "The work is inside a zipped folder", fix: "Extract the folder, then open the worksheet",
+          minutes: 3, confirm: "name", note: "Work was in a zipped folder; extracted it first.",
+          giveaways: ["zip", "extract", "folder", "compress"] },
+        { id: "partial", theory: "The download of the file did not finish", fix: "Download the file from the email again",
+          minutes: 4, confirm: "props", note: "File had a size of 0 bytes; downloaded it again from the email.",
+          giveaways: ["download", "finish", "0 bytes", "internet"] },
+        { id: "perm", theory: "The student is not allowed to open the file", fix: "Ask the teacher to give read permission",
+          minutes: 5, confirm: "perms", note: "Student had no read permission on the class drive; the teacher added it.",
+          giveaways: ["permission", "allowed", "account", "denied"] },
+        { id: "moved", theory: "The file was moved to another folder", fix: "Open the file in its new folder",
+          minutes: 2, confirm: "path", note: "File had been moved, so the old path was wrong; opened it in Week 3.",
+          giveaways: ["moved", "folder", "gone", "missing"] },
+      ],
+
+      verify: {
+        label: "Open the worksheet, type an answer, and save it",
+        minutes: 2,
+        pass: "The worksheet opens, and the student's answer saves.",
+        residual: {
+          found: "The worksheet opens, but it will not save: it is read-only. You save a copy in the student's own folder.",
+          minutes: 1,
+        },
+        callback: "An hour later the student is back: the answers will not save. The worksheet is read-only, and no one tried to save.",
+        callbackMinutes: 15,
+      },
+    },
   ];
 
   if (typeof module === "object" && module.exports) module.exports = TICKETS;

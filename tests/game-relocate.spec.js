@@ -34,8 +34,8 @@ module.exports = {
   },
   seldom: {
     // Right in the years with no day without the internet and no promise to keep records
-    // in the building.
-    "everything in the cloud (SaaS and PaaS)": [() => plan("cloud", "saas", "iaas", "paas", "none", false), 0.05],
+    // in the building: about 7 codes in 100, now that hours on servers count.
+    "everything in the cloud (SaaS and PaaS)": [() => plan("cloud", "saas", "iaas", "paas", "none", false), 0.1],
     "everything as a guest on the large host, with a second copy": [(scn, s) => ({ ...s, files: "server", email: "guest", accounts: "guest", host: "large", copy: true }), 0.1],
     "everything as a guest on the large host, no second copy": [(scn, s) => ({ ...s, files: "server", email: "guest", accounts: "guest", host: "large", copy: false }), 0.1],
     "the cheapest-looking option for each job": [(scn) => plan(scn.prices.nasS.price <= 12 * scn.prices.cloudPer100 * scn.files / 100 ? "nasS" : "cloud",

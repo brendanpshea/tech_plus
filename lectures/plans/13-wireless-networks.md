@@ -204,9 +204,9 @@ draft had as a six-round `wifi` game.
 
 *Prototype, 2026-12-21.* Built with the game kit (`docs/games.md`, "Building a run game")
 and on the unlinked page `prototypes.qmd`. It scores in stars, not points. Two first-time
-playtests by simulated readers: every star on the second setup for one (8 to 12 minutes)
-and the third for the other (15 to 20 minutes). There are 600 to 700 words to read before
-the first run; cut them. Cut from the design: bands on and off, typed SSID and passphrase
+playtests by simulated readers, after the reading before the first run was cut to about 350
+words: every star on the second setup for one and the third for the other (5 to 10 minutes).
+Cut from the design: bands on and off, typed SSID and passphrase
 (they are choices), the printer's own password, three-room plans. The week became one day.
 Not on a slide yet: that a long video call needs 5 or 6 GHz, that a
 device knowing a newer mode knows the older ones. Not yet timed with a real student.
