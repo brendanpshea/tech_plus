@@ -611,6 +611,13 @@ Set up a browser for one person in the office, run their day, read the log, and 
 **What to use from this lecture.** The shared front-desk computer: "Private browsing forgets," "A password manager remembers," and "Synchronization and bookmarks follow you." The extension cards: "Extensions add features, and get permissions." The supported lists: "Choose the search engine, and the right browser." The links in the emails: "How to read a URL." The warning: "How to respond to a certificate warning."
 :::
 
+## Play: Help Desk {.reading-only}
+
+Three calls, and one of them is this lecture's. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk" lecture="12"}
+:::
+
 ## Career spotlight: web developers and digital designers {.career}
 
 <!-- TODO image G3: a web developer comparing one page on a laptop and a phone (images/sheets/s16-l12-scenes.md). No existing portrait fits, so the slide has no art for now. -->

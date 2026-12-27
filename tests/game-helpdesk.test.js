@@ -139,7 +139,7 @@ test("a code draws the same three calls every time, and no fault twice", () => {
 
 test("a page draws only its own lecture's tickets and earlier ones, and always one of its own", () => {
   const lectureOf = (id) => TICKETS.find((t) => t.id === id).lecture;
-  for (const lecture of [6, 7, 8]) {
+  for (const lecture of [6, 7, 8, 11, 12, 13]) {
     const pool = H.ticketsFor(TICKETS, lecture);
     for (let i = 0; i < 300; i++) {
       const calls = H.drawCalls(Play.seedToCode(i * 97 + 3), pool, 3, lecture).map((d) => lectureOf(d.ticket));

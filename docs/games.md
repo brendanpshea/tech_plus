@@ -12,9 +12,9 @@ their own time, and two students can share one screen in class.
 | Match the Color | 2 | `match` | `theme/games/match.js`, `tests/game-match.test.js` |
 | Build It for the Client | 4 | `build` | `theme/games/build.js`, `tests/game-build.test.js` |
 | The Cable Drawer | 5 | `cables` | `theme/games/cables.js`, `tests/game-cables.test.js` |
-| Practice (your own numbers) | 2, 3, 4, 5, 6, 8, 9 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
+| Practice (your own numbers) | 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14 | `practice` | `theme/games/practice.js`, `tests/game-practice.test.js` |
 | Bigger or Faster? | 3 | `bigger` | `theme/games/bigger.js`, `tests/game-bigger.test.js` |
-| Help Desk | 6, 7, 8 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
+| Help Desk | 6, 7, 8, 11, 12, 13 | `helpdesk` | `theme/games/helpdesk.js`, `helpdesk-tickets.js`, `tests/game-helpdesk.test.js` |
 | The Message That Never Arrived | 10 | `lostmsg` | `theme/games/lostmsg.js`, `tests/game-lostmsg.test.js`, `tools/check_cases.js` |
 
 Put a game on a slide with `::: {.game kind="bigger"}` and a closing `:::`. The filter

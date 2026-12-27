@@ -477,6 +477,13 @@ An office has new rooms, and nothing is connected. Choose the service, the boxes
 ::: {.game kind="wireup"}
 :::
 
+## Play: Help Desk {.reading-only}
+
+Three calls, and one of them is this lecture's. Every action costs minutes, and every game hides new faults.
+
+::: {.game kind="helpdesk" lecture="11"}
+:::
+
 ## Career spotlight: telecommunications technicians {.career}
 
 <!-- TODO image G2: a telecommunications technician at a wall panel (images/sheets/s15-l11-scenes.md). No existing portrait fits, so the slide has no art for now. -->

@@ -450,6 +450,262 @@
         callbackMinutes: 15,
       },
     },
+    // Lecture 11: the internet is down. Three pairs: the whole office, a desk that was
+    // moved, or one laptop's settings.
+    {
+      id: "internet-down",
+      lecture: 11,
+      title: "No internet",
+      caller: "office-worker",
+      callerName: "Office worker",
+      opening: "The internet is down.",
+      setup: "A small office. The laptop on this desk has an Ethernet cable to one internet box on a shelf. Other people work on their own computers.",
+      fixed: "Web pages open on the laptop again.",
+      notFixed: "Web pages still do not open.",
+
+      asks: [
+        { id: "others", label: "Can other people here get online?", minutes: 1,
+          answers: [
+            { causes: ["power", "outage"], text: "No. The others in the office are complaining too." },
+            { causes: ["plug", "broken", "dns", "address"], text: "Yes. The people near me are working as usual." },
+          ] },
+        { id: "desk", label: "Has anything at your desk been moved lately?", minutes: 1,
+          answers: [
+            { causes: ["plug", "broken"], text: "Yes. I moved my desk to the other wall yesterday afternoon." },
+            { causes: ["power", "outage", "dns", "address"], text: "No. My desk is the same as last week." },
+          ] },
+      ],
+
+      checks: [
+        { id: "lights", label: "Look at the lights on the internet box", minutes: 2,
+          normal: "Power and Internet are on. The light for this desk's port blinks.",
+          findings: [
+            { causes: ["power"], text: "Every light on the box is off." },
+            { causes: ["outage"], text: "Power is on. The Internet light is off." },
+            { causes: ["plug", "broken"], text: "Power and Internet are on. The light for this desk's port is off." },
+          ] },
+        { id: "page", label: "Open the provider's outage page on a phone, over cellular", minutes: 2,
+          normal: "The page shows no problems in this area.",
+          findings: [{ causes: ["outage"], text: "The page shows that service is down in this area." }] },
+        { id: "ends", label: "Check both ends of the laptop's Ethernet cable", minutes: 2,
+          normal: "The cable is pushed in firmly at the laptop and at the box.",
+          findings: [{ causes: ["plug"], text: "At the laptop, the plug is hanging half out of its socket." }] },
+        { id: "tester", label: "Test the laptop's cable with a cable tester", minutes: 3,
+          normal: "All eight wires arrive at the other end.",
+          findings: [{ causes: ["broken"], text: "Seven wires arrive at the other end. Wire 3 does not arrive." }] },
+        { id: "settings", label: "Read the laptop's settings with ipconfig /all", minutes: 2,
+          normal: "DHCP Enabled says Yes. The DNS Servers line matches the other computers here.",
+          findings: [
+            { causes: ["dns"], text: "DHCP Enabled says Yes. The DNS Servers line does not match the other computers here." },
+            { causes: ["address"], text: "DHCP Enabled says No. A coworker's computer shows the same IPv4 address." },
+            { causes: ["power", "plug", "broken"], text: "The Ethernet card shows no IPv4 address and no Default Gateway." },
+          ] },
+      ],
+
+      causes: [
+        { id: "power", theory: "The internet box has no power", fix: "Plug the box into power again",
+          minutes: 2, confirm: "lights", note: "Internet box had no power, so the whole office was offline; plugged it in.",
+          giveaways: ["power", "lights", "socket", "switched off"] },
+        { id: "outage", theory: "The provider's service is down in this area", fix: "Wait for the provider to restore service",
+          minutes: 15, confirm: "page", note: "Provider reported an outage in this area; told the office and waited.",
+          giveaways: ["provider", "outage", "area", "street"] },
+        { id: "plug", theory: "The laptop's cable has come loose", fix: "Push the cable in firmly at both ends",
+          minutes: 2, confirm: "ends", note: "Cable was half out at the laptop after the desk move; pushed it in.",
+          giveaways: ["cable", "plug", "loose", "half out"] },
+        { id: "broken", theory: "A wire in the laptop's cable is broken", fix: "Replace the cable with a tested one",
+          minutes: 3, confirm: "tester", note: "Cable had a broken wire after the desk move; replaced it with a tested cable.",
+          giveaways: ["cable", "wire", "broken", "crushed"] },
+        { id: "dns", theory: "The laptop has a wrong DNS server setting", fix: "Set the laptop to get its DNS server by DHCP",
+          minutes: 3, confirm: "settings", note: "Laptop had a wrong DNS server typed in; set it to get one by DHCP.",
+          giveaways: ["dns", "name", "setting", "server"] },
+        { id: "address", theory: "A hand-typed IP address clashes with another", fix: "Set the laptop to get its IP address by DHCP",
+          minutes: 3, confirm: "settings", note: "Laptop had a typed IP address that another device also used; set it to DHCP.",
+          giveaways: ["address", "typed", "dhcp", "setting"] },
+      ],
+
+      verify: {
+        label: "Open the site the user needs, and ask a coworker to try",
+        minutes: 2,
+        pass: "The user's site opens, and the coworker is online too.",
+        residual: {
+          found: "The site opens, but the user's last email is still waiting, unsent. You ask the user to send it again.",
+          minutes: 1,
+        },
+        callback: "An hour later the office worker is back: a client never got the morning's email. It was still waiting to be sent, and no one looked.",
+        callbackMinutes: 15,
+      },
+    },
+
+    // Lecture 12: the school site. Three pairs: the browser was changed, a different
+    // laptop, or neither.
+    {
+      id: "school-site",
+      lecture: 12,
+      title: "The site looks wrong",
+      caller: "student",
+      callerName: "Student",
+      opening: "The school site looks wrong since this morning.",
+      setup: "A laptop with the school's course site open. The page loads. Other students nearby are using the same site.",
+      fixed: "The site looks right and works.",
+      notFixed: "The site is still not right.",
+
+      asks: [
+        { id: "changed", label: "Have you added or changed anything in your browser?", minutes: 1,
+          answers: [
+            { causes: ["ext", "zoom"], text: "Yes. Last night I was setting up some things in my browser." },
+            { causes: ["cache", "popup", "old", "sync"], text: "No. I have left it as it was." },
+          ] },
+        { id: "usual", label: "Is this the computer you usually use?", minutes: 1,
+          answers: [
+            { causes: ["old", "sync"], text: "No. This is a spare laptop, and I signed in to the browser on it today." },
+            { causes: ["ext", "zoom", "cache", "popup"], text: "Yes. It is my own laptop, the same as always." },
+          ] },
+      ],
+
+      checks: [
+        { id: "reload", label: "Reload the page without the cache", minutes: 2,
+          normal: "The page looks the same as before.",
+          findings: [{ causes: ["cache"], text: "The page now looks right, like the page on a classmate's screen." }] },
+        { id: "extlist", label: "Turn off the extensions one at a time, and reload", minutes: 2,
+          normal: "The page looks the same with each extension off.",
+          findings: [
+            { causes: ["ext"], text: "With one extension off, the page looks right. The student says it was added last night." },
+            { causes: ["sync"], text: "With one extension off, the page looks right. The student says it was added at home, weeks ago." },
+          ] },
+        { id: "zoomlevel", label: "Read the zoom level for this site", minutes: 2,
+          normal: "The zoom for this site is 100%.",
+          findings: [{ causes: ["zoom"], text: "The zoom for this site is 200%. Other sites are at 100%." }] },
+        { id: "bar", label: "Press Sign in, and look at the address bar", minutes: 2,
+          normal: "The sign-in window opens. The address bar shows no new mark.",
+          findings: [{ causes: ["popup"], text: "Nothing opens. A small window mark with a cross appears in the address bar." }] },
+        { id: "version", label: "Compare the browser's version with the site's list", minutes: 2,
+          normal: "The browser and its version are on the site's list.",
+          findings: [{ causes: ["old"], text: "The site lists this browser from version 131. This laptop has version 128." }] },
+      ],
+
+      causes: [
+        { id: "cache", theory: "The browser is showing old saved copies", fix: "Clear the cache, then reload the page",
+          minutes: 3, confirm: "reload", note: "Site had changed and the browser used old saved copies; cleared the cache.",
+          giveaways: ["cache", "old", "saved", "copy"] },
+        { id: "ext", theory: "A new extension is changing the page", fix: "Disable the extension added last night",
+          minutes: 3, confirm: "extlist", note: "An extension added last night changed the page; disabled it.",
+          giveaways: ["extension", "add-on", "blocker", "installed"] },
+        { id: "zoom", theory: "The zoom for this site is set wrong", fix: "Set the zoom for this site to 100%",
+          minutes: 2, confirm: "zoomlevel", note: "Zoom for the school site was at 200%; set it back to 100%.",
+          giveaways: ["zoom", "bigger", "large", "size"] },
+        { id: "popup", theory: "The browser is blocking the sign-in pop-up", fix: "Allow pop-ups for the school site only",
+          minutes: 2, confirm: "bar", note: "Sign-in window was blocked as a pop-up; allowed pop-ups for this site only.",
+          giveaways: ["pop-up", "window", "sign in", "block"] },
+        { id: "old", theory: "This browser version is too old for the site", fix: "Update the browser to a listed version",
+          minutes: 15, confirm: "version", note: "Spare laptop's browser was older than the site's list allows; updated it.",
+          giveaways: ["version", "update", "supported", "too old"] },
+        { id: "sync", theory: "Synchronization brought over an extension", fix: "Disable that extension on this laptop",
+          minutes: 3, confirm: "extlist", note: "Synchronization brought an extension from the home computer; disabled it here.",
+          giveaways: ["extension", "synchron", "sync", "add-on"] },
+      ],
+
+      verify: {
+        label: "Sign in, open the needed page, then reopen the browser",
+        minutes: 2,
+        pass: "The page looks right, and it still looks right after the browser is opened again.",
+        residual: {
+          found: "The page looks right, but the student's bookmark opens last term's course. You save a bookmark for the new course.",
+          minutes: 1,
+        },
+        callback: "An hour later the student is back: the homework is not on the page. The bookmark opens last term's course, and no one looked.",
+        callbackMinutes: 15,
+      },
+    },
+
+    // Lecture 13: the new printer. Three pairs: the Wi-Fi was set up again, the printer
+    // was moved, or neither.
+    {
+      id: "wifi-printer",
+      lecture: 13,
+      title: "Wi-Fi printer",
+      caller: "office-worker",
+      callerName: "Office worker",
+      opening: "The new printer won't print over Wi-Fi.",
+      setup: "A two-room office with a Wi-Fi router in the front room. A wireless printer with its power light on, and the user's laptop.",
+      fixed: "The printer prints a test page from the laptop.",
+      notFixed: "Nothing comes out of the printer.",
+
+      asks: [
+        { id: "wifi", label: "Has anyone changed the Wi-Fi since it last printed?", minutes: 1,
+          answers: [
+            { causes: ["passphrase", "guest"], text: "Yes. Someone set up the Wi-Fi again yesterday afternoon." },
+            { causes: ["far", "microwave", "address", "paper"], text: "No. The Wi-Fi is the same as last week." },
+          ] },
+        { id: "moved", label: "Has the printer been moved since it last printed?", minutes: 1,
+          answers: [
+            { causes: ["far", "microwave"], text: "Yes. We carried it into the back room yesterday." },
+            { causes: ["passphrase", "guest", "address", "paper"], text: "No. It is in the same place as before." },
+          ] },
+      ],
+
+      checks: [
+        { id: "panel", label: "Read the Wi-Fi status on the printer's panel", minutes: 2,
+          normal: "The panel shows that it is joined to the office network.",
+          findings: [
+            { causes: ["passphrase"], text: "The panel shows: not joined. Passphrase not accepted." },
+            { causes: ["far"], text: "The panel shows: not joined. Searching for the network." },
+          ] },
+        { id: "name", label: "Read the Wi-Fi name the laptop is joined to", minutes: 2,
+          normal: "The laptop is joined to the office network.",
+          findings: [{ causes: ["guest"], text: "The laptop is joined to the network named Office-Guest." }] },
+        { id: "bars", label: "Read the signal bars on the printer's panel", minutes: 2,
+          normal: "The panel shows three of four signal bars or more.",
+          findings: [
+            { causes: ["far"], text: "The panel shows no bars, or one bar for a moment." },
+            { causes: ["passphrase"], text: "The panel shows no bars, because it is not joined." },
+          ] },
+        { id: "near", label: "Look at what stands near the printer", minutes: 2,
+          normal: "The shelf around the printer is clear.",
+          findings: [{ causes: ["microwave"], text: "A microwave oven stands right beside the printer, and it is running." }] },
+        { id: "list", label: "Compare the router's device list with the laptop", minutes: 3,
+          normal: "The router shows the printer at the same IP address that the laptop sends to.",
+          findings: [
+            { causes: ["address"], text: "The router shows the printer at 192.168.1.57. The laptop sends to 192.168.1.40." },
+            { causes: ["passphrase", "far"], text: "The printer is not in the router's device list." },
+          ] },
+        { id: "tray", label: "Look in the paper tray", minutes: 2,
+          normal: "The tray holds a stack of paper.",
+          findings: [{ causes: ["paper"], text: "The tray has no paper in it." }] },
+      ],
+
+      causes: [
+        { id: "passphrase", theory: "The printer still has the old Wi-Fi passphrase", fix: "Join the printer with the new passphrase",
+          minutes: 4, confirm: "panel", note: "Printer still had the old passphrase after the Wi-Fi setup; joined it again.",
+          giveaways: ["passphrase", "password", "join"] },
+        { id: "guest", theory: "The laptop is on the guest network", fix: "Join the laptop to the office network",
+          minutes: 2, confirm: "name", note: "Laptop was on the guest network; joined it to the office network.",
+          giveaways: ["guest", "other network", "visitor"] },
+        { id: "far", theory: "The printer is too far from the router", fix: "Move the printer closer to the router",
+          minutes: 5, confirm: "bars", note: "Signal did not reach the printer in the back room; moved it closer.",
+          giveaways: ["far", "signal", "wall", "reach"] },
+        { id: "microwave", theory: "A microwave is interfering with the printer", fix: "Move the printer away from the microwave",
+          minutes: 3, confirm: "near", note: "Printer was beside a microwave that was running; moved it away.",
+          giveaways: ["microwave", "oven", "kitchen", "lunch"] },
+        { id: "address", theory: "The printer's IP address has changed", fix: "Reserve its address and add the printer again",
+          minutes: 10, confirm: "list", note: "Printer had a new IP address; reserved one on the router and added it again.",
+          giveaways: ["address", "number", "restart", "changed"] },
+        { id: "paper", theory: "The paper tray has run empty", fix: "Load paper into the tray",
+          minutes: 2, confirm: "tray", note: "Paper tray was empty; loaded paper.",
+          giveaways: ["paper", "tray", "empty"] },
+      ],
+
+      verify: {
+        label: "Print a document from the user's own app",
+        minutes: 2,
+        pass: "The document prints from the user's own app.",
+        residual: {
+          found: "The document prints, but a coworker's laptop does not have this printer. You add it there by its IP address.",
+          minutes: 1,
+        },
+        callback: "An hour later the office worker is back: a coworker cannot print. That laptop did not have the printer, and no one looked.",
+        callbackMinutes: 15,
+      },
+    },
   ];
 
   if (typeof module === "object" && module.exports) module.exports = TICKETS;
