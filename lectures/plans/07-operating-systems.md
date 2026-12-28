@@ -417,6 +417,15 @@ third glossary slide). What changed from the table above, and why:
 - **Images:** G1 to G3 are in (sheet `images/sheets/s11-l07-scenes.md`), on the title and
   slides 23 and 32.
 
+## AI update, December 2026
+
+- Career spotlight slide: one new line on starting out, and a `.more` block that sets three
+  kinds of evidence side by side: the BLS projection, the Yale Budget Lab tracker (all
+  workers), and the Stanford "Canaries" paper of August 2026 (workers aged 22 to 25).
+- The 19% is a gap against less-exposed jobs, not a fall of 19%. Older articles quote 13%
+  or 16% from a different measure; do not mix them.
+- Not done: what BLS says about AI and this job. bls.gov refuses automated readers.
+
 ## Open questions
 
 1. **How far to take memory.** Slide 13 says only that a full RAM makes the OS use the

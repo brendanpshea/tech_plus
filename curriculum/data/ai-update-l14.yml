@@ -1,0 +1,22 @@
+# Superseded in part 2026-12-28: EIA pages were opened later the same day; see data-center-footprint.yml.
+# AI update for Lecture 14 (data centers, AI and electricity). Accessed 2026-12-28.
+meta:
+  topic: "AI and data center electricity, for the slide 'The cloud is a building'"
+  accessed_default: "2026-12-28"
+  outcome: "No source page could be opened. The lecture is unchanged."
+
+claims: []
+
+unverified:
+  - wanted: "World data center electricity, 2024 (about 415 TWh, about 1.5%) and 2030 projection (about 945 TWh) for ALL data centers, not AI alone; AI as a driver."
+    source_urls: ["https://www.iea.org/reports/energy-and-ai/executive-summary"]
+    result: "Host did not resolve (network policy). Figures seen in search results only."
+  - wanted: "Newer IEA figures, and growth of AI-focused data centers in 2025."
+    source_urls: ["https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"]
+    result: "Host did not resolve. A search result quoting a press report suggests the 2030 projection may have been raised; not checked."
+  - wanted: "U.S. data center electricity, measured and projected (Lawrence Berkeley National Laboratory, 2024 report)."
+    source_urls: ["https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report"]
+    result: "Host did not resolve. Search results also list a 2025 Update at energy.gov; not opened."
+  - wanted: "U.S. Energy Information Administration on data center electricity."
+    source_urls: ["https://www.eia.gov/todayinenergy/detail.php?id=65264"]
+    result: "Host did not resolve."

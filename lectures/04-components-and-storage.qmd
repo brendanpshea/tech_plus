@@ -127,6 +127,26 @@ ARM originally stood for Acorn RISC Machine, after the British company that desi
 - A **graphics processing unit (GPU)** uses many small cores to do the same simple job on lots of data at once: every pixel in a frame, or the math behind AI.
 - It can be built into the processor, which is enough for everyday work, or sit on its own expansion card for heavy graphics and AI.
 
+## An NPU is built to do AI math while saving power
+
+- A **neural processing unit (NPU)** is a part of many recent processors, beside the CPU and GPU, built for the math behind artificial intelligence (AI).
+- It is designed to use power efficiently, which matters on a battery.
+- No NPU? You can still use AI over the internet. The work happens in a **data center**: a building full of computers.
+
+::: {.more}
+The NPU is beyond the exam: CompTIA's Tech+ objectives do not list it.
+
+**Your computer or a data center?** An AI model is mostly a very long list of numbers, called **parameters**. To run well on your own computer, the whole model has to fit in memory: your RAM, or the graphics card's own memory [@hf_llm_memory]. You can estimate the space with Lecture 3's units:
+
+**number of parameters × bytes for each = memory for the model**
+
+An example with an invented model: 8 billion parameters × 2 bytes each = 16 billion bytes, or **16 GB**. That would not fit on a computer with 8 GB of RAM. Stored less precisely, at 1 byte each, it needs 8 GB, which still leaves no room for anything else. These totals count only the model, so a real computer needs more than this. A data center has machines with far more memory, but your words travel over the internet to reach them. Lecture 15 looks at how AI works.
+:::
+
+::: {.more}
+**As of December 2026.** Intel builds an NPU into its Core Ultra processors [@intel_npulib], and Qualcomm has NPUs in its Snapdragon chips [@qualcomm_aihubmodels].
+:::
+
 ## Expansion slots add abilities
 
 :::: {.columns}
@@ -454,6 +474,9 @@ ARM and RISC
 
 Graphics processing unit (GPU)
 : A processor with many small cores that do the same job on lots of data at once.
+
+Neural processing unit (NPU)
+: A part of many recent processors built to do AI math while saving power.
 :::
 
 ## Glossary (continued) {.glossary-slide}

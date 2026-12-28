@@ -1,0 +1,30 @@
+# AI update for Lecture 7: AI and entry-level tech work (Career spotlight slide).
+accessed: 2026-12-28
+claims:
+  - claim: "The Budget Lab at Yale, with CPS data through November 2026, finds no clear evidence of AI-related labor market disruption so far, and says findings may change."
+    status: verified
+    bib_key: budgetlab_ai_tracker
+    source_urls:
+      - https://github.com/Budget-Lab-Yale/budget-lab-interactives/blob/2bfdc7e009248ae665b9033fcb7c9bedf85b3a49/tools/ai-labor-market-tracker/data/current-update.md
+    quote: "The Budget Lab's labor market analysis, updated to incorporate November 2026 CPS microdata, does not provide clear evidence of labor market disruption associated with AI. Churn across occupations and comparisons of employment and wages between AI-exposed and comparable unexposed workers are not consistent with any large-scale disruption to date."
+    note: "Read from the Lab's own repository (commit 2bfdc7e, 2026-12-17). The comparisons use BLS via IPUMS-CPS and synthetic differences-in-differences; the summary does not single out young workers."
+  - claim: "BLS projects 10% growth, 2025 to 2035, for software developers, QA analysts, and testers."
+    status: carried over, not re-checked
+    bib_key: bls_software
+    source_urls:
+      - https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm
+    quote: "See curriculum/data/bls-computer-it-occupations.yml (accessed 2026-10-22)."
+  - claim: "Employment of workers aged 22-25 in the most AI-exposed occupations stands 19% below where it would be had it kept pace with less-exposed peers (June 2026); no comparable gap for experienced workers; mainly reduced hiring; descriptive, not causal."
+    status: verified
+    bib_key: brynjolfsson2026canaries
+    source_urls: [https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf]
+    quote: "These patterns attenuate when controlling for education, show some divergent trends predating generative AI, and are more pronounced in the ADP analysis sample than in national survey benchmarks [...] We interpret these facts as early, descriptive indicators [...] rather than causal estimates"
+    note: "Earlier versions headlined 13% (July 2025 data) and 16% (September 2025), a different, model-based measure. Do not mix them with the 19%."
+  - claim: "The decline for young software developers has several causes."
+    status: verified
+    bib_key: brynjolfsson2026timing
+    source_urls: [https://digitaleconomy.stanford.edu/news/canaries-interest-rates-and-timinga-more-on-recent-drivers-of-employment-changes-for-young-workers]
+    quote: "the precipitous decline in employment for young software developers is a consequence of various factors."
+unverified:
+  - "What BLS says about AI's effect on software developers: www.bls.gov refused."
+  - "Other studies of young workers (arXiv 2612.08082; SSRN 7631238): hosts refused."

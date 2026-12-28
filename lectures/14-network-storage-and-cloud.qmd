@@ -486,7 +486,7 @@ NIST counts four deployment models, not three: private, community, public, and h
 
 ## The cloud is a building {.perspective}
 
-- **Power.** Servers run day and night, and they turn electricity into heat. Cooling takes more power.
+- **Power.** Servers run day and night, and cooling them takes more power. Large computing centers now drive growth in U.S. electricity use [@eia_press582].
 - **Water.** Many large data centers cool their air by letting water evaporate [@ms_dcinfra]. That needs a large supply nearby.
 - **Laws.** Data is "subject to the laws and regulations of the country/region where it's physically collected, held, or processed" [@ms_compliance].
 - **It can reach further.** A 2018 U.S. law tells providers to hand over data that a court or agency properly asks for, even if it is "located ... outside of the United States" [@usc_2713].
@@ -494,7 +494,14 @@ NIST counts four deployment models, not three: private, community, public, and h
 **Renting a layer hands over control of it.**
 
 ::: {.more}
-**No totals here.** You will see many figures for how much power and water data centers use. They differ widely by year, place, and what is counted. We could not open the original reports from the agencies and laboratories that measure this, so we give none. When you see a figure, ask who measured it, in which year, and for which country.
+**As of December 2026.** These figures come from the U.S. Energy Information Administration (EIA), the government office that counts energy use. They are for the United States only.
+
+- **Flat, then rising (measured).** U.S. electricity use "was essentially flat for nearly two decades," and has grown since 2020 [@eia_65264].
+- **Why it is rising (forecast, January 2026).** The EIA expected growth of 1% in 2026 and 3% in 2027, and named "increasing demand from large computing centers" as the main reason [@eia_press582]. Artificial intelligence (AI) is one use of those centers. The EIA does not say how much of the growth is AI's alone.
+- **How much (estimate).** In 2025, data center servers used about 7% of the electricity of the *commercial* sector: shops, offices, schools, and similar buildings. That is not 7% of all U.S. electricity, and it leaves out cooling [@eia_67704].
+- **Later (projection).** For 2050, the EIA gives a range from 446 to 818 billion kilowatt-hours for servers [@eia_67704]. The top is almost twice the bottom. That is how unsure the experts are.
+
+**How to judge a figure.** You will see many, and they differ widely. Ask who measured it, in which year, for which country, and what was counted. Was it measured, or is it a forecast? We give no totals for water, because we could not open an original source for one.
 
 **Why build near water, or in the cold?** The training page we used advises placing a data center that uses evaporative cooling "near an abundant water source" [@ms_dcinfra]. In cold places, outside air can do some of the cooling.
 

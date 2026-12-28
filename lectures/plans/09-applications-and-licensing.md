@@ -466,3 +466,11 @@ problem set 5's first half.
 8. **The run's two in-run questions.** They make the run less of a film and more of a
    day at work, but they also let a student change course without revising the plan.
    Recommended: keep them, and record the answers in the log so a rerun can reuse them.
+
+### AI update, December 2026
+
+One slide added after the Part 2 check, before Discuss: "An AI assistant can draft and
+summarize, and you check the result" (reading: Nextcloud as the dated example). "Is copying
+software stealing?" gained one bullet and a reading block on training AI on others' work,
+both sides. A glossary entry, "AI assistant". No court decision could be opened, so none is
+reported; see `curriculum/data/ai-update-l09.yml`. Add them when the sources can be read.

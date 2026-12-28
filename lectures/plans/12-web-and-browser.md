@@ -438,6 +438,11 @@ depend on having played the game.
 
 ## Draft notes (2026-12-27)
 
+AI update, December 2026: added one slide after the search engine slide (AI summaries
+in search; an AI assistant's permissions and prompt injection), and a short glossary
+slide with two terms. Publisher traffic effects were cut because
+neither Pew's study nor Google's reply could be opened. Sources: `ai-update-l12.yml`.
+
 The first draft is `lectures/12-web-and-browser.qmd`: 42 slides (the plan's 40, with two
 more glossary slides). Slides 1 to 36 keep the plan's numbers, because the game's log
 names slides 9 to 30 by number (`RULES` in `setup.js`). Do not insert or remove a slide

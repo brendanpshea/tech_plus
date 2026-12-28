@@ -215,6 +215,18 @@ Which kind of software fits each job best?
 **1: instant messaging,** because presence shows the teammate is online and the message arrives at once. **2: remote support software,** because the technician can see and control your screen, with your permission. **3: web-browsing software,** because the timetable is a web page.
 :::
 
+## An AI assistant can draft and summarize, and you check the result
+
+- Many office and team apps can add an **artificial intelligence (AI) assistant**, which writes or summarizes when you ask.
+- It may **draft** a reply, **summarize** an email thread or a meeting, or **suggest** a spreadsheet formula.
+- Its answer can sound right and be wrong [@owasp_llm09]. **You check it:** reread the source, or test the formula on numbers you can add yourself.
+- **Read the terms first.** Where does your text go, and does the assistant cost extra?
+- Lecture 15 explains how AI works.
+
+::: {.more}
+**As of December 2026.** One example is Nextcloud, the open source workspace from earlier. Its Assistant offers tasks such as "summarizing text" and "transcription of media files," and its Mail app can summarize a thread of three or more messages [@nextcloud_ai]. These are optional add-ons. Where the text goes depends on how the office sets them up. A model on the office's own hardware keeps the data there; apps that use an outside service "send the task input to that service" [@nextcloud_ai]. Outside AI providers charge for access, "in exchange for payment" [@nextcloud_ai]. Other makers sell assistants of their own, on their own terms, so read the terms for the product you use, and ask your school or employer what you may type into it. NIST, the U.S. standards institute, calls confident but false output "confabulation" [@nist2024genai].
+:::
+
 ## Discuss {.prompt}
 
 [Think of a group project that went badly because of the tools: lost files, two versions, messages no one saw. Which kind of software would have helped? What would it *not* have fixed?]{.prompt-question}
@@ -437,6 +449,17 @@ Microsoft's training for IT staff says counterfeit copies "may introduce serious
 - **The user who cannot afford it** has a real need too.
 - **The open source answer:** write it together and share it, under a license that says so [@gnu_freesw].
 - **The law:** without a license, you generally have no permission to use, copy, or share it [@choosealicense_nolicense]. Whether to call it "stealing" is the question for you.
+- **A new form of the question:** is training an AI on someone's work a kind of copying? Lecture 22 returns to it.
+
+::: {.more}
+**Training an AI on other people's work.** An AI model is built from a very large collection of examples, such as books, pictures, and program code, including open source code. Its makers copy those works to train it, often without asking each author. People disagree about whether that is acceptable.
+
+**The strongest case that it is fair:** people learn by reading other people's work, and no one calls that theft. Training is meant to learn patterns, not to hand out copies. The result can do new things, and asking millions of authors one by one may not be possible. Open source code was published so that others could study and use it.
+
+**The strongest case that it is not:** the works are copied whole, by a company that may earn money from the result. The product can compete with the people whose work it learned from, so they may lose sales they could have had. It can sometimes repeat parts of what it learned. And open source is not "no conditions": a license may require credit, or, for copyleft, the same terms for changed versions.
+
+**As of December 2026.** Whether this use is lawful is being argued in U.S. courts. This course could not open their decisions, so it reports none of them. Treat the law as unsettled, check for newer rulings, and remember that other countries may answer differently.
+:::
 
 ## Discuss {.prompt}
 
@@ -543,10 +566,13 @@ Product key and serial number
 : A code that activates software; a code that identifies one copy or device.
 
 Software piracy and audit
-: Using, copying, or sharing software in ways its license does not allow; a count of installed copies against the licenses owned.
+: Using or sharing software against its license; a count of copies against licenses owned.
 
 Break-even point
 : The first month in which a subscription has cost more than the one-time price.
+
+AI assistant
+: An AI feature that writes or summarizes on request; you check its work.
 :::
 
 ## References {.scrollable .smaller}

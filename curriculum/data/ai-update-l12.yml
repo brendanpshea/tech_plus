@@ -1,0 +1,57 @@
+# AI update for Lecture 12, December 2026. Sources opened on 2026-12-28.
+# The Chromium file is the browser maker's own interface text; a user may see different
+# wording, and not every user has the feature.
+
+claims:
+  - claim: "A built-in assistant can be given the current tab, and can work in tabs to complete tasks."
+    status: confirmed
+    bib_key: chromium_glic
+    source_urls: [https://raw.githubusercontent.com/chromium/chromium/main/chrome/app/glic_strings.grdp]
+    quote:
+      - "Gemini in Chrome uses auto browse to work in your tabs and complete tasks you give it."
+      - "Gemini can help you book appointments, create shopping carts, or do other tasks you give it."
+      - "When you choose to share the current tab with Gemini, the tab’s full content, media and URL are sent to Google."
+    accessed: 2026-12-28
+  - claim: "Chrome says the assistant tries to confirm sensitive steps, can make mistakes, and the user is responsible."
+    status: confirmed
+    bib_key: chromium_glic
+    source_urls: [https://raw.githubusercontent.com/chromium/chromium/main/chrome/app/glic_strings.grdp]
+    quote:
+      - "Gemini shows its steps and tries to confirm before taking sensitive ones. You can stop or take over anytime."
+      - "You are responsible for Gemini's actions during a task, including mistakes and unexpected results like purchases."
+      - "Gemini may make mistakes, like sharing your info or making purchases without asking."  # the remote auto-browse setting
+    accessed: 2026-12-28
+  - claim: "Text in a web page, even text a person cannot see, can change what an AI model does (indirect prompt injection)."
+    status: confirmed
+    bib_key: owasp_llm01
+    source_urls: [https://raw.githubusercontent.com/OWASP/www-project-top-10-for-large-language-model-applications/main/2_0_vulns/LLM01_PromptInjection.md]
+    quote:
+      - "Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files."
+      - "These inputs can affect the model even if they are imperceptible to humans"
+      - "it is unclear if there are fool-proof methods of prevention for prompt injection"
+    accessed: 2026-12-28
+  - claim: "Limit what the assistant may access, and require a person's approval for high-risk actions."
+    status: confirmed
+    bib_key: owasp_llm01
+    source_urls: [https://raw.githubusercontent.com/OWASP/www-project-top-10-for-large-language-model-applications/main/2_0_vulns/LLM01_PromptInjection.md]
+    quote: ["Restrict the model's access privileges to the minimum necessary for its intended operations.", "Require human approval for high-risk actions"]
+    accessed: 2026-12-28
+  - claim: "AI models can produce false information that looks believable."
+    status: confirmed
+    bib_key: owasp_llm09
+    source_urls: [https://raw.githubusercontent.com/OWASP/www-project-top-10-for-large-language-model-applications/main/2_0_vulns/LLM09_Misinformation.md]
+    quote: ["Misinformation occurs when LLMs produce false or misleading information that appears credible."]
+    accessed: 2026-12-28
+  - claim: "Some search engines show an AI-written summary above the results."
+    status: course  # a student can see this; no vendor page about it could be opened
+    accessed: 2026-12-28
+  - claim: "Do payments, passwords, and messages yourself; turn the assistant off on a shared computer."
+    status: course  # this course's advice
+    accessed: 2026-12-28
+
+unverified:
+  - "Effect of AI summaries on visits to the source sites (Pew Research Center, July 2025) and Google's reply: www.pewresearch.org and blog.google were refused, so neither side is in the lecture."
+  - "Google's help and developer pages on AI Overviews: support.google.com and developers.google.com were refused."
+  - "UK NCSC on prompt injection: www.ncsc.gov.uk was refused."
+  - "Chrome's security post on agentic browsing: blog.google was refused."
+  - "BLS on AI and web developers: bls.gov is blocked; the saved 2024-34 copy of the page does not mention AI. The career slide is unchanged."

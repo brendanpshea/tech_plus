@@ -1,0 +1,32 @@
+# AI update to Lecture 4 (components and storage), December 2026.
+# Slide "An NPU is built to do AI math while saving power" and its two .more blocks.
+
+claims:
+  - claim: "An NPU is an AI accelerator built into a processor, designed with power efficiency in mind."
+    status: confirmed
+    bib_key: intel_npulib
+    source_urls: [https://pypi.org/project/intel-npu-acceleration-library/]
+    quote: "The Intel NPU is an AI accelerator integrated into Intel Core Ultra processors ... for optimal performance and power efficiency."
+    accessed: "2026-12-28"
+  - claim: "Qualcomm Snapdragon chips have NPUs."
+    status: confirmed
+    bib_key: qualcomm_aihubmodels
+    source_urls: [https://pypi.org/project/qai-hub-models/]
+    quote: "NPU (includes Hexagon DSP, HTP) ... Some older chipsets do not support fp16 inference on their NPU."
+    accessed: "2026-12-28"
+  - claim: "Running a model needs memory for all its parameters: about 2 GB per billion at 2 bytes each."
+    status: confirmed
+    bib_key: hf_llm_memory
+    source_urls: [https://github.com/huggingface/transformers/blob/main/docs/source/en/llm_tutorial_optimization.md]
+    quote: "Loading the weights of a model having X billion parameters requires roughly 2 * X GB of VRAM in bfloat16/float16 precision"
+    accessed: "2026-12-28"
+  - claim: "Memory for a model = number of parameters x bytes each; 8 billion x 2 bytes = 16 GB; x 1 byte = 8 GB."
+    status: computed   # arithmetic on an invented model; a lower bound (working memory is extra)
+    bib_key: null
+    source_urls: []
+    quote: null
+    accessed: "2026-12-28"
+
+unverified:
+  - "AI demand's effect on memory prices or supply: www.trendforce.com was refused by the network; claim left out."
+  - "A vendor-neutral NPU definition (learn.microsoft.com refused)."

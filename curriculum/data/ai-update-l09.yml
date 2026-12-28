@@ -1,0 +1,55 @@
+# AI update for Lecture 9 (applications and licensing), December 2026. Sources opened 2026-12-28.
+# Slide "An AI assistant can draft and summarize, and you check the result" and its .more block;
+# the .more block on training AI under "Is copying software stealing?".
+
+claims:
+  - claim: "Nextcloud's AI features are optional add-on apps; its Assistant offers summarizing text and transcription."
+    status: confirmed
+    bib_key: nextcloud_ai
+    source_urls:
+      - https://raw.githubusercontent.com/nextcloud/documentation/master/admin_manual/ai/overview.rst
+      - https://raw.githubusercontent.com/nextcloud/documentation/master/admin_manual/ai/app_assistant.rst
+    quote:
+      - "All of these features are completely optional."
+      - "offering features like summarizing text, generating headlines, asking arbitrary questions, transcription of media files"
+    accessed: "2026-12-28"
+  - claim: "Nextcloud Mail can summarize message threads of three or more messages."
+    status: confirmed
+    bib_key: nextcloud_ai
+    source_urls: [https://raw.githubusercontent.com/nextcloud/documentation/master/admin_manual/groupware/mail.rst]
+    quote: "The mail app supports summarizing message threads that contain 3 or more messages."
+    accessed: "2026-12-28"
+  - claim: "Whether data leaves the server depends on the backend; outside services receive the task input and charge for access."
+    status: confirmed
+    bib_key: nextcloud_ai
+    source_urls:
+      - https://raw.githubusercontent.com/nextcloud/documentation/master/admin_manual/ai/overview.rst
+      - https://raw.githubusercontent.com/nextcloud/documentation/master/admin_manual/ai/ai_as_a_service.rst
+    quote:
+      - "Apps that integrate with an external service, such as OpenAI or DeepL, send the task input to that service."
+      - "you can also offload these resource-heavy tasks to an \"AI as a Service\" provider offering API access in exchange for payment"
+    accessed: "2026-12-28"
+  - claim: "AI models can produce false information that looks believable."
+    status: confirmed
+    bib_key: owasp_llm09
+    source_urls: [https://raw.githubusercontent.com/OWASP/www-project-top-10-for-large-language-model-applications/main/2_0_vulns/LLM09_Misinformation.md]
+    quote: "Misinformation occurs when LLMs produce false or misleading information that appears credible."
+    accessed: "2026-12-28"
+  - claim: "NIST calls confident but false output 'confabulation'."
+    status: carried over from curriculum/data/ai-support.yml (PDF read 2026-10-24), not re-opened
+    bib_key: nist2024genai
+    source_urls: [https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf]
+    quote: "The production of confidently stated but erroneous or false content"
+    accessed: "2026-10-24"
+  - claim: "An assistant may draft a reply or suggest a spreadsheet formula."
+    status: course  # hedged with "may"; no vendor page about formulas was opened
+    accessed: "2026-12-28"
+  - claim: "The arguments for and against training AI on others' work."
+    status: course  # arguments, not findings; no court or author is quoted
+    accessed: "2026-12-28"
+
+unverified:
+  - "No court decision or filing was opened, so the lecture reports none: Bartz v. Anthropic, Kadrey v. Meta, Thomson Reuters v. Ross. courtlistener.com, copyright.gov, govinfo.gov and ca3.uscourts.gov were refused by the network."
+  - "Seen only in WebSearch summaries, not to be taught until opened: Bartz, June 2025 order (training fair use; pirated library copies not), $1.5 billion settlement approved July 2026; Kadrey, June 2025, summary judgment for Meta on training, described as narrow; Ross, Third Circuit affirmed on 2026-09-29 that the use was not fair use (not a generative AI case)."
+  - "Vendor terms and subscription pages for Microsoft 365 Copilot and Google Workspace Gemini: learn.microsoft.com and support.google.com were refused. No claim about those products is made."
+  - "That assistants are often sold as part of a subscription: no source opened; the slide asks only whether the assistant costs extra."

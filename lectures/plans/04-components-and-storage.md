@@ -187,3 +187,8 @@ s09 sheet). Changes from the plan:
   the graphics rule a stated one, the GPU slide's second bullet now says built-in graphics "is
   enough for everyday work" and a card is "for heavy graphics and AI."
 - The slides are now 42 with the title, 37 without the five glossary slides.
+
+**AI update, December 2026.** Added one slide after the GPU slide, "An NPU is built to do AI
+math while saving power," with an NPU glossary entry. Reading blocks: a model must fit in
+memory (parameters x bytes, invented example), and dated NPU makers. NPU is beyond the exam.
+Sources in `curriculum/data/ai-update-l04.yml`. Game and summary table unchanged.

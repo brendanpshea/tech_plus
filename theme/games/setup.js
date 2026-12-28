@@ -61,13 +61,13 @@
     private: "When you close a private window, the browser discards that session's history, cookies, and cache. (Slide 20)",
     popups: "A pop-up blocker stops windows you did not ask for. Some sites need a pop-up for a real job. Allow pop-ups for that one site, not for every site. (Slide 25)",
     ext: "An extension allowed to \"read and change all your data on all websites\" sees everything you do there. (Slide 24)",
-    disable: "Disable an extension to switch it off without removing it. Turning them off one at a time finds the one that breaks a page. (Slides 24 and 30)",
+    disable: "Disable an extension to switch it off without removing it. Turning them off one at a time finds the one that breaks a page. (Slides 24 and 31)",
     cache: "Clearing the cache helps when a site has changed and the browser shows an old copy. (Slide 19)",
     compat: "Some web applications list the browsers and versions they support. Use a browser on the list. (Slide 26)",
     url: "Find the host name and read it from the right. The last two parts name the owner. Everything to the left is chosen by that owner. (Slide 9)",
     cert: "At a certificate warning, stop. Read which fault it names. Check the address and your device's date. If it is someone else's site, leave and tell its owner another way. (Slide 15)",
     date: "A wrong date on your own computer makes every certificate look expired. (Slide 15)",
-    access: "Accessibility settings fit the browser to the person: a minimum text size, read aloud, high contrast. (Slide 27)",
+    access: "Accessibility settings fit the browser to the person: a minimum text size, read aloud, high contrast. (Slide 28)",
     ads: "An ad blocker is an extension that hides ads. (Slide 24)",
   };
 

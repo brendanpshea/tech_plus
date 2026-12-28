@@ -351,6 +351,12 @@ paired "who manages this layer?" question.
 
 ## Draft notes (2026-12-27)
 
+**AI update, December 2026.** Slide 30's "Power" line now says that large computing
+centers drive growth in U.S. electricity use, and a dated reading block of figures from the
+Energy Information Administration replaces "No totals here." The International Energy
+Agency and Lawrence Berkeley National Laboratory refuse automated readers, so there are no
+world totals. See `curriculum/data/data-center-footprint.yml`.
+
 The first draft is `lectures/14-network-storage-and-cloud.qmd`: 41 slides (the plan's 39,
 with the trade-offs on a slide of their own and a third glossary slide). What changed from
 the table above, and why:

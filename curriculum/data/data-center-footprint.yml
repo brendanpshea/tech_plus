@@ -26,5 +26,19 @@ law_of_the_provider:
   quote: "A provider of electronic communication service or remote computing service shall comply with the obligations of this chapter to preserve, backup, or disclose the contents of a wire or electronic communication and any record or other information pertaining to a customer or subscriber within such provider's possession, custody, or control, regardless of whether such communication, record, or other information is located within or outside of the United States."
   added: "Pub. L. 115-141, div. V, sec. 103(a)(1), Mar. 23, 2018"
 
+us_electricity:
+  status: confirmed
+  accessed: "2026-12-28"
+  bib_keys: [eia_press582, eia_65264, eia_67704]
+  source_urls:
+    - https://www.eia.gov/pressroom/releases/press582.php
+    - https://www.eia.gov/todayinenergy/detail.php?id=65264
+    - https://www.eia.gov/todayinenergy/detail.php?id=67704
+  quotes:
+    - "EIA expects U.S. electricity use to grow by 1% this year and 3% in 2027. [...] The driving factor behind this surge is increasing demand from large computing centers."
+    - "U.S. electricity consumption was essentially flat for nearly two decades."
+    - "By 2050, server consumption alone reaches between 446 billion kilowatthours (BkWh) and 818 billion BkWh. [...] Across all cases, servers alone accounted for an estimated 7% of commercial sector electricity consumption in 2025."
+  note: "The January 2026 growth forecast has been revised since; recheck each term."
+
 unverified:
-  - "How much electricity and water data centers use. The 2024 U.S. report by Lawrence Berkeley National Laboratory, and the International Energy Agency's figures, could not be opened (search results only). The slide gives no figure and the reading says why."
+  - "World totals (International Energy Agency) and the U.S. report by Lawrence Berkeley National Laboratory: both sites refuse automated readers, so a person must open them. No water total is given."

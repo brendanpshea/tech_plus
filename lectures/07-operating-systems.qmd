@@ -438,7 +438,7 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 ::: {.game kind="helpdesk" lecture="7"}
 :::
 
-## Career spotlight: software developers {.career}
+## Career spotlight: software developers {.career .smaller}
 
 :::: {.columns}
 ::: {.column width="27%"}
@@ -450,8 +450,23 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 - **How people start:** usually a bachelor's degree [@bls_software].
 - **Pay and outlook:** median pay of $134,040 (May 2025). Jobs are projected to grow 10% from 2025 to 2035, "much faster than average." These figures cover software developers, quality assurance analysts, and testers together [@bls_software].
 - **Why here:** every app is written to ask an operating system for what it needs.
+- **Starting out may be harder.** A Stanford study found less hiring of workers aged 22 to 25 in the jobs most exposed to AI. It does not show that AI is the cause [@brynjolfsson2026canaries].
 :::
 ::::
+
+::: {.more}
+**As of December 2026.** Three kinds of evidence answer three different questions.
+
+- **The next ten years, for the whole occupation.** The 10% above is a projection by the U.S. Bureau of Labor Statistics (BLS) [@bls_software]. It is a forecast, not a count, and it does not say how easy it will be to get a first job.
+- **All workers, so far.** The Budget Lab at Yale compares jobs that are more and less exposed to artificial intelligence (AI), using a monthly government survey. With data through November 2026, it "does not provide clear evidence of labor market disruption associated with AI" [@budgetlab_ai_tracker].
+- **Young workers, so far.** Researchers at Stanford used payroll records for millions of U.S. workers. They also found "no evidence of widespread, economy-wide job displacement." But by June 2026, employment of workers aged 22 to 25 in the most exposed jobs was 19% below where it would be if it had kept pace with less exposed jobs. Experienced workers showed no such gap. The cause was mostly less hiring, not more people losing jobs [@brynjolfsson2026canaries].
+
+**Is AI the reason?** The Stanford authors say that their facts are "early, descriptive indicators," not proof of a cause. The gap stayed when they left out computer jobs, and when they allowed for interest rates and remote work. But it got smaller when they allowed for education, some of the trends began before today's AI tools, and the gap was larger in their payroll data than in national surveys. In an earlier note they wrote that the fall in jobs for young software developers "is a consequence of various factors" [@brynjolfsson2026timing].
+
+**Which jobs?** The falls were in jobs where people mostly use AI to do a task *for* them. Where they mostly use it to help them work, employment was flat or rising [@brynjolfsson2026canaries].
+
+**Something you can try.** Read a few current job postings for a job you might want. Note the skills they ask for. Then ask someone who was hired or did the hiring recently what a beginner is expected to do, including with AI tools. This will not promise you a job, but it gives you current, local information. Lecture 22, "Living with AI," returns to AI and work.
+:::
 
 ## Exit ticket {.prompt}
 

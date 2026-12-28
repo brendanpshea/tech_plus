@@ -471,6 +471,24 @@ An **extension** (or **add-on**) is a small program inside the browser, such as 
 **Why does a site work in one browser and not in another?** Each browser has a **rendering engine**, the part that turns a page's files into the page you see [@mdn_engine]. Engines differ in small ways, and older versions lack newer features. The makers of a web application test it in some browsers, and list those.
 :::
 
+## AI can be wrong, and an AI assistant can be misled {.nostretch}
+
+- **An AI summary** above search results can be wrong. Open its sources, and **read each host name**.
+- Some browsers have a built-in **AI** (artificial intelligence) **assistant**. It can read pages and, in some, click and type for you [@chromium_glic]. Like an extension, **it has permissions**.
+- **A page can mislead it.** Words hidden in a page may be obeyed as orders. This is **prompt injection** [@owasp_llm01].
+- **Keep the big steps yours:** check payments, passwords, and messages before anything is sent.
+- **Turn it off** when you do not need it, and on a shared computer.
+
+[Lecture 15 explains how AI works, and when to trust it.]{.source-line}
+
+::: {.more}
+**Checking an AI summary.** Some search engines put a few lines written by AI above the list of results. AI can write things that are false but sound believable [@owasp_llm09]. A link beside an answer does not show that the page says the same thing. Open it, check whose site it is (see "How to read a URL"), and find the fact on the page.
+
+**Why hidden words work.** The assistant gets your request and the page's words as text, and it can mix up the two. The words do not have to be visible to you. OWASP (the Open Worldwide Application Security Project), a group that publishes security advice, says it is "unclear if there are fool-proof methods of prevention." Its advice is to limit the damage: give the assistant as little access as the job needs, and have a person approve risky actions [@owasp_llm01].
+
+**As of December 2026.** In Chrome the assistant is Gemini. Chrome's settings text says that it can "book appointments, create shopping carts, or do other tasks you give it," and that it "tries to confirm before taking sensitive ones." It also says, "You are responsible for Gemini's actions during a task," and that a shared tab's "full content, media and URL are sent to Google" [@chromium_glic]. Menus, names, and who has the feature can change, so check your own browser.
+:::
+
 ## Fit the browser to the person {.nostretch}
 
 :::: {.columns}
@@ -757,6 +775,16 @@ Cookie consent
 
 HTTP, HTTPS, DNS, and IP
 : The web's protocol, its encrypted form, the system that turns names into addresses, and the Internet Protocol, all from Lecture 10.
+:::
+
+## Glossary (continued) {.glossary-slide}
+
+::: {.glossary}
+AI assistant
+: An artificial intelligence tool that answers requests, and in some browsers acts on pages for you.
+
+Prompt injection
+: Text that makes an AI tool follow someone else's instructions, for example words hidden in a web page.
 :::
 
 ## References {.scrollable .smaller}
