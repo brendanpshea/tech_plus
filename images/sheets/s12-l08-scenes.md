@@ -4,7 +4,7 @@ Four tiles in the [Pixel Codex](../style-guide.md) style for Lecture 8, "Files,
 Processes, and the Command Line": the title (G1 in the plan), the career spotlight
 (G2), a spare history tile for slide 25 until a photo of Engelbart's first mouse is
 found, and a spare literal tile of the office's messy shared storage for the game
-slide. None exists yet. Until they do, the title slide shows the Technician sprite
+slide. Before they existed, the title slide shows the Technician sprite
 (`cast/technician.webp`), the career slide shows the stock server rack
 (`props/server-rack.webp`), and slide 25 has no art; each carries a
 `<!-- TODO image ... -->` comment in `lectures/08-files-and-processes.qmd`. Every fixed
@@ -63,3 +63,16 @@ Bottom right: a floating diorama of a small office's shared storage corner on a 
 
 Absolutely no text anywhere: no letters, numbers, words, labels, captions, titles, logos, watermarks, signatures, runes, glyphs, or marks that resemble writing. No user-interface elements, menus, health bars, or speech bubbles. Screens, mirrors, books, scrolls, signs, banners, and buttons are blank or show only simple blocks of color. Pages and paper are completely empty, with no lines, scribbles, or squiggles. No photorealism, 3D rendering, smooth vector art, painterly brushwork, blur, depth of field, lens flare, film grain, or noise.
 ```
+
+## Results
+
+**2026-12-28, supplied by the course author:** `5458.jpg` (2048×2048 JPEG, not tracked).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. Three of the four are in Lecture 8: the title, the career slide, and the reading
+under the history slide, which has no room for art.
+
+| Tile | Verdict |
+|---|---|
+| `archive-hall` | Keep. The shelves branch from a lit path; no marks. |
+| `1960s-console` | Keep. Round screen and a wooden block of a mouse. It stands in for photo P23, with a caption that says it is a drawing. One tiny square mark on the console, unreadable at slide size. |
+| `systems-administrator` | Keep. Matches the drawn description; badge blank. The laptop lid has a plain glowing dot. |
+| `shared-storage` | Keep as a spare: the game slide has no room for it. |

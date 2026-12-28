@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: applications-and-licensing
 tech-plus: ["3.3", "6.2"]
 title-slide-attributes:
-  data-background-image: ../images/cast/office-worker.webp
-  data-background-size: 20%
-  data-background-position: 88% 55%
+  data-background-image: ../images/scenes/s13-tl-office-desk.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): an office desk with several screens (images/sheets/s13-l09-scenes.md).
-Until it exists, the title shows the office worker from the stock cast, from the office of the games. -->
 
 [List every app you used yesterday. Which one would be hardest to give up? Did you pay for it?]{.prompt-question}
 
@@ -448,12 +445,18 @@ Plan an office's software for three years, run it, read the log, and plan again.
 
 ## Career spotlight: computer systems analysts {.career}
 
-<!-- TODO image G2: a systems analyst at a whiteboard of boxes and arrows (images/sheets/s13-l09-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="27%"}
+![](../images/scenes/s13-tr-systems-analyst.webp){fig-alt="A pixel-art systems analyst, a young woman in a purple jacket, points at a whiteboard of empty boxes and arrows while a colleague in a green cardigan listens with a tablet."}
+:::
 
+::: {.column width="73%"}
 - **What they do:** study how an organization uses its computers and software, and choose or design better systems.
 - **How people start:** usually a bachelor's degree [@bls_analysts].
 - **Pay and outlook:** median pay of \$105,850 (May 2025). Jobs are projected to grow 8% from 2025 to 2035, "much faster than average" [@bls_analysts].
-- **Why here:** choosing software for each job, and checking what its license costs, is a small version of this work.
+- **Why here:** choosing software for each job, and checking what its license costs, is this work in small.
+:::
+::::
 
 ## Exit ticket {.prompt}
 
@@ -547,7 +550,7 @@ Break-even point
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the office worker from the stock cast (sheet s10); slide 16 shows the support specialist (sheet s03).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title and the systems analyst are from sheet s13; slide 16 shows the support specialist (sheet s03).
 - **Diagrams:** drawn in code for this course (`diagrams/`).
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

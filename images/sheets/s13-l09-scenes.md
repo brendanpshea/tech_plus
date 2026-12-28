@@ -3,8 +3,8 @@
 Four tiles in the [Pixel Codex](../style-guide.md) style for Lecture 9, "Software at
 Work: Productivity, Collaboration, and Licensing": the title (G1 in the plan), the career
 spotlight (G2), a spare history tile for slide 21 until a freely licensed photo of an
-Altair 8800 (P25) is found, and a spare literal tile of the game's small office. None
-exists yet. Until they do, the title slide shows the office worker from the stock cast
+Altair 8800 (P25) is found, and a spare literal tile of the game's small office. Before
+they existed, the title slide shows the office worker from the stock cast
 (`cast/office-worker.webp`), and slides 21 and 33 have no art; each carries a
 `<!-- TODO image ... -->` comment in `lectures/09-applications-and-licensing.qmd`. Every
 fixed block is pasted verbatim from the style guide (copied from sheet s11). The sheet is
@@ -64,3 +64,15 @@ Bottom right: a floating diorama of a small office with five desks on a cutaway 
 
 Absolutely no text anywhere: no letters, numbers, words, labels, captions, titles, logos, watermarks, signatures, runes, glyphs, or marks that resemble writing. No user-interface elements, menus, health bars, or speech bubbles. Screens, mirrors, books, scrolls, signs, banners, and buttons are blank or show only simple blocks of color. Pages and paper are completely empty, with no lines, scribbles, or squiggles. No photorealism, 3D rendering, smooth vector art, painterly brushwork, blur, depth of field, lens flare, film grain, or noise.
 ```
+
+## Results
+
+**2026-12-28, supplied by the course author:** `5459.jpg` (2048×2048 JPEG, not tracked).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. Two of the four are in Lecture 9 (title, slide 33).
+
+| Tile | Verdict |
+|---|---|
+| `office-desk` | Keep. The app windows are blocks of color; the call tiles are plain shapes. |
+| `systems-analyst` | Keep. Empty boxes and arrows on the whiteboard. |
+| `hobby-computer` | Not used. It reads as an Altair 8800's front panel, so slide 21 still waits for the real photo (P25). |
+| `small-office` | Keep as a spare. It has four desks, not five; one desk has two chairs, as asked. |

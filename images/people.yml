@@ -144,21 +144,21 @@ people:
     ancestry: South Asian
     gender: woman
     age: middle
-    images: []         # scenes/s11-bl-software-developer.webp, once generated
+    images: [scenes/s11-bl-software-developer.webp]
   - id: s12-sysadmin
     sheet: s12
     description: "a middle-aged Pacific Islander man with tan skin"
     ancestry: Pacific Islander
     gender: man
     age: middle
-    images: []         # scenes/s12-bl-systems-administrator.webp, once generated
+    images: [scenes/s12-bl-systems-administrator.webp]
   - id: s13-analyst       # L09 career (G2); drawn with tools/draw_people.py 2 --adults, seed 266475
     sheet: s13
     description: "a young Middle Eastern woman with olive skin"
     ancestry: Middle Eastern
     gender: woman
     age: young
-    images: []         # scenes/s13-tr-systems-analyst.webp, once generated
+    images: [scenes/s13-tr-systems-analyst.webp]
 
   - id: s13-colleague       # L09 career (G2), the colleague with the tablet; same draw, seed 266475
     sheet: s13
@@ -166,7 +166,7 @@ people:
     ancestry: Southeast Asian
     gender: woman
     age: middle
-    images: []         # scenes/s13-tr-systems-analyst.webp, once generated
+    images: [scenes/s13-tr-systems-analyst.webp]
   - id: s14-architect     # L10 career (G2); drawn with tools/draw_people.py 1 --adults, seed 458322
     sheet: s14
     description: "a young Black man with medium brown skin"

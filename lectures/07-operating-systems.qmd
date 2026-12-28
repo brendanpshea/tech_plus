@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: operating-systems
 tech-plus: ["3.2"]
 title-slide-attributes:
-  data-background-image: ../images/cast/steward.webp
-  data-background-size: 22%
-  data-background-position: 88% 55%
+  data-background-image: ../images/scenes/s11-tl-os-control-room.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): the control-room scene (images/sheets/s11-l07-scenes.md).
-Until it exists, the title shows the Steward, the course's sprite for the operating system. -->
 
 [Which devices did you use before you got here today? For each one, could you name its operating system?]{.prompt-question}
 
@@ -336,11 +333,17 @@ D.  Standard, because it makes apps run faster
 
 ## Linux began in 1991 and now runs inside every Android phone {.perspective}
 
-<!-- TODO image G2: a student's desk in 1991, a beige PC with a CRT monitor (images/sheets/s11-l07-scenes.md). No existing image fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="32%"}
+![](../images/scenes/s11-tr-1991-desk.webp){fig-alt="A pixel-art student desk from 1991: a beige computer with a deep glass monitor, a keyboard, a mouse, a mug, and a stack of books under a lamp."}
+:::
 
+::: {.column width="68%"}
 - **Unix** began at Bell Labs, about 1970 [@spinellis_unix]. Many later systems copied its design.
 - **Linux** is "a clone of the operating system Unix, written from scratch by Linus Torvalds" with help from people across the internet [@linux_readme]. His copyright in its code starts in **1991** [@linux_fork].
 - Anyone may use and change Linux's code. Today, "the foundation of the Android platform is the Linux kernel" [@android_platform].
+:::
+::::
 
 ::: {.more}
 Linux's code is public. Anyone can read the kernel's source, and the copyright line in one of its core files still reads "Copyright (C) 1991, 1992 Linus Torvalds" [@linux_fork]. A research project by Diomidis Spinellis has rebuilt Unix's history as one long record of changes: from 1970, when it was "a 2.5 thousand line kernel and 48 commands," to "a widely-used 41 million line system" in 2025 [@spinellis_unix]. macOS and Windows have their own histories; Lecture 8 looks at where windows and the mouse came from.
@@ -437,12 +440,18 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 
 ## Career spotlight: software developers {.career}
 
-<!-- TODO image G3: a software developer at a desk with two monitors (images/sheets/s11-l07-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="27%"}
+![](../images/scenes/s11-bl-software-developer.webp){fig-alt="A pixel-art software developer, a middle-aged woman in a teal sweater, types at a desk with two monitors that show blocks of color."}
+:::
 
+::: {.column width="73%"}
 - **What they do:** design, build, and test the apps we use.
 - **How people start:** usually a bachelor's degree [@bls_software].
 - **Pay and outlook:** median pay of $134,040 (May 2025). Jobs are projected to grow 10% from 2025 to 2035, "much faster than average." These figures cover software developers, quality assurance analysts, and testers together [@bls_software].
 - **Why here:** every app is written to ask an operating system for what it needs.
+:::
+::::
 
 ## Exit ticket {.prompt}
 
@@ -533,7 +542,7 @@ CPU, RAM, GB, and CAN
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the Steward (sheet s10).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the 1991 desk, and the software developer are from sheet s11.
 - **Diagrams:** drawn in code for this course (`diagrams/`).
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

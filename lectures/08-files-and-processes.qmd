@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: files-and-processes
 tech-plus: ["3.1"]
 title-slide-attributes:
-  data-background-image: ../images/cast/technician.webp
-  data-background-size: 20%
-  data-background-position: 88% 55%
+  data-background-image: ../images/scenes/s12-tl-archive-hall.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): the archive hall (images/sheets/s12-l08-scenes.md).
-Until it exists, the title shows the Technician, the course's sprite for the person who looks after the computers. -->
 
 [Think of a file you could not find when you needed it. Where did it turn out to be, and how did you find it?]{.prompt-question}
 
@@ -395,13 +392,15 @@ Windows' own error text is: "The process cannot access the file because it is be
 
 ## Did the mouse and windows come before the Macintosh? {.perspective}
 
-<!-- TODO image P23: a photo of Engelbart's first wooden mouse, freely licensed (plan, Draft notes, Photos needed). The spare tile in images/sheets/s12-l08-scenes.md can stand in. No existing image fits, so the slide has no art for now. -->
-
 - **The story usually told:** in 1968, Douglas Engelbart's team showed a mouse, windows, and links in one live demonstration. A Xerox research center then built a computer with a **graphical user interface (GUI)**: windows, icons, menus, and a pointer. Apple and then Microsoft brought the idea to home computers.
 - **What we could check:** Apple's MacPaint, a Macintosh program that took "mouse and keyboard requests," is dated 1984 [@chm_macpaint].
 - **Your job:** find two sources that agree on the date of Engelbart's demonstration. Look, too, for who is said to have borrowed from whom.
 
 ::: {.more}
+![](../images/scenes/s12-tr-1960s-console.webp){width="45%" fig-alt="A pixel-art research computer of the 1960s: a console with a round screen, tape cabinets behind it, and a small wooden mouse on a cable."}
+
+*A drawing of a research computer of the 1960s, not of the real machine.*
+
 This course could not open a source for the demonstration's date, its length, the Xerox computer, or Apple's visit to Xerox, so the first point is the story as it is usually told, not a checked fact. The Computer History Museum has published MacPaint's source code; its notes say the program "interacts with the user, interprets mouse and keyboard requests, and decides what is to be drawn where," and the code is "Copyright ©1984 Apple Inc." [@chm_macpaint]. When you check the story, look for a museum or an archive, and note where two sources disagree.
 :::
 
@@ -511,9 +510,7 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 
 :::: {.columns}
 ::: {.column width="35%"}
-![](../images/props/server-rack.webp){fig-alt="A slate-gray server rack with rows of small cyan status lights."}
-
-<!-- TODO image G2: a systems administrator at a server rack with a laptop (images/sheets/s12-l08-scenes.md). The stock server rack stands in until it exists. -->
+![](../images/scenes/s12-bl-systems-administrator.webp){fig-alt="A pixel-art systems administrator, a middle-aged man in a green work shirt with a blank badge, holds an open laptop beside a server rack."}
 :::
 
 ::: {.column width="65%"}
@@ -620,7 +617,7 @@ Hidden and read-only
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the Technician (sheet s09); the career slide shows the stock server rack (sheet s02).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the 1960s console, and the systems administrator are from sheet s12.
 - **Diagrams:** drawn in code for this course (`diagrams/`). The compression bars use sizes measured for this course (`curriculum/data/file-types.yml`).
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

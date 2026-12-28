@@ -422,9 +422,9 @@ types .pdf and .png on two catalog cards (never judged), and "person-month" in t
 summary. A support plan priced per person is on slide 20 only as "a support plan"; the
 per-person price is printed on the game's card.
 
-**Images still needed.** G1 and G2 are prompts in `images/sheets/s13-l09-scenes.md`
-(s12 was taken by Lecture 8), with a spare history tile and a spare office tile. The
-title uses the office worker sprite meanwhile; slides 21 and 33 have no art.
+**Images.** G1 and G2 are in (sheet `images/sheets/s13-l09-scenes.md`), on the title and
+slide 33. The history tile looks too much like an Altair 8800 to use, so slide 21 still
+waits for photo P25.
 
 **Photos needed.**
 

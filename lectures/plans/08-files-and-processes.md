@@ -491,9 +491,9 @@ above, and why:
   the reading-only Help Desk game that uses it (`lecture="8"`). The shortcut cause became "the
   file was moved", since shortcuts are not taught. `path` uses Windows and Linux, not macOS,
   which ignores capitals by default.
-- **Images:** G1, G2 and a spare history tile are prompts in
-  `images/sheets/s12-l08-scenes.md`. The title shows the Technician sprite and the
-  career slide the stock server rack meanwhile; slide 25 has no art.
+- **Images:** G1, G2 and the spare history tile are in (sheet
+  `images/sheets/s12-l08-scenes.md`), on the title, the career slide, and in the reading
+  under the history slide until photo P23 is found.
 
 **Photos needed:**
 

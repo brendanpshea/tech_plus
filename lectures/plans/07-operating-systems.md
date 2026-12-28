@@ -414,8 +414,8 @@ third glossary slide). What changed from the table above, and why:
   restart slows a computer: a new app that starts at sign-in, an app keeping the CPU busy,
   another account still signed in, too many apps open, a frozen app, and an app doing a
   long job. Problem set 4's first half lives in the LotRD repository.
-- **Images:** G1 to G3 are prompts in `images/sheets/s11-l07-scenes.md`; the title slide
-  uses the Steward sprite meanwhile, and slides 23 and 32 have no art.
+- **Images:** G1 to G3 are in (sheet `images/sheets/s11-l07-scenes.md`), on the title and
+  slides 23 and 32.
 
 ## Open questions
 

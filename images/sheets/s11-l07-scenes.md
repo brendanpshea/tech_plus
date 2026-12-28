@@ -3,7 +3,7 @@
 Four tiles in the [Pixel Codex](../style-guide.md) style for Lecture 7, "What an
 Operating System Does": the title (G1 in the plan), the history slide (G2), the career
 spotlight (G3), and a spare literal tile of the office's shared front-desk computer for
-the game slide. None exists yet. Until they do, the title slide shows the Steward sprite
+the game slide. Before they existed, the title slide shows the Steward sprite
 (`cast/steward.webp`) and slides 23 and 32 have no art; each carries a
 `<!-- TODO image G… -->` comment in `lectures/07-operating-systems.qmd`. Every fixed
 block is pasted verbatim from the style guide.
@@ -64,3 +64,15 @@ Bottom right: a floating diorama of a small office reception desk on a cutaway s
 
 Absolutely no text anywhere: no letters, numbers, words, labels, captions, titles, logos, watermarks, signatures, runes, glyphs, or marks that resemble writing. No user-interface elements, menus, health bars, or speech bubbles. Screens, mirrors, books, scrolls, signs, banners, and buttons are blank or show only simple blocks of color. Pages and paper are completely empty, with no lines, scribbles, or squiggles. No photorealism, 3D rendering, smooth vector art, painterly brushwork, blur, depth of field, lens flare, film grain, or noise.
 ```
+
+## Results
+
+**2026-12-28, supplied by the course author:** `5457.jpg` (2048×2048 JPEG, not tracked).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. Three of the four are in Lecture 7 (title, slide 23, slide 32).
+
+| Tile | Verdict |
+|---|---|
+| `os-control-room` | Keep. The Steward has the violet tunic, brass keys, and a raised hand; the panels are blank. |
+| `1991-desk` | Keep. Beige case, deep monitor, blank books. |
+| `software-developer` | Keep. Matches the drawn description; both monitors show only blocks of color. |
+| `front-desk` | Keep as a spare: the game slide has no room for it. |
