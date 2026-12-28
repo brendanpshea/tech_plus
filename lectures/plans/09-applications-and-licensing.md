@@ -423,8 +423,8 @@ summary. A support plan priced per person is on slide 20 only as "a support plan
 per-person price is printed on the game's card.
 
 **Images.** G1 and G2 are in (sheet `images/sheets/s13-l09-scenes.md`), on the title and
-slide 33. The history tile looks too much like an Altair 8800 to use, so slide 21 still
-waits for photo P25.
+slide 33. The hobby computer is on slide 21, at the author's decision; photo P25 is
+optional now.
 
 **Photos needed.**
 

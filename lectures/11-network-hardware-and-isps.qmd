@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: network-hardware-and-isps
 tech-plus: ["2.8", "2.5", "2.7"]
 title-slide-attributes:
-  data-background-image: ../images/props/router.webp
-  data-background-size: 26%
-  data-background-position: 90% 55%
+  data-background-image: ../images/scenes/s15-tl-internet-box.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): a home shelf with one internet box, its lights glowing
-(images/sheets/s15-l11-scenes.md). Until it exists, the title shows the stock router. -->
 
 [Where is the internet box where you live? What is plugged into it, and who put it there?]{.prompt-question}
 
@@ -320,10 +317,18 @@ A farmhouse is far from town. No cable or fiber line reaches it, and the phone l
 
 <!-- TODO photo P32: a section of the 1858 or 1866 Atlantic telegraph cable. No existing image fits, so the slide has no art for now. -->
 
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s15-bl-undersea-cable.webp){fig-alt="A pixel-art cut section of an old undersea cable. From the center out: a copper wire, a dark layer, a layer of rope, and thick iron wires."}
+:::
+
+::: {.column width="76%"}
 - **August 1858:** the first telegraph cable across the Atlantic joins Ireland and Newfoundland. Queen Victoria and President Buchanan exchange messages [@munro_heroes].
 - **September 1858:** it fails, within weeks. Some writers of the time hint that it was "a mere hoax."
 - **1866:** after another cable snaps in 1865, a new one reaches Newfoundland and works.
 - **Today:** cables on the sea floor carry data between continents. One, named MAREA, joins Spain and Virginia [@ms_globalnetwork].
+:::
+::::
 
 ::: {.more}
 **How the first cable died.** Its insulation "had been failing for some days" before the last signals [@munro_heroes]. The insulation is the layer that keeps the electricity in the wire and the sea out. A later design had nearly twice the weight. The ship *Great Eastern* had tanks for 2,300 miles of it [@munro_heroes]. Buchanan had called the first cable "a bond of perpetual peace and friendship between the kindred nations" [@munro_heroes].
@@ -486,14 +491,22 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 
 ## Career spotlight: telecommunications technicians {.career}
 
-<!-- TODO image G2: a telecommunications technician at a wall panel (images/sheets/s15-l11-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s15-tr-telecom-technician.webp){fig-alt="A pixel-art telecommunications technician, a middle-aged man in a yellow hard hat, kneels by an open wall cabinet of cables with a tester in one hand and a cable end in the other."}
+:::
 
-- **What they do:** set up, test, and fix the equipment and lines that carry communications, such as internet routers and fiber optic lines [@bls_telecom].
-- **How people start:** usually at least a high school diploma, then training on the job. Some employers prefer a certificate or a two-year degree.
+::: {.column width="76%"}
+- **What they do:** set up, test, and fix the equipment and lines that carry communications [@bls_telecom].
+- **How people start:** usually a high school diploma or more, then training on the job.
 - **Pay and outlook:** median pay of \$64,310 (May 2024). The number of jobs is projected to fall 3% from 2024 to 2034, with about 23,200 openings each year as people leave [@bls_telecom].
 - **Why here:** they install and test the last mile and the wiring inside buildings, with this lecture's tools.
+:::
+::::
 
 ::: {.more}
+The equipment includes internet routers and fiber optic lines. Some employers prefer a certificate or a two-year degree [@bls_telecom].
+
 The Bureau of Labor Statistics used to call this group "telecommunications equipment installers and repairers," and that is still the name of one job inside it, with median pay of \$62,630 [@bls_telecom]. The Bureau expects fewer jobs partly because fiber needs less repair than older lines. One quality on its list fits this lecture: technicians "work with color-coded wires, and they must be able to tell them apart" [@bls_telecom].
 :::
 
@@ -604,7 +617,7 @@ Short names from earlier lectures
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide and slide 5 show the stock router, and "Coming up next" the stock laptop (sheet s02).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the undersea cable, and the technician are from sheet s15. Slide 5 shows the stock router, and "Coming up next" the stock laptop (sheet s02).
 - **Diagrams:** drawn in code for this course (`diagrams/`).
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

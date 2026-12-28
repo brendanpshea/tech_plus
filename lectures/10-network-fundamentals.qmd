@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: network-fundamentals
 tech-plus: ["2.8"]
 title-slide-attributes:
-  data-background-image: ../images/scenes/s09-tr-city-street.webp
-  data-background-size: 36%
-  data-background-position: 92% 55%
+  data-background-image: ../images/scenes/s14-tl-town-network.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): a town at night with lit lines joining the buildings (images/sheets/s14-l10-scenes.md).
-Until it exists, the title shows the city street scene from sheet s09. -->
 
 [How many devices in your home are on the network right now? Count them. Then guess: how does each one know which messages are its own?]{.prompt-question}
 
@@ -110,10 +107,18 @@ TCP's own standard says it gives programs "a reliable, in-order, byte-stream ser
 
 <!-- TODO photo P27: the UCLA Interface Message Processor, or its log page, once a usable licence is confirmed. -->
 
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s14-bl-1960s-cabinet.webp){fig-alt="A pixel-art computer cabinet of the 1960s: a tall gray metal box with colored lights and switches on its front."}
+:::
+
+::: {.column width="76%"}
 - **29 October 1969.** A computer at the University of California, Los Angeles (UCLA) tried to log in to one at the Stanford Research Institute (SRI).
 - They sent **L**. It arrived. They sent **O**. It arrived. They sent **G**, and the other computer stopped answering.
 - The team at SRI fixed the fault and restarted. This time **LOGIN** got through [@crocker_duvall].
 - The plan was for **four** sites: UCLA, SRI, the University of California, Santa Barbara, and the University of Utah [@rfc1000].
+:::
+::::
 
 **The ARPANET was the start of today's internet** [@crocker_duvall].
 
@@ -612,12 +617,18 @@ One message is missing on the office network. Look around, find what is wrong, a
 
 ## Career spotlight: computer network architects {.career}
 
-<!-- TODO image G2: a network architect at a desk with a wall map of linked sites (images/sheets/s14-l10-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s14-tr-network-architect.webp){fig-alt="A pixel-art network architect, a young man in a gray jacket, works at a laptop beside a wall board of colored lights joined by lines."}
+:::
 
+::: {.column width="76%"}
 - **What they do:** design the networks that join an organization's computers, from one office's LAN to a WAN between cities.
-- **How people start:** usually a bachelor's degree [@bls_netarch].
+- **How people start:** usually a bachelor's degree.
 - **Pay and outlook:** median pay of \$134,050 (May 2025). Jobs are projected to grow 8% from 2025 to 2035, "much faster than average" [@bls_netarch].
 - **Why here:** every design starts with this lecture's questions. Who talks to whom? By which protocol? Over what size of network?
+:::
+::::
 
 ## Exit ticket {.prompt}
 
@@ -711,7 +722,7 @@ IMAP and IMAPS
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the city street scene (sheet s09).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the 1960s cabinet (not a copy of a real machine), and the network architect are from sheet s14.
 - **Diagrams:** drawn in code for this course (`diagrams/`), with sprites from the same prompts.
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

@@ -472,8 +472,8 @@ before 31 without changing `RULES`. What changed from the table above, and why:
   `bls-computer-it-occupations.yml`. Duties and entry come from a saved copy of the older
   edition (`bls-web-developers.yml`): re-check them.
 - **Open questions:** 1 to 5 as recommended; 6 to 9 were settled when the game was built.
-- **Images:** G1 to G3 and a spare are prompts in `images/sheets/s16-l12-scenes.md`. The
-  title uses the stock laptop; slides 16, 29, and 32 have no art.
+- **Images:** all four tiles of sheet `images/sheets/s16-l12-scenes.md` are in: the title,
+  slides 16 (until photo P34 is found) and 32, and the reading under slide 29.
 - **Photos needed** (public domain, CC0, CC BY, or CC BY-SA): P34, "first web server NeXT
   CERN" (slide 16); P35, "Tim Berners-Lee CERN 1990s" (16, optional); P36, "first web page
   line mode browser" (16, optional; check CERN's terms).

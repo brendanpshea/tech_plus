@@ -173,14 +173,14 @@ people:
     ancestry: Black
     gender: man
     age: young
-    images: []         # add the image file(s) once generated, e.g. scenes/s09-bl-role.webp
+    images: [scenes/s14-tr-network-architect.webp]
   - id: s15-installer     # L11 career (G2); drawn with tools/draw_people.py 1 --adults, seed 908469
     sheet: s15
     description: "a middle-aged Hispanic man with fair skin"
     ancestry: Hispanic
     gender: man
     age: middle
-    images: []         # scenes/s15-tr-telecom-technician.webp, once generated
+    images: [scenes/s15-tr-telecom-technician.webp]
   - id: s18-cloud-engineer  # L14 career (G3); drawn with tools/draw_people.py 1 --adults, seed 18580
     sheet: s18
     description: "a young South Asian man with medium brown skin"
@@ -194,7 +194,7 @@ people:
     ancestry: Pacific Islander
     gender: person
     age: young
-    images: []         # scenes/s16-bl-web-developer.webp, once generated
+    images: [scenes/s16-bl-web-developer.webp]
   - id: s17-network-support  # L13 career (G2); drawn with tools/draw_people.py 1 --adults, seed 626786
     sheet: s17
     description: "a middle-aged East Asian woman with fair skin"

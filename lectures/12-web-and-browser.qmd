@@ -5,15 +5,12 @@ date: last-modified
 lecture-id: web-and-browser
 tech-plus: ["3.4", "6.2", "6.1"]
 title-slide-attributes:
-  data-background-image: ../images/props/laptop.webp
-  data-background-size: 26%
-  data-background-position: 90% 55%
+  data-background-image: ../images/scenes/s16-tl-browser-doorway.webp
+  data-background-size: 42%
+  data-background-position: 94% 55%
 ---
 
 ## Bell ringer {.prompt}
-
-<!-- TODO image G1 (title slide): a browser window standing open like a doorway (images/sheets/s16-l12-scenes.md).
-Until it exists, the title shows the stock laptop. -->
 
 [Which browser do you use most, and why that one? Name one setting you have changed in it, if any.]{.prompt-question}
 
@@ -257,10 +254,18 @@ It is 2026. A warning says that a site's certificate has expired. The corner of 
 
 <!-- TODO photo P34: the NeXT computer that was the first web server, at CERN, once a usable licence is confirmed. -->
 
-- **1989.** Tim Berners-Lee, at the physics laboratory **CERN**, proposes the World Wide Web, so that scientists can share information [@cern_short].
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s16-br-first-server.webp){fig-alt="A pixel-art office of about 1990, with a black cube-shaped computer, a black monitor, and shelves of books."}
+:::
+
+::: {.column width="76%"}
+- **1989.** At **CERN**, a physics laboratory, Tim Berners-Lee proposes the World Wide Web to share information.
 - **1990.** The first web server runs on the computer in his office. Its label says: "This machine is a server. DO NOT POWER IT DOWN!!" [@cern_short]
 - **30 April 1993.** CERN puts the Web's software in the **public domain**: anyone may "use, duplicate, modify and distribute it" [@cern_licensing].
-- **Then the "browser wars."** Netscape led in the 1990s. Internet Explorer overtook it [@mdn_netscape], and later lost ground to Chrome, Firefox, Edge, and Safari [@mdn_ie].
+- **Then the "browser wars."** Netscape led, and then Internet Explorer overtook it [@mdn_netscape]. Chrome and others came later [@mdn_ie].
+:::
+::::
 
 ::: {.more}
 **The Web is not the internet.** The internet is the network (Lecture 10). The Web is one of the things that run on it, like email.
@@ -269,7 +274,7 @@ It is 2026. A warning says that a site's certificate has expired. The corner of 
 
 **Public domain, then open source.** In the public domain, nobody holds the rights (compare Lecture 9). A year later CERN chose an open source license for the next version. It kept the copyright, so that nobody could take the software and lock it up [@cern_licensing].
 
-**The first browser war.** Netscape Navigator was based on Mosaic, and its team was led by Marc Andreessen, who had worked on Mosaic too [@mdn_netscape]. Microsoft first packaged Internet Explorer with Windows in 1995, and ended support for it in 2022 [@mdn_ie].
+**The first browser war.** Netscape Navigator was based on Mosaic, and its team was led by Marc Andreessen, who had worked on Mosaic too [@mdn_netscape]. Microsoft first packaged Internet Explorer with Windows in 1995, and ended support for it in 2022. By then it had lost ground to Chrome, Firefox, Edge, and Safari [@mdn_ie].
 
 **Your job:** find two sources that say when Internet Explorer became the most used browser. Do they agree on the year? How did each one count?
 :::
@@ -545,8 +550,6 @@ Most browsers have a search box at the top of their settings page. Type one word
 
 ## If it's free, are you the product? {.perspective}
 
-<!-- TODO image G2 (optional): a stall with free goods and a shopkeeper writing in a ledger (images/sheets/s16-l12-scenes.md). -->
-
 - **Many sites cost nothing because ads pay for them.** Ads also cost you reading time.
 - **Tracking:** other companies with content on a page can use **cookies** to follow you from site to site, and build "a detailed profile" of your interests [@mdn_3p].
 - **A cookie banner asks for your consent.** Look for the button that **refuses the optional ones**. Cookies that keep you signed in still work.
@@ -555,6 +558,10 @@ Most browsers have a search box at the top of their settings page. Type one word
 **What do you get? What do you give? Were you told?**
 
 ::: {.more}
+![](../images/scenes/s16-tr-free-stall.webp){width="45%" fig-alt="A pixel-art market stall with bread, apples, and boxes on the table. The shopkeeper is writing in a book."}
+
+*The goods are free. What is the shopkeeper writing down?*
+
 **First-party and third-party cookies.** A **first-party** cookie comes from the site in the address bar. It can keep you signed in, or remember what is in your shopping cart. A **third-party** cookie comes from someone else whose content is on the page, such as an ad. If the same company has content on many sites, it can put your visits together [@mdn_3p].
 
 **What browsers do now** (as MDN described it in December 2026): Firefox and Safari limit third-party cookies by default. Edge blocks some trackers by default. Chrome does not block third-party cookies by default, except in an Incognito window, but you can choose to block them [@mdn_3p]. This changes often, so check your own browser.
@@ -620,12 +627,22 @@ Three calls, and one of them is this lecture's. Every action costs minutes, and 
 
 ## Career spotlight: web developers and digital designers {.career}
 
-<!-- TODO image G3: a web developer comparing one page on a laptop and a phone (images/sheets/s16-l12-scenes.md). No existing portrait fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s16-bl-web-developer.webp){fig-alt="A pixel-art web developer, a young person in a yellow sweater, compares the same page on a phone and on a laptop."}
+:::
 
-- **What they do:** web developers create and maintain websites. Digital designers plan how a page looks and works, and test that people can use it [@bls_webdev].
-- **How people start:** it varies, from a high school diploma to a bachelor's degree [@bls_webdev].
+::: {.column width="76%"}
+- **What they do:** web developers create and maintain websites. Digital designers plan how they look and work.
+- **How people start:** it varies, from a high school diploma to a bachelor's degree.
 - **Pay and outlook:** median pay of \$99,520 (May 2025). Jobs are projected to grow 5% from 2025 to 2035, "faster than average" [@bls_webdev].
-- **Why here:** they write the pages your browser draws. They choose which browsers to support, and whether everyone can use the result.
+- **Why here:** they write the pages your browser draws, and choose which browsers to support.
+:::
+::::
+
+::: {.more}
+Digital designers also test that people can use the page [@bls_webdev]. Both jobs help decide whether everyone can use the result, including people who need the accessibility settings from this lecture.
+:::
 
 ## Discuss {.prompt}
 
@@ -749,7 +766,7 @@ HTTP, HTTPS, DNS, and IP
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title slide shows the stock laptop, and "Coming up next" the stock router (sheet s02).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the 1990 office (not a copy of the real one), the market stall, and the web developer are from sheet s16. "Coming up next" shows the stock router (sheet s02).
 - **Diagrams:** drawn in code for this course (`diagrams/`), with sprites from the same prompts. They show no real browser and no real site.
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

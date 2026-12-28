@@ -266,11 +266,17 @@ D.  Neither: software with a license can't be open source
 
 ## Should software be paid for, or shared? {.perspective}
 
-<!-- TODO image P25: an Altair 8800 photo with a clear free license (plan, Draft notes, "Photos needed"). No existing image fits, so the slide has no art for now. -->
+:::: {.columns}
+::: {.column width="24%"}
+![](../images/scenes/s13-bl-hobby-computer.webp){fig-alt="A pixel-art hobby computer of the 1970s: a gray metal box with a row of red lights and two rows of switches, and no screen or keyboard."}
+:::
 
+::: {.column width="76%"}
 - **1976.** Bill Gates writes "An Open Letter to Hobbyists." Most people using his Altair BASIC had not bought it. He calls copying it theft, and asks: "Who can afford to do professional work for nothing?" [@gates_letter]
-- **1983 to 1989.** Richard Stallman's free software movement starts in 1983. GNU, a free operating system, is begun in 1984 [@gnu_osmisses], and the GNU General Public License (GPL) follows in 1989 [@gpl1]. Users should be free to run, study, change, and share programs [@gnu_freesw].
+- **1983 to 1989.** Richard Stallman starts the free software movement in 1983, and GNU, a free operating system, in 1984 [@gnu_osmisses]. The GNU General Public License (GPL) is from 1989 [@gpl1]. Users should be free to run, study, change, and share programs [@gnu_freesw].
 - Both ideas still shape the software you use.
+:::
+::::
 
 ::: {.more}
 The letter is dated February 3, 1976. Gates writes that he, Paul Allen, and Monte Davidoff "developed Altair BASIC," and that "the value of the computer time we have used exceeds \$40,000." Then: "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?" The middle sentence describes the hobbyists' view, which he is arguing against. He ends: "Nothing would please me more than being able to hire ten programmers and deluge the hobby market with good software" [@gates_letter]. This course read the letter from two transcriptions that agree, not from a scan of the letter as printed. His figure is that fewer than 10% of all Altair owners had bought BASIC.
@@ -550,7 +556,7 @@ Break-even point
 
 ## Image credits {.smaller}
 
-- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title and the systems analyst are from sheet s13; slide 16 shows the support specialist (sheet s03).
+- **Illustrations:** generated with Google Gemini from this course's Pixel Codex prompts, recorded in `images/sheets/`. The title, the hobby computer, and the systems analyst are from sheet s13; slide 16 shows the support specialist (sheet s03).
 - **Diagrams:** drawn in code for this course (`diagrams/`).
 
 These materials are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

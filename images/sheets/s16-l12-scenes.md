@@ -3,7 +3,7 @@
 Four tiles in the [Pixel Codex](../style-guide.md) style for Lecture 12, "The Web and Your
 Browser": the title (G1 in the plan), the ethics slide (G2, optional), the career spotlight
 (G3), and a spare history tile for slide 16 until a freely licensed photo of the first web
-server (P34) is found. None exists yet. Until they do, the title slide shows the stock
+server (P34) is found. Before they existed, the title slide shows the stock
 laptop (`props/laptop.webp`), and slides 16, 29, and 32 have no art; the lecture carries a
 `<!-- TODO ... -->` comment for each. Every fixed block is pasted verbatim from the style
 guide (copied from sheet s15).
@@ -59,3 +59,15 @@ Bottom right: a floating diorama of a 1990 research office on a cutaway section 
 
 Absolutely no text anywhere: no letters, numbers, words, labels, captions, titles, logos, watermarks, signatures, runes, glyphs, or marks that resemble writing. No user-interface elements, menus, health bars, or speech bubbles. Screens, mirrors, books, scrolls, signs, banners, and buttons are blank or show only simple blocks of color. Pages and paper are completely empty, with no lines, scribbles, or squiggles. No photorealism, 3D rendering, smooth vector art, painterly brushwork, blur, depth of field, lens flare, film grain, or noise.
 ```
+
+## Results
+
+**2026-12-28, supplied by the course author:** `5462.jpg` (2048×2048 JPEG, not tracked).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. All four are in Lecture 12 (title, slides 16 and 32, and the reading under slide 29).
+
+| Tile | Verdict |
+|---|---|
+| `browser-doorway` | Keep. It reads more as a doorway than as a browser window, which still suits the title. |
+| `free-stall` | Keep, in the reading. The ledger has scribbled lines, not letters. |
+| `web-developer` | Keep. The same blocks of color in two layouts. |
+| `first-server` | Keep. No logo. It stands in for photo P34. |

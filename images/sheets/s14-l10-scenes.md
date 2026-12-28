@@ -3,7 +3,7 @@
 Four tiles in the [Pixel Codex](../style-guide.md) style for Lecture 10, "How Networks
 Communicate": the title (G1 in the plan), the career spotlight (G2), a spare history tile
 for slide 9 until a freely licensed photo of an Interface Message Processor (P27) is found,
-and a spare tile for the game slide. None exists yet. Until they do, the title slide shows
+and a spare tile for the game slide. Before they existed, the title slide shows
 the city street scene (`scenes/s09-tr-city-street.webp`), and slides 9 and 33 have no art;
 each carries a `<!-- TODO ... -->` comment in `lectures/10-network-fundamentals.qmd`. The
 fixed blocks are pasted from the style guide (copied from sheet s13).
@@ -56,3 +56,15 @@ Bottom right: a floating diorama of a small office on a cutaway section of floor
 
 Absolutely no text anywhere: no letters, numbers, words, labels, captions, titles, logos, watermarks, signatures, runes, glyphs, or marks that resemble writing. No user-interface elements, menus, health bars, or speech bubbles. Screens, mirrors, books, scrolls, signs, banners, and buttons are blank or show only simple blocks of color. Pages and paper are completely empty, with no lines, scribbles, or squiggles. No photorealism, 3D rendering, smooth vector art, painterly brushwork, blur, depth of field, lens flare, film grain, or noise.
 ```
+
+## Results
+
+**2026-12-28, supplied by the course author:** `5460.jpg` (2048×2048 JPEG, not tracked).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. Three of the four are in Lecture 10 (title, slides 9 and 33).
+
+| Tile | Verdict |
+|---|---|
+| `town-network` | Keep. Lines join the houses, the school, and the tower; the gold point is easy to see. |
+| `network-architect` | Keep. Matches the drawn description; the board has only lights and lines. |
+| `1960s-cabinet` | Keep. No lettering. It stands in for photo P27. |
+| `lost-message` | Keep as a spare: the game slide has no room for it. |

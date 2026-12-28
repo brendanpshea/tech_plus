@@ -455,8 +455,8 @@ which is built.
 mark. The mailbox look (messages held on the server) has no slide of its own; slide 29's
 "stays on the server" covers it. The second try in `nslookup` is in slide 24's reading only.
 
-**Images still needed.** G1 (title) and G2 (career) are prompts in
-`images/sheets/s14-l10-scenes.md`, with a spare 1960s cabinet and a spare office network.
+**Images.** G1 (title), G2 (career), and the 1960s cabinet (slide 9, until photo P27 is
+found) are in, from sheet `images/sheets/s14-l10-scenes.md`. The office network is a spare.
 
 **Photos needed.**
 

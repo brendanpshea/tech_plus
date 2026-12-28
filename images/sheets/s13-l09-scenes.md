@@ -68,11 +68,11 @@ Absolutely no text anywhere: no letters, numbers, words, labels, captions, title
 ## Results
 
 **2026-12-28, supplied by the course author:** `5459.jpg` (2048×2048 JPEG, not tracked).
-Processed with `tools/process_sheet.py`: four tiles, no warnings. Two of the four are in Lecture 9 (title, slide 33).
+Processed with `tools/process_sheet.py`: four tiles, no warnings. Three of the four are in Lecture 9 (title, slides 21 and 33).
 
 | Tile | Verdict |
 |---|---|
 | `office-desk` | Keep. The app windows are blocks of color; the call tiles are plain shapes. |
 | `systems-analyst` | Keep. Empty boxes and arrows on the whiteboard. |
-| `hobby-computer` | Not used. It reads as an Altair 8800's front panel, so slide 21 still waits for the real photo (P25). |
+| `hobby-computer` | Keep. It is close to an Altair 8800's front panel; the course author chose to use it as it is. |
 | `small-office` | Keep as a spare. It has four desks, not five; one desk has two chairs, as asked. |

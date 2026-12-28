@@ -438,8 +438,8 @@ why. Slide numbers here are the draft's; from 30 on they are one higher than the
   "Registered Jack Function"; the lecture gives the usual names and says what CompTIA prints.
 - **Open questions:** 2 and 5 as recommended; 3 as recommended but without the dated
   sentence (see slide 24); 4, 6, and 7 were settled when the game was built.
-- **Images:** G1 and G2, with two spares, are prompts in `images/sheets/s15-l11-scenes.md`.
-  The title uses the stock router; slides 23 and 33 have no art.
+- **Images:** G1, G2, and the undersea cable (slide 23, until photo P32 is found) are in,
+  from sheet `images/sheets/s15-l11-scenes.md`. The server cupboard is a spare.
 - **Photos needed** (public domain, CC0, CC BY, or CC BY-SA; Wikimedia Commons was blocked):
   P28, "RJ45 RJ11 plug comparison" (slide 27); P29, "SFP transceiver fiber LC" (28); P30,
   "RJ45 crimping tool" and P31, "network cable tester RJ45" (29); P32, "Atlantic telegraph
