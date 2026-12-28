@@ -1,0 +1,987 @@
+% ============================================================
+% COMP 1150 — Fall 2026 Case Studies
+% Shared bibliography. One file for all 12 case studies.
+%
+% Conventions
+%   - Cite key: firstauthorlastnameYEAR (lowercase), e.g. leveson1993.
+%     Disambiguate with a letter: leveson1993a, leveson1993b.
+%   - Prefer @article / @book / @techreport / @misc with a url + urldate
+%     for web sources. Always give a usable url for journalism and reports.
+%   - Group entries by case study with a comment banner so the file stays
+%     navigable as it grows to 12 cases' worth of references.
+%   - Keep an entry the first time it's used; reuse the key across cases.
+% ============================================================
+
+
+% --- Example entries (format reference — replace/extend per case) -----------
+
+@article{leveson1993,
+  author  = {Leveson, Nancy G. and Turner, Clark S.},
+  title   = {An Investigation of the {Therac-25} Accidents},
+  journal = {IEEE Computer},
+  volume  = {26},
+  number  = {7},
+  pages   = {18--41},
+  year    = {1993},
+  doi     = {10.1109/MC.1993.274940}
+}
+
+@book{leveson1995,
+  author    = {Leveson, Nancy G.},
+  title     = {Safeware: System Safety and Computers},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA},
+  year      = {1995}
+}
+
+@techreport{nist2017equifax,
+  author      = {{U.S. Government Accountability Office}},
+  title       = {Data Protection: Actions Taken by {Equifax} and Federal
+                 Agencies in Response to the 2017 Breach},
+  institution = {GAO},
+  number      = {GAO-18-559},
+  year        = {2018},
+  url         = {https://www.gao.gov/products/gao-18-559},
+  urldate     = {2026-05-19}
+}
+
+@misc{turing1936,
+  author = {Turing, Alan M.},
+  title  = {On Computable Numbers, with an Application to the
+            {Entscheidungsproblem}},
+  year   = {1936},
+  note   = {Proc. London Math. Soc., ser. 2, vol. 42, pp. 230--265}
+}
+
+% --- CS 01 — The Lovelace–Turing Debate ------------------------------------
+
+@incollection{lovelace1843,
+  author    = {Lovelace, Augusta Ada},
+  title     = {Notes by the Translator},
+  booktitle = {Sketch of the Analytical Engine Invented by {Charles Babbage}, by {L. F. Menabrea}},
+  editor    = {Taylor, Richard},
+  series    = {Scientific Memoirs},
+  volume    = {3},
+  pages     = {666--731},
+  publisher = {Richard and John E. Taylor},
+  address   = {London},
+  year      = {1843}
+}
+
+@article{turing1950,
+  author  = {Turing, Alan M.},
+  title   = {Computing Machinery and Intelligence},
+  journal = {Mind},
+  volume  = {59},
+  number  = {236},
+  pages   = {433--460},
+  year    = {1950},
+  doi     = {10.1093/mind/LIX.236.433}
+}
+
+@book{hodges1983,
+  author    = {Hodges, Andrew},
+  title     = {Alan Turing: The Enigma},
+  publisher = {Burnett Books / Princeton University Press},
+  year      = {1983}
+}
+
+@book{hollings2018,
+  author    = {Hollings, Christopher and Martin, Ursula and Rice, Adrian},
+  title     = {Ada Lovelace: The Making of a Computer Scientist},
+  publisher = {Bodleian Library},
+  address   = {Oxford},
+  year      = {2018}
+}
+
+@inproceedings{bender2021,
+  author    = {Bender, Emily M. and Gebru, Timnit and McMillan-Major, Angelina and Shmitchell, Shmargaret},
+  title     = {On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?},
+  booktitle = {Proceedings of the 2021 {ACM} Conference on Fairness, Accountability, and Transparency ({FAccT '21})},
+  pages     = {610--623},
+  publisher = {ACM},
+  year      = {2021},
+  doi       = {10.1145/3442188.3445922}
+}
+
+% --- CS 02 — The Silicon Shield --------------------------------------------
+
+@book{miller2022chipwar,
+  author    = {Miller, Chris},
+  title     = {Chip War: The Fight for the World's Most Critical Technology},
+  publisher = {Scribner},
+  address   = {New York},
+  year      = {2022}
+}
+
+@book{meadConway1980,
+  author    = {Mead, Carver and Conway, Lynn},
+  title     = {Introduction to {VLSI} Systems},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA},
+  year      = {1980}
+}
+
+@misc{bis2022,
+  author       = {{U.S. Bureau of Industry and Security}},
+  title        = {Implementation of Additional Export Controls: Certain
+                  Advanced Computing and Semiconductor Manufacturing Items
+                  ({Federal Register} 87 FR 62186)},
+  year         = {2022},
+  url          = {https://www.federalregister.gov/documents/2022/10/13/2022-21658/},
+  urldate      = {2026-05-19}
+}
+
+@misc{techinsights2023,
+  author       = {{TechInsights}},
+  title        = {{Huawei Mate 60 Pro} Teardown: {Kirin 9000s} on {SMIC}
+                  N+2 (7nm-class) Process},
+  howpublished = {TechInsights report},
+  year         = {2023},
+  url          = {https://www.techinsights.com/},
+  urldate      = {2026-05-19}
+}
+
+@misc{changCHM2007,
+  author       = {Chang, Morris},
+  title        = {Oral History of {Morris Chang}},
+  howpublished = {Interviewed by Alan Patterson, Computer History Museum},
+  year         = {2007},
+  url          = {https://www.computerhistory.org/collections/catalog/102702238},
+  urldate      = {2026-05-19}
+}
+
+% --- CS 03 — Grace Hopper, Compilers & the Abstraction Bargain --------------
+
+@book{beyer2009,
+  author    = {Beyer, Kurt W.},
+  title     = {Grace Hopper and the Invention of the Information Age},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2009}
+}
+
+@misc{hopperchm1980,
+  author       = {Hopper, Grace M.},
+  title        = {Oral History of {Grace Murray Hopper}},
+  howpublished = {Interviewed by Angeline Pantages, Computer History Museum},
+  year         = {1980},
+  url          = {https://www.computerhistory.org/collections/catalog/102702026},
+  urldate      = {2026-05-22}
+}
+
+@misc{dijkstra1975,
+  author       = {Dijkstra, Edsger W.},
+  title        = {How Do We Tell Truths That Might Hurt? ({EWD} 498)},
+  howpublished = {E. W. Dijkstra Archive, University of Texas at Austin},
+  year         = {1975},
+  url          = {https://www.cs.utexas.edu/users/EWD/transcriptions/EWD04xx/EWD498.html},
+  urldate      = {2026-05-22}
+}
+
+@book{hicks2017,
+  author    = {Hicks, Marie},
+  title     = {Programmed Inequality: How Britain Discarded Women Technologists
+               and Lost Its Edge in Computing},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2017}
+}
+
+@book{ensmenger2010,
+  author    = {Ensmenger, Nathan},
+  title     = {The Computer Boys Take Over: Computers, Programmers, and the
+               Politics of Technical Expertise},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2010}
+}
+
+@inproceedings{spracklen2024,
+  author    = {Spracklen, Joseph and Wijewickrama, Raveen and Sakib, A. H. M.
+               Nazmus and Maiti, Anindya and Viswanath, Bimal and Jadliwala,
+               Murtuza},
+  title     = {We Have a Package for You! {A} Comprehensive Analysis of Package
+               Hallucinations by Code-Generating {LLMs}},
+  booktitle = {Proceedings of the 34th {USENIX} Security Symposium},
+  year      = {2025},
+  note      = {Preprint posted 2024; arXiv:2406.10279}
+}
+
+@misc{socket2025,
+  author       = {{Socket Research Team}},
+  title        = {The Rise of Slopsquatting: How {AI} Hallucinations Are
+                  Fueling a New Class of Supply-Chain Attacks},
+  howpublished = {Socket blog},
+  year         = {2025},
+  url          = {https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks},
+  urldate      = {2026-05-22}
+}
+
+@misc{aikido2025,
+  author       = {{Aikido Security}},
+  title        = {Slopsquatting: The {AI} Package Hallucination Attack Already
+                  Happening},
+  howpublished = {Aikido blog},
+  year         = {2025},
+  url          = {https://www.aikido.dev/blog/slopsquatting-ai-package-hallucination-attacks},
+  urldate      = {2026-05-22}
+}
+
+@misc{nesbitt2025,
+  author       = {Nesbitt, Andrew},
+  title        = {Slopsquatting Meets Dependency Confusion},
+  howpublished = {nesbitt.io},
+  year         = {2025},
+  url          = {https://nesbitt.io/2025/12/10/slopsquatting-meets-dependency-confusion.html},
+  urldate      = {2026-05-22}
+}
+
+@article{pearce2025,
+  author  = {Pearce, Hammond and Ahmad, Baleegh and Tan, Benjamin and
+             Dolan-Gavitt, Brendan and Karri, Ramesh},
+  title   = {Asleep at the Keyboard? {Assessing} the Security of {GitHub}
+             {Copilot}'s Code Contributions},
+  journal = {Communications of the ACM},
+  volume  = {68},
+  number  = {2},
+  pages   = {86--94},
+  year    = {2025},
+  doi     = {10.1145/3610721}
+}
+
+% --- CS 04 — The Therac-25 Disaster ----------------------------------------
+% uses: leveson1993, leveson1995
+
+@book{leveson2011,
+  author    = {Leveson, Nancy G.},
+  title     = {Engineering a Safer World: Systems Thinking Applied to Safety},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {2011}
+}
+
+@article{leveson2017,
+  author  = {Leveson, Nancy G.},
+  title   = {The {Therac-25}: 30 Years Later},
+  journal = {IEEE Computer},
+  volume  = {50},
+  number  = {11},
+  pages   = {8--11},
+  year    = {2017},
+  doi     = {10.1109/MC.2017.4041349}
+}
+
+@article{jacky1989,
+  author  = {Jacky, Jonathan},
+  title   = {Programmed for Disaster: Software Errors That Imperil Lives},
+  journal = {The Sciences},
+  volume  = {29},
+  number  = {5},
+  pages   = {22--27},
+  year    = {1989}
+}
+
+@misc{fda1987therac,
+  author       = {{U.S. Food and Drug Administration}},
+  title        = {Recall and Corrective Action Plan: {Therac-25} Medical
+                  Linear Accelerator ({AECL})},
+  howpublished = {FDA Center for Devices and Radiological Health},
+  year         = {1987}
+}
+
+@misc{naur1969,
+  editor       = {Naur, Peter and Randell, Brian},
+  title        = {Software Engineering: Report of a Conference Sponsored by
+                  the {NATO} Science Committee, Garmisch, 1968},
+  howpublished = {NATO Scientific Affairs Division},
+  year         = {1969}
+}
+
+% --- CS 05 — How We Represent People ---------------------------------------
+
+@misc{mckenzie2010,
+  author       = {McKenzie, Patrick},
+  title        = {Falsehoods Programmers Believe About Names},
+  howpublished = {Kalzumeus Software blog},
+  year         = {2010},
+  url          = {https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/},
+  urldate      = {2026-05-25}
+}
+
+@misc{hunt2015,
+  author       = {Hunt, Elle},
+  title        = {{Facebook}'s Real-Name Policy Continues to Lock Out
+                  Indigenous Users},
+  howpublished = {The Guardian},
+  year         = {2015},
+  url          = {https://www.theguardian.com/technology/2015/feb/16/facebook-real-name-policy-indigenous-users},
+  urldate      = {2026-05-25}
+}
+
+@misc{bbc2014,
+  author       = {{BBC News}},
+  title        = {{Facebook} Apologises to Drag Queens Over Real-Name Policy},
+  howpublished = {BBC News},
+  year         = {2014},
+  url          = {https://www.bbc.com/news/technology-29478699},
+  urldate      = {2026-05-25}
+}
+
+@misc{bbc2014b,
+  author       = {{BBC News}},
+  title        = {{Facebook} Adds Custom Gender Field for Users},
+  howpublished = {BBC News},
+  year         = {2014},
+  url          = {https://www.bbc.com/news/technology-26266068},
+  urldate      = {2026-05-25}
+}
+
+@book{bowker1999,
+  author    = {Bowker, Geoffrey C. and Star, Susan Leigh},
+  title     = {Sorting Things Out: Classification and Its Consequences},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {1999}
+}
+
+@inproceedings{buolamwini2018,
+  author    = {Buolamwini, Joy and Gebru, Timnit},
+  title     = {Gender Shades: Intersectional Accuracy Disparities in
+               Commercial Gender Classification},
+  booktitle = {Proceedings of the 1st Conference on Fairness, Accountability,
+               and Transparency ({FAT*})},
+  pages     = {77--91},
+  year      = {2018}
+}
+
+@inproceedings{keyes2018,
+  author    = {Keyes, Os},
+  title     = {The Misgendering Machines: {Trans/HCI} Implications of
+               Automatic Gender Recognition},
+  booktitle = {Proceedings of the {ACM} on Human-Computer Interaction
+               ({CSCW})},
+  volume    = {2},
+  pages     = {88:1--88:22},
+  year      = {2018},
+  doi       = {10.1145/3274357}
+}
+
+@misc{crawford2019,
+  author       = {Crawford, Kate and Paglen, Trevor},
+  title        = {Excavating {AI}: The Politics of Images in Machine-Learning
+                  Training Sets},
+  howpublished = {excavating.ai},
+  year         = {2019},
+  url          = {https://excavating.ai/},
+  urldate      = {2026-05-25}
+}
+
+@article{kotwal2025,
+  author  = {Kotwal, Ketan and Marcel, S{\'e}bastien},
+  title   = {Review of Demographic Fairness in Face Recognition},
+  journal = {IEEE Transactions on Biometrics, Behavior, and Identity Science
+             ({TBIOM})},
+  year    = {2025},
+  note    = {arXiv:2502.02309}
+}
+
+@article{luccioni2024,
+  author  = {Luccioni, Alexandra Sasha and Crawford, Kate},
+  title   = {The Nine Lives of {ImageNet}: A Sociotechnical Retrospective
+             of a Foundation Dataset and the Limits of Automated
+             Essentialism},
+  journal = {Journal of Data-centric Machine Learning Research ({DMLR})},
+  volume  = {1},
+  year    = {2024},
+  url     = {https://data.mlr.press/assets/pdf/v01-4.pdf},
+  urldate = {2026-08-20}
+}
+
+@article{denton2021,
+  author  = {Denton, Emily and Hanna, Alex and Amironesei, Razvan and
+             Smart, Andrew and Nicole, Hilary},
+  title   = {On the Genealogy of Machine Learning Datasets: A Critical
+             History of {ImageNet}},
+  journal = {Big Data \& Society},
+  volume  = {8},
+  number  = {2},
+  year    = {2021},
+  doi     = {10.1177/20539517211035955}
+}
+
+@misc{acm2018,
+  author       = {{ACM Committee on Professional Ethics}},
+  title        = {{ACM} Code of Ethics and Professional Conduct},
+  howpublished = {Association for Computing Machinery},
+  year         = {2018},
+  url          = {https://www.acm.org/code-of-ethics},
+  urldate      = {2026-05-25}
+}
+
+% --- Shared: the AI-as-through-line strand (cases 1, 3, 5, 8, 12) -----------
+
+@techreport{faa737max2020,
+  author      = {{U.S. House Committee on Transportation and Infrastructure}},
+  title       = {The Design, Development, and Certification of the
+                 {Boeing} 737 {MAX}},
+  institution = {U.S. House of Representatives},
+  year        = {2020},
+  url         = {https://transportation.house.gov/committee-activity/boeing-737-max-investigation},
+  urldate     = {2026-05-19}
+}
+
+@techreport{ntsb2019uber,
+  author      = {{National Transportation Safety Board}},
+  title       = {Collision Between Vehicle Controlled by Developmental
+                 Automated Driving System and Pedestrian, {Tempe, Arizona,
+                 March 18, 2018}},
+  institution = {NTSB},
+  number      = {HAR-19/03},
+  year        = {2019},
+  url         = {https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf},
+  urldate     = {2026-05-19}
+}
+
+@misc{butterick2022copilot,
+  author       = {Butterick, Matthew and {Joseph Saveri Law Firm}},
+  title        = {{GitHub Copilot} Litigation: Class-Action Complaint
+                  ({Doe v. GitHub})},
+  howpublished = {githubcopilotlitigation.com},
+  year         = {2022},
+  url          = {https://githubcopilotlitigation.com/},
+  urldate      = {2026-05-19}
+}
+
+% --- CS 07 — The Halting Problem & the Limits of Machines -------------------
+% also uses: turing1936, hodges1983
+
+@article{godel1931,
+  author  = {G{\"o}del, Kurt},
+  title   = {{\"U}ber formal unentscheidbare {S}{\"a}tze der {Principia
+             Mathematica} und verwandter {S}ysteme {I}},
+  journal = {Monatshefte f{\"u}r Mathematik und Physik},
+  volume  = {38},
+  pages   = {173--198},
+  year    = {1931},
+  note    = {English translation: ``On Formally Undecidable Propositions of
+             Principia Mathematica and Related Systems I''}
+}
+
+@misc{hilbert1930,
+  author       = {Hilbert, David},
+  title        = {Naturerkennen und {L}ogik},
+  howpublished = {Address to the Society of German Natural Scientists and
+                  Physicians, K{\"o}nigsberg; broadcast on German radio,
+                  September 8, 1930},
+  year         = {1930},
+  note         = {Source of ``Wir m{\"u}ssen wissen. Wir werden wissen.''}
+}
+
+@misc{godel1951,
+  author       = {G{\"o}del, Kurt},
+  title        = {Some Basic Theorems on the Foundations of Mathematics and
+                  Their Implications},
+  howpublished = {Josiah Willard Gibbs Lecture, American Mathematical
+                  Society},
+  year         = {1951},
+  note         = {Published in {Kurt G{\"o}del: Collected Works}, vol. III,
+                  Oxford University Press, 1995, pp. 304--323}
+}
+
+@article{lucas1961,
+  author  = {Lucas, John R.},
+  title   = {Minds, Machines and {G{\"o}del}},
+  journal = {Philosophy},
+  volume  = {36},
+  number  = {137},
+  pages   = {112--127},
+  year    = {1961},
+  doi     = {10.1017/S0031819100057983}
+}
+
+@book{penrose1989,
+  author    = {Penrose, Roger},
+  title     = {The Emperor's New Mind: Concerning Computers, Minds, and the
+               Laws of Physics},
+  publisher = {Oxford University Press},
+  address   = {Oxford},
+  year      = {1989}
+}
+
+@incollection{putnam1960,
+  author    = {Putnam, Hilary},
+  title     = {Minds and Machines},
+  booktitle = {Dimensions of Mind},
+  editor    = {Hook, Sidney},
+  publisher = {New York University Press},
+  address   = {New York},
+  pages     = {148--179},
+  year      = {1960}
+}
+
+@article{cohen1987,
+  author  = {Cohen, Fred},
+  title   = {Computer Viruses: Theory and Experiments},
+  journal = {Computers \& Security},
+  volume  = {6},
+  number  = {1},
+  pages   = {22--35},
+  year    = {1987},
+  doi     = {10.1016/0167-4048(87)90122-2}
+}
+
+@inproceedings{klein2009,
+  author    = {Klein, Gerwin and Elphinstone, Kevin and Heiser, Gernot and
+               Andronick, June and Cock, David and Derrin, Philip and
+               Elkaduwe, Dhammika and Engelhardt, Kai and Kolanski, Rafal and
+               Norrish, Michael and Sewell, Thomas and Tuch, Harvey and
+               Winwood, Simon},
+  title     = {{seL4}: Formal Verification of an {OS} Kernel},
+  booktitle = {Proceedings of the 22nd {ACM} Symposium on Operating Systems
+               Principles ({SOSP} '09)},
+  pages     = {207--220},
+  publisher = {ACM},
+  year      = {2009},
+  doi       = {10.1145/1629575.1629596}
+}
+
+@book{nagel2001,
+  author    = {Nagel, Ernest and Newman, James R.},
+  title     = {G{\"o}del's Proof},
+  edition   = {Revised},
+  editor    = {Hofstadter, Douglas R.},
+  publisher = {New York University Press},
+  address   = {New York},
+  year      = {2001}
+}
+
+@book{petzold2008,
+  author    = {Petzold, Charles},
+  title     = {The Annotated {Turing}: A Guided Tour through {Alan Turing}'s
+               Historic Paper on Computability and the {Turing} Machine},
+  publisher = {Wiley},
+  address   = {Indianapolis, IN},
+  year      = {2008}
+}
+
+@book{doxiadis2009,
+  author    = {Doxiadis, Apostolos and Papadimitriou, Christos H.},
+  title     = {Logicomix: An Epic Search for Truth},
+  publisher = {Bloomsbury},
+  address   = {New York},
+  year      = {2009}
+}
+
+% --- CS 11 — The Equifax Breach --------------------------------------------
+% uses: nist2017equifax
+
+@techreport{houseoversight2018,
+  author      = {{U.S. House of Representatives, Committee on Oversight and
+                 Government Reform}},
+  title       = {The {Equifax} Data Breach: Majority Staff Report},
+  institution = {U.S. House of Representatives},
+  year        = {2018},
+  url         = {https://oversight.house.gov/report/committee-releases-report-revealing-new-information-equifax-data-breach/},
+  urldate     = {2026-07-09}
+}
+
+@misc{doj2020equifax,
+  author       = {{U.S. Department of Justice}},
+  title        = {Chinese Military Personnel Charged with Computer Fraud,
+                  Economic Espionage and Wire Fraud for Hacking into Credit
+                  Reporting Agency {Equifax}},
+  howpublished = {DOJ Office of Public Affairs press release},
+  year         = {2020},
+  url          = {https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking},
+  urldate      = {2026-07-09}
+}
+
+@misc{ftc2019equifax,
+  author       = {{U.S. Federal Trade Commission}},
+  title        = {{Equifax} Data Breach Settlement},
+  howpublished = {FTC Consumer Advice},
+  year         = {2019},
+  url          = {https://www.ftc.gov/enforcement/refunds/equifax-data-breach-settlement},
+  urldate      = {2026-07-09}
+}
+
+@misc{schneier2016,
+  author       = {Schneier, Bruce},
+  title        = {Data Is a Toxic Asset},
+  howpublished = {Schneier on Security},
+  year         = {2016},
+  url          = {https://www.schneier.com/essays/archives/2016/03/data_is_a_toxic_asse.html},
+  urldate      = {2026-07-09}
+}
+
+% --- CS 06 — Was OOP a Mistake? ---------------------------------------------
+@incollection{kay1993,
+  author    = {Kay, Alan C.},
+  title     = {The Early History of {Smalltalk}},
+  booktitle = {The Second ACM SIGPLAN Conference on History of Programming Languages (HOPL-II)},
+  publisher = {ACM},
+  pages     = {69--95},
+  year      = {1993},
+  doi       = {10.1145/154766.155364}
+}
+
+@misc{kay1997,
+  author       = {Kay, Alan C.},
+  title        = {The Computer Revolution Hasn't Happened Yet},
+  howpublished = {Keynote, OOPSLA '97 (ACM Conference on Object-Oriented Programming)},
+  year         = {1997},
+  note         = {Source of the remark, ``I invented the term object-oriented, and I can tell you I did not have C++ in mind.''}
+}
+
+@inproceedings{liskov1987,
+  author    = {Liskov, Barbara},
+  title     = {Data Abstraction and Hierarchy},
+  booktitle = {Addendum to the Proceedings of OOPSLA '87 (Keynote Address)},
+  publisher = {ACM},
+  pages     = {17--34},
+  year      = {1987},
+  doi       = {10.1145/62138.62141}
+}
+
+@article{liskovwing1994,
+  author  = {Liskov, Barbara H. and Wing, Jeannette M.},
+  title   = {A Behavioral Notion of Subtyping},
+  journal = {ACM Transactions on Programming Languages and Systems},
+  volume  = {16},
+  number  = {6},
+  pages   = {1811--1841},
+  year    = {1994},
+  doi     = {10.1145/197320.197383}
+}
+
+@book{stroustrup1994,
+  author    = {Stroustrup, Bjarne},
+  title     = {The Design and Evolution of {C++}},
+  publisher = {Addison-Wesley},
+  year      = {1994}
+}
+
+@book{gof1994,
+  author    = {Gamma, Erich and Helm, Richard and Johnson, Ralph and Vlissides, John},
+  title     = {Design Patterns: Elements of Reusable Object-Oriented Software},
+  publisher = {Addison-Wesley},
+  year      = {1994}
+}
+
+@book{seibel2009,
+  author    = {Seibel, Peter},
+  title     = {Coders at Work: Reflections on the Craft of Programming},
+  publisher = {Apress},
+  year      = {2009},
+  note      = {Includes the Joe Armstrong interview with the ``gorilla holding the banana'' critique.}
+}
+
+% --- CS 08 — Open Source & the Code an AI Learned From -----------------------
+% also uses: butterick2022copilot
+
+@misc{stallman1985,
+  author       = {Stallman, Richard M.},
+  title        = {The {GNU} Manifesto},
+  howpublished = {Dr. Dobb's Journal of Software Tools, 10(3); maintained at gnu.org},
+  year         = {1985},
+  url          = {https://www.gnu.org/gnu/manifesto.html},
+  urldate      = {2026-07-06}
+}
+
+@misc{torvalds1991,
+  author       = {Torvalds, Linus},
+  title        = {What would you like to see most in minix?},
+  howpublished = {Usenet post to comp.os.minix, August 25, 1991},
+  year         = {1991},
+  url          = {https://groups.google.com/g/comp.os.minix/c/dlNtH7RRrGA/m/SwRavCzVE7gJ},
+  urldate      = {2026-07-06}
+}
+
+@book{torvalds2001,
+  author    = {Torvalds, Linus and Diamond, David},
+  title     = {Just for Fun: The Story of an Accidental Revolutionary},
+  publisher = {HarperBusiness},
+  year      = {2001}
+}
+
+@book{raymond1999,
+  author    = {Raymond, Eric S.},
+  title     = {The Cathedral and the Bazaar: Musings on {Linux} and Open
+               Source by an Accidental Revolutionary},
+  publisher = {O'Reilly},
+  year      = {1999}
+}
+
+@misc{davis2022,
+  author       = {Davis, Tim},
+  title        = {Copilot, with ``public code'' blocked, emits large chunks
+                  of my copyrighted code},
+  howpublished = {Twitter/X thread, October 16, 2022},
+  year         = {2022},
+  url          = {https://twitter.com/DocSparse/status/1581461734665367554},
+  urldate      = {2026-07-06}
+}
+
+@misc{kuhn2022,
+  author       = {Kuhn, Bradley M. and {Software Freedom Conservancy}},
+  title        = {Give Up {GitHub}: The Time Has Come!},
+  howpublished = {Software Freedom Conservancy blog, June 30, 2022},
+  year         = {2022},
+  url          = {https://sfconservancy.org/blog/2022/jun/30/give-up-github-launch/},
+  urldate      = {2026-07-06}
+}
+
+@misc{vincent2024,
+  author       = {Vincent, James},
+  title        = {Judge dismisses majority of {GitHub Copilot} copyright
+                  claims},
+  howpublished = {The Register, July 8, 2024},
+  year         = {2024},
+  url          = {https://www.theregister.com/2024/07/08/github_copilot_dmca/},
+  urldate      = {2026-07-06}
+}
+
+@book{chacon2014,
+  author    = {Chacon, Scott and Straub, Ben},
+  title     = {Pro {Git}},
+  edition   = {2nd},
+  publisher = {Apress},
+  year      = {2014},
+  url       = {https://git-scm.com/book/en/v2},
+  urldate   = {2026-07-06}
+}
+
+% --- CS 09 — From SQL to NoSQL: Why Google Broke the Database ---------------
+
+@article{codd1970,
+  author  = {Codd, Edgar F.},
+  title   = {A Relational Model of Data for Large Shared Data Banks},
+  journal = {Communications of the ACM},
+  volume  = {13},
+  number  = {6},
+  pages   = {377--387},
+  year    = {1970}
+}
+
+@inproceedings{chang2006,
+  author    = {Chang, Fay and Dean, Jeffrey and Ghemawat, Sanjay and
+               Hsieh, Wilson C. and Wallach, Deborah A. and Burrows, Mike and
+               Chandra, Tushar and Fikes, Andrew and Gruber, Robert E.},
+  title     = {Bigtable: A Distributed Storage System for Structured Data},
+  booktitle = {Proceedings of the 7th USENIX Symposium on Operating Systems
+               Design and Implementation (OSDI '06)},
+  year      = {2006},
+  url       = {https://research.google/pubs/pub27898/},
+  urldate   = {2026-07-07}
+}
+
+@inproceedings{decandia2007,
+  author    = {DeCandia, Giuseppe and Hastorun, Deniz and Jampani, Madan and
+               Kakulapati, Gunavardhan and Lakshman, Avinash and
+               Pilchin, Alex and Sivasubramanian, Swaminathan and
+               Vosshall, Peter and Vogels, Werner},
+  title     = {Dynamo: Amazon's Highly Available Key-value Store},
+  booktitle = {Proceedings of the 21st ACM Symposium on Operating Systems
+               Principles (SOSP '07)},
+  year      = {2007},
+  url       = {https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf},
+  urldate   = {2026-07-07}
+}
+
+@article{gilbert2002,
+  author  = {Gilbert, Seth and Lynch, Nancy},
+  title   = {Brewer's Conjecture and the Feasibility of Consistent,
+             Available, Partition-Tolerant Web Services},
+  journal = {ACM SIGACT News},
+  volume  = {33},
+  number  = {2},
+  pages   = {51--59},
+  year    = {2002}
+}
+
+@misc{stonebraker2010,
+  author       = {Stonebraker, Michael},
+  title        = {{SQL} Databases v. {NoSQL} Databases},
+  howpublished = {Communications of the ACM, 53(4), 10--11},
+  year         = {2010},
+  url          = {https://cacm.acm.org/opinion/sql-databases-v-nosql-databases/},
+  urldate      = {2026-07-07}
+}
+
+@inproceedings{corbett2012,
+  author    = {Corbett, James C. and Dean, Jeffrey and Epstein, Michael and
+               Fikes, Andrew and Frost, Christopher and Furman, J. J. and
+               Ghemawat, Sanjay and others},
+  title     = {Spanner: Google's Globally-Distributed Database},
+  booktitle = {Proceedings of the 10th USENIX Symposium on Operating Systems
+               Design and Implementation (OSDI '12)},
+  year      = {2012},
+  url       = {https://research.google/pubs/pub39966/},
+  urldate   = {2026-07-07}
+}
+
+@misc{markoff2003,
+  author       = {Markoff, John},
+  title        = {Edgar F. Codd, 79, Dies; Key Theorist of Databases},
+  howpublished = {The New York Times, April 23, 2003},
+  year         = {2003},
+  url          = {https://www.nytimes.com/2003/04/23/business/edgar-f-codd-79-dies-key-theorist-of-databases.html},
+  urldate      = {2026-07-07}
+}
+
+% --- CS 10 — Three Companies Own the Internet --------------------------------
+
+@techreport{baran1964,
+  author      = {Baran, Paul},
+  title       = {On Distributed Communications: {I}. Introduction to
+                 Distributed Communications Networks},
+  institution = {RAND Corporation},
+  number      = {RM-3420-PR},
+  year        = {1964},
+  url         = {https://www.rand.org/pubs/research_memoranda/RM3420.html},
+  urldate     = {2026-07-07}
+}
+
+@article{saltzer1984,
+  author  = {Saltzer, Jerome H. and Reed, David P. and Clark, David D.},
+  title   = {End-to-End Arguments in System Design},
+  journal = {ACM Transactions on Computer Systems},
+  volume  = {2},
+  number  = {4},
+  pages   = {277--288},
+  year    = {1984}
+}
+
+@article{leiner2009,
+  author  = {Leiner, Barry M. and Cerf, Vinton G. and Clark, David D. and
+             Kahn, Robert E. and Kleinrock, Leonard and Lynch, Daniel C. and
+             Postel, Jon and Roberts, Larry G. and Wolff, Stephen},
+  title   = {A Brief History of the Internet},
+  journal = {ACM SIGCOMM Computer Communication Review},
+  volume  = {39},
+  number  = {5},
+  pages   = {22--31},
+  year    = {2009}
+}
+
+@book{abbate1999,
+  author    = {Abbate, Janet},
+  title     = {Inventing the Internet},
+  publisher = {MIT Press},
+  year      = {1999}
+}
+
+@misc{azure2025afd,
+  author       = {{Microsoft Azure}},
+  title        = {{Azure Front Door} Issues -- Post Incident Review
+                  (29 October 2025)},
+  howpublished = {Azure status history},
+  year         = {2025},
+  note         = {Inadvertent tenant configuration change propagated
+                  globally after a protection mechanism failed}
+}
+
+@misc{cloudflare2025outage,
+  author       = {{Cloudflare}},
+  title        = {{Cloudflare} Outage on November 18, 2025},
+  howpublished = {Cloudflare blog},
+  year         = {2025},
+  url          = {https://blog.cloudflare.com/18-november-2025-outage/},
+  urldate      = {2026-08-20}
+}
+
+@misc{prince2017,
+  author       = {Prince, Matthew},
+  title        = {Why We Terminated {Daily Stormer}},
+  howpublished = {The Cloudflare Blog, August 16, 2017},
+  year         = {2017},
+  url          = {https://blog.cloudflare.com/why-we-terminated-daily-stormer/},
+  urldate      = {2026-07-07}
+}
+
+@misc{bbc2021fastly,
+  author       = {{BBC News}},
+  title        = {Fastly Global Internet Outage: Why Did So Many Sites Go
+                  Down --- and What Is a {CDN}, Anyway?},
+  howpublished = {BBC News, June 8, 2021},
+  year         = {2021},
+  url          = {https://www.bbc.com/news/technology-57399628},
+  urldate      = {2026-07-07}
+}
+
+@misc{guardian2025aws,
+  author       = {{The Guardian}},
+  title        = {Amazon Web Services Outage Takes Down Banks, Apps and
+                  Websites Around the World},
+  howpublished = {The Guardian, October 20, 2025},
+  year         = {2025},
+  url          = {https://www.theguardian.com/technology/2025/oct/20/amazon-web-services-outage},
+  urldate      = {2026-07-07}
+}
+
+% --- CS 12 — The Score and the Face: COMPAS & Facial Recognition ------------
+% uses: buolamwini2018
+
+@misc{angwin2016,
+  author       = {Angwin, Julia and Larson, Jeff and Mattu, Surya and
+                  Kirchner, Lauren},
+  title        = {Machine Bias},
+  howpublished = {ProPublica},
+  year         = {2016},
+  url          = {https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing},
+  urldate      = {2026-07-11}
+}
+
+@techreport{dieterich2016,
+  author      = {Dieterich, William and Mendoza, Christina and Brennan, Tim},
+  title       = {{COMPAS} Risk Scales: Demonstrating Accuracy Equity and
+                 Predictive Parity},
+  institution = {Northpointe Inc.},
+  year        = {2016},
+  url         = {https://www.equivant.com/response-to-propublica-demonstrating-accuracy-equity-and-predictive-parity/},
+  urldate     = {2026-07-11}
+}
+
+@inproceedings{kleinberg2016,
+  author    = {Kleinberg, Jon and Mullainathan, Sendhil and Raghavan, Manish},
+  title     = {Inherent Trade-Offs in the Fair Determination of Risk Scores},
+  booktitle = {Proceedings of the 8th Innovations in Theoretical Computer
+               Science Conference (ITCS)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1609.05807},
+  urldate   = {2026-07-11}
+}
+
+@article{chouldechova2017,
+  author  = {Chouldechova, Alexandra},
+  title   = {Fair Prediction with Disparate Impact: A Study of Bias in
+             Recidivism Prediction Instruments},
+  journal = {Big Data},
+  volume  = {5},
+  number  = {2},
+  pages   = {153--163},
+  year    = {2017}
+}
+
+@article{harvardlaw2017,
+  author  = {{Harvard Law Review}},
+  title   = {{State v. Loomis}: Wisconsin Supreme Court Requires Warning
+             Before Use of Algorithmic Risk Assessments in Sentencing},
+  journal = {Harvard Law Review},
+  volume  = {130},
+  number  = {5},
+  pages   = {1530--1537},
+  year    = {2017},
+  url     = {https://harvardlawreview.org/print/vol-130/state-v-loomis/},
+  urldate = {2026-07-11}
+}
+
+@misc{hill2020,
+  author       = {Hill, Kashmir},
+  title        = {Wrongfully Accused by an Algorithm},
+  howpublished = {The New York Times},
+  year         = {2020},
+  url          = {https://www.nytimes.com/2020/06/24/technology/facial-recognition-arrest.html},
+  urldate      = {2026-07-11}
+}
