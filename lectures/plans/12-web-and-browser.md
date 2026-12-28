@@ -78,7 +78,7 @@ text-only.
 | 18 | **Part 2: What the Browser Remembers** | Section slide | - |
 | 19 | The cache keeps copies so pages load faster | Caching: the browser saves pictures, styles, and scripts from sites you visit, and reuses them on the next visit. The cost: when a site changes, a stale copy can make it look wrong or old. Clearing the cache makes the browser fetch everything fresh. Cookies are separate: small notes a site leaves to remember you; clearing them signs you out | D4 `browser_cache.py` |
 | 20 | Private browsing forgets on your device, and nothing more | When you close a private window the browser discards that session's history, cookies, and cache. It does not hide you from the site, your school or employer, or your internet provider (Lecture 11), and downloads and bookmarks stay. Good uses: a shared computer; signing in to a second account | T two columns: hides from / does not hide from |
-| 21 | A password manager remembers so that you do not reuse | Password management: the browser offers to save each sign-in and fills it only on the site it was saved for, which is one more check on the name in the address bar. It can suggest a long random password. Protect it: lock the device and the browser profile, and do not save passwords in a browser that other people use. Lecture 22 has the full story on passwords | - |
+| 21 | A password manager remembers so that you do not reuse | Password management: the browser offers to save each sign-in and fills it only on the site it was saved for, which is one more check on the name in the address bar. It can suggest a long random password. Protect it: lock the device and the browser profile, and do not save passwords in a browser that other people use. Lecture 23 has the full story on passwords | - |
 | 22 | Synchronization and bookmarks follow you between devices | Bookmarks save an address under a name, in folders or on a bar. For a site you sign in to, open it from your bookmark and not from a link in a message: the bookmark holds the address you checked. Profile synchronization: sign in to the browser, and bookmarks, saved passwords, history, extensions, and settings copy to your other devices. The cost: on a shared or public computer, never sign in to the browser itself, or sign out and remove the profile after | - |
 | 23 | **Part 3: What the Browser Runs and Shows** | Section slide | - |
 | 24 | Extensions add features, and get permissions | Browser add-ons/extensions: small programs inside the browser (ad blockers, password managers, translators). Four moves: add (from the browser's own store, after reading what it may access), enable/disable (switch it off without removing it, the troubleshooting move), and remove. An extension allowed to "read and change all your data on all websites" sees everything you do there | T the four moves |
@@ -152,7 +152,7 @@ defined again.)
 
 Same-concept notes from `curriculum/relations.yml`: web browsers were introduced in
 Lecture 9 (3.3) and are built on here; password managers are first taught here (3.4)
-and Lecture 22 (6.3) builds on this slide; secure web browsing (2.8) was taught in
+and Lecture 23 (6.3) builds on this slide; secure web browsing (2.8) was taught in
 Lecture 10, so slide 12 adds the certificate and does not re-teach HTTPS.
 
 ## Image work

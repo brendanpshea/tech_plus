@@ -14,7 +14,7 @@ from the stock tables in the style guide.
 | Middle left | `headset` | L01 IPOS (input and output), L06 | `props/headset.webp` |
 | Middle center | `cpu` | L01 IPOS (processing), L04 | `props/cpu.webp` |
 | Middle right | `ssd` | L01 IPOS (storage), L04 | `props/ssd.webp` |
-| Bottom left | `flash-drive` | L01 IPOS (storage), L04, L18 | `props/flash-drive.webp` |
+| Bottom left | `flash-drive` | L01 IPOS (storage), L04, L19 | `props/flash-drive.webp` |
 | Bottom center | `e-reader` | L01 mobile devices | `props/e-reader.webp` |
 | Bottom right | `game-console` | L01 game consoles | `props/game-console.webp` |
 

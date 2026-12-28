@@ -311,7 +311,7 @@ When you clean up a drive, a file's owner and the date it was last opened help y
 ::::
 
 ::: {.more}
-When a standard account tries to install software, the OS stops and asks for an administrator's password [@ms_uac]. Even an administrator works with standard rights most of the time. When a task needs more, Windows shows a **consent prompt** (Yes or No) to an administrator and a **credential prompt** (an administrator's password) to a standard user [@ms_uac]. Microsoft says the prompt "ensures that no malicious software can be silently installed" [@ms_uac]. Lecture 8 shows permissions on single files, and Lecture 22 returns to proving who you are.
+When a standard account tries to install software, the OS stops and asks for an administrator's password [@ms_uac]. Even an administrator works with standard rights most of the time. When a task needs more, Windows shows a **consent prompt** (Yes or No) to an administrator and a **credential prompt** (an administrator's password) to a standard user [@ms_uac]. Microsoft says the prompt "ensures that no malicious software can be silently installed" [@ms_uac]. Lecture 8 shows permissions on single files, and Lecture 23 returns to proving who you are.
 :::
 
 ## Check your understanding {.check .reading-only}

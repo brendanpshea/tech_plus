@@ -104,7 +104,7 @@ Look near the bottom of the page. Leibniz points out that binary needs no memori
 ::::
 
 ::: {.more}
-Shannon's idea fits in two pictures. Wire two switches one after the other, and current flows only if the first **and** the second are on. Wire them side by side, and current flows if the first **or** the second is on. His tool was an algebra of true and false published by George Boole in 1854; Shannon showed that any expression in Boole's algebra can be built as a circuit of switches, and any such circuit can be worked out with the algebra [@shannon1938symbolic]. Programs make the same AND and OR decisions in Lecture 16.
+Shannon's idea fits in two pictures. Wire two switches one after the other, and current flows only if the first **and** the second are on. Wire them side by side, and current flows if the first **or** the second is on. His tool was an algebra of true and false published by George Boole in 1854; Shannon showed that any expression in Boole's algebra can be built as a circuit of switches, and any such circuit can be worked out with the algebra [@shannon1938symbolic]. Programs make the same AND and OR decisions in Lecture 17.
 :::
 
 # Part 2: Place Value

@@ -230,7 +230,7 @@ Microsoft's definitions: a read-only file is one that "Applications can read ...
 ::: {.column width="45%"}
 - **Plain text** is readable. **Cipher text** is the scrambled form.
 - A file system can **encrypt** single files, so a lost or stolen laptop does not give them up [@ms_efs].
-- **Compression saves space. Encryption keeps secrets.** Lecture 24 explains how.
+- **Compression saves space. Encryption keeps secrets.** Lecture 25 explains how.
 :::
 ::::
 

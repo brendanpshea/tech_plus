@@ -9,8 +9,8 @@ control, task and process management, disk management, and device management, an
 previews 6.4 plain text vs. cipher text · acronyms CLI, GUI, SID, MP3, MP4 · history:
 Engelbart's 1968 "Mother of All Demos" and Xerox PARC, where the mouse and the GUI came
 from, and who borrowed from whom · career: network and computer systems administrators
-(BLS). Encryption in full waits for Lecture 24; passwords and authentication wait for
-Lecture 22; scripts and programming languages wait for Lecture 15.
+(BLS). Encryption in full waits for Lecture 25; passwords and authentication wait for
+Lecture 23; scripts and programming languages wait for Lecture 16.
 
 The driving question, "What really happens when you double-click a file?", is posed on
 slide 5 and answered on slide 23: the OS reads the extension, finds the app for it,
@@ -64,7 +64,7 @@ means text-only.
 | 12 | File names have rules | Naming restrictions on Windows: these characters are not allowed: `\ / : * ? " < > |`; some names are reserved; paths have a length limit. macOS and Linux forbid fewer characters, and Linux treats `Report.txt` and `report.txt` as two files. A safe habit: letters, digits, hyphens, underscores, one dot (exact rules from the research file) | T |
 | 13 | Every file carries attributes and properties | Properties: size, type, where it is, when it was made and changed. Attributes: read-only and hidden (Windows). A hidden file is left out of a normal listing; the file manager has a "show hidden items" switch, and `dir /a` (`ls -a`) lists them. Right-click and choose Properties (Windows) or Get Info (macOS). Sizes use Lecture 3's units | D1 `--part facts` |
 | 14 | Compression makes files smaller | A compressed (zipped) folder packs many files into one smaller file; extract it to use them. Lossless compression gives back every bit (`.zip`, `.png`). Lossy compression throws away detail you are unlikely to notice (`.jpg`, `.mp3`, `.mp4`), which ties back to Lecture 2's analog and digital. A file that is already compressed (`.jpg`, `.mp4`, `.zip`) hardly shrinks when you zip it; text, documents, and spreadsheets shrink a lot (to be confirmed in the research file) | D3 `compress_bar.py` |
-| 15 | Encryption scrambles a file so only a key holder can read it | Plain text is readable; cipher text is the scrambled form. A file system can encrypt single files or a whole drive, so a lost laptop does not give up its files. A preview: Lecture 24 explains how. Compression saves space; encryption keeps secrets | D4 `plain_cipher.py` |
+| 15 | Encryption scrambles a file so only a key holder can read it | Plain text is readable; cipher text is the scrambled form. A file system can encrypt single files or a whole drive, so a lost laptop does not give up its files. A preview: Lecture 25 explains how. Compression saves space; encryption keeps secrets | D4 `plain_cipher.py` |
 | 16 | **Part 2: Who May Open It** | Section slide | - |
 | 17 | Permissions say who may do what with a file | Each file and folder has a list: a user or a group, and what they may do. Read: open and copy. Write (modify): change or delete. Execute: run it as a program. This is Lecture 7's access control, applied to one file. Windows identifies each account by a Security Identifier (SID), a long number, so renaming an account keeps its permissions (CompTIA's list prints SID as "System Identifier," an Oracle database term) | D5 `perm_list.py` |
 | 18 | How to read a permissions list | Method: 1. Find the person's own entry. 2. Add every group they belong to. 3. Read what the entries allow; on Windows a "deny" entry wins. Worked example in a `.steps` table: a shared folder for a class project, the teacher, the group "Students," and one student. Then `::: {.game kind="practice" problem="perms"}` | T `.steps` · D5 |

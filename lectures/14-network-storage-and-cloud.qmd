@@ -101,7 +101,7 @@ We answer this in Part 2.
 ::: {.more}
 openmediavault, a free operating system for building a NAS, calls itself "a complete network attached storage (NAS) solution" that is "primarily designed to be used in home environments or small home offices" [@omv_docs]. So a NAS has an operating system (OS) too, and someone must keep it updated.
 
-**Two drives are not a backup.** Many NAS boxes can write every file to two drives, so that one failed drive loses nothing. But both drives are in one box, in one room. A fire, a thief, or a deleted folder takes both. Lecture 18 is about backups.
+**Two drives are not a backup.** Many NAS boxes can write every file to two drives, so that one failed drive loses nothing. But both drives are in one box, in one room. A fire, a thief, or a deleted folder takes both. Lecture 19 is about backups.
 :::
 
 ## A file server is a full server that shares files, among other jobs
@@ -538,7 +538,7 @@ A figure for a whole group can hide large differences. The group runs from suppo
 
 :::: {.columns}
 ::: {.column width="55%"}
-**Lecture 15: Talking to Computers: Programming Languages.** Why are there hundreds of programming languages instead of one?
+**Lecture 15: How AI Works, and When to Trust It.** An AI can write your essay, your email, or your code. How would you know when it's wrong?
 :::
 
 ::: {.column width="45%"}

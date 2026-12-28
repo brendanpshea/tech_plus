@@ -465,16 +465,17 @@ roster slide. Use them as a playful aside, never in place of the real picture.
 | L12 | Web developer and digital designer | Illusionist |
 | L13 | Computer network support specialist | Ranger |
 | L14 | Cloud roles | Airship engineer |
-| L15 | Computer programmer | Spellwright |
-| L16 | Video game designer | Dungeon architect |
-| L17 | Software QA analyst and tester | Hunter |
-| L18 | Data scientist | Stargazer |
-| L19 | Database administrator | Librarian |
-| L20 | Database architect | Archive builder |
-| L21 | Computer and information research scientist | Alchemist |
-| L22 | Information security analyst | Sentinel |
-| L23 | Penetration tester | Rogue (licensed) |
-| L24 | Information security engineer | Warden |
+| L15 | Computer and information research scientist | Alchemist |
+| L16 | Computer programmer | Spellwright |
+| L17 | Video game designer | Dungeon architect |
+| L18 | Software QA analyst and tester | Hunter |
+| L19 | Data scientist | Stargazer |
+| L20 | Database administrator | Librarian |
+| L21 | Database architect | Archive builder |
+| L22 | Compliance officer | Magistrate |
+| L23 | Information security analyst | Sentinel |
+| L24 | Penetration tester | Rogue (licensed) |
+| L25 | Information security engineer | Warden |
 
 ## The guide (optional)
 

@@ -19,7 +19,7 @@
 
 course: Computing Concepts
 exam: FC0-U71
-target_lectures: 24
+target_lectures: 25
 
 checks:
   max_primary_items: 30       # warn when a lecture owns more objective items than this
@@ -36,7 +36,7 @@ units:
   - id: networks
     title: "Networks, the Web, and the Cloud"
   - id: development
-    title: Software Development
+    title: AI and Software Development
   - id: data
     title: Data, Databases, and AI
   - id: security
@@ -271,13 +271,36 @@ lectures:
       source: O*NET OnLine
       verified: false
 
-  # --- Software Development ----------------------------------------------------
+  # --- AI and Software Development ---------------------------------------------
+  - id: how-ai-works
+    unit: development
+    title: "How AI Works, and When to Trust It"
+    question: "An AI can write your essay, your email, or your code. How would you know when it's wrong?"
+    primary: [3.5/chatbots, 3.5/assistants, 3.5/generative, 6.2/privacy/ai]
+    reinforces: [2.2/gpu, 2.6, 1.4]
+    previews: [3.5/predictions]
+    acronyms: [AI]
+    perspectives:
+      history: "ELIZA (1966): people confided in a chatbot that only matched patterns."
+      philosophy: "Does a chatbot understand you, or only predict? Searle's Chinese Room and its critics."
+      ethics: "Using AI honestly in school: when is it help, and when is it cheating?"
+    career:
+      title: Computer and Information Research Scientists
+      source: BLS Occupational Outlook Handbook
+      verified: false
+    notes: >
+      Learning from examples; a language model predicts the next token, which is why it
+      can state false things confidently; assistants, and agents that take actions;
+      checking an answer; what not to paste into a chatbot. Comes before programming, so
+      that students know how to check AI-written code. Lasting ideas go on the slides;
+      product names, figures, and laws go in a dated "As of" box to recheck each term.
+
   - id: programming-languages
     unit: development
     title: "Talking to Computers: Programming Languages"
     question: "Why are there hundreds of programming languages instead of one?"
     primary: [4.1, 4.4/organization/pseudocode, 4.4/organization/comments]
-    reinforces: [1.2/binary, 3.1/filesystem/types-extensions]
+    reinforces: [1.2/binary, 3.1/filesystem/types-extensions, 3.5/generative/code]
     acronyms: [IDE, HTML]
     perspectives:
       history: "Ada Lovelace's 1843 program and Grace Hopper's first compiler: teaching machines to read something closer to English."
@@ -289,7 +312,8 @@ lectures:
     notes: >
       Compiled vs. interpreted, scripting, markup, query, and assembly, each shown
       with the same small task. Pseudocode and comments as the habits of planning
-      and explaining code.
+      and explaining code. Reading, testing, and fixing a small piece of AI-written code;
+      the career spotlight covers what AI is changing about the job.
 
   - id: variables-and-decisions
     unit: development
@@ -334,6 +358,8 @@ lectures:
       title: Data Scientists
       source: BLS Occupational Outlook Handbook
       verified: false
+    notes: >
+      Include training data as a use of data: where it comes from, and who agreed to it.
 
   - id: database-concepts
     unit: data
@@ -368,21 +394,26 @@ lectures:
       Design a small relational schema with primary and foreign keys, query across
       tables, then compare the same data as key/value pairs and as documents.
 
-  - id: artificial-intelligence
+  - id: living-with-ai
     unit: data
-    title: "Artificial Intelligence in Everyday Computing"
-    question: "When is it smart to use an AI tool, and when shouldn't you?"
-    primary: [3.5, 6.2/privacy/ai]
-    reinforces: [5.1/analytics, 5.1/big-data, 4.1]
-    acronyms: [AI]
+    title: "Living with AI: Work, Fairness, and Truth"
+    question: "When a computer predicts something about you, who should answer for it if it's wrong?"
+    primary: [3.5/predictions]
+    reinforces: [3.5/generative, 3.5/chatbots, 5.1/analytics, 5.1/big-data, 6.2/device-use/licensing, 2.6]
     perspectives:
-      history: "From Turing's 1950 question to ELIZA (1966) to today's chatbots."
-      philosophy: "Can machines think? The Turing test and Searle's Chinese Room."
-      ethics: "Bias, deepfakes, copyright, and using AI honestly in school."
+      history: "Turing's 1950 question, and the booms and 'AI winters' that followed."
+      philosophy: "Can machines think, and what would count as evidence?"
+      ethics: "Bias, deepfakes, copyright and training data, energy use, and who makes the rules."
     career:
-      title: Computer and Information Research Scientists
-      source: BLS Occupational Outlook Handbook
+      title: Compliance Officers
+      source: O*NET OnLine
       verified: false
+    notes: >
+      Predictions and suggestions, from recommendations to decisions about people. Builds
+      on the data lectures: a prediction is only as good as its data. Work: show the
+      evidence on both sides (BLS projections and studies of entry-level hiring), and say
+      what is not yet known. Laws, court cases, and energy figures go in a dated "As of"
+      box to recheck each term.
 
   # --- Security ----------------------------------------------------------------
   - id: security-foundations
@@ -400,6 +431,8 @@ lectures:
       title: Information Security Analysts
       source: BLS Occupational Outlook Handbook
       verified: false
+    notes: >
+      Include passkeys, and why they resist phishing, beside password practices.
 
   - id: threats-and-defenses
     unit: security
@@ -408,7 +441,7 @@ lectures:
     primary: [6.2/awareness, 6.2/securing, 6.2/device-use/sources, 6.2/device-use/removal,
               6.4/at-rest/disk, 6.4/at-rest/mobile]
     reinforces: [6.1/aaa/authentication, 2.8/devices/firewall, 6.2/device-use/licensing,
-                 6.2/safe-browsing, 5.4, 1.4]
+                 6.2/safe-browsing, 5.4, 1.4, 3.5/generative/content]
     acronyms: [OEM]
     perspectives:
       history: "The Morris worm (1988) and ILOVEYOU (2000): when malware went global."
@@ -417,6 +450,9 @@ lectures:
       title: Penetration Testers
       source: O*NET OnLine
       verified: false
+    notes: >
+      Social engineering includes cloned voices, fake video, and AI-written phishing, and
+      hidden instructions that mislead an AI agent.
 
   - id: privacy-and-encryption
     unit: security
@@ -441,7 +477,7 @@ lectures:
     notes: >
       CompTIA lists privacy twice (6.1 and 6.2) with nearly the same items; both are
       taught here once. To fit one class, whole-drive and phone encryption are taught in
-      Lecture 23 as ways to protect a lost device, and cookie consent in Lecture 12 with
+      Lecture 24 as ways to protect a lost device, and cookie consent in Lecture 12 with
       cookies. "Nothing to hide" is the opening discussion, not a slide of its own, and
       Enigma is one slide. The course wrap-up is one slide; certification pathways (Tech+,
       then A+, Network+, Security+) and the careers featured go in the reading.

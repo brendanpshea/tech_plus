@@ -12,7 +12,7 @@ throughput, and 1.4 · previews 6.4 plain text vs. cipher text · acronyms WLAN,
 SSID, WEP, WPA, WPA2, WPA3 · history: Hedy Lamarr, film star and co-inventor of frequency
 hopping (1942), and how much credit she deserves for Wi-Fi · ethics: is it OK to use a
 neighbor's open Wi-Fi? · career: computer network support specialists (O*NET).
-Encryption itself (how cipher text is made, and its other uses) waits for Lecture 24;
+Encryption itself (how cipher text is made, and its other uses) waits for Lecture 25;
 this lecture only shows what a neighbor can and cannot read.
 
 This is a scenario lecture. The owner (from the cast) has rented a small office: a front
@@ -70,7 +70,7 @@ text-only.
 | 16 | A film star helped invent frequency hopping *(history)* | Hedy Lamarr and the composer George Antheil patented a "secret communication system" in 1942: a radio signal that hops between frequencies so it is hard to jam. The Navy did not use it then. Bluetooth hops between frequencies; most Wi-Fi does not work this way. So "she invented Wi-Fi" claims too much, and "she had nothing to do with it" claims too little (all details to be confirmed in the research file) | P37 the 1942 patent drawing |
 | 17 | Discuss | "Lamarr got little credit for decades. Think of an idea that many people built on. Who should get the credit: the first person with the idea, or the people who made it work?" | - |
 | 18 | **Part 2: Locking It** | Section slide | - |
-| 19 | Radio goes through walls, so anyone nearby can listen | On an open (unencrypted) network, what you send travels as plain text: a nearby radio can read it. On an encrypted network it travels as cipher text, which is unreadable without the key. (Lecture 24 explains how.) Sites that use HTTPS (Lecture 12) are protected a second time | D5 `wifi_listener.py` |
+| 19 | Radio goes through walls, so anyone nearby can listen | On an open (unencrypted) network, what you send travels as plain text: a nearby radio can read it. On an encrypted network it travels as cipher text, which is unreadable without the key. (Lecture 25 explains how.) Sites that use HTTPS (Lecture 12) are protected a second time | D5 `wifi_listener.py` |
 | 20 | The router's settings are a web page at its own address | Web-based configuration: connect to the router, type its IP address (Lecture 10) in a browser, and sign in. The address and the default user name and password are printed on a sticker on the router | D6 `router_sticker.py` |
 | 21 | Change the default password first | The default sign-in is the same on every router of that model, and lists of them are public. Whoever signs in controls the network. This password protects the settings page; it is not the Wi-Fi password | - |
 | 22 | Change the SSID to a name that gives nothing away | The service set identifier (SSID) is the network's name, the one in the list on your phone. The default often names the maker or model. Choose a name that does not say the model, the address, or the owner, and that the staff will know as theirs: a nearby network can have a name that looks almost the same, and it is someone else's | - |

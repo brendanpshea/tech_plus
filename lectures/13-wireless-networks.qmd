@@ -314,7 +314,7 @@ A Wi-Fi 5 laptop in the back room makes long video calls. The Wi-Fi 6E router is
 
 **Can an open network be encrypted?** A newer method encrypts the radio without any password [@rfc8110]. It stops a listener. It does not tell you who runs the network. For the exam, "open" means not encrypted.
 
-Lecture 24 explains how cipher text is made.
+Lecture 25 explains how cipher text is made.
 :::
 
 ## The router's settings are a web page

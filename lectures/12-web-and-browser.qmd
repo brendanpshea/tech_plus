@@ -159,7 +159,7 @@ D.  `account`, because it is the page you will see
 ::::
 
 ::: {.more}
-**What is the key?** The two ends need keys to scramble and unscramble what they send. The certificate says "this key belongs to this name." Lecture 24 explains how the keys work.
+**What is the key?** The two ends need keys to scramble and unscramble what they send. The certificate says "this key belongs to this name." Lecture 25 explains how the keys work.
 
 **How does a browser come to trust an authority?** The maker of the browser, or of the operating system, chooses which authorities go on its list. The browser checks that a site's certificate leads back to one of them. MDN adds a warning: the whole system "relies on every CA performing adequate identity checks" [@mdn_ca].
 :::
@@ -360,7 +360,7 @@ A classmate says, "I use a private window at school, so the school can't see whi
 
 **Why it is not fooled.** You see a name that looks right. The manager compares the names as a program does, one character at a time, and even one different letter is a different site. MDN says: "The user might not see the difference between the fake domain ... and the real domain ..., but the password manager will" [@mdn_phishing].
 
-**If it does not fill in on a site you know,** do not just copy the password across. First read the host name from the right. Lecture 22 has the full story on passwords.
+**If it does not fill in on a site you know,** do not just copy the password across. First read the host name from the right. Lecture 23 has the full story on passwords.
 :::
 
 ## Synchronization and bookmarks follow you

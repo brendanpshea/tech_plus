@@ -7,11 +7,12 @@ them. This page is the course-side workflow; LotRD's
 [`question_sets/WRITING_GUIDE.md`](https://github.com/brendanpshea/LotRD/blob/main/question_sets/WRITING_GUIDE.md)
 is the authority on question types, schemas, and quality rules. Read it first.
 
-## The plan: 12 sets, two lectures each
+## The plan: 13 sets, two lectures each
 
 Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
 [`curriculum/outline.yml`](../curriculum/outline.yml). Each set has **50 questions,
-25 per lecture**, plus two to four teaching scenes. Set files live in LotRD as
+25 per lecture**, plus two to four teaching scenes. Set 13 covers only the last lecture,
+so it has 25. Set files live in LotRD as
 `question_sets/techplus_NN_<slug>.json`, under the catalog topic
 **"Computing Concepts (Tech+)"**. The slugs below are proposals until each set is written.
 
@@ -24,11 +25,12 @@ Set *N* covers lectures 2*N*−1 and 2*N*, in the order of
 | 5 | L09 Software at Work · L10 How Networks Communicate | `techplus_05_software_and_networks.json` | Not started |
 | 6 | L11 Network Hardware and Internet Service · L12 The Web and Your Browser | `techplus_06_network_hardware_and_web.json` | Not started |
 | 7 | L13 Building a Small Wireless Network · L14 Network Storage and the Cloud | `techplus_07_wireless_and_cloud.json` | Not started |
-| 8 | L15 Programming Languages · L16 Variables, Data Types, and Decisions | `techplus_08_languages_and_logic.json` | Not started |
-| 9 | L17 Loops, Arrays, Functions, and Objects · L18 Data as an Asset | `techplus_09_program_structure_and_data.json` | Not started |
-| 10 | L19 Why Databases? · L20 Inside a Database | `techplus_10_databases.json` | Not started |
-| 11 | L21 Artificial Intelligence · L22 Security Foundations | `techplus_11_ai_and_security_foundations.json` | Not started |
-| 12 | L23 Threats and Defenses · L24 Privacy and Encryption | `techplus_12_threats_privacy_encryption.json` | Not started |
+| 8 | L15 How AI Works · L16 Programming Languages | `techplus_08_ai_and_languages.json` | Not started |
+| 9 | L17 Variables, Data Types, and Decisions · L18 Loops, Arrays, Functions, and Objects | `techplus_09_logic_and_structure.json` | Not started |
+| 10 | L19 Data as an Asset · L20 Why Databases? | `techplus_10_data_and_databases.json` | Not started |
+| 11 | L21 Inside a Database · L22 Living with AI | `techplus_11_database_structures_and_living_with_ai.json` | Not started |
+| 12 | L23 Security Foundations · L24 Threats and Defenses | `techplus_12_security_and_threats.json` | Not started |
+| 13 | L25 Privacy and Encryption | `techplus_13_privacy_and_encryption.json` | Not started |
 
 If lectures are reordered in the outline, the pairs move with them; regenerate this
 table from the outline before writing the next set.
@@ -154,13 +156,13 @@ table from the outline before writing the next set.
 
   | Mentor (`npc`) | Lectures |
   |---|---|
-  | Ada (`ada`): core computing and architecture | L01–L06, L18 |
+  | Ada (`ada`): core computing and architecture | L01–L06, L19 |
   | Tariq (`tariq`): operating systems, networking, the web | IoT in L01, L07–L14 |
-  | Nia (`nia`): control flow, tracing, algorithms | L15–L17 |
-  | Zoya (`zoya`, they/them): collections and objects | L17 |
-  | Kaelen (`kaelen`): databases | L19–L20 |
-  | Omu (`omu`): AI and ethics | L21 |
-  | Val (`val`): security and cryptography | L22–L24 |
+  | Nia (`nia`): control flow, tracing, algorithms | L16–L18 |
+  | Zoya (`zoya`, they/them): collections and objects | L18 |
+  | Kaelen (`kaelen`): databases | L20–L21 |
+  | Omu (`omu`): AI and ethics | L15, L22 |
+  | Val (`val`): security and cryptography | L23–L25 |
 
 **Target mix for 25 questions** (adjust to the material): about 11–13 multiple
 choice (some select-all), 2–3 fill-in, 2–3 matching, 2–3 cloze, 2–3 ordering, and
@@ -177,11 +179,11 @@ types. These are starting points, to adjust once each lecture exists.
 |---|---|
 | L07–L08: operating systems; files, processes, and the command line | `code_line` for typing a command; ordering for a sequence (startup, an install); tickets |
 | L09–L14: software, networks, the web, wireless, the cloud | ordering for a path or a setup; matching; numeric review of Lecture 3's throughput and transfer math; tickets; picture questions (ports, devices, network diagrams) |
-| L15–L17: programming | `code_trace` (what does this pseudocode print?); ordering as Parsons problems (put the lines in order); `code_line`; `code_write` sparingly, since Tech+ tests concepts rather than coding |
-| L18: data as an asset | matching, cloze, select-all |
-| L19–L20: databases | `sql_write`, graded against a real database; `code_trace` on a query's result |
-| L21: artificial intelligence | scenario multiple choice, select-all, cloze |
-| L22–L24: security, threats, privacy, and encryption | numeric questions on password strength (how many passwords a length and character set allow); ordering; matching threats to defenses |
+| L16–L18: programming | `code_trace` (what does this pseudocode print?); ordering as Parsons problems (put the lines in order); `code_line`; `code_write` sparingly, since Tech+ tests concepts rather than coding |
+| L19: data as an asset | matching, cloze, select-all |
+| L20–L21: databases | `sql_write`, graded against a real database; `code_trace` on a query's result |
+| L15, L22: AI | scenario multiple choice, select-all, cloze |
+| L23–L25: security, threats, privacy, and encryption | numeric questions on password strength (how many passwords a length and character set allow); ordering; matching threats to defenses |
 
 **Pictures in questions** arrived in LotRD on 2026-10-28: files and photos (set 3's
 graphics-card and port-icon questions), and diagrams written as Graphviz source in

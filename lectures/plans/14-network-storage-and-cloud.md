@@ -10,8 +10,8 @@ SaaS, DaaS, vCPU, vRAM, vHDD, vNIC · history: from time-shared mainframes to PC
 back again, and John McCarthy's 1961 idea of computing as a utility · ethics: the cloud
 is a building: data center energy and water use, and whose laws apply to your data ·
 career: cloud roles (no dedicated BLS occupation; O*NET's Computer Systems
-Engineers/Architects). Backups to the cloud wait for Lecture 18; cloud vs. local
-databases wait for Lecture 19.
+Engineers/Architects). Backups to the cloud wait for Lecture 19; cloud vs. local
+databases wait for Lecture 20.
 
 The driving question, "When you save to the cloud, whose computer is your file actually
 on?", is posed on slide 5 and answered on slide 20. The lecture's spine: **the cloud is
@@ -37,7 +37,7 @@ and over (`docs/games.md`, "A game takes 5 to 15 minutes and leaves room to expl
 Two threads add depth without new procedures: **it is still client/server** (Lecture
 10: your device asks, a server somewhere answers; only the owner of the server changed),
 and **every layer rented is a layer you no longer control** (which sets up the ethics
-slide and Lecture 18's backups).
+slide and Lecture 19's backups).
 
 Image sources: **E** existing, **D** drawn in code (`diagrams/`), **P** photo found by
 a sub-agent, **G** generated pixel art, **T** a Markdown table on the slide. A dash means
@@ -80,7 +80,7 @@ text-only.
 | 31 | Play: Move the Office to the Cloud, or Not | `::: {.game kind="relocate"}`. In class: about 5 minutes to read the office and place the first two or three workloads; pairs may share a screen and one game code. Homework: finish the plan, run the year, revise, and hand in the completion code of the best run | game |
 | 32 | Career spotlight: cloud roles | There is no single "cloud" occupation in the BLS handbook; O*NET's Computer Systems Engineers/Architects is the nearest. Tasks, education, pay, and outlook, with that scope stated (research file) | G3 cloud engineer at a console in a data hall |
 | 33 | Exit ticket | One thing learned; one thing still muddy | - |
-| 34 | Coming up next | Lecture 15: Talking to Computers: Programming Languages. "Why are there hundreds of programming languages instead of one?" | E prop `laptop` |
+| 34 | Coming up next | Lecture 15: How AI Works, and When to Trust It. "An AI can write your essay, your email, or your code. How would you know when it's wrong?" | E prop `laptop` |
 | 35 | **Review** | Section slide | - |
 | 36–37 | Glossary | Network storage, NAS, file server, cloud storage service, data center · virtualization, host, hypervisor, virtual machine, guest OS, vCPU, vRAM, vHDD, vNIC · cloud, IaaS, PaaS, SaaS, DaaS, on premises, hybrid, time-sharing | - |
 | 38 | References | | - |
@@ -96,7 +96,7 @@ server); after slide 16, "A guest's vHDD is 200 GB. Where is it really?" (a file
 host's storage); after slide 27, "You use a web mail site. Who updates the mail
 software?" (the provider: SaaS).
 
-Reading-version `.more` blocks: a NAS is not a backup by itself (points to Lecture 18);
+Reading-version `.more` blocks: a NAS is not a backup by itself (points to Lecture 19);
 drives working together in a NAS, in one sentence, without RAID levels; type 1 and type
 2 hypervisors, with one example of each, if the research supports it; why a provider can
 give guests more vCPUs than the host has cores, and why the course's fit rule does not;
@@ -410,7 +410,7 @@ the table above, and why:
    and the game share the rule and its code.
 2. **A second copy, before backups are taught.** The game's drive-failure event needs
    one switch ("pay for a second copy kept somewhere else"), and slide 11 gains one row
-   for it. Backups are Lecture 18's (5.4). Recommended: keep the switch and the row as a
+   for it. Backups are Lecture 19's (5.4). Recommended: keep the switch and the row as a
    plain statement with no method. The forward reference is recorded: `5.4` is in this
    lecture's `previews` in `outline.yml`. The alternative is to drop the
    event, which removes the main cost of "the cheapest of each".
