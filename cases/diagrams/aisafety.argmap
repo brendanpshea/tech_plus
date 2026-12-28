@@ -1,0 +1,8 @@
+C*: Companies should slow down until they can show that the most powerful AI is safe
+P1: Nobody knows how to stay in control of an AI that is smarter than people
+P2: If we lose control, we may not get a second chance
+O: Control depends on how much power we give a system, not only on how smart it is. We can limit that power
+R: Companies earn more when AI acts without waiting for people, so they keep giving it more power
+P1 + P2 -> C
+O -x P1
+R -x O

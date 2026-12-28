@@ -1,0 +1,188 @@
+---
+title: "The Chip Wars"
+subtitle: "Should a country stop others from buying its best chips?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** Nvidia, the American company that designs the best-known AI chips; TSMC, the Taiwanese company that makes them; and the governments of the United States and China.
+- **What:** Since 2022, the United States has limited which chips China can buy. The rules have changed many times.
+- **Where / When:** Washington, Beijing, and Taiwan, from 2022 to December 2026.
+- **Why it matters:** A few kinds of chips now decide who can build the strongest AI. Most of them come from factories on one island.
+- **Concepts at play:** [transistors]{.key-term}, [GPUs]{.key-term}, training AI, and doing work in [parallel]{.key-term}
+:::
+
+::: {.context-box}
+**This story is still moving.** The facts here were checked on December 28, 2026. Some of them have probably changed. That is part of the case.
+:::
+
+## The Case
+
+On December 21, 2026, the United States House of Representatives voted on a bill. The two parties agree on very little. This time the vote was 331 to 0.
+
+The bill was about computer chips. Its goal was to keep the most powerful American AI chips out of China. One of its supporters explained why:
+
+> Today's legislation is about keeping America's best technology out of the hands of the CCP.
+>
+> John Moolenaar, member of Congress from Michigan [@housechina2026]. (The CCP is the Chinese Communist Party, which governs China.)
+
+A week later, President Trump said that he would not sign it. He said that it would harm relations with China and hurt American farmers. But he would let it become law without his signature [@abc2026chipbill].
+
+How did a computer part become this important?
+
+### A company that owns no factories
+
+Nvidia is one of the most valuable companies in the world. It designs [GPUs]{.key-term}, chips that were first made for drawing video games. But Nvidia does not make its own chips. It sends its designs to a company in Taiwan called **TSMC**.
+
+This way of working was once a strange idea. In the 1980s, most large chip companies designed their chips *and* made them. In 1987, an engineer named Morris Chang started TSMC with a different plan. His company would make chips for other people and never design its own. So a customer could share its secrets without helping a competitor.
+
+It worked very well. A new chip company no longer needed billions of dollars for a factory. It needed only a good design. Today many companies, including Apple, AMD, and Nvidia, design chips that TSMC makes.
+
+It also put a great deal in one place. By most estimates, Taiwan makes more than 90% of the world's most advanced chips. The island is about 100 miles from China, and China's government says that Taiwan is part of China. Most people in Taiwan do not want to be ruled by Beijing.
+
+### Rules, and ways around them
+
+In October 2022, the U.S. government made a new rule. Companies could not sell the most powerful AI chips to China without a license, and a license would almost never be given. The government said that China was using such chips to improve its military and to watch its own people [@bis2022]. What followed looked like a long game of chess:
+
+| When | What happened |
+|---|---|
+| October 2022 | The U.S. blocks Nvidia's best chips. Nvidia designs a weaker chip for China, the H800, that fits under the limit. |
+| October 2023 | The U.S. changes the limit. The H800 is now blocked too. Nvidia designs an even weaker chip, the H20. |
+| December 2024 | DeepSeek, a small Chinese company, shows an AI model close to the best American ones. It was trained on H800 chips. |
+| April 2025 | The U.S. blocks the H20. |
+| July 2025 | The U.S. says that it will allow the H20 again. |
+| January 2026 | The U.S. agrees to consider sales of the H200, a much stronger chip. China's own officials keep most of them out. |
+| November 2026 | Nvidia says that it has stopped sending the H200 to China. |
+| December 2026 | Congress passes a bill to write strict limits into law. |
+
+: Four years of changing rules.
+
+Look at January 2026 again. China *refused* chips that the United States was willing to sell. Its leaders want Chinese companies to buy Chinese chips, so that no other country can cut them off.
+
+## How It Worked: 318 Years or 57 Days
+
+Why can't a company just train its AI on ordinary computers? The answer is time.
+
+A chip is built from tiny switches called [transistors]{.key-term}. Nvidia's Blackwell GPU has 208 billion of them. An ordinary processor uses its transistors to do a few difficult jobs quickly. A GPU uses them to do thousands of simple jobs **at the same moment**. This is called working in [parallel]{.key-term}.
+
+Think about painting a fence. One excellent painter works on one board at a time. A thousand average painters each take one board, and the fence is done in minutes.
+
+Training an AI model is like that fence. It is mostly multiplying and adding, repeated an enormous number of times. Most of the work can be shared. So we can estimate the time with one small calculation:
+
+```text
+hours = total chip-hours ÷ number of chips
+days  = hours ÷ 24
+```
+
+A **chip-hour** is one chip working for one hour. DeepSeek reported that training its model took about 2,788,000 chip-hours on H800 chips. Its cluster had 2,048 of them [@deepseek2024].
+
+| Number of chips | Hours | Time |
+|---|---|---|
+| 1 | 2,788,000 | about 318 years |
+| 20 | 139,400 | about 16 years |
+| 2,048 | 1,361 | about **57 days** |
+
+: The same job with different numbers of chips.
+
+Now suppose that the chips are only half as fast. The job takes about 114 days, or it needs twice as many chips. So a weaker chip does not make AI *impossible*. It makes AI slower and more expensive.
+
+That is what the export rules are really about. A country cannot be stopped from doing the math. It can be made to wait and to pay more.
+
+The rule itself is a simple decision. In January 2026, it worked roughly like this [@bis2026]:
+
+```text
+IF processing score is 21,000 or more
+   OR memory speed is 6,500 gigabytes per second or more THEN
+    almost always refuse the license
+ELSE
+    look at each request and decide
+```
+
+What would you do if you designed chips and saw this rule? Nvidia did it more than once. It built a chip just *under* the line.
+
+## The Argument the Chips Started
+
+### The case for limits
+
+::: {.argument}
+**The Security Argument**
+
+1. The strongest AI needs large numbers of the best chips.
+2. Strong AI can help a military find targets, break into computers, and design weapons.
+3. A country should not sell a rival the tools to build a stronger military against it.
+4. Therefore, the United States should not sell its best AI chips to China.
+:::
+
+Supporters admit that limits will not stop China. They say that slowing it down is enough, because AI is improving so quickly. They also have a surprising witness. The founder of DeepSeek, Liang Wenfeng, said in 2024 that his company's problem was never money. It was the ban on the best chips [reported in @csis2025deepseek].
+
+### The case against
+
+Nvidia's leader, Jensen Huang, disagrees. In May 2025 he said:
+
+> All in all, the export control was a failure.
+>
+> Jensen Huang [quoted in @reuters2025huang]
+
+::: {.argument}
+**The Backfire Reply**
+
+1. When China cannot buy American chips, Chinese companies have a strong reason to make and buy their own.
+2. This gives China's chip companies more customers, more money, and more practice.
+3. In time, China will not need American chips at all, and the United States will have no control left.
+4. Therefore, the limits weaken the country that they are meant to protect.
+:::
+
+There is some evidence for this. A research company called IDC estimates that Nvidia's share of the AI chips sent to Chinese data centers fell from 55% in 2025 to 34% in the first half of 2026. The Chinese company Huawei reached 28% [reported in @technode2026]. Other estimates put Nvidia's share much lower.
+
+But be careful. China began spending heavily on its own chips years before 2022. Would its companies have grown just as fast without the limits? Nobody can run history twice to find out.
+
+### Who is speaking, and what do they gain?
+
+Almost everyone in this argument has something to win or lose.
+
+- **Nvidia** loses billions of dollars when it cannot sell to China.
+- **American AI companies** compete with Chinese AI companies. Anthropic, which makes the AI called Claude, has asked for stricter limits.
+- **China's government** says that the United States is misusing "national security" to hold China back. It also limits what its own companies can buy.
+- **American politicians** may gain votes by looking tough on China.
+
+This does not mean that any of them is wrong. A person can profit from a true statement. But it is a good reason to ask for evidence.
+
+Some people are easy to miss. A student in China who wants to study AI did not make any of these decisions. A doctor in Shanghai may want an AI tool that reads X-rays. And the 23 million people of Taiwan live in the middle of the argument.
+
+### One island
+
+Some people call Taiwan's chip factories a [silicon shield]{.key-term}. The idea is that nobody would attack Taiwan, because every economy needs its chips. Others think that the factories make Taiwan a bigger target.
+
+Many governments now want factories at home. TSMC has built one in Arizona, and in October 2025 it showed the first American-made wafer (a thin plate of chips) for Nvidia's Blackwell [@nvidia2025arizona]. But in 2026, news reports said that the wafers still had to go to Taiwan to be finished. Changing where chips are made takes many years.
+
+It also raises a hard question. If the world no longer needs Taiwan's factories, is the world safer? Is Taiwan?
+
+### Where it rests today
+
+The new law should take effect in the first days of January 2027. China has promised to answer it, but has not said how.
+
+So we come back to the limits. A rule written in numbers, like "21,000," is clear and easy to check. But chips get better every year. The best chip of 2022 will be ordinary in 2030. Should the line move up as chips improve? If it does, what is it protecting? If it does not, who are we really stopping?
+
+## Discussion Questions
+
+1. A training job needs 1,200,000 chip-hours. How many days will it take with 1,000 chips? How many with 5,000? Why might a company still choose 1,000?
+2. Put the Security Argument and the Backfire Reply in your own words. Do they disagree about facts, about values, or both?
+3. You work for a chip company. The law says that you may not sell a chip with a score of 21,000 or more. Your boss asks for a chip that scores 20,900. Is this fair play or cheating? What would you say?
+4. Choose two of the people or groups in "Who is speaking, and what do they gain?" What does each one gain or lose? What evidence would make you believe them anyway?
+5. Your phone, your car, and your hospital all depend on chips from a few factories. Should your country pay more to make chips at home? Who should pay the difference?
+
+## Further Reading
+
+- Chris Miller, *Chip War: The Fight for the World's Most Critical Technology* (2022). A long but very readable history [@miller2022chipwar].
+- U.S. Bureau of Industry and Security, "Revision to License Review Policy for Advanced Computing Commodities" (2026). The January 2026 rule. The one-paragraph summary at the start is enough [@bis2026].
+- DeepSeek-AI, "DeepSeek-V3 Technical Report" (2024). The first page gives the number of chip-hours [@deepseek2024].
+
+::: {.context-box}
+**A note on how this was written.** This case was drafted with the help of Claude, an AI made by Anthropic. Anthropic is one of the companies in the story. Watch for places where the case might be unfair.
+:::
+
+## References
+
+::: {#refs}
+:::

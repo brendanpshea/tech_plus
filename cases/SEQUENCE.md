@@ -10,11 +10,11 @@ One case for about every two lectures. Each case uses only ideas from lectures t
 | 4 | 8 | The day the screens went blue (CrowdStrike, 2024) | New | Should one company's update be able to stop hospitals and airlines? |
 | 5 | 10 | The code everyone uses and nobody pays for (open source) | Rebuild from case 8 | What do companies owe the volunteers they depend on? |
 | 6 | 12 | The city that built its own internet (Chattanooga) | New | Is internet service like water and electricity? |
-| 7 | 15 | The chip wars (Nvidia, TSMC, and China) | Rewrite case 2 | Should a country stop others from buying its best chips? |
+| 7 | 15 | The Chip Wars (2) | **Rewritten** | Should a country stop others from buying its best chips? |
 | 8 | 17 | Grace Hopper and the compiler | Revise case 3 | Is AI the next compiler? |
 | 9 | 19 | The Therac-25 | **Revised** | When software hurts people, who is responsible? |
 | 10 | 21 | The Score and the Face | **Revised** | Which kind of "fair" should a computer follow? |
-| 11 | 22 | The AI safety debate | New | Should we worry more about AI's harms today or its dangers tomorrow? |
+| 11 | 22 | The AI Safety Debate (15) | **Written** | Should we worry more about AI's harms today or its dangers tomorrow? |
 | 12 | 24 | The Equifax breach | **Revised** | What does a company owe people who never chose it? |
 
 The chip case comes after How AI Works (Lecture 15), because the fight is about chips that train AI. By then students
@@ -42,9 +42,5 @@ Facts here come from web searches on December 28, 2026. Open the sources before 
    Keeps the license material from case 8. The AI copyright dispute moves to a short closing section.
 4. **Chattanooga.** The city's power company built a fast fiber network. State law stops it from serving nearby towns,
    and a federal court upheld that law in 2016. Teaches types of internet service and the digital divide.
-5. **The chip wars.** Rewrite case 2 for this course: fewer technical terms, the corrections from the review, and the
-   story up to late 2026. Teaches what a chip is, why AI needs so many, and why few companies can make them.
-   The news changes every month, so check the last section before each term.
-6. **The AI safety debate.** Three positions, each at full strength: advanced AI could become dangerous beyond our
-   control; the harms to worry about are already here (bias, scams, false information, lost jobs); and the fears are
-   exaggerated and could slow useful work. Should name the interests of the companies involved.
+
+The Chip Wars and The AI Safety Debate describe news from December 2026. Check their last sections before each term.
