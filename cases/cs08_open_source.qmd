@@ -1,0 +1,138 @@
+---
+title: "The Free Code That Runs the World"
+subtitle: "Who should take care of the software that everybody uses and nobody pays for?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** Volunteers who write free software; the companies that use it; an unknown person who called themselves "Jia Tan"; and Andres Freund, an engineer who noticed something half a second too slow.
+- **What:** In 2021, a mistake in a small free program put millions of computers in danger. In 2024, somebody hid a secret way in inside another one.
+- **Where / When:** On the internet, from December 2021 to March 2024, with an argument that continues today.
+- **Why it matters:** Almost every app and website uses parts that somebody gave away for free.
+- **Concepts at play:** [open source]{.key-term}, [software license]{.key-term}, [dependency]{.key-term}, and [maintainer]{.key-term}
+:::
+
+## The Case
+
+In December 2021, people playing the game *Minecraft* found a frightening trick. Somebody could type one strange line into the game's chat box and take control of the server.
+
+The problem was not really in *Minecraft*. It was in a small free program inside it called **Log4j** (say "log for jay"). Log4j does a boring job. It writes down what a program is doing, like a diary. Thousands of companies used it, in games, stores, banks, and government offices. Many did not know that they had it. A U.S. government board said that computers with the problem might still be found ten years later [@csrb2022].
+
+Who made Log4j? A small group of volunteers. Most had other jobs. They worked day and night to repair it. While they worked, strangers on the internet insulted them. One of them, Volkan Yazıcı, wrote that nothing was stopping people from attacking the team "for work we aren't paid for" [quoted in @mittr2021].
+
+### Half a second
+
+The second story is stranger. **XZ Utils** is a free tool that makes files smaller. For years, one person in Finland, Lasse Collin, took care of it almost alone. In 2022, people began to write to him and complain that he was too slow. He answered:
+
+> It's also good to keep in mind that this is an unpaid hobby project.
+>
+> Lasse Collin [-@collin2022]
+
+Collin was tired. A helpful person called Jia Tan had been sending good work. Over time, Collin gave Jia Tan more and more control.
+
+In early 2024, a new version of XZ came out. It had a [backdoor]{.key-term}, a secret way in. If it had spread, somebody with the right key could have entered huge numbers of computers around the world.
+
+It did not spread. In March 2024, Andres Freund, an engineer at Microsoft, was testing something else. He saw that logging in to his computer took about half a second too long. Most people would not notice. Freund wanted to know why. He looked inside the code, found the backdoor, and told everybody [@freund2024].
+
+We still do not know who Jia Tan was. Many experts think that it was a team working for a government. Some of the people who complained to Collin may have been fake too. They may have been there to push a tired man to accept help.
+
+## How It Worked: The Parts Inside the Parts
+
+Most software is not free to copy. The law gives control to the person who wrote it. [Open source]{.key-term} software comes with a [license]{.key-term} that gives everyone permission to read it, change it, and share it. Permission often has conditions.
+
+| Kind of license | You may | You must |
+|---|---|---|
+| Permissive (such as MIT or Apache) | Use it in almost anything, even a product you sell | Keep the author's name and the license text |
+| Copyleft (such as the GPL) | Use, change, and sell it | Share your changed code with the people who receive your program |
+| No license at all | Read it, usually | Ask first. "I can see it" does not mean "I may use it." |
+
+: Three situations. Most licenses also say that the software comes with **no promise that it works**.
+
+Because sharing is easy, programmers rarely begin from nothing. They use parts that other people made. A part that your program needs is called a [dependency]{.key-term}. And parts have parts of their own.
+
+Imagine a small app called LunchOrder. (We invented it.) To find out if it is in danger, we must look inside every part, and inside *those* parts:
+
+```text
+TO CHECK a program
+    IF it is the dangerous part THEN
+        report "found it"
+    FOR EACH part that it uses
+        CHECK that part the same way
+```
+
+| Program | Uses | Is it dangerous? |
+|---|---|---|
+| LunchOrder | Payments, Menus | No |
+| Menus | Pictures | No |
+| Payments | SafeCard | No |
+| SafeCard | **Log4j** | **It uses the dangerous part** |
+
+: LunchOrder never chose Log4j. It is three levels down.
+
+The people who made LunchOrder could honestly say, "We don't use Log4j." They would be wrong. This is why it took some companies weeks to find it.
+
+## The Argument the Volunteers Started
+
+### Somebody should pay
+
+::: {.argument}
+**The Free-Rider Argument**
+
+1. Large companies earn a great deal of money with products that depend on open source software.
+2. Many of the people who take care of that software are not paid, and they are tired.
+3. If you profit from something, you should help to keep it safe.
+4. Therefore, these companies should pay to support the open source software that they use.
+:::
+
+A 2024 study tried to measure this. It estimated that companies would have to spend about $8.8 trillion to replace the open source software that they use [@hoffmann2024]. The method depends on many guesses, so other answers are possible. But the number is very large, and most volunteers receive nothing.
+
+### It was a gift
+
+::: {.argument}
+**The Gift Reply**
+
+1. The authors chose a license that lets anyone use the code for free, with no promises.
+2. A person who follows the license has done everything that was asked.
+3. If companies must pay, they will also want control. The project may stop belonging to the people who love it.
+4. Therefore, companies do not *owe* anything, though they may choose to give.
+:::
+
+Some volunteers agree with this reply. They do not want a boss. Money would not have solved everything for Lasse Collin either. He needed help from people whom he could trust, and that is harder to buy.
+
+### Is open code safer?
+
+There is an old saying about open source: "Given enough eyeballs, all bugs are shallow" [@raymond1999]. It means that if many people can look, somebody will see the problem.
+
+These two stories point in both directions. Anyone could read Log4j's code, but for years nobody noticed the danger. Openness also let Jia Tan join the project. But openness is the reason that Freund could look inside and find the backdoor. With secret code, he could only have written to the company and waited.
+
+Perhaps the saying needs one more word. Code is safer when many people *do* look, not only when they *can*.
+
+### Where it rests today
+
+Artificial intelligence has made this argument harder.
+
+First, AI tools learned to write code by studying huge amounts of open source code. Some programmers sued GitHub, Microsoft, and OpenAI. They said that the tools use their work and ignore the conditions in their licenses. In September 2026, a U.S. appeals court rejected one important part of the case, but questions about the broken license promises were still open [@haynes2026].
+
+Second, AI makes it easy to look for security problems and send reports. Some reports are excellent. Many are wrong, and a volunteer must read all of them. In 2026, the head of a famous free tool called curl stopped taking security reports for a whole month so that the team could rest. The same year, seven technology companies, including some that sell AI, gave $12.5 million to help open source projects with security [@register2026]. Critics said that this was very little money for companies so rich.
+
+In 2021, the danger was one tired group of volunteers. Now their work is used by even more people, and also by machines. If you use a bridge every day and find out that one unpaid person repairs it at night, what should you do?
+
+## Discussion Questions
+
+1. Choose an app that you use often. Search its "About" or "Legal" page for "open source licenses." How many parts can you find? Did anything surprise you?
+2. Put the Free-Rider Argument and the Gift Reply in your own words. Do you *owe* something to a person who gave you a gift that you use every day?
+3. You take care of a free program alone, and you are tired. A stranger offers excellent help. How could you decide whether to trust that person? What would you lose by trusting nobody?
+4. You find some useful code on a website. There is no license. Your boss says, "It's public, so we can use it." What do you say?
+5. A company learns that an important free program is cared for by one person. It can offer that person money, offer them a worker, or make its own copy. What are the good and bad sides of each choice?
+
+## Further Reading
+
+- Andres Freund, "Backdoor in upstream xz/liblzma leading to ssh server compromise" (2024). The message that told the world. It is technical, but the first paragraph is easy to follow [@freund2024].
+- Cyber Safety Review Board, *Review of the December 2021 Log4j Event* (2022). The government report. Read the short summary at the beginning [@csrb2022].
+- Eric S. Raymond, *The Cathedral and the Bazaar* (1999). The famous defense of open source, and the home of the "eyeballs" saying [@raymond1999].
+
+## References
+
+::: {#refs}
+:::

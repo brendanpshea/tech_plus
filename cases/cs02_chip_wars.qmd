@@ -178,10 +178,6 @@ So we come back to the limits. A rule written in numbers, like "21,000," is clea
 - U.S. Bureau of Industry and Security, "Revision to License Review Policy for Advanced Computing Commodities" (2026). The January 2026 rule. The one-paragraph summary at the start is enough [@bis2026].
 - DeepSeek-AI, "DeepSeek-V3 Technical Report" (2024). The first page gives the number of chip-hours [@deepseek2024].
 
-::: {.context-box}
-**A note on how this was written.** This case was drafted with the help of Claude, an AI made by Anthropic. Anthropic is one of the companies in the story. Watch for places where the case might be unfair.
-:::
-
 ## References
 
 ::: {#refs}

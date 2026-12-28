@@ -1,6 +1,6 @@
 ---
 title: "Case Studies"
-subtitle: "COMP 1150 — Computer Science Concepts, Fall 2026"
+subtitle: "True stories to read and argue about"
 author: "Brendan Shea, PhD"
 date: last-modified
 toc: false
@@ -18,12 +18,12 @@ interesting.
 |---|---|---|
 | 1 | [Lovelace and Turing: Can a Machine Originate?](cs01_lovelace_turing.qmd) | **Available** |
 | 2 | [The Chip Wars](cs02_chip_wars.qmd) | **Available** |
-| 3 | [Grace Hopper, Compilers & the Abstraction Bargain](cs03_hopper_compilers.qmd) | **Available** |
+| 3 | [Nobody Would Touch It: Grace Hopper and the Compiler](cs03_hopper_compilers.qmd) | **Available** |
 | 4 | [The Therac-25: When Control Flow Kills](cs04_therac25.qmd) | **Available** |
 | 5 | [How We Represent People: ADTs and the Ethics of Data Modeling](cs05_representing_people.qmd) | **Available** |
 | 6 | [Was OOP a Mistake? Alan Kay, Smalltalk & the Backlash](cs06_oop_mistake.qmd) | **Available** |
 | 7 | ["We Must Know — We Will Know": Gödel, Turing, and the Problem No Computer Can Solve](cs07_halting_problem.qmd) | **Available** |
-| 8 | [Open Source and the Code an AI Learned From — Linux, Git & Copilot](cs08_open_source_copilot.qmd) | **Available** |
+| 8 | [The Free Code That Runs the World](cs08_open_source.qmd) | **Available** |
 | 9 | [From SQL to NoSQL: Why Google Broke the Database](cs09_sql_nosql.qmd) | **Available** |
 | 10 | [Three Companies Own the Internet — ARPANET to the Cloud Oligopoly](cs10_cloud_oligopoly.qmd) | **Available** |
 | 11 | [The Equifax Breach](cs11_equifax_breach.qmd) | **Available** |
@@ -31,6 +31,9 @@ interesting.
 | 13 | [The Post Office Computer](cs13_post_office.qmd) | **Available** |
 | 14 | [The Mars Climate Orbiter](cs14_mars_orbiter.qmd) | **Available** |
 | 15 | [The AI Safety Debate](cs15_ai_safety.qmd) | **Available** |
+| 16 | [The Tractor That Would Not Start](cs16_deere.qmd) | **Available** |
+| 17 | [The Day the Blue Screens Came](cs17_crowdstrike.qmd) | **Available** |
+| 18 | [The City That Built Its Own Internet](cs18_chattanooga.qmd) | **Available** |
 
 : The case studies and whether each is currently available.
 
@@ -41,9 +44,22 @@ Every case has the same four parts:
 - **The Case** — what happened, who was there, and what was at stake.
 - **How It Worked** — the tech behind the story, with a short piece of code to trace.
 - **The Argument** — the debate the case opened up, with both sides laid out.
-- **Discussion Questions** — five questions, none with a single right answer.
+- **Discussion Questions** — five questions. Some ask you to work out a number. Most have
+  no single right answer.
 
 Plan on about twenty to thirty minutes to read a case, plus more time
 for the code and the questions. There is no answer key. The questions
 are meant for talking and arguing about with other people — not for
 looking up.
+
+## How these cases were written
+
+These cases were drafted and revised with the help of Claude, an AI made by
+a company called Anthropic. Dr. Shea chose the topics and directed the work.
+
+This matters most when a case is about AI. Anthropic is one of the companies
+in *The AI Safety Debate* and *The Chip Wars*. It also sells tools that write
+code, which are part of the story in *Nobody Would Touch It* and *The Free
+Code That Runs the World*. As you read, watch for places where a case might
+be unfair to someone, or too kind to someone. If you find one, bring it to
+class. That is a good discussion too.

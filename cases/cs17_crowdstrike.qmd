@@ -1,0 +1,141 @@
+---
+title: "The Day the Blue Screens Came"
+subtitle: "How much power should we give the software that protects us?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** CrowdStrike, a company that protects computers from attackers; Microsoft, which makes Windows; and the airlines, hospitals, banks, and people who depend on both.
+- **What:** CrowdStrike sent out a small faulty update. About 8.5 million Windows computers crashed, and many could not start again.
+- **Where / When:** Around the world, on July 19, 2024.
+- **Why it matters:** It was not an attack. The damage came from the software that was supposed to prevent damage.
+- **Concepts at play:** [operating system]{.key-term}, [kernel]{.key-term}, [updates]{.key-term}, and [Safe Mode]{.key-term}
+:::
+
+## The Case
+
+On Friday, July 19, 2024, people came to work and found blue screens. Airport signs went blue. So did computers in banks, stores, television stations, and hospitals. Each screen said that Windows had a problem and needed to restart. The computer restarted, and then it crashed again.
+
+Many people thought that it was an attack. It was not. A little after midnight on the U.S. east coast, a security company called **CrowdStrike** had sent an update to its customers. The company saw the problem and took the update back 78 minutes later. But by then, millions of computers had already received it.
+
+Microsoft estimated that 8.5 million Windows computers were affected [@microsoft2024crowdstrike]. That is less than one in every hundred. But CrowdStrike's customers are often large and important organizations, so the effects spread far. Thousands of flights were canceled. Some hospitals delayed operations. Researchers later found signs of trouble at 759 American hospitals [@tully2025]. Most of those services came back within six hours. Some took more than two days. CrowdStrike disagreed strongly with that study and said that its method could not show what caused the trouble.
+
+### Why couldn't people just turn it off and on again?
+
+Usually, a restart fixes a computer. This time, a restart was part of the problem. CrowdStrike's software begins to work very early, while Windows is still starting. So the computer read the bad file, crashed, restarted, and read the bad file again.
+
+CrowdStrike could not simply send a repair. A computer that cannot start usually cannot download anything. In many cases, a person had to go to each machine and do this:
+
+1. Start Windows in [Safe Mode]{.key-term}, a simple way of starting that leaves out most extra software.
+2. Open one folder and delete one file.
+3. Restart.
+
+Three steps, and only a few minutes. But some companies had tens of thousands of computers. Some were in locked closets or high on airport walls. Many had encrypted drives, so workers also needed a long recovery key for each one.
+
+Two months later, a CrowdStrike leader spoke to the U.S. Congress:
+
+> On July 19, we let our customers down.
+>
+> Adam Meyers, CrowdStrike [-@meyers2024]
+
+## How It Worked: The 21st Box
+
+An [operating system]{.key-term} such as Windows has a center called the [kernel]{.key-term}. The kernel controls memory, files, and every device. Ordinary programs run *outside* it. They must ask the kernel for what they need.
+
+This wall protects you. If a game crashes, the kernel closes it and cleans up. But if something *inside* the kernel makes a serious mistake, there is nobody above it to help. Windows stops everything to protect your files. That is the blue screen.
+
+| What fails | What happens |
+|---|---|
+| A game or browser | That program closes. Everything else keeps running. |
+| Something inside the kernel | The whole computer stops. |
+
+: The same kind of mistake has very different results in different places.
+
+Part of CrowdStrike's software ran in the kernel. From there it could see almost everything, including attackers who try to hide.
+
+Now for the mistake. CrowdStrike often sent out small files that described new kinds of attacks. One kind of file had **21** boxes to check. But the program that used it had been given values for only **20** [@crowdstrike2024rca].
+
+```text
+FOR box = 1 TO 21
+    READ the value for this box
+    COMPARE it with the attack pattern
+```
+
+Here is what happens at the end of the loop:
+
+| Box | Is there a value? | Result |
+|---|---|---|
+| 1 to 20 | Yes | Compare and go on |
+| 21 | **No** | The program reads memory that is not part of the list. **Crash.** |
+
+: The program looks for a box that is not there.
+
+Why did nobody notice? For months, box 21 was set to "anything is fine," so the program never looked at it. On July 19, a new file asked for a real value in box 21 for the first time. CrowdStrike had a tool that checked each new file. That tool had a mistake too. It said that the file was good.
+
+::: {.context-box}
+**Send it to a few people first.** Many companies send an update to a small group, wait, and then send it to more. Suppose that you have 1,000,000 customers. (This number is invented.) If you begin with 1%, a bad update breaks 10,000 computers. If you send it to everybody at once, it breaks 1,000,000. This careful way is called a **staged rollout**. CrowdStrike did not use it for these small files. It said afterward that it would.
+:::
+
+## The Argument the Crash Started
+
+### Keep it out
+
+::: {.argument}
+**The Locked-Door Argument**
+
+1. A mistake inside the kernel can stop the whole computer.
+2. Every company makes mistakes, even very good ones.
+3. So each extra program in the kernel adds a way for the whole computer to fail.
+4. Therefore, security software from other companies should work outside the kernel.
+:::
+
+Apple began to move other companies' software out of the kernel on its Mac computers years ago.
+
+### Let it in
+
+::: {.argument}
+**The Deep-Guard Reply**
+
+1. The most dangerous attackers try to get into the kernel.
+2. A guard outside the kernel may not see them, or may be turned off by them.
+3. A successful attack can do more harm than a crash.
+4. Therefore, security software needs to be able to work inside the kernel.
+:::
+
+There is also a question about fairness. Microsoft sells its own security software. If Microsoft locks everyone else out of the kernel but stays inside, it has an advantage over its competitors. Security companies and European regulators have worried about this for many years.
+
+### Fast or careful?
+
+A second argument is about time. Attackers move quickly. If a new attack appears at noon, customers want protection by 12:05, not next week. That is why CrowdStrike sent these files to everyone at once. But "fast" also meant that a mistake could reach everyone at once. A few hours of waiting would have protected millions of computers on July 19. On another day, the same few hours might let an attacker in.
+
+### Many customers, one company
+
+On July 18, choosing CrowdStrike looked like a safe decision. It was respected, and other large companies used it. But when thousands of organizations make the same safe choice, they can all fail on the same morning. It is like a town where every house has the same lock.
+
+### Where it rests today
+
+Delta Air Lines canceled about 7,000 flights and sued CrowdStrike. Delta says that it lost about $500 million. CrowdStrike says that Delta was slow to recover for reasons of its own. The case was still open in late 2026 [reported in @cloudspress2026].
+
+Windows is changing. In November 2026, Microsoft said that security companies can now move much of their work outside the kernel [reported in @windowslatest2026]. That takes time, and some companies are still moving.
+
+So here is the question that stays. We give our strongest powers to the people who protect us, because weak protection is not much use. But a protector who makes a mistake can then hurt us more than most enemies could. How do we decide how much power is enough?
+
+## Discussion Questions
+
+1. A company has 6,000 broken computers. One worker needs 10 minutes to fix each one. How many hours of work is that? If you had 25 workers, how would you decide which computers to fix first?
+2. Put the Locked-Door Argument and the Deep-Guard Reply in your own words. Which step would you most like to have evidence about?
+3. You can choose when security updates reach your hospital: at once, or one day after everybody else. What could go wrong with each choice? Which would you pick?
+4. CrowdStrike's checking tool said that the bad file was good. Think of another job where people trust a check without looking for themselves. How could someone check the checker?
+5. Is it better for all the hospitals in a city to use the same security company, or different ones? Give one good reason for each side.
+
+## Further Reading
+
+- CrowdStrike, "Channel File 291 Incident: Root Cause Analysis" (2024). The company's own report. The first pages explain the 20 and the 21 [@crowdstrike2024rca].
+- David Weston, "Helping our customers through the CrowdStrike outage" (2024). Microsoft's short note from the next day [@microsoft2024crowdstrike].
+- Jeffrey Tully and others, "Patient Care Technology Disruptions Associated With the CrowdStrike Outage" (2025). The hospital study [@tully2025].
+
+## References
+
+::: {#refs}
+:::

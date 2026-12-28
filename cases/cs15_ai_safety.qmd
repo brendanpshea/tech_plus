@@ -161,10 +161,6 @@ That may be the hardest part. If we wait for proof of a future danger, the proof
 - Timnit Gebru and others, "Statement from the listed authors of *Stochastic Parrots* on the 'AI pause' letter" (2023). The short reply to the open letter [@dair2023].
 - Arvind Narayanan and Sayash Kapoor, "AI as Normal Technology" (2025). Long, but the first page explains the main idea [@narayanan2025].
 
-::: {.context-box}
-**A note on how this was written.** This case was drafted with the help of Claude, an AI made by Anthropic. Anthropic is one of the companies in the story. Watch for places where the case might be unfair to someone, or too kind to someone.
-:::
-
 ## References
 
 ::: {#refs}

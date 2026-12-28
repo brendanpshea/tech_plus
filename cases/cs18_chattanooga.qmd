@@ -1,0 +1,139 @@
+---
+title: "The City That Built Its Own Internet"
+subtitle: "Should fast internet be a public service, like water and roads?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** EPB, the electric company owned by the city of Chattanooga; private internet companies such as Comcast and AT&T; the state of Tennessee; and people just outside the city who wanted faster internet.
+- **What:** EPB built one of the fastest networks in the country. State law did not allow it to serve its neighbors.
+- **Where / When:** Chattanooga, Tennessee, from 2008 to 2026.
+- **Why it matters:** School, work, and doctors' visits now happen online. Some homes still have no good connection.
+- **Concepts at play:** [fiber]{.key-term}, cable, and [DSL]{.key-term}; [bandwidth]{.key-term}; and the [digital divide]{.key-term}
+:::
+
+## The Case
+
+In 2010, a city of about 170,000 people in Tennessee did something that New York and San Francisco had not done. It offered every home and business a connection of one gigabit per second. That was about 200 times faster than the average American connection at the time.
+
+The company behind it was not a famous internet company. It was **EPB**, the electric company, and the city owned it.
+
+EPB had a practical reason to begin. It wanted electric lines that could find a problem and route power around it. After a storm, fewer homes would lose power. To do this, its equipment had to communicate very quickly, so EPB planned to run [fiber]{.key-term} beside its power lines. Fiber is a thin glass thread that carries information as light. And once the glass passed every house, it could carry internet too.
+
+Private companies tried to stop it. In 2008, Comcast sued. It said that EPB would unfairly use money from electric customers to pay for an internet business. The head of EPB called this "a frivolous lawsuit designed to slow us down." The case was later dismissed [@chattanoogan2008; @gizmodo2015]. EPB borrowed about $220 million, and it received about $111 million from the federal government.
+
+### The line on the map
+
+Fast internet stopped at the edge of EPB's electric service area. Just past that line, in parts of rural Bradley County, some families had only slow connections, and some had nothing that could be called high-speed at all. They could be a short drive from one of the fastest networks in the country.
+
+Some of them asked EPB to come. EPB wanted to say yes. But a Tennessee law from 1999 said that a city's electric company could sell internet only where it sold electricity.
+
+In 2015, a U.S. agency, the Federal Communications Commission (FCC), said that EPB could ignore this limit. Tennessee went to court. In August 2016, the court decided for the state [@tennfcc2016]. The judges did not say that the limit was a good idea. They said that Congress had never clearly given the FCC the power to change it. A city is created by its state, and the state can make rules for it.
+
+So the line stayed where it was.
+
+## How It Worked: Two Kinds of Math
+
+### Why fiber is fast
+
+[Bandwidth]{.key-term} is how much data a connection can move each second. Speeds are measured in mega**bits**, but files are measured in mega**bytes**. One byte is eight bits, so we must multiply by 8.
+
+```text
+size in megabits = size in megabytes × 8
+seconds          = size in megabits ÷ speed in megabits per second
+```
+
+Here is a 5-gigabyte game, which is 5,000 megabytes, or 40,000 megabits:
+
+| Type | How it travels | Speed | Time |
+|---|---|---|---|
+| [DSL]{.key-term} | Old copper telephone wires | 10 Mbps | about 67 minutes |
+| Cable | Copper cable made for television | 300 Mbps | about 2 minutes |
+| Fiber | Light in glass | 1,000 Mbps | **40 seconds** |
+
+: The same download on three connections. Real speeds are different in different places.
+
+### Why the country is slow
+
+So why doesn't every home have fiber? Look at a second calculation. The numbers are invented, but the pattern is real.
+
+```text
+cost per home = cost of one mile ÷ homes on that mile
+months        = cost per home ÷ monthly payment
+```
+
+Suppose that one mile costs $30,000, and each home pays $40 a month toward building it.
+
+| | City street | Country road |
+|---|---|---|
+| Homes on one mile | 60 | 4 |
+| Cost per home | $500 | $7,500 |
+| Time to earn it back | about 13 months | about **16 years** |
+
+: The same wire is a good business in one place and a bad one in another.
+
+Nobody in this table is evil. A private company looks at 16 years and builds somewhere else. This is one cause of the [digital divide]{.key-term}, the gap between people who have good access to technology and people who do not.
+
+## The Argument the Network Started
+
+### A public service
+
+::: {.argument}
+**The Public-Road Argument**
+
+1. People now need fast internet to study, work, and get medical care.
+2. When people need something and private companies do not provide it, the public may provide it. That is how many places got roads, water, and electricity.
+3. In some places, private companies do not provide fast internet.
+4. Therefore, a city should be allowed to build it.
+:::
+
+Chattanooga has a good story to tell. In 2020, when schools closed, the city, the schools, and EPB started a program that gives free fast internet to families with low incomes. By 2024 it reached about 28,000 people, including more than 16,000 students [@epb2024edconnect].
+
+### An unfair player
+
+::: {.argument}
+**The Unfair-Game Reply**
+
+1. A city can borrow money cheaply, receive public grants, and make rules for its competitors.
+2. A private company cannot win against a competitor like that, so it may stop investing or leave.
+3. If the city's network then fails, the people of the city must pay for it.
+4. Therefore, a state is right to limit what cities can build.
+:::
+
+This has happened. Provo, Utah, spent about $39 million on a city network, could not make it work, and in 2013 sold it to Google for one dollar. The people of Provo kept paying the debt. Burlington, Vermont, also had serious money trouble with its network. Chattanooga had help that most cities will never get: a very large federal grant, and an electric company that needed the fiber anyway.
+
+### Can we trust the numbers?
+
+In 2025, a study said that EPB's fiber and its smart electric lines had brought the area $5.3 billion in benefits since 2010 [@lobo2025]. That is a big number. Two facts should make us read it carefully. EPB paid for the research. And in 2026, an economist named George Ford published a paper that said the claims about new jobs were not supported by good evidence [reported in @hrnews2026]. Ford has argued against city networks for years.
+
+Each side has a favorite researcher. So don't only ask, "What is the number?" Ask who paid, how they counted, and what they compared it with.
+
+### Who gets to decide?
+
+There is one more argument under this one. Suppose that a city votes for a network, and the state says no. Which one speaks for the people? The state's voters elected the lawmakers who made the rule. The city's voters elected the leaders who wanted to build. Private companies also spend a lot of money to speak to both.
+
+### Where it rests today
+
+In 2026, Tennessee still had its limit, and by one count about 16 states limited city networks in some way. EPB now sells connections much faster than the ones from 2010. Many rural places have other hopes: cooperatives owned by their customers, government money for private companies, and internet from satellites.
+
+Those neighbors are the hardest part of the story. Private companies said that serving them cost too much. The law said that the public company could not serve them. If nobody is *allowed* to help you, and nobody *wants* to, whose job is it?
+
+## Discussion Questions
+
+1. You need to send a 750-megabyte video to your teacher. How long will it take at 10 megabits per second? At 1,000? (Remember to change bytes to bits.) How might this change what a student can do at home?
+2. In the second table, change one thing so that the country road becomes a better business. What did you change? Who would have to agree to it?
+3. Put the Public-Road Argument and the Unfair-Game Reply in your own words. Is there a fact that could make you change sides?
+4. A study says that a new stadium will bring your city $500 million. What three questions would you ask before you believe it?
+5. Your town can spend its money on fast internet for the 100 homes that have none, or on much faster internet for the 5,000 homes that already have some. Which would you choose? Why?
+
+## Further Reading
+
+- *Tennessee v. FCC* (2016). The court's decision. The first two pages explain the result [@tennfcc2016].
+- EPB, "HCS EdConnect Connects More Students and Families Than Ever Before" (2024). About the free internet program, from the company that provides it [@epb2024edconnect].
+- Information Technology and Innovation Foundation, "Does Municipal Broadband Scale Well to Fit U.S. Broadband Needs?" (2021). A critic's view of city networks [@itif2021].
+
+## References
+
+::: {#refs}
+:::

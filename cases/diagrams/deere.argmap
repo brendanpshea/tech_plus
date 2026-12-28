@@ -1,0 +1,8 @@
+C*: Owners should be able to get the repair software at a fair price
+P1: People who own a machine should be able to fix it, or choose who fixes it
+P2: A modern machine cannot be fixed without its diagnostic software
+O: The same software could be used to turn off safety and pollution systems
+R: A tool can read codes and connect parts without being able to change those systems
+P1 + P2 -> C
+O -x C
+R -x O

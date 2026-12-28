@@ -1,0 +1,134 @@
+---
+title: "The Tractor That Would Not Start"
+subtitle: "Who gets to fix a machine that runs on software?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** Farmers who own John Deere tractors and combines; Deere & Company, which makes them; and the Federal Trade Commission (FTC), the U.S. agency that enforces rules about fair business.
+- **What:** Some repairs needed special software. Deere gave the full version only to its own dealers.
+- **Where / When:** Farms across the United States. The FTC sued in January 2025, and the case was settled in July 2026.
+- **Why it matters:** Cars, phones, and medical machines now run on software too. Whoever controls the software can control the repair.
+- **Concepts at play:** [sensors]{.key-term}, [error codes]{.key-term}, [diagnostic software]{.key-term}, and [firmware]{.key-term}
+:::
+
+## The Case
+
+Walter Schweitzer raises cattle and grows hay in Montana. In the middle of a hay harvest, his John Deere tractor broke down.
+
+Farmers have always fixed their own machines. Many are very good at it. But this problem was not something that a person could see. The tractor's computer knew what was wrong, and Schweitzer could not ask it.
+
+So he called his dealer. Could he borrow the software that reads the tractor's error codes? Could he rent it, or buy it? He did not get it. The repair took the dealer more than a month [@kulr2021]. Hay does not wait a month. If it stays in the field too long, it loses much of its value.
+
+Schweitzer is not a neutral witness. He leads the Montana Farmers Union, which has asked for new repair laws. But many other farmers told similar stories. One in Missouri waited three days for a new electronic part. When it came, the machine still would not run. A dealer had to connect a computer first, so that the machine would accept the part [reported in @inference2026].
+
+### A computer with wheels
+
+A modern combine is a huge machine that cuts and cleans grain. A new one can cost more than many houses. It is also full of small computers.
+
+[Sensors]{.key-term} measure heat, pressure, and speed. Small computers read the sensors many times each second. When a number looks wrong, the computer saves an [error code]{.key-term}. It may also slow the engine or stop it. This can be a good thing. It can save an engine from being destroyed.
+
+The programs inside these small computers are called [firmware]{.key-term}. To read the codes, test a part, or connect a new one, a mechanic needs [diagnostic software]{.key-term}. Deere's tool for this is called Service ADVISOR. According to the FTC, it was the only tool that could do every repair, and only dealers could have the full version. Farmers could buy a different version that did less [@ftc2025deere].
+
+### Going to court
+
+In January 2025, the FTC and two states sued Deere. Three more states joined later. They said that Deere had used its software to control the repair business. If only a dealer can finish the job, then the dealer can charge more, and the farmer has to wait.
+
+Deere said that it had done nothing wrong. It said that it supports a farmer's right to repair, but that changing the software inside a machine can make it unsafe [@deereRepair].
+
+In July 2026, the two sides settled. For ten years, Deere must give farmers and independent repair shops the same repair tools that it gives its dealers, including the software [@ftc2026deere]. In a separate case, Deere agreed to pay $99 million to farmers who had paid for repairs. Deere did not admit that it broke the law. In late 2026, a court was still deciding whether to approve that payment, and at least one farmer was objecting to it [@dtn2026deere].
+
+## How It Worked: The Part That Was Not Recognized
+
+Imagine that a sensor breaks. The farmer buys a new one, and it is exactly the right model. Here is a simplified version of what the machine's computer might do:
+
+```text
+WHEN the machine starts
+    READ the ID number of each part
+    IF every ID number is on the approved list THEN
+        run normally
+    ELSE
+        save an error code
+        limit the engine to low power
+```
+
+The new part works. But its ID number is not on the list. So the machine runs slowly, or it does not run. Someone must add the number with the right software. This is often called **parts pairing**.
+
+Finding a problem and fixing it takes several steps. Notice which steps need the software.
+
+| Step | What it needs | Farmer with only hand tools | Farmer with the full software |
+|---|---|---|---|
+| Read the error code | Software | No | Yes |
+| Find the broken part | Codes and tests | Sometimes | Yes |
+| Replace the part | Hand tools | Yes | Yes |
+| Add the new part to the list | Software | **No** | Yes |
+| Clear the code and test | Software | **No** | Yes |
+
+: Five steps in one repair. This is a simplified example.
+
+The hard physical work is in the middle. The software controls the beginning and the end.
+
+What does waiting cost? Suppose that rain is coming, and a farmer can harvest 100 acres a day. A wait of three days means that 300 acres stay in the field. If the rain ruins crops worth $50 on each acre, the wait costs $15,000. (These numbers are invented.) The broken sensor might cost $200.
+
+## The Argument the Tractor Started
+
+### The case for opening the software
+
+::: {.argument}
+**The Owner's Argument**
+
+1. If you own a thing, you should be able to fix it, or choose who fixes it.
+2. A modern machine cannot be fixed without its diagnostic software.
+3. Therefore, the owner should be able to get that software at a fair price.
+:::
+
+Supporters add a point about money. When only one kind of shop can do a repair, that shop has no reason to lower its price or to hurry.
+
+### The case for limits
+
+::: {.argument}
+**The Safety Reply**
+
+1. The same software that controls a machine also controls its safety and pollution systems.
+2. If anyone can change that software, some people will turn those systems off to get more power.
+3. This can hurt people who never agreed to the risk: workers, neighbors, and the next owner.
+4. Therefore, the company should decide who can change the software.
+:::
+
+This is a real worry. Some truck owners have changed their engines' software in exactly this way, and it is illegal.
+
+But look closely at the two arguments. The first is about *reading* codes and *connecting* parts. The second is about *changing* how the machine works. Repair groups say that these are different tools, so a company can share one without sharing the other. Companies answer that the line is not always so clear. A tool that can put new firmware into a machine can sometimes put in the wrong firmware.
+
+The map shows one path through this argument.
+
+![An argument map of the Owner's Argument. Green arrows support a claim, and red arrows object to it. The objection says that shared software can be used to turn off safety systems. The reply says that a repair tool does not have to be able to do that. "Answered" only means that someone has replied. It does not say who is right.](diagrams/deere.svg){#fig-deere-map .argument-map fig-alt="Main conclusion: Owners should be able to get the repair software at a fair price. Together, People who own a machine should be able to fix it, or choose who fixes it and A modern machine cannot be fixed without its diagnostic software support Owners should be able to get the repair software at a fair price. The same software could be used to turn off safety and pollution systems objects to Owners should be able to get the repair software at a fair price. A tool can read codes and connect parts without being able to change those systems rebuts The same software could be used to turn off safety and pollution systems. Owners should be able to get the repair software at a fair price: answered. The same software could be used to turn off safety and pollution systems: challenged."}
+
+### Who gains?
+
+Repairs are a good business. Selling a tractor happens once, but a tractor needs parts and service for twenty years. So a company that controls repairs has a reason to talk about safety, even if the danger is small. Farmers have reasons too. They want cheaper repairs, and a few of them *do* want more power from the engine. Knowing what people want does not tell us who is right. It tells us which claims to check.
+
+### Where it rests today
+
+The ten-year order covers one company and its large farm machines. It does not cover your phone, your car, or a hospital's breathing machine. Some states have passed their own repair laws, and each law covers different products.
+
+The order also ends. What should happen after ten years? And here is a harder question. When you buy a machine that cannot work without software, and someone else controls the software, what exactly did you buy?
+
+## Discussion Questions
+
+1. Think of something you own that you could not fix without help from the company that made it. What stops you: tools, knowledge, parts, software, or a rule?
+2. Look at the five steps in the table. If a company had to share the software for only *one* step, which one would help farmers most? Why?
+3. Put the Owner's Argument and the Safety Reply in your own words. Could both be true at the same time?
+4. A hospital's breathing machine breaks. The company's technician can come in two days. A skilled hospital worker could fix it today with the right software. What rule would you want? Is your answer different from your answer about tractors?
+5. A company offers two versions of the same phone. One is $100 cheaper, but only the company may repair it. Should the company be allowed to sell it? What would a buyer need to know first?
+
+## Further Reading
+
+- Federal Trade Commission, "FTC, States Secure Settlement with Deere & Company, Advancing Farmers' Right to Repair" (2026). A short official summary of the settlement [@ftc2026deere].
+- Federal Trade Commission, "FTC, States Sue Deere & Company" (2025). What the government said Deere did [@ftc2025deere].
+- John Deere, "Service & Repair Resources." The company explains its own position [@deereRepair].
+
+## References
+
+::: {#refs}
+:::
