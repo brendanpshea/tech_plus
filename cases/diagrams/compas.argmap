@@ -1,0 +1,8 @@
+C*: Using COMPAS this way is unjust
+P1: Among people not arrested again, Black defendants were labeled higher risk almost twice as often
+P2 (unstated): A fair tool makes this mistake equally often for every racial group
+O: A fair score means the same risk for everyone. When base rates differ, that makes equal mistakes impossible
+R: The score measures arrests, and arrests depend on where police look
+P1 + P2 -> C
+O -x P2
+R -x O

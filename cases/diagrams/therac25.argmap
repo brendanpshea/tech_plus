@@ -1,0 +1,8 @@
+C*: The programmer is responsible for the overdoses
+P1: One programmer wrote the software, and its mistakes caused the overdoses
+P2: A person who writes software for a dangerous machine is responsible for the harm its mistakes cause
+O: The Therac-20 had the same bug and hurt nobody, because it kept its safety hardware. A safe machine should not depend on perfect software
+R: A person who writes safety software alone should insist that others test it
+P1 + P2 -> C
+O -x P2
+R -x O

@@ -1,156 +1,173 @@
 ---
 title: "The Score and the Face"
-subtitle: "COMPAS, facial recognition, and the fairness you cannot have — a COMP 1150 case study"
+subtitle: "When a computer's mistake can cost someone their freedom"
 author: "Brendan Shea, PhD"
 date: last-modified
-bibliography: refs.bib
 ---
 
 ::: {.case-at-a-glance}
-- **Who:** Northpointe (now Equivant), makers of the COMPAS risk tool used in courtrooms; the ProPublica journalists who audited it; Eric Loomis, sentenced with a score he was not allowed to inspect; Joy Buolamwini and Timnit Gebru, who measured who facial recognition fails; and Robert Williams, arrested in front of his daughters for a crime he did not commit.
-- **What:** Software now helps decide who gets bail, how long a sentence runs, and whom the police arrest. When researchers checked these systems, they found the errors fall harder on Black people — and then discovered something stranger: there are several definitions of "fair," and no system can satisfy them all at once.
-- **Where / When:** Broward County, Florida (ProPublica's COMPAS study, 2016); Wisconsin (*State v. Loomis*, 2016); the MIT Media Lab (*Gender Shades*, 2018); Detroit (Robert Williams's wrongful arrest, 2020).
-- **Why it matters:** These tools decide freedom. And they force a collision between [predictive accuracy]{.key-term} — being right about risk on average — and [equal treatment]{.key-term} — spreading mistakes evenly across groups. When the groups differ, you cannot have both, and someone must choose which one to sacrifice.
-- **Concepts at play:** supervised learning and risk scores, [training-data bias]{.key-term}, [proxy variables]{.key-term}, [false positives and false negatives]{.key-term}, [calibration]{.key-term}, the accountability gap
+- **Who:** Eric Loomis, whose judge looked at a computer's risk score; the journalists at ProPublica who studied that score; Northpointe, the company that made it; and Robert Williams, who was arrested after a face search picked the wrong man.
+- **What:** Software now helps judges and police make serious decisions. Studies found that its mistakes do not fall equally on everyone. They also found something harder: there is more than one meaning of "fair."
+- **Where / When:** Wisconsin, 2013 to 2016; Broward County, Florida, 2016; Detroit, 2020 to 2024.
+- **Why it matters:** These tools can affect who goes to jail. If a tool cannot be fair in every way at once, someone must choose which way matters most.
+- **Concepts at play:** prediction from past data, [false positives]{.key-term} and [false negatives]{.key-term}, [base rates]{.key-term}, [proxies]{.key-term}, and accountability
 :::
 
 ## The Case
 
-The number appears on a screen in the courtroom, and it helps decide how long a man goes to prison.
+### The score
 
-The number is a **COMPAS** score — a risk rating from 1 to 10, produced by software sold to courts across the United States. A defendant answers 137 questions, or has them answered from records: prior arrests, age, employment, whether friends have been arrested. None of the questions asks the defendant's race. Out comes a single number that claims to predict one thing: how likely this person is to commit another crime. Judges see it at bail hearings and at sentencing, folded in among everything else.
+In 2013, a judge in Wisconsin had to sentence a man named Eric Loomis. The state said that Loomis had been the driver in a shooting. Loomis said he had not been part of it. He pleaded guilty to two smaller crimes: running from the police and driving a car without its owner's permission.
 
-In 2013, a Wisconsin man named Eric Loomis was sentenced to six years, and the judge mentioned his high COMPAS score. Loomis appealed on a simple ground: he was not allowed to know how the score was calculated. COMPAS is a **trade secret**. The company that makes it will not reveal the formula, so no defendant, lawyer, or judge can examine exactly how the number was reached. In 2016 the Wisconsin Supreme Court let the practice stand — but attached a warning that judges should be told the tool's limits [@harvardlaw2017]. Loomis could be scored by a machine he was forbidden to cross-examine.
+The judge had a report about him. It included scores from a computer program called COMPAS. The program looks at a person's record and at answers to a long list of questions. Then it gives a score from 1 to 10. A high score means that people like this person were often arrested again.
 
-::: {.context-box}
-**What a risk score really is.** COMPAS is a **supervised** machine-learning tool: it was built by feeding software many past cases — people, their histories, and whether they were later arrested again — until it learned patterns linking the histories to the outcomes. A new defendant's answers are run through those learned patterns to predict *their* risk. This matters for one reason: the tool learned from the past. Whatever patterns the past held — including the results of who gets policed and arrested — the tool absorbs and repeats. A risk score is a mirror held up to history. Keep in mind, too, that it never asks about race.
-:::
+Loomis had high scores. The judge told him so:
 
-That last fact — no race question — is where the story turns. In 2016, journalists at ProPublica obtained the COMPAS scores of more than 7,000 people arrested in Broward County, Florida, and did what the company had not published: they waited two years and checked who was actually arrested again. Then they compared the predictions to reality, broken down by race [@angwin2016].
+> You're identified, through the COMPAS assessment, as an individual who is at high risk to the community.
+>
+> The sentencing judge [quoted in @loomis2016]
 
-Overall, COMPAS was about equally accurate for Black and white defendants. But the *mistakes* were not shared equally. Among people who did **not** go on to reoffend, Black defendants had been labeled high-risk almost twice as often as white defendants — flagged as dangerous, wrongly. And among people who **did** reoffend, white defendants had more often been labeled low-risk — reassured, wrongly. The tool's errors had a pattern, and the pattern had a color.
+The judge also spoke about the crimes and about Loomis's past. He sentenced Loomis to six years in prison and five years of supervision after that.
 
-::: {.context-box}
-**Two ways to be wrong.** Any predictor makes two kinds of mistake. A **false positive** flags someone as high-risk who would not have reoffended — an innocent person marked dangerous. A **false negative** clears someone as low-risk who then does reoffend — a real risk missed. ProPublica found Black defendants hit with more false positives, white defendants with more false negatives. And remember: the tool never saw race. It didn't need to. Variables like prior arrests and neighborhood act as **proxies** — stand-ins that carry race in through the side door, because in a society with biased policing, those variables already track it.
-:::
+Loomis asked for a new sentence. He could read his score, but he could not learn how the program had worked it out. The company that made COMPAS, called Northpointe at the time, said that this was a trade secret. How can you argue with a number if nobody will explain it?
 
-Northpointe rejected the finding, and did so with numbers of its own [@dieterich2016]. The company pointed out that COMPAS was **calibrated**: a score of 7 meant the same real-world risk whether the defendant was Black or white. Seven out of ten people who scored a 7 reoffended, in each group. By *that* measure — treating the same score as meaning the same thing for everyone — the tool was scrupulously even-handed. Both sides had real evidence. Both were, as we will see, correct. That is what makes this the case that would not resolve.
+In 2016, the Wisconsin Supreme Court ruled against him. The judge had said that he would have given the same sentence without the score, and the court accepted that. But the court also set limits. A score may not decide *whether* someone goes to prison, or for *how long*. And every report with a score must carry warnings. One warning says that the scores can identify *groups* of high-risk people, "not a particular high-risk individual" [@loomis2016].
 
-Then the same shape appeared in a different technology, and with a face.
+### The study
 
-In 2018, MIT researcher Joy Buolamwini and her colleague Timnit Gebru tested commercial facial-analysis systems — the kind that guess a face's characteristics from a photo. The systems were superb on light-skinned men, wrong less than 1% of the time. On dark-skinned women, they were wrong up to about a third of the time [@buolamwini2018]. The reason was the mirror again: the faces used to train the systems had been mostly light and mostly male, so that is what the systems learned to see.
+That same year, journalists at ProPublica studied COMPAS in another place: Broward County, Florida. There, the scores were used mainly to help decide who could go home before trial. The journalists got the scores of thousands of people. Then they checked public records to see who had been arrested again within two years [@angwin2016].
 
-This was not only an academic finding. On a January morning in 2020, police arrived at Robert Williams's home in a Detroit suburb and arrested him on his front lawn, in front of his wife and two young daughters. He was held for thirty hours. His crime: a facial-recognition system had matched his old driver's-license photo to blurry security footage of a shoplifter. The match was wrong. Robert Williams, who looked nothing like the thief beyond the broadest description, became the first person known to be wrongfully arrested in the United States because an algorithm made a mistake [@hill2020]. He would not be the last.
+Overall, the program was right about as often for Black defendants as for white defendants. The *kinds* of mistakes were different.
 
-None of these systems was simply "broken." COMPAS is accurate on average. Facial recognition works most of the time. That is exactly what makes them hard. The question they force is not "why is the machine failing?" It is: what do we owe the people who land in the error bars — and who gets to decide?
-
-## How It Worked
-
-The COMPAS fight looks like a factual dispute — was the tool biased or not? — but it is really a collision between two definitions of fairness that cannot both be satisfied. Seeing why is the key that unlocks the whole case.
-
-Start with the two fairness ideas, each perfectly reasonable:
-
-- **Equal calibration** (Northpointe's measure): a given score should mean the same real risk for everyone. A 7 is a 7, whatever your race.
-- **Equal error rates** (ProPublica's measure): the tool should make false-positive mistakes — flagging the innocent — at the same rate for every group.
-
-Now the uncomfortable fact: when two groups reoffend at different overall rates, **you cannot have both at once.** Not because of a bug, but because of arithmetic. The next cell builds a tiny two-group population where the tool is *perfectly calibrated* — and then measures the error rates.
-
-```python
-def measure(people):
-    flagged     = [p for p in people if p["score"] >= 7]      # labeled high-risk
-    innocents   = [p for p in people if not p["reoffended"]]
-    calibration = sum(p["reoffended"] for p in flagged) / len(flagged)
-    false_pos   = sum(p["score"] >= 7 for p in innocents) / len(innocents)
-    return calibration, false_pos
-
-# Group A reoffends less often; Group B more often. Same tool, same threshold.
-group_A = ([{"reoffended": 1, "score": 8}] * 20 + [{"reoffended": 0, "score": 8}] * 10 +
-           [{"reoffended": 1, "score": 3}] * 10 + [{"reoffended": 0, "score": 3}] * 60)
-group_B = ([{"reoffended": 1, "score": 8}] * 40 + [{"reoffended": 0, "score": 8}] * 20 +
-           [{"reoffended": 1, "score": 3}] * 10 + [{"reoffended": 0, "score": 3}] * 30)
-
-for name, group in [("A", group_A), ("B", group_B)]:
-    cal, fp = measure(group)
-    print(f"Group {name}: calibration = {cal:.2f}   false-positive rate = {fp:.2f}")
-```
-
-The output:
-
-```
-Group A: calibration = 0.67   false-positive rate = 0.14
-Group B: calibration = 0.67   false-positive rate = 0.40
-```
-
-Look carefully. The **calibration is identical** — a high-risk flag means a 67% chance of reoffending in both groups, exactly the fairness Northpointe defended. And yet the **false-positive rates are wildly different**: an innocent person in Group B is flagged high-risk almost three times as often as an innocent person in Group A — exactly the unfairness ProPublica measured. Both numbers come from the *same tool on the same data*. Making the calibration equal *forced* the error rates apart.
-
-This is not special to our toy. Mathematicians proved it in general: when base rates differ, no tool can equalize calibration and error rates at the same time, short of being perfect [@kleinberg2016; @chouldechova2017]. The two fairnesses are genuinely incompatible.
-
-| | Equal calibration | Equal error rates |
+| The mistake | White defendants | Black defendants |
 |---|---|---|
-| Demands that… | a score means the same risk for all groups | mistakes fall equally on all groups |
-| Protects against… | scores being secretly discounted by group | the innocent of one group being flagged more |
-| Who measured it | Northpointe | ProPublica |
-| True in the data? | **Yes** | **No** — and can't be, given the first |
+| Labeled higher risk, but **not** arrested again | 23.5% | 44.9% |
+| Labeled lower risk, but **was** arrested again | 47.7% | 28.0% |
 
-: Equal calibration and equal error rates as competing definitions of fairness.
+: ProPublica's results. "Higher risk" means a score of 5 or more.
 
-So "is COMPAS fair?" has no yes-or-no answer. It is fair by one definition and unfair by another, and arithmetic forbids fixing both. Which definition should win is not a question mathematics can settle. It is a question about which mistake we are least willing to make — and that is a moral choice, not a technical one. The remaining question is who gets to make it, and whether anyone is even watching them do it.
+Read the first row slowly. It is about people who stayed out of trouble. Among them, Black defendants had been given the higher-risk label almost twice as often.
+
+::: {.context-box}
+**Two ways to be wrong.** A smoke alarm can fail in two ways. It can ring when there is only burnt toast. That is a [false positive]{.key-term}: a warning when nothing was wrong. Or it can stay silent during a fire. That is a [false negative]{.key-term}: a real danger that was missed. For a risk score, a false positive is a person marked "higher risk" who was not arrested again.
+:::
+
+COMPAS does not ask about race. So how can its results differ by race? The program uses facts such as past arrests. Suppose police spend more time in some neighborhoods than in others. People there will have more arrests, even if they break the law no more often. A fact that carries hidden information about something else is called a [proxy]{.key-term}.
+
+Northpointe answered that ProPublica had looked at the wrong number [@dieterich2016]. A score, it said, should mean the same thing for everyone. On this point, the data support the company. Among people who scored 7, about 61% of Black defendants and 60% of white defendants were arrested again [@propublica2016data]. A 7 meant nearly the same thing for both groups. Most other scores were close too, though not exactly equal.
+
+So one side said, "The mistakes are unequal." The other said, "The scores mean the same thing." Both were describing the same program, and both had real evidence.
+
+### The face
+
+In January 2020, police came to Robert Williams's home near Detroit. They arrested him outside, in front of his wife and two young daughters, and held him for 30 hours. They believed that he had stolen watches from a store.
+
+A computer had compared a blurry picture from the store's camera with a large set of photos. It suggested an old driver's license photo of Williams as a possible match. It was wrong. Police then put his photo in a lineup. The person who picked it had not been in the store. That person had only watched the same poor video. His was the first wrongful arrest from a face search to become public in the United States [@aclu2024williams].
+
+Researchers had already warned that software for faces does not work equally well on everyone:
+
+- In 2018, Joy Buolamwini and Timnit Gebru tested three programs that guess whether a face is a man or a woman. For lighter-skinned men, the programs were wrong less than 1% of the time. For darker-skinned women, one was wrong about 35% of the time [@buolamwini2018].
+- In 2019, a government laboratory tested programs that do a different job: deciding whether two photos show the same person. For many of them, false matches were 10 to 100 times more common in some groups than in others [@nist2019face].
+
+These programs learn from examples. If a group appears less often in the examples, a program may do worse on that group.
+
+## How It Worked: Two Kinds of Fair
+
+Why could ProPublica and Northpointe both be right? A small example with made-up numbers shows it. Imagine a tool that puts people into two boxes, "high" and "low." We test it on two groups of 100 people each.
+
+| | Arrested again | Not arrested again | Total |
+|---|---|---|---|
+| **Group A**, labeled high | 12 | 8 | 20 |
+| **Group A**, labeled low | 16 | 64 | 80 |
+| **Group B**, labeled high | 36 | 24 | 60 |
+| **Group B**, labeled low | 8 | 32 | 40 |
+
+: Two made-up groups of 100 people.
+
+**Test 1: Does the label mean the same thing in both groups?** Look at the people labeled "high," and ask how many were arrested again.
+
+```text
+Group A:   12 out of 20  =  60%
+Group B:   36 out of 60  =  60%
+```
+
+They match. The "low" label also matches: 16 out of 80 and 8 out of 40 are both 20%. The tool passes Northpointe's test.
+
+**Test 2: Are the mistakes shared equally?** Now look only at people who were *not* arrested again, and ask how many had been labeled "high."
+
+```text
+Group A:    8 out of 72  =  11%
+Group B:   24 out of 56  =  43%
+```
+
+They are far apart. The tool fails ProPublica's test. The tool is the same, and so are the people. Only the question changed.
+
+The reason is in the totals. In Group A, 28 of the 100 people were arrested again. In Group B, 44 were. These are the groups' [base rates]{.key-term}: how common something is before you make any prediction. In 2016, two teams of researchers proved a general rule. When base rates differ, no tool can pass both tests, unless it never makes a mistake [@kleinberg2016; @chouldechova2017].
+
+So "Is the tool fair?" is not yet a clear question. First we must say which kind of fairness we mean. No calculation can choose for us.
 
 ## The Argument
 
-The positions connect: each answers the one before.
-
-### ProPublica: unequal errors are injustice
-
-To ProPublica and the researchers who followed, a tool whose wrong "high-risk" labels fall mainly on Black defendants is unjust, no matter how accurate it is on average. A false high-risk score is not a rounding error. It can mean a higher bail, a longer sentence, a denied parole — liberty taken from someone who would have done no harm.
+### "Unequal mistakes are unjust"
 
 ::: {.argument}
-**The Equal-Treatment Argument**
+**The Equal-Mistakes Argument**
 
-1. A false "high-risk" label inflicts real harm — lost freedom — on a person who would not have reoffended.
-2. COMPAS produces these false labels for Black defendants at nearly twice the rate it does for white defendants.
-3. A system that distributes a serious harm unequally by race is unjust, whatever its overall accuracy.
-4. Therefore COMPAS, as used, is unjust.
+1. A false "high risk" label can cost a person their freedom.
+2. COMPAS gave this false label to Black defendants almost twice as often as to white defendants.
+3. A tool that puts a serious harm on one racial group more often than another is unjust.
+4. Therefore, using COMPAS this way is unjust.
 :::
 
-The force is in premise 1: the false positives are not abstractions. They are people, sorted by race into the group more likely to be wrongly caged. The reply does not deny this. It denies that fixing it is possible without a new injustice.
+This argument starts with the people who were harmed. They were not arrested again, but the tool had marked them as dangerous.
 
-### Northpointe: the score means what it says
-
-Northpointe's answer is that COMPAS treats every defendant the same way: the same score reflects the same risk, computed by the same formula, blind to race. To *force* the error rates equal, the company argues, you would have to treat identical scores differently depending on the defendant's race — reading a 7 as "less serious" for one group than another. That is not removing discrimination; it is adding it.
+### "A score must mean the same thing for everyone"
 
 ::: {.argument}
-**The Calibration Reply**
+**The Same-Meaning Reply**
 
-1. Fairness means treating like cases alike: the same score must carry the same meaning for everyone.
-2. COMPAS is calibrated — a given score reflects the same real risk across races — so it meets that standard.
-3. Equalizing the error rates would require deliberately treating identical scores differently by race.
-4. Therefore forcing "equal errors" would itself introduce the racial discrimination we are trying to avoid.
+1. A fair tool treats two people with the same risk in the same way, whatever their race.
+2. To make the mistakes equal, we would have to read the same score differently for different races.
+3. Therefore, making the mistakes equal would be a new kind of unfairness.
 :::
 
-This is not a dodge. Calibration is a real and serious notion of fairness — the one that stops a lender from quietly demanding a higher score from one group. The weakness is premise 2's quiet assumption: that the risk the tool measures is a clean fact. But the "risk" is reoffending as recorded by *arrests*, and arrests are the output of a policing system that is itself uneven. Which is where the deepest move enters.
+This argument also has a history behind it. If a bank asked one group for a higher score than another, we would call it discrimination.
 
-**The impossibility, and the buried choice.** Here is what makes the case permanent rather than merely heated: both arguments are correct, and they cannot both be honored. The mathematics is settled — when two groups are arrested again at different rates, no tool can equalize calibration and error rates together. So "make it fair" is not a solvable engineering task; it is a fork. Down one path, you accept unequal error rates to keep scores meaning the same thing. Down the other, you accept unequal scores to protect the innocent equally. There is no third path, and choosing between them means ranking two harms: caging the innocent versus freeing the dangerous. Worse, the "different base rates" that force the whole dilemma are not a fact of nature — they partly reflect who gets policed in the first place, so the tool may be faithfully reproducing an injustice and calling it prediction. None of this is decided in the open. It is decided inside a company's secret formula, and printed as a number a judge treats as neutral.
+The map shows where the two sides meet. A dashed box is an idea that the argument needs but does not say. The objection does not deny the numbers. It attacks the *idea of fairness* under the first argument.
 
-**Who answers?** Which returns us to Eric Loomis, forbidden to inspect the math that lengthened his sentence, and to Robert Williams, handcuffed on his lawn by a system no officer in the room could explain. Even if we somehow agreed which fairness to pick, a further problem remains: these decisions are made by tools that cannot be cross-examined, sold by companies that owe the accused nothing, deployed by officials who may not understand them. When the score is wrong, or the face is mismatched, there is often no one who answers for it — the vendor calls it the user's judgment, the user calls it the vendor's software. That is the accountability gap, now deciding who is free.
+![An argument map of the Equal-Mistakes Argument. The objection attacks the unstated idea that fairness means equal mistakes. The reply questions what the scores measure. "Answered" only means that someone has replied. It does not say who is right.](diagrams/compas.svg){#fig-compas-map .argument-map fig-alt="Main conclusion: Using COMPAS this way is unjust. Together, Among people not arrested again, Black defendants were labeled higher risk almost twice as often and A fair tool makes this mistake equally often for every racial group (unstated) support Using COMPAS this way is unjust. A fair score means the same risk for everyone. When base rates differ, that makes equal mistakes impossible objects to A fair tool makes this mistake equally often for every racial group (unstated). The score measures arrests, and arrests depend on where police look rebuts A fair score means the same risk for everyone. When base rates differ, that makes equal mistakes impossible. A fair tool makes this mistake equally often for every racial group: answered. A fair score means the same risk for everyone. When base rates differ, that makes equal mistakes impossible: challenged."}
 
-The honest counter-argument deserves its due: the alternative to the machine is not a neutral human. Judges are biased too, and worse, they are biased *inconsistently* — the same case can turn on the hour of day or the judge's mood. A tool at least applies the same flawed rule to everyone, and can, in principle, be audited. Perhaps a biased machine we can measure beats a biased human we cannot. Perhaps. But COMPAS is a trade secret, so in practice we cannot measure it either — we got our numbers only because journalists forced the question. Today some cities have banned police facial recognition outright; Europe's AI Act labels court risk tools "high-risk" and demands scrutiny; and yet COMPAS-style systems still shape sentences across America, and facial recognition keeps spreading. The tools decide more each year, and we still have not answered the first question: if we cannot even agree what "fair" means, and the choice is made in secret, should a machine be deciding freedom at all — and is your answer any different once you remember that the human it replaces was never fair either?
+### What is the score really measuring?
+
+The reply in the map asks us to look again at the data. The program does not know who commits crimes. It knows who gets *arrested*. If two people do the same thing and police catch only one, the data say that only one is a risk. In that case, a score can mean the same thing for everyone and still repeat an old unfairness.
+
+### Would a person do better?
+
+Taking away the tool does not take away the mistakes. Judges can also be unfair, and nobody can test what is in a judge's mind. A tool uses the same steps each time, and people can check its results. ProPublica found a pattern in COMPAS because the scores were written down.
+
+But is the tool better than a person? In 2018, researchers gave ordinary people online a short description of each defendant. These people were about as accurate as COMPAS [@dressel2018]. That surprises both sides. The program was no worse than people, and it was no better.
+
+### Where it rests today
+
+Courts in many parts of the United States still use risk scores. For face searches, Detroit changed its rules. In 2024, the city settled a lawsuit with Robert Williams. Its police may no longer arrest someone based only on a face search. They need other, independent evidence first [@aclu2024williams].
+
+That rule does not make the software perfect. It says what people must do *because* the software is not perfect. Could a rule like that work for risk scores? And who should write it: the company, the court, or the public?
 
 ## Discussion Questions
 
-1. Use COMPAS or the facial-recognition findings to explain the idea that "a model is a mirror." Why can a system that never asks about race still produce results that differ by race?
-2. Write the Equal-Treatment Argument and the Calibration Reply in your own words. Do they disagree about the *facts* of what COMPAS does, or about the *meaning of the word fair*? Defend your answer.
-3. You are a judge handed a defendant's COMPAS score of 8, and you are not allowed to see how it was calculated. Do you use it? What do you owe the person in front of you?
-4. Pick another use of these tools — hiring software, credit scoring, or police facial recognition. Is its fairness problem more like COMPAS, or importantly different? Why?
-5. Which mistake is worse: jailing someone who would not have reoffended, or releasing someone who does? Your answer decides where the line is drawn. Who should get to make that choice — a company, a judge, or the public?
+1. COMPAS never asks about race, but its mistakes differ by race. Explain how that can happen, in your own words or with your own example.
+2. Put the Equal-Mistakes Argument and the Same-Meaning Reply in your own words. Do they disagree about the facts, or about what "fair" means?
+3. You are a judge. A report gives the person in front of you a score of 8, and you cannot find out how it was made. How do you use it, if at all? What do you say to the person?
+4. Which mistake is worse: keeping someone in jail who would have stayed out of trouble, or releasing someone who is arrested again? Who should decide?
+5. Choose another decision that a computer might help make, such as hiring, loans, or finding students who need help. What would a false positive be? What would a false negative be? Which kind of fairness matters more there?
 
 ## Further Reading
 
-- ProPublica's "Machine Bias" — the investigation that opened the debate, with its data and method laid out [@angwin2016].
-- Northpointe's response — the calibration defense, in the company's own words [@dieterich2016].
-- "Inherent Trade-Offs in the Fair Determination of Risk Scores" — the proof that the two fairnesses cannot both hold [@kleinberg2016].
-- *Gender Shades* — Buolamwini and Gebru's measurement of who facial recognition fails, and why [@buolamwini2018].
-- "Wrongfully Accused by an Algorithm" — the story of Robert Williams's arrest [@hill2020].
+- Julia Angwin and others, "Machine Bias" (2016). The ProPublica study that began the debate [@angwin2016].
+- William Dieterich and others, *COMPAS Risk Scales* (2016). Northpointe's answer to ProPublica [@dieterich2016].
+- *State v. Loomis* (2016). The Wisconsin court's decision, with its list of warnings [@loomis2016].
+- Joy Buolamwini and Timnit Gebru, "Gender Shades" (2018). The study of how software reads faces [@buolamwini2018].
+- American Civil Liberties Union, "Williams v. City of Detroit." The case page, written by the group that represented Robert Williams [@aclu2024williams].
 
 ## References
 

@@ -1,225 +1,171 @@
 ---
-title: "The Therac-25: When Control Flow Kills"
-subtitle: "A machine that healed thousands and irradiated a handful — a COMP 1150 case study"
+title: "The Therac-25"
+subtitle: "When software hurt people, who was responsible?"
 author: "Brendan Shea, PhD"
 date: last-modified
-# Format, bibliography, and styling are inherited from _quarto.yml
-# (HTML + DOCX, refs.bib, _case-styles.scss).
 ---
 
 ::: {.case-at-a-glance}
-- **Who:** Atomic Energy of Canada Limited (AECL), the engineers who built the Therac-25 radiation-therapy machine, the radiotherapy technicians who ran it, and at least six cancer patients in the United States and Canada
-- **What:** A medical linear accelerator delivered radiation overdoses roughly a hundred times the intended dose; at least three patients died and others were maimed, because of how the machine's software handled the *order* and *timing* of operator input
-- **Where / When:** Marietta GA, Hamilton ON, Yakima WA, and Tyler TX, between June 1985 and January 1987
-- **Why it matters:** Therac-25 is the canonical example of software killing people. Not through one dramatic "bug" — through a chain of ordinary control-flow decisions, reused code, and organizational confidence. Two hard questions collide here. Who is responsible when [correctness]{.key-term} fails under [delivery pressure]{.key-term}? And is writing software that can kill an act of [engineering]{.key-term} at all?
-- **Concepts at play:** conditionals, loops, shared mutable state, race conditions, integer overflow, and the order of operations in a program
+- **Who:** Atomic Energy of Canada Limited (AECL), the company that built the Therac-25; the hospital workers who used it; and six patients who received massive overdoses.
+- **What:** A computer-controlled machine for treating cancer gave some patients about 100 times the radiation their doctors had ordered. Some of them died.
+- **Where / When:** Hospitals in the United States and Canada, June 1985 to January 1987.
+- **Why it matters:** The machine had two software bugs. It also had missing safety parts, confusing messages, and a maker who said an overdose was impossible. When so much goes wrong at once, who is responsible?
+- **Concepts at play:** loops, conditions, counters, [integer overflow]{.key-term}, [race conditions]{.key-term}, and software safety
 :::
 
 ## The Case
 
-In the spring of 1986, the East Texas Cancer Center in Tyler ran one of the most advanced radiation-therapy machines in the world. The Therac-25, built by the Canadian Crown corporation AECL, could treat tumors two ways from one device:
+On March 21, 1986, a man came to the East Texas Cancer Center in Tyler, Texas. It was his ninth treatment. A tumor had been removed from his back, and radiation would help keep the cancer from returning.
 
-- **Electron mode** fired a low-current beam straight at shallow tumors.
-- **X-ray mode** generated a beam roughly a hundred times more powerful. A thick metal target slid into the beam's path. The target absorbed the raw beam and emitted the gentler X-rays that reached the patient.
+The Therac-25 could treat patients in two ways:
 
-The whole therapeutic idea depended on one physical fact: **the high-energy beam must never reach a patient with the target out of the way.**
+- **Electron mode** sent a weak beam of electrons to a tumor near the skin.
+- **X-ray mode** used a far stronger electron beam. The beam first hit a metal plate, called a target. The target turned it into X-rays, which reached tumors deeper in the body.
 
-On March 21, 1986, a technician we'll call the operator set up a routine electron treatment for a man named Ray Cox. She was fast — she ran many patients a day and typed the prescription from memory. She entered "x" for X-ray by habit, noticed the mistake, moved the cursor up, changed it to "e" for electron, and pressed return to proceed. The screen said the prescription was set. She pressed the beam-on key.
+A round table inside the machine turned to put the correct parts in the beam's path. Everything depended on one rule: **the strong beam must never run unless the target is in place.**
 
-Cox, alone in the shielded treatment room, felt what he later described as an electric burning in his back. It was far more pain than any treatment he had had. He tried to get up. In the control room the console displayed `MALFUNCTION 54` and a "treatment pause." The operator had seen this many times. It usually meant the machine had delivered *too little* dose. The Therac-25 produced dozens of numbered malfunction codes, and the manual explained almost none of them. A "pause," unlike a "halt," let the operator continue with one keystroke. The machine paused so often that proceeding through one had become muscle memory. The intercom and video monitor to the room were not working that day. She did what the workflow trained her to do with a low-dose pause. She pressed "P" to proceed. The machine fired again. Cox was struck a second time before he could reach the door and pound on it.
+The operator left the treatment room, closed the heavy door, and sat down at the computer. She had done this job for some time, and she typed quickly. For the type of treatment, she typed `x` for X-ray. The patient needed `e` for electron. It was a common slip, because most patients got X-rays. She moved the cursor up, fixed the letter, and pressed Return to pass the other lines. The screen said "beam ready." She pressed `B` to turn the beam on.
 
-Ray Cox received something on the order of 100 times his prescribed dose to a small area of his body. He lost the use of an arm, then the function of organs in the path of the beam, and died about five months later. He was not the first. The pattern had already shown up at several other clinics:
+The machine stopped. The screen said `MALFUNCTION 54`.
 
-- A patient in Marietta, Georgia, had been burned in June 1985.
-- A woman in Hamilton, Ontario, was overdosed in July 1985.
-- Yakima, Washington, would see two accidents (1985 and 1987).
+Nothing in the clinic's manuals explained what that message meant. The screen showed that the patient had received only a small part of his dose. The machine often stopped for small problems, and the operator could continue by pressing one key. She pressed `P` for "proceed."
 
-Three weeks after Cox, at the *same Tyler clinic*, a man named Verdon Kidd was overdosed in nearly identical circumstances. He died within weeks. He was the first death attributed to a software-driven radiation accident.
+In the treatment room, the patient had felt something like an electric shock, or hot coffee poured on his back. He knew this was not normal, so he started to get up. Then the second shot hit his arm. He went to the door and pounded on it. The operator had not seen or heard any of this. That day the video monitor was unplugged, and the intercom was broken.
 
-::: {.context-box}
-**Why typing speed could kill.** Several pieces of the Therac-25's software talked to each other through *shared variables*. One was a [flag variable]{.key-term}: a single value that one task sets to mean "data entry is complete." Another task reads it before moving the beam hardware. Setting up X-ray mode meant rotating the heavy target into place and adjusting magnets. That took about **eight seconds**.
+Later tests suggested that he had received 16,500 to 25,000 rads, in less than one second. His doctor had ordered 180. He lost the use of his left arm, both legs, and his voice. He died five months later [@leveson1993].
 
-The bug was a [race condition]{.key-term} — a defect where the outcome depends on the *timing* of operations the programmer assumed would happen in a fixed order. Here is how it played out:
+The clinic called AECL. An engineer came, tested the machine for a day, and could not make the error happen again. AECL's staff said that the machine could not overdose a patient. The hospital's physicist, Fritz Hager, remembered asking if there had been other accidents. He was told that AECL knew of none.
 
-1. The operator selected X-ray. The target started moving into place.
-2. Within eight seconds, the operator edited the prescription to electron.
-3. The data-entry task set the "complete" flag.
-4. The treatment proceeded — while the target was still moving.
+There had been others. Patients had been badly hurt in Georgia, in Ontario, and in Washington State. Two months before, the hospital in Washington had written to AECL about a patient with strange burns. This was part of the reply:
 
-The console showed electron mode. The machine was still set to fire the X-ray-strength beam **with the target retracted**. A slow typist never hit it. An expert typist hit it often. In software that shares state, *the order and timing of operations is itself a safety property*.
-:::
+> After careful consideration, we are of the opinion that this damage could not have been produced by any malfunction of the Therac-25 or by any operator error.
+>
+> AECL to the hospital in Yakima, Washington, February 24, 1986 [quoted in @leveson1993]
 
-```{dot}
-//| label: fig-edit-race
-//| fig-cap: "The Therac-25 edit race. Read it as one operator action that forks on a timing question (gold diamond): did the prescription edit finish *before* the eight-second magnet/target setup? On the slow path the steps stay in their assumed order and the patient is treated safely (green). On the fast path the 'data entry complete' flag is set while the target is still retracted, so the console reports electron mode while the X-ray-strength beam fires unattenuated — a ~100× overdose (red). The defect is not a wrong calculation; it is an unenforced ordering. Adapted from Leveson & Turner (1993)."
-digraph G {
-  rankdir=TB;
-  node [shape=box, style="rounded,filled", fillcolor="#eef3f8",
-        fontname="Helvetica", fontsize=11, margin="0.18,0.10"];
-  edge [fontname="Helvetica", fontsize=10];
+The Tyler clinic began using the machine again on April 7. Four days later, the same operator treated a man for skin cancer on his face. She made the same typing slip and fixed it in the same way. `MALFUNCTION 54` appeared again. This time the intercom worked, and she heard him moan. He died three weeks later.
 
-  start [label="Operator selects X-ray,\nthen edits to electron mode", fillcolor="#dde8f0"];
-  race  [label="Edit completed BEFORE the\n~8s magnet/target setup finishes?",
-         shape=diamond, fillcolor="#f3e9d8"];
-  safe  [label="Steps stay in assumed order;\ntarget in place; correct dose", fillcolor="#e3efe1"];
-  flag  [label="\"Data entry complete\" flag set\nwhile target still retracted"];
-  over  [label="X-ray-strength beam fires with\nno target: ~100x overdose;\nconsole shows MALFUNCTION 54",
-         fillcolor="#f3dcdc"];
-
-  start -> race;
-  race  -> safe [label="  no (slow typist)"];
-  race  -> flag [label="  yes (fast typist)"];
-  flag  -> over;
-}
-```
-
-What makes Therac-25 more than a horror story is what AECL *did* with these reports. For more than a year the company held that an overdose was effectively impossible. Its hazard analysis had assigned the probability of "computer selects wrong energy" a value like 10⁻¹¹ — a number with no basis. The analysis treated software as something that does not fail.
-
-Tyler's own physicist, Fritz Hager, reproduced the fault on the clinic's machine. He called AECL. He was told that no other accidents had occurred, and that the machine could not overdose.
-
-Then a second, *unrelated* defect surfaced. A one-byte counter bypassed a position check every 256th time an operator pressed a key. It caused another accident in Yakima in 1987. The Therac-25 was finally declared defective by the U.S. Food and Drug Administration — only after the body count and an independent investigation forced the issue.
-
-The machine had treated thousands of patients successfully. The earlier Therac-20 had run the *same* core code for years with no such deaths. Both facts were true, and both, it turned out, were part of the trap. The story everyone could agree on ended here. The argument about what it *meant* did not.
-
-## How It Worked: A Race and an Overflow
-
-Therac-25's failures came from two technically ordinary defects that almost any introductory programmer can be made to see. Both turn on small choices about *when* and *how often* code runs — exactly the kind of choice that looks innocent on the page and is not.
-
-The **edit race** is the one in the Cox case. Two pieces of code shared a single boolean flag:
-
-- One task set it to `True` when the operator finished entering the prescription.
-- Another task read it to decide whether the beam-shaping hardware was safely in position.
-
-The flag was never *locked* between writers and readers. If a fast operator finished editing before the magnet/target task finished moving, the "ready" flag was set while the machine was not yet ready. The bug is not in any one line. It is in the missing rule that the two lines have to happen in order.
-
-The **counter overflow** is the second defect. It caused the 1987 Yakima accident. A subroutine ran a setup test once per operator keypress. It used a one-byte variable — call it `safety_counter` — to track how many passes it had made. A position check was skipped whenever the counter equaled zero. The assumption was that zero meant "first time through, nothing to check yet."
-
-But a one-byte counter wraps. 255 + 1 rolls back to 0. Every 256th pass, the counter was zero *mid-treatment*. The safety check was skipped exactly when it was most needed. We can watch the failure happen:
-
-```python
-# safety_counter is a one-byte (8-bit) variable, so it wraps at 256.
-# The position check is skipped whenever the counter is 0 — fine
-# on the very first pass, lethal every 256 passes after that.
-safety_counter = 0
-
-def setup_pass():
-    global safety_counter
-    safety_counter = (safety_counter + 1) % 256        # 8-bit rollover
-    if safety_counter == 0:
-        return "SKIP position check"                   # the bug
-    return "verify collimator position"
-
-for press in range(260):
-    result = setup_pass()
-    if result.startswith("SKIP"):
-        print(f"keypress {press:>3}: {result}")
-```
-
-Run this and the loop prints exactly once, at keypress 255 — the 256th increment, when the counter wraps to zero. In a hospital control room, that is one keypress in 256 where the machine quietly stops checking whether the radiation-shaping hardware is in position. The bug is the [conditional]{.key-term} `if safety_counter == 0:` combined with a [counter]{.key-term} whose [integer overflow]{.key-term} behavior the conditional silently relies on. Each piece — the loop, the condition, the wrap-around — is something a first-week programmer can write. The defect is in how the three meet.
-
-Both bugs share a deeper feature worth naming. They are not arithmetic mistakes. Every individual operation produces the value its author intended. They are mistakes about *control flow* — which code runs, in what order, how often, and on what assumption about state it has not itself established.
-
-The same shape recurs across most software disasters: not a wrong answer, but a right answer computed at the wrong moment — or skipped at the wrong moment — by code whose author could not see the gap their own assumptions had left.
-
-## The Argument Therac-25 Started
-
-Therac-25 did not just enter the engineering curriculum; it created a fault line in how the field talks about failure. The positions below were built, attacked, and repaired over thirty years, mostly through the work of Nancy Leveson, whose 1993 investigation with Clark Turner remains the primary source [@leveson1993]. Read them as a single argument, each move answering the one before.
-
-### The programmer-blame argument
-
-The first instinct — the newspapers', the lawyers', and many engineers' — was to find the line of code that did it and, with it, the person at fault. There *was* a racy flag and an overflowing counter; one programmer, working largely alone in PDP-11 assembly, had written them.
-
-::: {.argument}
-**The Programmer-Blame Argument**
-
-1. The overdoses were caused by specific defects in specific lines of code (the edit race and the counter overflow).
-2. Those lines were written by an identifiable programmer who failed to handle ordering and overflow correctly.
-3. Whoever authored the defective code that caused the harm is the party responsible for it.
-4. Therefore, responsibility for the Therac-25 deaths rests with the programmer who wrote the faulty code.
-:::
-
-Premise 1 is essentially true and premise 2 is largely true. The whole weight falls on **premise 3** — the assumption that locating the faulty line *locates the responsibility*. That is exactly where Leveson attacked.
-
-### The systems reply: there was no single cause
-
-Leveson's central finding was not "a better programmer would have prevented this." It was that *accidents in complex systems are not caused by single components* — they emerge from the interaction of many decisions, most of them not coding decisions at all.
-
-::: {.argument}
-**The Systems Reply**
-
-1. The same core software ran for years on the Therac-20 with no deaths — because the Therac-20 kept independent **hardware interlocks** that physically stopped a mispositioned beam.
-2. The Therac-25 removed those hardware interlocks and asked software alone to enforce safety, a management/engineering decision, not a coding one.
-3. Further independent decisions — no independent safety review, a hazard analysis that excluded software, cryptic error messages, a workflow that trained operators to "proceed" through pauses, and a year of denied incident reports — were each necessary links in every accident.
-4. When harm requires the conjunction of many independent failures, no single component (or person) is "the cause."
-5. Therefore, blaming the programmer is a category error: Therac-25 was a system failure, not a software bug.
-:::
-
-This is now close to orthodoxy in safety engineering, and Leveson spent the next two decades formalizing it [@leveson2011; @leveson2017]. The reused code is the sharpest illustration. The code was trusted *because* it had a track record — but its track record had been silently underwritten by hardware that the Therac-25 threw away. The history that made the software look safe was the very thing that made reusing it dangerous.
+Hager stopped using the machine. He sat down with the operator and tried, again and again, to repeat what she had done. At last they found the secret. The error appeared only when someone made the correction *fast*. When AECL's engineer tried it slowly, nothing went wrong.
 
 ::: {.context-box}
-**What "software engineering" was in 1985.** The phrase *software engineering* was coined at a 1968 NATO conference. The conference had been called because large software projects routinely failed — the so-called "software crisis" [@naur1969]. By the mid-1980s, several things still did not exist:
+**A race condition.** The Therac-25's program did several jobs at once. One part read the keyboard. Another part got the machine ready. Setting up the magnets that guide the beam took about eight seconds.
 
-- licensure for software engineers
-- a requirement for independent safety review of medical-device code
-- meaningful FDA regulation of software in particular
+Suppose the operator typed `x` and then changed it to `e` within those eight seconds:
 
-Therac-25 is one of the cases that changed that. The [reuse fallacy]{.key-term} — "this code is proven because it ran before" — had no professional check against it. An engineer signing off on a bridge worked inside a regime of liability and review that the Therac-25 software did not.
+1. The program had already begun setting up the strong X-ray beam.
+2. The screen changed to show electron mode, and the table turned to the electron position.
+3. The part of the program that set the beam's strength never noticed the change.
+4. The machine fired the strong beam with no target in its path.
+
+This is a [race condition]{.key-term}: a bug where the result depends on which event happens first. Think of a restaurant. You order the fish, then call the waiter back and change to chicken. The bill is corrected, but the cook has already read the first order. The bill says one thing, and the kitchen makes another.
 :::
 
-But the systems reply has a soft spot, and Leveson herself flagged it. If "the system did it," it becomes dangerously easy to slide to "no one did it." Diffuse causation can become diffused accountability. That is a comfort to every organization that would prefer no name attached to a death.
+On May 2, 1986, the U.S. Food and Drug Administration (FDA) declared the Therac-25 defective. It ordered AECL to warn every hospital and to make a plan to fix the machine. The plan went back and forth for months. Hospitals were still using the machine on January 17, 1987, when another patient was overdosed in Yakima, Washington. He died in April. He already had a terminal cancer, and his family said that the overdose made him die sooner and in more pain.
 
-### The accountability objection: diffuse cause is not no cause
+The cause this time was a **different** bug. In February, the FDA had AECL tell hospitals to stop routine use of the machine.
+
+## How It Worked: The Counter That Rolled Over
+
+The second bug is small enough to understand in a few minutes. It uses only a loop, a counter, and one decision.
+
+While the machine was being set up, the program ran the same short test again and again, often several hundred times. Each pass did something like this:
+
+```text
+REPEAT until the machine is ready
+    add 1 to check
+    IF check is not 0 THEN
+        test the position of the table
+    ELSE
+        skip the test
+```
+
+The variable `check` worked as a yes-or-no signal. Zero meant "nothing to test." Any other number meant "test the position." Adding 1 on each pass almost always gave a number that was not zero.
+
+But `check` was stored in one [byte]{.key-term}. A byte has eight bits, so the largest number it can hold is 255. What is 255 plus 1? In one byte, the answer is 0. This is [integer overflow]{.key-term}: a number grows too big for its space and starts again. An old car's mileage display does the same thing when it rolls over from 999999 to 000000.
+
+| Pass | Value of `check` | What the program did |
+|---|---|---|
+| 1 | 1 | tested the position |
+| 2 | 2 | tested the position |
+| ... | ... | ... |
+| 255 | 255 | tested the position |
+| **256** | **0** | **skipped the test** |
+| 257 | 1 | tested the position |
+
+: The value of `check` on each pass. Once in every 256 passes, the safety test did not run.
+
+In Yakima, the operator gave the "set" command at the exact moment when `check` was 0. The table was still in the wrong position. The program did not look, and the beam came on.
+
+AECL's repair was simple. The program stopped adding 1. It put the same number, never zero, into `check` on every pass.
+
+Notice that each step in the loop was correct. The computer added properly. It made the decision that it was told to make. The danger was in a case that nobody had tested, and it came up only once in 256 passes. That is why "we ran it many times and it worked" is weak evidence that software is safe.
+
+## The Argument the Machine Started
+
+### Blame the programmer?
+
+One person wrote the Therac-25's software over several years. The first idea many people have is that this person must be responsible.
 
 ::: {.argument}
-**The Accountability Objection**
+**The Programmer Argument**
 
-1. Granting the Systems Reply, the accidents still required *specific people* to make *specific decisions*: to delete the hardware interlocks, to assign 10⁻¹¹ to a failure mode no one had analyzed, and — after the first injuries — to tell clinics that overdose was impossible.
-2. A decision can be blameworthy even when it is only one link in a causal chain.
-3. "It was the system" describes how the harm happened; it does not discharge the duty of those who made the system what it was.
-4. Therefore, rejecting programmer-blame does not dissolve responsibility — it relocates it to the engineering and management decisions that built and defended the system.
+1. Mistakes in the software caused the overdoses.
+2. One programmer wrote that software.
+3. A person who writes software for a dangerous machine is responsible for the harm its mistakes cause.
+4. Therefore, the programmer is responsible for the overdoses.
 :::
 
-This is the move that keeps the Systems Reply honest. It accepts premise-for-premise that no single line of code "did it," and still refuses the conclusion that therefore no one is answerable. The most damning material in Leveson's account is not the race condition; it is the year in which a manufacturer, holding injury reports, continued to assure hospitals the machine could not do what it had already done. No buffer overflow explains that. It reframes the whole debate: the question is not *coder vs. system* but *which decisions, by whom, under what duty.*
+This is a serious argument. We expect a surgeon or an electrician to answer for careless work. Why should a programmer be different?
 
-**The professional-engineering reframe.** If the failures were decisions, the next question is what standard those decisions should have been held to. We license and legally bind the engineers who design bridges, elevators, and aircraft. Their errors kill people who never consented to the risk. Therac-25 killed people in exactly that way. The reframe says life-critical software should sit inside the same regulated profession — with enforceable standards, independent review, and personal accountability — not be treated as an unregulated craft.
+### Look at the whole system
 
-The counter is the "software is different" claim, and it is not frivolous:
+Nancy Leveson and Clark Turner studied the accidents in detail. They reported a fact that weakens step 3. An older machine, the Therac-20, had **the same bug** that hurt the patients in Tyler. New students at one school made typing mistakes that set it off again and again. Nobody was hurt, because the Therac-20 also had separate safety hardware. When the settings were wrong, a fuse blew and the beam did not start.
 
-- Software has no continuous physics to reason over.
-- Its state space is astronomically larger than a bridge's.
-- You cannot test every path.
+For the Therac-25, AECL left out much of that hardware and trusted the software to do its work. The bug was old. What changed was that nothing stood behind it.
 
-Defenders of the reframe answer that this is an argument for *more* rigor and humility, not less. It is precisely the inference AECL declined to make when it modeled software as incapable of failure. Most jurisdictions still do not require licensure to write medical-device or avionics code. "Software is different" is still doing load-bearing work on both sides.
+Other decisions also mattered:
 
-### The argument that hasn't ended: did we actually learn?
+- AECL's safety study left out software mistakes. It gave the chance that the computer would choose the wrong energy as about 1 in 100 billion, and it did not explain that number.
+- The error messages did not say what was wrong or how serious it was.
+- Hospitals reported injuries, and AECL told them that an overdose was impossible.
 
-The tidy version of Therac-25 — *don't trust reused code, keep independent safety checks, don't blame the operator* — is taught everywhere. The uncomfortable question is whether the field absorbed the lesson or just the slogan.
+> There is always another software bug.
+>
+> Nancy Leveson and Clark Turner [@leveson1993]
 
-The pattern recurs with unsettling fidelity.
+Their point is practical. If every program has bugs that nobody has found yet, then a safe machine must stay safe *when the software fails*. Fixing one bug, or blaming one person, does not make the next machine safer.
 
-- **Boeing 737 MAX.** The MCAS system trusted a single sensor. It was added to avoid a costly redesign. It produced two crashes. The Congressional investigation describes removed redundancy, optimistic hazard assessment, and pilots blamed before the design [@faa737max2020].
-- **Uber, Tempe.** An automated test vehicle killed a pedestrian. The system had repeatedly reclassified her. A safety driver was treated as the backstop for a known gap [@ntsb2019uber].
+### "The system did it" is not an answer either
 
-Each is Therac-25 with new nouns: reused or under-reviewed logic, optimistic risk numbers, redundancy removed under cost pressure, the human operator positioned to absorb the blame.
+There is a danger on this side too. If the whole system is responsible, it can sound as if nobody is.
 
-Now the argument turns one degree further. Imagine the racy flag or the overflowing counter is not written by a programmer at all. It is *suggested by a code assistant*, trained on millions of repositories. A developer merges it under deadline because it looked plausible and the tests passed — the same way the Therac-20 history made the original code look proven.
+But systems do not remove safety hardware. People do. Someone at AECL decided to leave it out. Someone approved the safety study. Someone wrote to Yakima that the machine could not have caused those burns. A person who makes one of these decisions can be responsible, even if others are too.
 
-Who authored it? The model has no professional duty and no license to revoke. The litigation over what such models may even learn from is unresolved [@butterick2022copilot]. The Programmer-Blame Argument assumed you could at least *find* the author. Forty years after Tyler, the argument Therac-25 started is not closed. It has lost even that starting assumption. The duty the Professional-Engineering Reframe wants to assign now has no obvious place to land.
+So there are at least three views. The diagram shows how they fit together. Green arrows support a claim, and red arrows object to it.
+
+![An argument map of the Programmer Argument. The first objection says that a safe machine should not depend on perfect software. The reply defends the argument: someone who writes safety software alone should insist that others test it. Is the reply strong enough? "Answered" only means that someone has replied. It does not say who is right.](diagrams/therac25.svg){#fig-therac-map .argument-map fig-alt="Main conclusion: The programmer is responsible for the overdoses. Together, One programmer wrote the software, and its mistakes caused the overdoses and A person who writes software for a dangerous machine is responsible for the harm its mistakes cause support The programmer is responsible for the overdoses. The Therac-20 had the same bug and hurt nobody, because it kept its safety hardware. A safe machine should not depend on perfect software objects to A person who writes software for a dangerous machine is responsible for the harm its mistakes cause. A person who writes safety software alone should insist that others test it rebuts The Therac-20 had the same bug and hurt nobody, because it kept its safety hardware. A safe machine should not depend on perfect software. A person who writes software for a dangerous machine is responsible for the harm its mistakes cause: answered. The Therac-20 had the same bug and hurt nobody, because it kept its safety hardware. A safe machine should not depend on perfect software: challenged."}
+
+### Where it rests today
+
+Engineers who design bridges need a license in the United States. In general, people who write software for medical machines, cars, and planes do not.
+
+- **For licenses:** Dangerous software is as serious as a dangerous bridge, and the public should know that a trained person checked it.
+- **Against licenses:** A large program has far too many possible paths to test them all. A license could make people feel safe without making them safe.
+
+Now add one more change. Today a programmer can ask an AI tool to write the loop that you read above. Suppose it writes the same bug. It looks correct, it passes the usual tests, and a tired programmer accepts it. Who is responsible then: the programmer, the hospital, the company that sold the machine, or the company that made the AI?
 
 ## Discussion Questions
 
-1. Explain to a friend with no programming background what a "race condition" is, using an analogy from outside computing — kitchens, traffic, sports, anything you know well. What does your analogy get right about what happened with the Therac-25? Where does the analogy break down?
-2. The edit race happened because two pieces of code ran in the wrong order. Name one way to stop the bug — for example, a lock, a hardware interlock, or a "wait until ready" signal. Which would you choose? Why?
-3. Write **The Programmer-Blame Argument** and **The Systems Reply** in your own words. What is the one thing they really disagree about? What evidence could settle it?
-4. You are the operator in Tyler. The console says `MALFUNCTION 54`. Your training says this means *underdose*. The intercom to the patient is broken. Do you press "P" to continue? Why? What does your answer say about a system that puts this choice on you?
-5. Pick one modern case: the 737 MAX, the Uber self-driving crash in Tempe, or AI-suggested code merged under deadline. Who is responsible? Is your answer easier or harder than for Therac-25?
+1. Explain a race condition to a friend, using an example from outside computing. How is your example like the Therac-25? Where is it different?
+2. Put the Programmer Argument and the "whole system" view in your own words. What do they really disagree about?
+3. You are the operator. The screen says `MALFUNCTION 54`, the dose looks too small, and the machine lets you continue. You cannot see or hear the patient. What do you do? What would you want the machine to do differently?
+4. AECL could have spent its money on better software testing, safety hardware, or clearer error messages. Which one would you choose first? Why?
+5. Choose a machine that uses software today, such as a car, an elevator, or an insulin pump. If its software hurts someone, who should answer for it? Is the case easier or harder than the Therac-25?
 
 ## Further Reading
 
-- Nancy G. Leveson and Clark S. Turner, "An Investigation of the Therac-25 Accidents," *IEEE Computer* (1993) — the definitive technical and organizational account [@leveson1993].
-- Nancy G. Leveson, "The Therac-25: 30 Years Later," *IEEE Computer* (2017) — what the field did and did not learn [@leveson2017].
-- Jonathan Jacky, "Programmed for Disaster," *The Sciences* (1989) — an early, accessible warning written while the lessons were fresh [@jacky1989].
-- U.S. House Committee on Transportation and Infrastructure, *The Design, Development, and Certification of the Boeing 737 MAX* (2020) — read alongside Therac-25 for the recurring pattern [@faa737max2020].
+- Nancy G. Leveson and Clark S. Turner, "An Investigation of the Therac-25 Accidents" (1993). The full investigation, and the main source for this case [@leveson1993].
+- Nancy G. Leveson, "The Therac-25: 30 Years Later" (2017). A short look back at what changed and what did not [@leveson2017].
+- Jonathan Jacky, "Programmed for Disaster" (1989). A magazine article written soon after the accidents [@jacky1989].
 
 ## References
 

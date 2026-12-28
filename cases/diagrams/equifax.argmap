@@ -1,0 +1,9 @@
+C*: Equifax is responsible for much of the harm
+P1: Equifax held very private data, and it was missing several basic safeguards
+P2: A company that holds data like this without basic safeguards has been careless
+P3: With those safeguards, the theft would probably have been stopped or been much smaller
+O: Every large company has some missed update or expired certificate. Finding one does not prove carelessness
+R: Four layers failed together, and Equifax broke its own 48-hour rule
+P1 + P2 + P3 -> C
+O -x P2
+R -x O
