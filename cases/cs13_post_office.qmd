@@ -1,0 +1,168 @@
+---
+title: "The Post Office Computer"
+subtitle: "Should people trust a computer over a person?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** The people who ran small post offices in the United Kingdom; the Post Office, which took them to court; and Fujitsu, the company that supplied its computer system.
+- **What:** The computer said that money was missing. The Post Office believed the computer. Probably about 1,000 people were convicted of crimes.
+- **Where / When:** The United Kingdom, from 1999 to today.
+- **Why it matters:** The computer was sometimes wrong. The people who said so were treated as thieves.
+- **Concepts at play:** [input]{.key-term}, [processing]{.key-term}, and [output]{.key-term}; [bugs]{.key-term}; and how to check a computer's answer
+:::
+
+::: {.context-box}
+**Before you read.** This case involves prison, money troubles, and suicide. The suicides are mentioned briefly, without details. If this is a hard subject for you, you can ask your instructor for a different case. In the United States, you can call or text 988 at any time to talk with someone.
+:::
+
+## The Case
+
+Josephine Hamilton ran a post office in England. In the UK, many small post offices are inside a local shop. The person in charge, called a **subpostmaster**, runs the shop and also sells stamps, takes in bills, and pays out pensions. The money in the post office drawer belongs to the Post Office, so everything must be counted.
+
+For many years, this was done on paper. In 1999, the Post Office began to install a computer system called **Horizon**. Workers typed in each sale and each payment. Horizon added everything up and showed how much cash should be in the drawer.
+
+Then the subpostmaster counted the real cash. If the two numbers matched, all was well. If the real cash was less than the computer's number, there was a **shortfall**. The Post Office told subpostmasters to pay shortfalls from their own money.
+
+Hamilton's numbers did not match. Between October 2003 and June 2006, she called the Horizon help desk 26 times. She also made many calls to a second Post Office help line. The shortfall grew to £36,644.89 (pounds, the money used in the UK).
+
+She was charged with theft and with false accounting, which means putting false numbers in the accounts. The Post Office's own investigator had reported that there was **no evidence of theft**. The Post Office offered an agreement. It would drop the theft charge if she admitted false accounting and paid the money. There was another condition. This is from the Post Office's own record:
+
+> ... a plea on the basis that the loss was due to the computer not working properly will not be accepted.
+>
+> Post Office log, November 2007 [quoted in @hamilton2021]
+
+In other words, she could not blame the computer. She pleaded guilty to 14 counts. She was sentenced to 12 months under supervision in the community.
+
+Seema Misra ran a post office in the town of West Byfleet. The computer showed that £74,609.84 was missing. She admitted that she had put false cash numbers in her accounts, because she was afraid of losing her job. But she said that she had not stolen the money. She thought that some workers had stolen from her, and that Horizon had also made mistakes. Her lawyers asked for more information about Horizon's problems. In 2010 a jury found her guilty of theft. She was sentenced to 15 months in prison.
+
+Days before her trial, people from the Post Office and Fujitsu had met to discuss a new bug in Horizon. Nobody told her lawyers [@hamilton2021].
+
+Many subpostmasters called for help and were told that they were the only one with a problem. They were not. A public inquiry later found the size of the harm [@williams2025]:
+
+- Probably about 1,000 people were convicted using evidence from Horizon.
+- About 10,000 people were asking for payment for the harm done to them when the report was written.
+- Some lost their homes, their shops, and their savings. Some were called thieves by their neighbors.
+- Families said that 13 people had taken their own lives because of Horizon. The head of the inquiry could not be certain of the cause, but he said it was "a real possibility."
+
+One subpostmaster, Alan Bates, had lost his post office in 2003, after a dispute about shortfalls. He began to look for others. In the end, about 555 people went to court together against the Post Office.
+
+In December 2019, they won. The judge found that bugs in Horizon could create false shortfalls, and that this had happened many times. The Post Office had kept saying that the system could not be the cause. The judge wrote:
+
+> It amounts to the 21st century equivalent of maintaining that the earth is flat.
+>
+> Mr Justice Fraser, *Bates v Post Office* [-@bates2019]
+
+In 2021, a higher court canceled the convictions of Hamilton, Misra, and 37 others. In 2024, new laws canceled hundreds more.
+
+## How It Worked: Three Extra Presses
+
+A computer does three basic jobs. It takes [input]{.key-term}, it does some [processing]{.key-term}, and it gives [output]{.key-term}. At a post office, the input is what the worker types. The processing is mostly adding and subtracting. The output is one number: the cash that should be in the drawer.
+
+That sounds too simple to go wrong. Here is one way that it did.
+
+Some subpostmasters ran a main branch and also a small part-time branch in another village. They carried cash from one to the other in a sealed bag, called a pouch. When the pouch arrived, Horizon recorded the cash:
+
+```text
+SHOW the pouch screen
+WHEN the worker presses Enter
+    add the pouch amount to the branch's cash
+    close the pouch screen
+```
+
+This is correct. But in some cases, a bug stopped the last step. If the worker had been logged out and then logged in again, the pouch screen did **not** close. It looked as if nothing had happened. So the worker did what most of us would do, and pressed Enter again.
+
+In October 2015, this happened to a subpostmaster in Dalmellington, Scotland. The pouch held £8,000.
+
+| Press of Enter | Cash the computer recorded | Cash really in the pouch |
+|---|---|---|
+| 1st | £8,000 | £8,000 |
+| 2nd | £16,000 | £8,000 |
+| 3rd | £24,000 | £8,000 |
+| 4th | **£32,000** | **£8,000** |
+
+: One pouch, recorded four times.
+
+What is the false shortfall? Subtract the real cash from the computer's number: £32,000 − £8,000 = **£24,000**. No one took any money. The £24,000 never existed.
+
+Fujitsu studied this bug and found 112 possible cases over five years. Most were corrected at the time. But neither Fujitsu nor the Post Office knew that it was a *bug* until late 2015 [@bates2019].
+
+Notice three things.
+
+1. **The computer added correctly.** 8,000 four times really is 32,000. Correct math on wrong input gives a wrong answer.
+2. **The output looked normal.** The screen did not say "I may be wrong." A false number and a true number look the same.
+3. **There was a way to check.** Someone could count the cash, look at the pouch, and see the same pouch number recorded four times. That is evidence from *outside* the total.
+
+## The Argument the Computer Started
+
+### Trust the computer?
+
+The Post Office's position was not foolish on its face. Horizon handled about six million transactions every day, and nearly all of them caused no trouble. Some people who handle cash do steal. And a thief might well say, "The computer did it."
+
+::: {.argument}
+**The Trust-the-Computer Argument**
+
+1. The computer is right almost every time.
+2. If something is right almost every time, we should believe it over one person's word.
+3. The computer says that money is missing, and the subpostmaster says that it is not.
+4. Therefore, we should believe the computer.
+:::
+
+You probably use this kind of reasoning yourself. If your calculator and your friend disagree, you trust the calculator.
+
+### "Almost every time" is not enough
+
+Look again at step 2. Suppose that Horizon made only one mistake in every *million* transactions. That would be excellent. With six million transactions a day, it would still make about six mistakes **every day**. That is more than 2,000 mistakes a year. (The "one in a million" is our example. Nobody knows the true number.)
+
+Now think about which cases reach a court. Nobody goes to court over the millions of transactions that worked. The cases in court are the strange ones, where the numbers do not match. Those are exactly the cases where a rare mistake is most likely to be hiding.
+
+::: {.argument}
+**The Rare-Mistake Reply**
+
+1. A system that is right almost every time can still make many mistakes, if it is used often enough.
+2. The cases where the numbers do not match are the cases where a mistake is most likely.
+3. Therefore, in those cases, "it is almost always right" does not show that the computer is right *this time*.
+:::
+
+The reply does not say that the computer was wrong each time. It says that somebody has to check.
+
+![An argument map of the Trust-the-Computer Argument. Green arrows support a claim, and red arrows object to it. The objection does not deny that the computer is almost always right. It attacks the second reason. "Answered" only means that someone has replied. It does not say who is right.](diagrams/postoffice.svg){#fig-postoffice-map .argument-map fig-alt="Main conclusion: We should believe the computer, not the subpostmaster. Together, The computer is right almost every time and If something is right almost every time, we should believe it over one person's word support We should believe the computer, not the subpostmaster. With millions of uses, even rare mistakes happen every day. When the numbers do not match, a mistake is more likely objects to If something is right almost every time, we should believe it over one person's word. Any thief can say 'the computer did it.' Courts cannot check every computer rebuts With millions of uses, even rare mistakes happen every day. When the numbers do not match, a mistake is more likely. If something is right almost every time, we should believe it over one person's word: answered. With millions of uses, even rare mistakes happen every day. When the numbers do not match, a mistake is more likely: challenged."}
+
+### Who has to do the checking?
+
+In a criminal court, the accused person does not have to prove that they are innocent. The other side has to prove that they are guilty. The 2021 court said that the Post Office had turned this around. It treated the computer's number as a real loss, and left the subpostmasters to prove that it was not.
+
+They could not do that. They could not look inside Horizon. Only Fujitsu and the Post Office could, and they did not share what they knew. The inquiry found that some of their employees knew, or should have known, that Horizon could be wrong.
+
+There is a rule behind this. Since 2000, courts in England and Wales have assumed that a computer was working correctly unless there is evidence that it was not.
+
+- **For the rule:** Courts use computer records every day, such as text messages and bank records. If someone had to prove that every phone and every server worked, trials could take years. Guilty people might go free.
+- **Against the rule:** The person who is accused usually cannot see inside the system. How can they find evidence of a bug that only the company knows about?
+
+### Where it rests today
+
+By September 2026, more than 14,000 people had received about £1.7 billion [@ukgov2026redress]. The inquiry has not yet published its findings on who was responsible. The UK government asked the public in 2025 whether the rule about computer evidence should change. In our search in December 2026, we found no new law.
+
+The question is bigger than one country's post office. Computers now decide which bank payments look like fraud. Some schools use programs that guess whether a student's essay was written by AI. These programs give an output, and it looks certain.
+
+Imagine that one of them says you cheated, and you did not. You cannot see inside it. Your teacher says that it is right almost every time. What would you want your teacher to do next?
+
+## Discussion Questions
+
+1. Another branch receives a pouch with £5,000. The same bug makes the worker press Enter three times in all. What number does the computer show? How big is the false shortfall? What could you check to prove it?
+2. Put the Trust-the-Computer Argument and the Rare-Mistake Reply in your own words. Which step do they disagree about?
+3. You work at a help desk. A caller says that the computer is wrong. You think the caller made a mistake. What do you say, and what do you write down? What would you do if ten people called with the same problem?
+4. Josephine Hamilton pleaded guilty to something that she said was not dishonest. Why might an innocent person do that? Who should have acted differently?
+5. Should courts assume that a computer is working correctly? Suggest a rule that is fair to the accused person and does not make every trial take years.
+
+## Further Reading
+
+- Sir Wyn Williams, *Post Office Horizon IT Inquiry, Volume 1* (2025). The inquiry's first report, with the stories of 17 people and families [@williams2025].
+- *Hamilton and Others v Post Office Limited* (2021). The court decision that canceled 39 people's convictions [@hamilton2021].
+- *Bates v Post Office Limited* (2019). The decision about Horizon's bugs. The pouch bug is in the technical appendix [@bates2019].
+
+## References
+
+::: {#refs}
+:::

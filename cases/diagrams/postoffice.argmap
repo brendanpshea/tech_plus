@@ -1,0 +1,8 @@
+C*: We should believe the computer, not the subpostmaster
+P1: The computer is right almost every time
+P2: If something is right almost every time, we should believe it over one person's word
+O: With millions of uses, even rare mistakes happen every day. When the numbers do not match, a mistake is more likely
+R: Any thief can say "the computer did it." Courts cannot check every computer
+P1 + P2 -> C
+O -x P2
+R -x O

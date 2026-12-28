@@ -1,0 +1,170 @@
+---
+title: "The Mars Climate Orbiter"
+subtitle: "A number without its unit cost NASA a spacecraft. Who should have caught it?"
+author: "Brendan Shea, PhD"
+date: last-modified
+---
+
+::: {.case-at-a-glance}
+- **Who:** Two teams working on one spacecraft: NASA's Jet Propulsion Laboratory (JPL) in California, and Lockheed Martin Astronautics, the company in Colorado that built the spacecraft.
+- **What:** One computer program gave its answers in pounds. The next program expected newtons. The spacecraft flew too close to Mars and was destroyed.
+- **Where / When:** Launched from Florida on December 11, 1998. Lost at Mars on September 23, 1999.
+- **Why it matters:** The mistake was simple. Many smart people had nine months to find it, and some of them saw that something was wrong.
+- **Concepts at play:** [units]{.key-term}, [unit conversion]{.key-term}, [specifications]{.key-term}, and testing two parts together
+:::
+
+## The Case
+
+Early on September 23, 1999, a small group of people in California waited for a radio signal from Mars.
+
+The Mars Climate Orbiter was about as tall as a door and weighed less than a small car. It was going to be the first weather satellite at another planet. It would watch dust storms, measure water in the air, and pass messages to Earth from a second spacecraft, which would land on Mars in December. NASA had spent more than nine months getting it there.
+
+Now came the hard part. The orbiter was moving too fast to stay near Mars. It had to fire its main engine for 16 minutes and slow down, so that the planet's gravity could catch it. During the burn it would pass behind Mars. The radio signal would disappear for about 21 minutes and then come back.
+
+The engine started on time. The signal disappeared, as expected. But it disappeared **49 seconds too early**.
+
+Twenty-one minutes passed. The signal did not come back. The teams searched for two days, and then they stopped.
+
+NASA asked a group of experts, called a board, to find out what had happened. The orbiter had flown much too close to Mars. The plan was to pass about 226 kilometers above the ground. The lowest height it could survive was 80. It had come in at about **57** [@mcomib1999]. At that height, the thin air of Mars was enough to destroy it.
+
+How can a spacecraft travel for nine months and miss by so much? The answer was in a small file.
+
+As the orbiter flew, its small rockets, called **thrusters**, fired now and then to keep it steady. Each time, they also pushed the spacecraft a tiny bit off its path. A program on Earth worked out the size of each push and wrote it in a file. The navigation team at JPL used that file to work out where the spacecraft was.
+
+The program wrote each push in **pounds** of force. The navigation team's software read each number as **newtons**, the metric unit. The written agreement between the teams said newtons. The program did not follow it.
+
+There were warnings:
+
+- **For the first four months,** the file had other errors, and the team could not use it at all.
+- **In April 1999,** the file was fixed. Within a week, navigators could see that something was wrong. The pushes in the file looked too small.
+- **In the spring and summer,** people talked about the problem and sent emails. They did not fill out the official form that would have made someone find an answer.
+- **In the last week,** new measurements showed the orbiter coming in lower and lower. First it was 226 kilometers, then 150 to 170, and then, an hour before the engine fired, as low as 110.
+- **Near the end,** people discussed one more push to raise the path. No one had prepared for it, and it was not done.
+
+Six days after the loss, someone finally compared the units.
+
+## How It Worked: 10 of What?
+
+A computer stores a number. It does not know what the number *means* unless a person tells it. If a file says `10`, the computer cannot tell if that is 10 pounds, 10 newtons, or 10 bananas.
+
+One pound of force equals about 4.45 newtons. So every push was really 4.45 times bigger than the navigation software believed.
+
+Here is what the software did, in a simple form:
+
+```text
+READ push from the file
+position = position + effect of push
+```
+
+And here is the missing step:
+
+```text
+READ push from the file
+push = push × 4.45          (change pounds to newtons)
+position = position + effect of push
+```
+
+Let's follow some made-up numbers.
+
+| Firing | Number in the file | What the software believed | What really happened |
+|---|---|---|---|
+| 1 | 10 | 10 newton-seconds | 44.5 newton-seconds |
+| 2 | 10 | 10 | 44.5 |
+| 3 | 10 | 10 | 44.5 |
+| **Total** | **30** | **30** | **133.5** |
+
+: Three thruster firings with invented numbers. (A newton-second is one newton of push that lasts for one second.)
+
+After three firings, the software is wrong by 103.5. After 300 firings, it would be wrong by 10,350. Each mistake is small, but they all push the same way, so they add up. The orbiter's thrusters also fired 10 to 14 times more often than the navigators had expected. Sunlight pushed on its one large solar panel, and the thrusters had to correct for it.
+
+::: {.context-box}
+**You meet this problem at home.** An internet company sells you "100 megabits per second." You want to download a file of 100 mega*bytes*. Will it take one second?
+
+No. One byte is eight bits, so 100 megabytes is 800 megabits. The download takes at least **8 seconds**. The two units are written almost the same way: **Mb** for megabits and **MB** for megabytes. The number 100 is the same, but the meaning is eight times bigger.
+
+Three habits prevent most of these mistakes:
+
+1. **Write the unit next to the number,** every time.
+2. **Ask if the answer makes sense.** Is it about the size you expected?
+3. **Test the two parts together.** Each part can be fine alone and still fail when they are joined.
+:::
+
+The third habit matters most here. The spacecraft had its own copy of this calculation on board, and that copy used the correct units. The pounds were only in the program on the ground. The board could find no sign that the ground program had been tested from start to finish against the written agreement.
+
+## The Argument the Orbiter Started
+
+### Blame the team that broke the rule?
+
+A written agreement like this one is called a [specification]{.key-term}. It says exactly what one part will give to another part. This specification said newton-seconds.
+
+::: {.argument}
+**The Broken-Rule Argument**
+
+1. The two teams had a written agreement to use metric units.
+2. The team that made the ground program did not follow it.
+3. When someone breaks a clear agreement, that person or team is responsible for the harm that follows.
+4. Therefore, the team that made the ground program is responsible for the loss.
+:::
+
+This is how we treat many things in daily life. If a pharmacy puts the wrong pills in your bottle, you do not blame yourself for not checking each one.
+
+### Mistakes are normal. Missing them is not.
+
+The board agreed that the units were the *root cause*, which means the first thing in the chain that could have been controlled. But it did not stop there. It listed **eight** more causes, including too few people, too little training, and poor communication. It also wrote this:
+
+> The Board recognizes that mistakes occur on spacecraft projects. However, sufficient processes are usually in place on projects to catch these mistakes before they become critical to mission success.
+>
+> Mars Climate Orbiter Mishap Investigation Board [-@mcomib1999]
+
+On this view, someone will always make a mistake. A good project expects that and has ways to catch it.
+
+::: {.argument}
+**The Safety-Net Reply**
+
+1. On any big project, some people will make mistakes.
+2. So a project needs checks that find mistakes before they cause harm.
+3. On this project, several checks failed or were never done.
+4. Therefore, the people who ran the project share the responsibility for the loss.
+:::
+
+Does the reply let the first team off too easily? If everyone knows that a later check will find mistakes, people may become careless. And one more check always costs time and money. The money for a perfect safety net does not exist.
+
+### Who has to prove it?
+
+Think about the navigators. They were worried, but they did not have proof. The board said that they "did not communicate their trajectory concerns effectively." It also said that the other team did not understand them, and that they were "somewhat isolated."
+
+Imagine being one of them in a meeting. You say, "Something looks wrong." Someone answers, "Can you prove it?" You cannot. The file looks a little strange, that is all. So the plan goes forward.
+
+There are two rules a team could follow:
+
+- **Rule A:** Continue, unless someone can prove that there is a problem.
+- **Rule B:** When someone has a serious worry, stop until the team can show that it is safe.
+
+Rule A saves time, and most worries turn out to be nothing. Rule B is slow and expensive. A spacecraft cannot stop and wait on the way to Mars. But under Rule A, the person who first sees a problem has the hardest job, because early problems are small and unclear.
+
+### Where it rests today
+
+NASA lost more than one machine. The orbiter and its partner, the Mars Polar Lander, were built in one program. Building, launching, and running them was expected to cost about $328 million [@nssdcMCO]. The lander was lost ten weeks later, in December 1999.
+
+Mixed units are still with us. In American hospitals, a patient's weight may be measured in pounds, but many medicine doses are based on kilograms. If a nurse writes down `40` for a child who weighs 40 *pounds*, and the computer reads 40 *kilograms*, the dose is more than two times too big. Safety groups ask hospitals to weigh every patient only in kilograms [@nccmerpWeight].
+
+There are two ways to fix that problem. We can train people to be more careful. Or we can buy scales that show only kilograms, so that the mistake is much harder to make. Which would you choose? And what if the scales cost more than your hospital can pay this year?
+
+## Discussion Questions
+
+1. Your internet plan is 200 megabits per second. How long, at best, will a 1,000-megabyte game take to download? Show each step, and write the unit next to every number.
+2. Put the Broken-Rule Argument and the Safety-Net Reply in your own words. Could both be right? Explain.
+3. You are a navigator in April 1999. The numbers look a little wrong, but you are new, and you have no proof. What do you do? Who do you tell, and how?
+4. Choose Rule A or Rule B for each of these: a hospital, a video game company, and an airline. Are your answers different? Why?
+5. Find a number from your own life that would cause trouble if someone got the unit wrong. How could you change the form, the screen, or the tool so that the mistake could not happen?
+
+## Further Reading
+
+- Mars Climate Orbiter Mishap Investigation Board, *Phase I Report* (1999). NASA's official report. Pages 6 to 8 give a short summary [@mcomib1999].
+- NASA Space Science Data Coordinated Archive, "Mars Climate Orbiter." A short page about the spacecraft and its mission [@nssdcMCO].
+- James Oberg, "Why the Mars Probe Went Off Course" (1999). A journalist argues that the units were only a small part of the story [@oberg1999].
+
+## References
+
+::: {#refs}
+:::
