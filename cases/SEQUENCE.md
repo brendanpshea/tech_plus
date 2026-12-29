@@ -1,4 +1,4 @@
-# Case study sequence (draft, December 28, 2026)
+# Case study sequence (December 2026)
 
 One case for about every two lectures. Each case uses only ideas from lectures the class has already had.
 
@@ -21,6 +21,8 @@ The chip case comes after How AI Works (Lecture 15), because the fight is about 
 also know bits, memory, and components.
 
 ## Cases kept in reserve
+
+These still have the errors that the review found, so they are not in `_quarto.yml` and are not published.
 
 - **Three cloud companies (10):** optional reading with Lecture 14. The chip and CrowdStrike cases also ask what happens when many people depend on one company.
 - **Fitting people into data (5):** optional reading with Lecture 21.

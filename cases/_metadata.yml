@@ -1,5 +1,5 @@
 # Settings for the case studies (web page only; the slides format does not apply).
-# The cases are not in _quarto.yml's render list yet, so the published site leaves them out.
+# Only the cases in _quarto.yml's render list are published. The others still need revision.
 format:
   html:
     output-ext: html

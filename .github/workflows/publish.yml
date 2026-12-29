@@ -39,7 +39,7 @@ jobs:
       # A checkout gives every file today's date, and `date: last-modified` would print it.
       - name: Date each lecture by its last commit
         run: |
-          git ls-files 'lectures/*.qmd' | while read -r f; do
+          git ls-files 'lectures/*.qmd' 'cases/*.qmd' | while read -r f; do
             touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
           done
 

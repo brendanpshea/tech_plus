@@ -671,6 +671,14 @@ Digital designers also test that people can use the page [@bls_webdev]. Both job
 1. One thing you learned today.
 2. One thing that's still muddy.
 
+## Case study: The City That Built Its Own Internet
+
+A city's electric company built some of the fastest internet in the country. Its neighbors could not have it.
+
+**The question:** Should fast internet be a public service, like water and roads?
+
+[Read the case study](../cases/cs18_chattanooga.html). It takes about 15 to 20 minutes. Then choose one of its discussion questions and bring your answer to class.
+
 ## Coming up next
 
 :::: {.columns}

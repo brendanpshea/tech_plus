@@ -89,6 +89,19 @@ format:
   </a>
 </section>
 
+<section class="home-section" id="cases">
+  <h2>Case studies</h2>
+  <a class="tool-card" href="cases/index.html">
+    <img src="images/props/lantern-lit.webp" alt="" class="tool-art">
+    <span class="tool-text">
+      <span class="tool-title">Twelve true stories to argue about</span>
+      <span class="tool-desc">A computer that sent innocent people to prison, a spacecraft lost over a unit, and a
+      tractor that would not start. Each case explains the technology and ends with questions
+      for discussion.</span>
+    </span>
+  </a>
+</section>
+
 <section class="home-section about" id="about">
   <div class="about-grid">
     <div>

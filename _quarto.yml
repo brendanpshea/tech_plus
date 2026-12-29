@@ -21,6 +21,19 @@ project:
     - index.qmd
     - lectures/*.qmd
     - calculators.qmd
+    - cases/index.qmd    # the case studies: only the revised ones are listed
+    - cases/cs13_post_office.qmd
+    - cases/cs14_mars_orbiter.qmd
+    - cases/cs16_deere.qmd
+    - cases/cs17_crowdstrike.qmd
+    - cases/cs08_open_source.qmd
+    - cases/cs18_chattanooga.qmd
+    - cases/cs02_chip_wars.qmd
+    - cases/cs03_hopper_compilers.qmd
+    - cases/cs04_therac25.qmd
+    - cases/cs12_compas_fairness.qmd
+    - cases/cs15_ai_safety.qmd
+    - cases/cs11_equifax_breach.qmd
     - prototypes.qmd     # games being tried out; not linked from the course pages
   resources:              # sprites the labs load from script (theme/labs/*.js)
     - images/props/*.webp

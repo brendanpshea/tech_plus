@@ -588,6 +588,14 @@ This has been tried. In 1958, a team at Moscow State University built Setun, a c
 1. One thing you learned today.
 2. One thing that's still muddy.
 
+## Case study: The Post Office Computer
+
+A computer said that money was missing. Hundreds of people went to court. The computer was wrong.
+
+**The question:** Should people trust a computer over a person?
+
+[Read the case study](../cases/cs13_post_office.html). It takes about 15 to 20 minutes. Then choose one of its discussion questions and bring your answer to class.
+
 ## Coming up next
 
 :::: {.columns}
