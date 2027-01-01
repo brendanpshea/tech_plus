@@ -16,18 +16,18 @@ helps to finish that lecture first.
 
 | Lecture | Case study | The question |
 |---|---|---|
-| 2 | [The Post Office Computer](cs13_post_office.qmd) | Should people trust a computer over a person? |
-| 4 | [The Mars Climate Orbiter](cs14_mars_orbiter.qmd) | A number lost its unit. Who should have caught it? |
-| 6 | [The Tractor That Would Not Start](cs16_deere.qmd) | Who gets to fix a machine that runs on software? |
-| 8 | [The Day the Blue Screens Came](cs17_crowdstrike.qmd) | How much power should we give the software that protects us? |
-| 10 | [The Free Code That Runs the World](cs08_open_source.qmd) | Who should take care of the software that everybody uses and nobody pays for? |
-| 12 | [The City That Built Its Own Internet](cs18_chattanooga.qmd) | Should fast internet be a public service, like water and roads? |
-| 15 | [The Chip Wars](cs02_chip_wars.qmd) | Should a country stop others from buying its best chips? |
-| 17 | [Nobody Would Touch It](cs03_hopper_compilers.qmd) | When machines write code, what do we give up? |
-| 19 | [The Therac-25](cs04_therac25.qmd) | When software hurt people, who was responsible? |
-| 21 | [The Score and the Face](cs12_compas_fairness.qmd) | Which kind of "fair" should a computer follow? |
-| 22 | [The AI Safety Debate](cs15_ai_safety.qmd) | Should we worry more about AI's harms today or its dangers tomorrow? |
-| 24 | [The Equifax Breach](cs11_equifax_breach.qmd) | What does a company owe people who never chose it? |
+| 2 | [The Post Office Computer](cs13_post_office.html) | Should people trust a computer over a person? |
+| 4 | [The Mars Climate Orbiter](cs14_mars_orbiter.html) | A number lost its unit. Who should have caught it? |
+| 6 | [The Tractor That Would Not Start](cs16_deere.html) | Who gets to fix a machine that runs on software? |
+| 8 | [The Day the Blue Screens Came](cs17_crowdstrike.html) | How much power should we give the software that protects us? |
+| 10 | [The Free Code That Runs the World](cs08_open_source.html) | Who should take care of the software that everybody uses and nobody pays for? |
+| 12 | [The City That Built Its Own Internet](cs18_chattanooga.html) | Should fast internet be a public service, like water and roads? |
+| 15 | [The Chip Wars](cs02_chip_wars.html) | Should a country stop others from buying its best chips? |
+| 17 | [Nobody Would Touch It](cs03_hopper_compilers.html) | When machines write code, what do we give up? |
+| 19 | [The Therac-25](cs04_therac25.html) | When software hurt people, who was responsible? |
+| 21 | [The Score and the Face](cs12_compas_fairness.html) | Which kind of "fair" should a computer follow? |
+| 22 | [The AI Safety Debate](cs15_ai_safety.html) | Should we worry more about AI's harms today or its dangers tomorrow? |
+| 24 | [The Equifax Breach](cs11_equifax_breach.html) | What does a company owe people who never chose it? |
 
 : The twelve case studies, in course order.
 
